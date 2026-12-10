@@ -19,6 +19,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from alektor import reservations
+from alektor.etapes import etape, par_etape
 from alektor.modele import Modele
 from alektor.piece import Piece
 
@@ -203,8 +204,9 @@ def _triangles(forme) -> tuple[array, array]:
 
 def _extras(piece: Piece, identiques: Counter) -> dict:
     """Ce qu’un logiciel 3D montre de la pièce : de quoi la débiter, et combien
-    il y en a d’identiques (même désignation, section et longueur)."""
-    return {
+    il y en a d’identiques (même désignation, section et longueur), et le
+    numéro de son étape de montage (aucun pour une Réservation)."""
+    extras = {
         "nom": piece.nom,
         "designation": piece.designation,
         "section": piece.section,
@@ -212,6 +214,10 @@ def _extras(piece: Piece, identiques: Counter) -> dict:
         "longueur_mm": piece.longueur_mm,
         "identiques": identiques[_cle_identique(piece)],
     }
+    e = etape(piece)
+    if e is not None:
+        extras["etape"] = e.numero
+    return extras
 
 
 def _cle_identique(piece: Piece) -> tuple[str, str, int]:
@@ -226,7 +232,8 @@ def _chunk(type_: bytes, contenu: bytes, bourrage: bytes) -> bytes:
 def glb(modele: Modele) -> bytes:
     """Le modèle en glTF 2.0 binaire (.glb) : un nœud par groupe, un nœud
     enfant par pièce, nommés pour être affichés ou masqués, chaque pièce avec
-    ses données dans ses extras. Les pièces identiques partagent un même
+    ses données dans ses extras, la scène les étapes de montage dans les
+    siennes. Les pièces identiques partagent un même
     maillage, placé par la translation du nœud. Un matériau 3D par matériau
     réel (et par Réservation) ; grillage, filet et grilles portent une texture
     de maille embarquée."""
@@ -297,7 +304,8 @@ def glb(modele: Modele) -> bytes:
     document = {
         "asset": {"version": "2.0", "generator": "alektor/plans"},
         "scene": 0,
-        "scenes": [{"name": "Alektor", "nodes": racines}],
+        "scenes": [{"name": "Alektor", "nodes": racines,
+                    "extras": {"etapes": par_etape(modele)}}],
         "nodes": noeuds,
         "meshes": maillages,
         "materials": materiaux,

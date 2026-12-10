@@ -18,6 +18,7 @@ Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCA
 | `alektor/prix.py` | Lit et valide `prix.csv` (colonnes, mesure, prix, date, référence en double). |
 | `alektor/chiffrage.py` | La liste des pièces chiffrée : débit relié aux références de la table, quincaillerie et outils par sous-ensemble, chutes, total daté du relevé le plus ancien ; une ligne sans prix est signalée, jamais comptée à zéro. |
 | `alektor/export.py` | Vue 3D glTF binaire (une couleur par matériau réel, grillage et filet en texture de maille), liste des pièces CSV (sans les Réservations) et tableau des cotes des Réservations CSV, déterministes. |
+| `alektor/etapes.py` | Étapes de montage : l’ordre du chantier (des pieux aux accès), une phrase et les groupes posés par étape ; numéro d’étape dans les extras de chaque pièce du .glb, liste des étapes et de leurs pièces dans ceux de la scène. |
 | `alektor/dessin.py` | Les vues des plans : projection TechDraw (lignes cachées retirées), coupe par un plan ; mise en page sur une planche A3 (échelle normalisée, cotes, niveaux, cartouche). |
 | `alektor/planches.py` | Les plans A3 : vue d’ensemble, élévations, châssis et pieux, détails ; plan de masse générique (DP2), coupe avec terrain, PHE et marge de 30 cm (DP3), façades et toitures (DP4). Rien qui localise le terrain. |
 | `alektor/pdf.py` | Écrivain PDF vectoriel minimal et déterministe (traits, texte Helvetica) : l’export PDF de TechDraw demande l’interface graphique et date les fichiers. |

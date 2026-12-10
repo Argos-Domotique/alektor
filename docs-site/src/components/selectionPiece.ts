@@ -32,7 +32,7 @@ function noeudPiece<N extends Noeud>(objet: N): N | null {
 /** Visible à l’écran : lui et tous ses ancêtres le sont (un groupe masqué
  *  masque ses pièces, mais le lancer de rayon de three.js les touche quand
  *  même). */
-function affiche(objet: Noeud): boolean {
+export function affiche(objet: Noeud): boolean {
   for (let n: Noeud | null = objet; n; n = n.parent) {
     if (!n.visible) return false;
   }

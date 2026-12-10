@@ -15,9 +15,11 @@ Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plan
 
 Glisser pour tourner, molette pour zoomer, clic droit pour déplacer. Un clic sur une pièce la met en surbrillance et affiche son nom, sa désignation, sa section, son matériau, sa longueur de découpe et le nombre de pièces identiques ; un clic dans le vide ou sur la croix ferme le panneau. Une pièce d’un groupe masqué ne se sélectionne pas. Les cases affichent ou masquent chaque groupe de pièces. Le plan vert translucide est le terrain naturel : seuls les pieux passent dessous. La case **Réservations** affiche ou masque la place des automatismes futurs, chacun de sa couleur.
 
+Sous la vue, le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux accès : il n’affiche que les pièces posées jusqu’à l’étape choisie, avec la phrase de l’étape et la liste de ses pièces (désignation, section, longueur, quantité). À la dernière étape, tout est posé. Les cases masquent toujours leur groupe, quelle que soit l’étape ; les Réservations n’ont pas d’étape et ne suivent que leur case.
+
 <Vue3D src="/plans/abri-preau.glb" />
 
-[Télécharger le modèle 3D (.glb)](pathname:///plans/abri-preau.glb) pour l’ouvrir dans un logiciel 3D (Blender, visionneuse glTF…) : chaque pièce y porte son nom, sa désignation, sa section, son matériau, sa longueur de découpe et le nombre de pièces identiques.
+[Télécharger le modèle 3D (.glb)](pathname:///plans/abri-preau.glb) pour l’ouvrir dans un logiciel 3D (Blender, visionneuse glTF…) : chaque pièce y porte son nom, sa désignation, sa section, son matériau, sa longueur de découpe, le nombre de pièces identiques et son étape de montage.
 
 ## Ce qui est modélisé
 

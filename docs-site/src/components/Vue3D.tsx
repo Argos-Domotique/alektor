@@ -2,7 +2,16 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-import {donneesPiece, estUnClic, longueur, pieceTouchee, quantite, type DonneesPiece} from './selectionPiece';
+import {etapesDeLaScene, posee, type Etape} from './etapesMontage';
+import {
+  affiche,
+  donneesPiece,
+  estUnClic,
+  longueur,
+  pieceTouchee,
+  quantite,
+  type DonneesPiece,
+} from './selectionPiece';
 import styles from './vue3D.module.css';
 
 type Props = {
@@ -19,17 +28,24 @@ type Groupe = {nom: string; libelle: string; visible: boolean};
  * Chaque nœud racine du glTF est un groupe (Châssis, Pieux, Réservations…)
  * que l’on affiche ou masque. Un clic sur une pièce la met en surbrillance et
  * ouvre son panneau (données lues dans les extras de son nœud) ; un clic dans
- * le vide ou sur la croix le ferme.
+ * le vide ou sur la croix le ferme. Sous la vue, le curseur des étapes de
+ * montage n’affiche que les pièces posées jusqu’à l’étape choisie (les
+ * Réservations, sans étape, ne suivent que leur case), avec la phrase et la
+ * liste des pièces de l’étape.
  */
 function Visionneuse({src}: Props): ReactNode {
   const canevas = useRef<HTMLCanvasElement>(null);
   const racines = useRef(new Map<string, {visible: boolean}>());
+  // Les nœuds des pièces qui ont une étape de montage.
+  const piecesEtapees = useRef<{visible: boolean; userData: Record<string, unknown>}[]>([]);
   const rendre = useRef<() => void>(() => {});
-  // Retire la surbrillance et ferme le panneau ; `groupe` restreint à une
-  // pièce de ce groupe racine (quand on le masque).
-  const deselectionner = useRef<(groupe?: string) => void>(() => {});
+  // Retire la surbrillance et ferme le panneau ; avec `siMasquee`, seulement
+  // si la pièce choisie n’est plus affichée (groupe masqué, étape à venir).
+  const deselectionner = useRef<(siMasquee?: boolean) => void>(() => {});
   const [piece, setPiece] = useState<DonneesPiece | null>(null);
   const [groupes, setGroupes] = useState<Groupe[]>([]);
+  const [etapes, setEtapes] = useState<Etape[]>([]);
+  const [curseur, setCurseur] = useState(0);
   const [etat, setEtat] = useState<string | null>('Chargement de la vue 3D…');
 
   useEffect(() => {
@@ -94,13 +110,8 @@ function Visionneuse({src}: Props): ReactNode {
         copie.dispose();
         choix = null;
       };
-      deselectionner.current = (groupe) => {
-        if (!choix) return;
-        if (groupe !== undefined) {
-          let racine: InstanceType<typeof THREE.Object3D> = choix.maillage;
-          while (racine.parent && racine.parent !== modele) racine = racine.parent;
-          if (racine.name !== groupe) return;
-        }
+      deselectionner.current = (siMasquee) => {
+        if (!choix || (siMasquee && affiche(choix.maillage))) return;
         eteindre();
         setPiece(null);
         dessiner();
@@ -164,6 +175,15 @@ function Visionneuse({src}: Props): ReactNode {
         setGroupes(
           gltf.scene.children.map((n) => ({nom: n.name, libelle: libelle(n), visible: true})),
         );
+        const etapesLues = etapesDeLaScene(gltf.scene.userData);
+        const etapees: typeof piecesEtapees.current = [];
+        gltf.scene.traverse((n) => {
+          if (typeof n.userData?.etape === 'number') etapees.push(n);
+        });
+        piecesEtapees.current = etapees;
+        setEtapes(etapesLues);
+        // À la dernière étape, tout est posé.
+        setCurseur(etapesLues.length > 0 ? etapesLues[etapesLues.length - 1].numero : 0);
 
         const boite = new THREE.Box3().setFromObject(gltf.scene);
         const centre = boite.getCenter(new THREE.Vector3());
@@ -193,51 +213,122 @@ function Visionneuse({src}: Props): ReactNode {
     const noeud = racines.current.get(nom);
     if (noeud) noeud.visible = visible;
     // Une pièce d’un groupe qu’on masque ne reste pas sélectionnée.
-    if (!visible) deselectionner.current(nom);
+    if (!visible) deselectionner.current(true);
     setGroupes((avant) => avant.map((g) => (g.nom === nom ? {...g, visible} : g)));
     requestAnimationFrame(() => rendre.current());
   };
 
+  // Le curseur pose les pièces jusqu’à son étape, dans leurs groupes : une
+  // case décochée masque toujours tout son groupe.
+  useEffect(() => {
+    if (etapes.length === 0) return;
+    for (const noeud of piecesEtapees.current) noeud.visible = posee(noeud.userData, curseur);
+    deselectionner.current(true);
+    requestAnimationFrame(() => rendre.current());
+  }, [curseur, etapes]);
+
+  const etape = etapes.find((e) => e.numero === curseur);
+  const premiere = etapes[0]?.numero ?? 0;
+  const derniere = etapes[etapes.length - 1]?.numero ?? 0;
+  const deplacer = (pas: number) =>
+    setCurseur((avant) => Math.min(derniere, Math.max(premiere, avant + pas)));
+
   return (
-    <div className={styles.cadre}>
-      <canvas ref={canevas} className={styles.canevas} />
-      {groupes.length > 0 && (
-        <fieldset className={styles.groupes}>
-          {groupes.map((g) => (
-            <label key={g.nom}>
-              <input type="checkbox" checked={g.visible} onChange={() => basculer(g.nom)} />
-              {g.libelle}
-            </label>
-          ))}
-        </fieldset>
-      )}
-      {piece && (
-        <section className={styles.panneau} aria-label="Pièce sélectionnée">
-          <header className={styles.entete}>
-            <h3 className={styles.titre}>{piece.nom}</h3>
+    <div className={styles.vue}>
+      <div className={styles.cadre}>
+        <canvas ref={canevas} className={styles.canevas} />
+        {groupes.length > 0 && (
+          <fieldset className={styles.groupes}>
+            {groupes.map((g) => (
+              <label key={g.nom}>
+                <input type="checkbox" checked={g.visible} onChange={() => basculer(g.nom)} />
+                {g.libelle}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {piece && (
+          <section className={styles.panneau} aria-label="Pièce sélectionnée">
+            <header className={styles.entete}>
+              <h3 className={styles.titre}>{piece.nom}</h3>
+              <button
+                type="button"
+                className={styles.fermer}
+                aria-label="Fermer"
+                onClick={() => deselectionner.current()}>
+                ×
+              </button>
+            </header>
+            <dl className={styles.donnees}>
+              <dt>Désignation</dt>
+              <dd>{piece.designation}</dd>
+              <dt>Section</dt>
+              <dd>{piece.section || '—'}</dd>
+              <dt>Matériau</dt>
+              <dd>{piece.materiau || '—'}</dd>
+              <dt>Longueur</dt>
+              <dd>{longueur(piece.longueur_mm)}</dd>
+              <dt>Quantité</dt>
+              <dd>{quantite(piece.identiques)}</dd>
+            </dl>
+          </section>
+        )}
+        {etat && <div className={styles.etat}>{etat}</div>}
+      </div>
+      {etape && (
+        <section className={styles.etapes} aria-label="Étapes de montage">
+          <div className={styles.curseur}>
             <button
               type="button"
-              className={styles.fermer}
-              aria-label="Fermer"
-              onClick={() => deselectionner.current()}>
-              ×
+              aria-label="Étape précédente"
+              disabled={curseur <= premiere}
+              onClick={() => deplacer(-1)}>
+              ‹
             </button>
-          </header>
-          <dl className={styles.donnees}>
-            <dt>Désignation</dt>
-            <dd>{piece.designation}</dd>
-            <dt>Section</dt>
-            <dd>{piece.section || '—'}</dd>
-            <dt>Matériau</dt>
-            <dd>{piece.materiau || '—'}</dd>
-            <dt>Longueur</dt>
-            <dd>{longueur(piece.longueur_mm)}</dd>
-            <dt>Quantité</dt>
-            <dd>{quantite(piece.identiques)}</dd>
-          </dl>
+            <input
+              type="range"
+              min={premiere}
+              max={derniere}
+              step={1}
+              value={curseur}
+              aria-label="Étapes de montage"
+              aria-valuetext={`Étape ${etape.numero} : ${etape.nom}`}
+              onChange={(e) => setCurseur(Number(e.target.value))}
+            />
+            <button
+              type="button"
+              aria-label="Étape suivante"
+              disabled={curseur >= derniere}
+              onClick={() => deplacer(1)}>
+              ›
+            </button>
+          </div>
+          <h3 className={styles.nomEtape}>
+            Étape {etape.numero} sur {derniere} : {etape.nom}
+          </h3>
+          <p className={styles.phrase}>{etape.phrase}</p>
+          <table className={styles.piecesEtape}>
+            <thead>
+              <tr>
+                <th>Désignation</th>
+                <th>Section</th>
+                <th>Longueur</th>
+                <th>Quantité</th>
+              </tr>
+            </thead>
+            <tbody>
+              {etape.pieces.map((l) => (
+                <tr key={`${l.designation}|${l.section}|${l.longueur_mm}`}>
+                  <td>{l.designation}</td>
+                  <td>{l.section || '—'}</td>
+                  <td>{longueur(l.longueur_mm)}</td>
+                  <td>{l.quantite}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </section>
       )}
-      {etat && <div className={styles.etat}>{etat}</div>}
     </div>
   );
 }

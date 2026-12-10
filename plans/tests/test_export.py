@@ -7,6 +7,7 @@ from collections import Counter
 
 import pytest
 
+from alektor.etapes import etape, par_etape
 from alektor.export import csv_pieces, glb
 from alektor.modele import construire
 from lecture_glb import lire
@@ -99,7 +100,7 @@ def test_chaque_piece_porte_ses_donnees_dans_ses_extras(modele, document):
     par_nom = {n["name"]: n for n in document["nodes"] if "mesh" in n}
     assert len(par_nom) == len(modele.pieces)
     for piece in modele.pieces:
-        assert par_nom[piece.nom]["extras"] == {
+        attendu = {
             "nom": piece.nom,
             "designation": piece.designation,
             "section": piece.section,
@@ -107,9 +108,27 @@ def test_chaque_piece_porte_ses_donnees_dans_ses_extras(modele, document):
             "longueur_mm": piece.longueur_mm,
             "identiques": identiques[(piece.designation, piece.section, piece.longueur_mm)],
         }
+        if etape(piece) is not None:
+            attendu["etape"] = etape(piece).numero
+        assert par_nom[piece.nom]["extras"] == attendu
     pieu = next(n for n in document["nodes"] if n["name"].startswith("Pieu "))
     assert pieu["extras"]["identiques"] == 19
     assert pieu["extras"]["longueur_mm"] == 1600
+
+
+def test_chaque_piece_porte_son_etape_sauf_les_reservations(document):
+    for noeud in document["nodes"]:
+        if "mesh" not in noeud:
+            continue
+        reservation = noeud["extras"]["materiau"].startswith("Réservation")
+        assert ("etape" in noeud["extras"]) is not reservation, noeud["name"]
+    pieu = next(n for n in document["nodes"] if n["name"].startswith("Pieu "))
+    assert pieu["extras"]["etape"] == 1
+
+
+def test_la_scene_porte_les_etapes_de_montage(modele, document):
+    scene = document["scenes"][document["scene"]]
+    assert scene["extras"]["etapes"] == par_etape(modele)
 
 
 def test_csv_liste_des_pieces(modele):
