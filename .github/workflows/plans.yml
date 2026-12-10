@@ -1,8 +1,8 @@
 name: Plans
 
-# Régénère les livrables du modèle FreeCAD (plans/generer.py) et échoue s’ils
-# ne correspondent plus à ceux commités sous docs-site/static/plans/ ; lance
-# aussi les tests pytest sous freecadcmd. FreeCAD vient de l’AppImage officielle,
+# Régénère les livrables du modèle FreeCAD (plans/generer.py), lance les tests
+# pytest sous freecadcmd, puis échoue si les livrables ne correspondent plus à
+# ceux commités sous docs-site/static/plans/ (plans/comparer_livrables.py). FreeCAD vient de l’AppImage officielle,
 # même version que celle qui génère en local.
 
 on:
@@ -48,16 +48,8 @@ jobs:
 
       - name: Régénérer les livrables
         run: |
+          cp -R docs-site/static/plans "$RUNNER_TEMP/livrables-commites"
           "$RUNNER_TEMP/freecad/AppRun" freecadcmd plans/generer.py
-
-      - name: Comparer avec les livrables commités
-        run: |
-          if [ -n "$(git status --porcelain -- docs-site/static/plans)" ]; then
-            git status --short -- docs-site/static/plans
-            git diff --stat -- docs-site/static/plans
-            echo "::error::Les livrables commités ne correspondent plus au modèle : lance « freecadcmd plans/generer.py » et commite docs-site/static/plans/."
-            exit 1
-          fi
 
       - uses: actions/setup-python@v5
         with:
@@ -68,3 +60,20 @@ jobs:
         run: |
           python -m pip install --quiet --target "$RUNNER_TEMP/pytest" pytest
           "$RUNNER_TEMP/freecad/AppRun" freecadcmd -c "import os, sys; sys.path.insert(0, '$RUNNER_TEMP/pytest'); import pytest; code = pytest.main(['-q', '-p', 'no:cacheprovider']); sys.stdout.flush(); os._exit(int(code))"
+
+      # Les CSV et les PDF octet pour octet ; les .glb par ce qu’ils disent du
+      # modèle, car OCC ne triangule pas pareil sous macOS et sous Linux
+      # (plans/comparer_livrables.py).
+      - name: Comparer avec les livrables commités
+        run: |
+          if ! python plans/comparer_livrables.py "$RUNNER_TEMP/livrables-commites" docs-site/static/plans; then
+            echo "::error::Les livrables commités ne correspondent plus au modèle : lance « freecadcmd plans/generer.py » et commite docs-site/static/plans/."
+            exit 1
+          fi
+
+      - name: Garder les livrables régénérés
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: livrables-regeneres
+          path: docs-site/static/plans

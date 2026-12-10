@@ -36,7 +36,7 @@ freecadcmd plans/generer.py
 
 Sous macOS : `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd plans/generer.py`.
 
-Les livrables vont dans `docs-site/static/plans/` (publiés avec la documentation) : **commite-les**. `pieces-chiffrees.csv` y prend ses prix dans `prix.csv` : après un relevé, régénère. La CI (`.github/workflows/plans.yml`) relance le script et échoue s’ils ne correspondent plus au modèle.
+Les livrables vont dans `docs-site/static/plans/` (publiés avec la documentation) : **commite-les**. `pieces-chiffrees.csv` y prend ses prix dans `prix.csv` : après un relevé, régénère. La CI (`.github/workflows/plans.yml`) relance le script, puis les tests, et échoue s’ils ne correspondent plus au modèle (`comparer_livrables.py`) : les CSV et les PDF octet pour octet, les `.glb` par ce qu’ils disent du modèle (pièces et leurs données, matériaux, étapes, textures, boîte englobante de chaque mesh à 2 mm près), car OCC ne découpe pas une forme en triangles de la même façon sous macOS et sous Linux.
 
 ## Tests
 
