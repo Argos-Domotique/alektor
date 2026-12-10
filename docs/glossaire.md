@@ -10,3 +10,16 @@
 - **Coffret technique** — le boîtier hors d’eau qui regroupe l’arrivée d’eau, ses compteurs et vannes, le 230 V et le boîtier de règles.
 - **Règles** — ce que le poulailler applique seul (horaires, programmes, seuils). ArgOS les modifie ; il ne les remplace pas.
 - **PHE** — cote des plus hautes eaux de la crue de référence ; le plancher de l’Abri est au-dessus de PHE + 30 cm.
+- **Réservation** — l’emplacement d’un automatisme futur (porte, tapis, buse, lecteur…) gardé libre et coté dans le modèle, sans mécanisme choisi.
+- **Bac de rétention** — le bac étanche sous le Tapis qui recueille l’eau du Lavage et la mène au filtre.
+- **Pignon technique** — le pignon gauche de l’Abri, côté nids : une console du châssis, hors de l’enclos et au-dessus de la PHE, y porte le Coffret technique, le bac à fientes, le filtre et le départ d’épandage.
+- **Plénum** — le vide entre le châssis et le caillebotis de l’Abri : le Bac de rétention et le Tapis y courent, l’air des entrées basses y débouche.
+- **Couloir** — la bande libre de 80 cm le long de la façade intérieure de l’Abri, entre la porte de service et les nids : on y circule sans toucher aux perchoirs.
+- **Enclos** — le Préau et le dessous de l’Abri, fermés par le même grillage : ce que les poules ont en confinement.
+- **Portillon** — la porte d’homme du Préau, au milieu de son côté avant.
+- **Jupe anti-renard** — le grillage posé à plat sur le terrain tout autour de l’Enclos, vers l’extérieur : un renard qui creuse contre la clôture bute dessus. Aucun affouillement.
+- **Rampe** — le plan incliné à tasseaux par lequel les poules montent du Préau à la porte de l’Abri.
+- **Quincaillerie dessinée** — boulons, sabots, étriers, équerres, pieds de poteau, gonds et loquets dessinés simplifiés à leur place dans la vue 3D (groupe « Quincaillerie », masquable) ; le chiffrage compte ces objets pour leur référence. Les vis ne sont pas dessinées. Une ferrure vendue avec sa pièce (gonds du portillon, crochets des limons) est dessinée sans référence et jamais chiffrée à part.
+- **Catalogue de quincaillerie** — chaque référence de quincaillerie de la liste chiffrée, vis comprises, montrée à part en 3D détaillée avec sa fiche (quantité, conditionnement, prix, sous-ensembles), ouverte par « Voir en 3D ».
+- **Étape de montage** — un pas du chantier dans l’ordre (pieux, châssis, plancher, ossature…) : le curseur de la vue 3D ajoute les pièces étape par étape, avec une phrase et la liste des pièces.
+- **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.

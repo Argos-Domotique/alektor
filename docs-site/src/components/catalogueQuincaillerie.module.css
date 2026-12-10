@@ -1,0 +1,97 @@
+/* La fenêtre de la fiche : la vue tournante à gauche, la fiche à droite
+   (l’une sous l’autre sur un écran étroit). */
+.fenetre {
+  width: min(52rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+}
+
+.interieur {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.fenetre::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.titre {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.fermer {
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 0 0.15rem;
+}
+
+.contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .contenu {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cadre {
+  position: relative;
+  height: 20rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+  background: #e4edf4;
+}
+
+.canevas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.etat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  color: #444950;
+  pointer-events: none;
+}
+
+.fiche {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.75rem;
+  margin: 0;
+  font-size: 0.9rem;
+  align-content: start;
+}
+
+.fiche dt {
+  font-weight: 600;
+}
+
+.fiche dd {
+  margin: 0;
+}

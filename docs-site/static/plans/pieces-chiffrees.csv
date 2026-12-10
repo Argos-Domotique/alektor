@@ -1,0 +1,280 @@
+categorie;groupe;designation;section;materiau;longueur_mm;quantite;mesure;besoin;reference;article;quantite_achat;unite_achat;prix_unitaire_eur;montant_eur;date_releve;type_fournisseur
+Débit;Châssis;Diagonale de contreventement;Cornière 50×50×5;Acier S235 galvanisé à chaud;1497;8;m;11,98;ACIER-CORNIERE-50x50x5;Cornière 50×50×5 galvanisée à chaud;13,18;m;9,00;118,62;2026-12-10;métallerie
+Débit;Châssis;Poteau;Tube carré 80×80×3;Acier S235 galvanisé à chaud;580;9;m;5,22;ACIER-TC-80x80x3;Tube carré 80×80×3 galvanisé à chaud;5,75;m;18,00;103,50;2026-12-10;métallerie
+Débit;Châssis;Poutre;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;3000;3;m;9;ACIER-TR-120x60x4;Tube rectangulaire 120×60×4 galvanisé à chaud;9,90;m;30,00;297,00;2026-12-10;métallerie
+Débit;Châssis;Traverse;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;1400;6;m;8,40;ACIER-TR-120x60x4;Tube rectangulaire 120×60×4 galvanisé à chaud;9,24;m;30,00;277,20;2026-12-10;métallerie
+Débit;Pieux;Pieu vissé;Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10;Acier S235 galvanisé à chaud;1600;19;u;19;PIEU-VISSE-1600;Pieu vissé galvanisé Ø76 × 1600, hélice Ø250, platine 200×200;19;pièces;75,00;1425,00;2026-12-10;fournisseur de pieux
+Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;1060;1;m;1,06;BOIS-C3-45x95;Résineux traité classe 3, 45×95;1,17;m;3,20;3,74;2026-12-10;négoce bois
+Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;890;1;m;0,89;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,98;m;3,20;3,14;2026-12-10;négoce bois
+Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;422;2;m;0,84;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,93;m;3,20;2,98;2026-12-10;négoce bois
+Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;410;1;m;0,41;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,46;m;3,20;1,47;2026-12-10;négoce bois
+Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;368;2;m;0,74;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,81;m;3,20;2,59;2026-12-10;négoce bois
+Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;180;1;m;0,18;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,20;m;3,20;0,64;2026-12-10;négoce bois
+Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;120;1;m;0,12;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,14;m;3,20;0,45;2026-12-10;négoce bois
+Débit;Ossature;Entretoise;45×95;Résineux traité autoclave classe 3;546;5;m;2,73;BOIS-C3-45x95;Résineux traité classe 3, 45×95;3,01;m;3,20;9,63;2026-12-10;négoce bois
+Débit;Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;1338;2;m;5,35;BOIS-C3-45x145;Résineux traité classe 3, 45×145;5,89;m;4,90;28,86;2026-12-10;négoce bois
+Débit;Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;1060;1;m;2,12;BOIS-C3-45x145;Résineux traité classe 3, 45×145;2,34;m;4,90;11,47;2026-12-10;négoce bois
+Débit;Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;890;1;m;1,78;BOIS-C3-45x145;Résineux traité classe 3, 45×145;1,96;m;4,90;9,60;2026-12-10;négoce bois
+Débit;Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;410;1;m;0,82;BOIS-C3-45x145;Résineux traité classe 3, 45×145;0,91;m;4,90;4,46;2026-12-10;négoce bois
+Débit;Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;180;1;m;0,36;BOIS-C3-45x145;Résineux traité classe 3, 45×145;0,40;m;4,90;1,96;2026-12-10;négoce bois
+Débit;Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;120;1;m;0,24;BOIS-C3-45x145;Résineux traité classe 3, 45×145;0,27;m;4,90;1,32;2026-12-10;négoce bois
+Débit;Ossature;Lisse basse;45×95;Résineux traité autoclave classe 3;3000;2;m;6;BOIS-C3-45x95;Résineux traité classe 3, 45×95;6,60;m;3,20;21,12;2026-12-10;négoce bois
+Débit;Ossature;Lisse basse;45×95;Résineux traité autoclave classe 3;2810;1;m;2,81;BOIS-C3-45x95;Résineux traité classe 3, 45×95;3,10;m;3,20;9,92;2026-12-10;négoce bois
+Débit;Ossature;Lisse basse;45×95;Résineux traité autoclave classe 3;45;3;m;0,14;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,15;m;3,20;0,48;2026-12-10;négoce bois
+Débit;Ossature;Lisse haute;45×95;Résineux traité autoclave classe 3;3000;2;m;6;BOIS-C3-45x95;Résineux traité classe 3, 45×95;6,60;m;3,20;21,12;2026-12-10;négoce bois
+Débit;Ossature;Lisse rampante;45×95;Résineux traité autoclave classe 3;2909;2;m;5,82;BOIS-C3-45x95;Résineux traité classe 3, 45×95;6,40;m;3,20;20,48;2026-12-10;négoce bois
+Débit;Ossature;Montant;45×95;Résineux traité autoclave classe 3;3015;6;m;18,09;BOIS-C3-45x95;Résineux traité classe 3, 45×95;19,90;m;3,20;63,68;2026-12-10;négoce bois
+Débit;Ossature;Montant;45×95;Résineux traité autoclave classe 3;3005;2;m;6,01;BOIS-C3-45x95;Résineux traité classe 3, 45×95;6,62;m;3,20;21,18;2026-12-10;négoce bois
+Débit;Ossature;Montant;45×95;Résineux traité autoclave classe 3;2856;1;m;2,86;BOIS-C3-45x95;Résineux traité classe 3, 45×95;3,15;m;3,20;10,08;2026-12-10;négoce bois
+Débit;Ossature;Montant;45×95;Résineux traité autoclave classe 3;2708;1;m;2,71;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,98;m;3,20;9,54;2026-12-10;négoce bois
+Débit;Ossature;Montant;45×95;Résineux traité autoclave classe 3;2560;1;m;2,56;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,82;m;3,20;9,02;2026-12-10;négoce bois
+Débit;Ossature;Montant;45×95;Résineux traité autoclave classe 3;2412;1;m;2,41;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,66;m;3,20;8,51;2026-12-10;négoce bois
+Débit;Ossature;Montant;45×95;Résineux traité autoclave classe 3;2264;2;m;4,53;BOIS-C3-45x95;Résineux traité classe 3, 45×95;4,99;m;3,20;15,97;2026-12-10;négoce bois
+Débit;Ossature;Montant;45×95;Résineux traité autoclave classe 3;2240;6;m;13,44;BOIS-C3-45x95;Résineux traité classe 3, 45×95;14,79;m;3,20;47,33;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2596;1;m;2,60;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,86;m;3,20;9,15;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2483;1;m;2,48;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,74;m;3,20;8,77;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2369;1;m;2,37;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,61;m;3,20;8,35;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2309;1;m;2,31;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,54;m;3,20;8,13;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2245;1;m;2,25;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,47;m;3,20;7,90;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2201;1;m;2,20;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,43;m;3,20;7,78;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2105;1;m;2,10;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,32;m;3,20;7,42;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2085;1;m;2,08;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,30;m;3,20;7,36;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;1870;1;m;1,87;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,06;m;3,20;6,59;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;1110;2;m;2,22;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,45;m;3,20;7,84;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;755;2;m;1,51;BOIS-C3-45x95;Résineux traité classe 3, 45×95;1,67;m;3,20;5,34;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;640;1;m;0,64;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,71;m;3,20;2,27;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;374;1;m;0,37;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,42;m;3,20;1,34;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;240;2;m;0,48;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,53;m;3,20;1,70;2026-12-10;négoce bois
+Débit;Plancher;Lambourde;45×95;Résineux traité autoclave classe 3;2720;7;m;19,04;BOIS-C3-45x95;Résineux traité classe 3, 45×95;20,95;m;3,20;67,04;2026-12-10;négoce bois
+Débit;Plancher;Lisse de rive;45×95;Résineux traité autoclave classe 3;2810;2;m;5,62;BOIS-C3-45x95;Résineux traité classe 3, 45×95;6,19;m;3,20;19,81;2026-12-10;négoce bois
+Débit;Plancher;Lisse d’appui;45×195;Résineux traité autoclave classe 3;2810;1;m;2,81;BOIS-C3-45x195;Résineux traité classe 3, 45×195;3,10;m;7,20;22,32;2026-12-10;négoce bois
+Débit;Plancher;Panneau de caillebotis;40×290;Caillebotis plastique amovible pour volailles;500;5;m²;0,72;CAILLEBOTIS-PLASTIQUE;Caillebotis plastique pour volailles, panneaux amovibles;0,80;m²;45,00;36,00;2026-12-10;spécialiste avicole
+Débit;Plancher;Panneau de caillebotis;40×290;Caillebotis plastique amovible pour volailles;290;1;m²;0,08;CAILLEBOTIS-PLASTIQUE;Caillebotis plastique pour volailles, panneaux amovibles;0,10;m²;45,00;4,50;2026-12-10;spécialiste avicole
+Débit;Plancher;Panneau de caillebotis;40×500;Caillebotis plastique amovible pour volailles;500;25;m²;6,25;CAILLEBOTIS-PLASTIQUE;Caillebotis plastique pour volailles, panneaux amovibles;6,88;m²;45,00;309,60;2026-12-10;spécialiste avicole
+Débit;Plancher;Panneau de caillebotis;40×500;Caillebotis plastique amovible pour volailles;290;5;m²;0,72;CAILLEBOTIS-PLASTIQUE;Caillebotis plastique pour volailles, panneaux amovibles;0,80;m²;45,00;36,00;2026-12-10;spécialiste avicole
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×120;Polystyrène extrudé XPS;3015;1;m²;0,36;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,40;m²;9,00;3,60;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×120;Polystyrène extrudé XPS;1718;1;m²;0,21;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,23;m²;9,00;2,07;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×120;Polystyrène extrudé XPS;225;1;m²;0,03;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,03;m²;9,00;0,27;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×130;Polystyrène extrudé XPS;2105;1;m²;0,27;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,31;m²;9,00;2,79;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×130;Polystyrène extrudé XPS;240;1;m²;0,03;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,04;m²;9,00;0,36;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×185;Polystyrène extrudé XPS;3015;1;m²;0,56;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,62;m²;9,00;5,58;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×195;Polystyrène extrudé XPS;2297;1;m²;0,45;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,50;m²;9,00;4,50;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×235;Polystyrène extrudé XPS;755;1;m²;0,18;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,20;m²;9,00;1,80;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×235;Polystyrène extrudé XPS;240;1;m²;0,06;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,07;m²;9,00;0,63;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×235;Polystyrène extrudé XPS;200;1;m²;0,05;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,06;m²;9,00;0,54;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×300;Polystyrène extrudé XPS;3015;1;m²;0,90;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1;m²;9,00;9,00;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×368;Polystyrène extrudé XPS;1110;2;m²;0,82;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,90;m²;9,00;8,10;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×368;Polystyrène extrudé XPS;460;2;m²;0,34;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,38;m²;9,00;3,42;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×378;Polystyrène extrudé XPS;2698;1;m²;1,02;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,13;m²;9,00;10,17;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×378;Polystyrène extrudé XPS;2584;1;m²;0,98;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,08;m²;9,00;9,72;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×378;Polystyrène extrudé XPS;2471;1;m²;0,93;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,03;m²;9,00;9,27;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×388;Polystyrène extrudé XPS;2189;1;m²;0,85;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,94;m²;9,00;8,46;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×388;Polystyrène extrudé XPS;2073;1;m²;0,80;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,89;m²;9,00;8,01;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×422;Polystyrène extrudé XPS;345;2;m²;0,29;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,33;m²;9,00;2,97;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×422;Polystyrène extrudé XPS;240;2;m²;0,20;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,23;m²;9,00;2,07;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×44;Polystyrène extrudé XPS;250;4;m²;0,04;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,05;m²;9,00;0,45;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×46;Polystyrène extrudé XPS;250;4;m²;0,05;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,06;m²;9,00;0,54;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2993;1;m²;1,52;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,68;m²;9,00;15,12;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2844;1;m²;1,44;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,59;m²;9,00;14,31;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2696;1;m²;1,37;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,51;m²;9,00;13,59;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2548;1;m²;1,29;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,43;m²;9,00;12,87;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2400;1;m²;1,22;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,35;m²;9,00;12,15;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×546;Polystyrène extrudé XPS;2045;5;m²;5,58;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;6,15;m²;9,00;55,35;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×68;Polystyrène extrudé XPS;1575;2;m²;0,21;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,24;m²;9,00;2,16;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×68;Polystyrène extrudé XPS;392;1;m²;0,03;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,03;m²;9,00;0,27;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×68;Polystyrène extrudé XPS;362;1;m²;0,02;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,03;m²;9,00;0,27;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×73;Polystyrène extrudé XPS;150;10;m²;0,11;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,13;m²;9,00;1,17;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2775;5;m²;3,47;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;3,82;m²;22,00;84,04;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2764;2;m²;1,38;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,53;m²;22,00;33,66;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2697;2;m²;1,35;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,49;m²;22,00;32,78;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2630;2;m²;1,31;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,45;m²;22,00;31,90;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2563;2;m²;1,28;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,41;m²;22,00;31,02;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2496;2;m²;1,25;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,38;m²;22,00;30,36;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2429;2;m²;1,21;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,34;m²;22,00;29,48;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2362;2;m²;1,18;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,30;m²;22,00;28,60;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2295;3;m²;1,72;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,90;m²;22,00;41,80;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2228;2;m²;1,11;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,23;m²;22,00;27,06;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2161;2;m²;1,08;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,19;m²;22,00;26,18;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2094;2;m²;1,05;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,16;m²;22,00;25,52;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2000;11;m²;5,50;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;6,05;m²;22,00;133,10;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;945;3;m²;0,71;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;0,78;m²;22,00;17,16;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;870;3;m²;0,65;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;0,72;m²;22,00;15,84;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;830;2;m²;0,41;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;0,46;m²;22,00;10,12;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×40;PVC alvéolaire lisse, lavable;2775;1;m²;0,11;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;0,13;m²;22,00;2,86;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×40;PVC alvéolaire lisse, lavable;2027;2;m²;0,16;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;0,18;m²;22,00;3,96;2026-12-10;GSB
+Débit;Isolation et doublage;Lame PVC alvéolaire;10×40;PVC alvéolaire lisse, lavable;2000;1;m²;0,08;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;0,09;m²;22,00;1,98;2026-12-10;GSB
+Débit;Isolation et doublage;Profil d’angle PVC;Angle rentrant 20×20;PVC, joint mastic sanitaire;2758;2;m;5,52;PROFIL-ANGLE-PVC;Profil d’angle rentrant PVC 20×20;6,07;m;3,50;21,25;2026-12-10;GSB
+Débit;Isolation et doublage;Profil d’angle PVC;Angle rentrant 20×20;PVC, joint mastic sanitaire;2000;2;m;4;PROFIL-ANGLE-PVC;Profil d’angle rentrant PVC 20×20;4,40;m;3,50;15,40;2026-12-10;GSB
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;3098;27;m;83,65;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;92,02;m;4,20;386,48;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;3054;35;m;106,89;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;117,58;m;4,20;493,84;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;2944;2;m;5,89;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;6,48;m;4,20;27,22;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;2459;2;m;4,92;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;5,41;m;4,20;22,72;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1974;2;m;3,95;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;4,35;m;4,20;18,27;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1949;5;m;9,74;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;10,72;m;4,20;45,02;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1489;2;m;2,98;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;3,28;m;4,20;13,78;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1215;3;m;3,65;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;4,01;m;4,20;16,84;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1004;2;m;2,01;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;2,21;m;4,20;9,28;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;823;1;m;0,82;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,91;m;4,20;3,82;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;519;2;m;1,04;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;1,15;m;4,20;4,83;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;499;6;m;2,99;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;3,30;m;4,20;13,86;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;480;1;m;0,48;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,53;m;4,20;2,23;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;390;6;m;2,34;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;2,58;m;4,20;10,84;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;324;3;m;0,97;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;1,07;m;4,20;4,49;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;305;1;m;0,30;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,34;m;4,20;1,43;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;259;14;m;3,63;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;3,99;m;4,20;16,76;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;167;2;m;0,33;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,37;m;4,20;1,55;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;138;1;m;0,14;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,16;m;4,20;0,67;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;132;1;m;0,13;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,15;m;4,20;0,63;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;45;1;m;0,04;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,05;m;4,20;0,21;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;33;2;m;0,07;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,08;m;4,20;0,34;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;3129;2;m;6,26;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;6,89;m;1,10;7,58;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;3105;6;m;18,63;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;20,50;m;1,10;22,55;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;3096;2;m;6,19;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;6,82;m;1,10;7,50;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2947;1;m;2,95;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;3,25;m;1,10;3,58;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2799;1;m;2,80;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;3,08;m;1,10;3,39;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2787;1;m;2,79;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;3,07;m;1,10;3,38;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2674;1;m;2,67;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,95;m;1,10;3,25;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2651;1;m;2,65;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,92;m;1,10;3,21;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2560;1;m;2,56;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,82;m;1,10;3,10;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2503;1;m;2,50;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,76;m;1,10;3,04;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2500;1;m;2,50;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,75;m;1,10;3,03;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2436;1;m;2,44;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,68;m;1,10;2,95;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2391;1;m;2,39;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,64;m;1,10;2,90;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2355;2;m;4,71;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;5,19;m;1,10;5,71;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2330;6;m;13,98;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;15,38;m;1,10;16,92;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2321;2;m;4,64;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;5,11;m;1,10;5,62;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2295;1;m;2,29;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,53;m;1,10;2,78;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2276;1;m;2,28;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,51;m;1,10;2,76;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;1960;1;m;1,96;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,16;m;1,10;2,38;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;1200;2;m;2,40;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,64;m;1,10;2,90;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;945;2;m;1,89;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,08;m;1,10;2,29;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;830;1;m;0,83;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;0,92;m;1,10;1,01;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;565;1;m;0,56;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;0,63;m;1,10;0,69;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;330;2;m;0,66;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;0,73;m;1,10;0,80;2026-12-10;négoce bois
+Débit;Toit;Closoir de pignon;45×175;Résineux traité autoclave classe 3;1435;4;m;5,74;BOIS-C3-45x175;Résineux traité classe 3, 45×175;6,32;m;6,40;40,45;2026-12-10;négoce bois
+Débit;Toit;Panne;63×175;Résineux traité autoclave classe 3;3698;3;m;11,09;BOIS-C3-63x175;Résineux traité classe 3, 63×175;12,21;m;9,50;116,00;2026-12-10;négoce bois
+Débit;Toit;Panneau sandwich;PIR 40 mm, largeur utile 1000;Panneau sandwich bac acier / mousse PIR;3828;3;m²;11,48;PANNEAU-SANDWICH-PIR40;Panneau sandwich bac acier, mousse PIR 40 mm;12,64;m²;32,00;404,48;2026-12-10;couverture
+Débit;Toit;Panneau sandwich;PIR 40 mm, largeur utile 698;Panneau sandwich bac acier / mousse PIR;3828;1;m²;2,67;PANNEAU-SANDWICH-PIR40;Panneau sandwich bac acier, mousse PIR 40 mm;2,94;m²;32,00;94,08;2026-12-10;couverture
+Débit;Ouvertures;Bâti de porte de service;800×1900 clair;Résineux traité autoclave classe 3;1945;1;u;1;BATI-PORTE-SERVICE;Bâti de porte 800×1900 clair, résineux traité;1;pièce;40,00;40,00;2026-12-10;négoce bois
+Débit;Ouvertures;Cadre de fenêtre;1000×900 clair;Cadre bois, châssis polycarbonate amovible pour l’hiver;1060;1;u;1;FENETRE-GRILLAGEE;Cadre de fenêtre 1000×900 et châssis polycarbonate amovible;1;pièce;90,00;90,00;2026-12-10;GSB
+Débit;Ouvertures;Cadre de porte des poules;350×450 clair;Résineux traité autoclave classe 3;480;1;u;1;CADRE-PORTE-POULES;Cadre de trappe 350×450 clair, résineux traité;1;pièce;15,00;15,00;2026-12-10;négoce bois
+Débit;Ouvertures;Grillage de fenêtre;1000×900;Grillage soudé galvanisé, maille 13 mm;1000;1;m²;0,90;GRILLAGE-13;Grillage soudé galvanisé, maille 13 mm;0,99;m²;6,00;5,94;2026-12-10;GSB
+Débit;Ouvertures;Grille de ventilation basse;400×150;Grillage soudé galvanisé, maille 13 mm;400;5;m²;0,30;GRILLAGE-13;Grillage soudé galvanisé, maille 13 mm;0,33;m²;6,00;1,98;2026-12-10;GSB
+Débit;Ouvertures;Grille de ventilation haute;280×250;Grillage soudé galvanisé, maille 13 mm;280;2;m²;0,14;GRILLAGE-13;Grillage soudé galvanisé, maille 13 mm;0,16;m²;6,00;0,96;2026-12-10;GSB
+Débit;Ouvertures;Grille de ventilation haute;330×250;Grillage soudé galvanisé, maille 13 mm;330;2;m²;0,17;GRILLAGE-13;Grillage soudé galvanisé, maille 13 mm;0,19;m²;6,00;1,14;2026-12-10;GSB
+Débit;Ouvertures;Porte de service;800×1900×40;Porte pleine bois isolée, serrure;1900;1;u;1;PORTE-SERVICE;Porte pleine bois isolée 800×1900 avec serrure;1;pièce;350,00;350,00;2026-12-10;GSB
+Débit;Ouvertures;Porte des poules;350×450;Trappe guillotine aluminium 4 mm (motorisation réservée);450;1;u;1;TRAPPE-GUILLOTINE;Trappe guillotine aluminium 4 mm 350×450;1;pièce;45,00;45,00;2026-12-10;spécialiste avicole
+Débit;Ouvertures;Volet de ventilation réglable;320×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;320;2;u;2;VOLET-VENTILATION;Volet contreplaqué 15 mm, charnière et crémaillère;2;pièces;25,00;50,00;2026-12-10;GSB
+Débit;Ouvertures;Volet de ventilation réglable;370×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;370;2;u;2;VOLET-VENTILATION;Volet contreplaqué 15 mm, charnière et crémaillère;2;pièces;25,00;50,00;2026-12-10;GSB
+Débit;Aménagement;Nid roulant;330×500×400;Nid pondoir à œufs roulants, tôle galvanisée et tapis de ponte;330;6;u;6;NID-ROULANT;Nid pondoir à œufs roulants, tôle galvanisée (par case);6;cases;60,00;360,00;2026-12-10;spécialiste avicole
+Débit;Aménagement;Perchoir;40×40, arêtes arrondies;Sapin raboté;2790;2;m;5,58;PERCHOIR-40x40;Sapin raboté 40×40;6,14;m;1,80;11,05;2026-12-10;négoce bois
+Débit;Charpente du préau;Chevron;63×175;Résineux traité autoclave classe 3;4196;6;m;25,18;BOIS-C3-63x175;Résineux traité classe 3, 63×175;27,70;m;9,50;263,15;2026-12-10;négoce bois
+Débit;Charpente du préau;Entretoise de chevrons;45×145;Résineux traité autoclave classe 3;857;3;m;2,57;BOIS-C3-45x145;Résineux traité classe 3, 45×145;2,83;m;4,90;13,87;2026-12-10;négoce bois
+Débit;Charpente du préau;Entretoise de chevrons;45×145;Résineux traité autoclave classe 3;826;2;m;1,65;BOIS-C3-45x145;Résineux traité classe 3, 45×145;1,82;m;4,90;8,92;2026-12-10;négoce bois
+Débit;Charpente du préau;Jambe de force;75×100;Résineux traité autoclave classe 3;949;4;m;3,80;BOIS-C3-75x100;Résineux traité classe 3, 75×100;4,18;m;7,20;30,10;2026-12-10;négoce bois
+Débit;Charpente du préau;Poteau du préau;120×120;Résineux traité autoclave classe 4;3125;2;m;6,25;BOIS-C4-120x120;Poteau résineux traité classe 4, 120×120;6,88;m;18,00;123,84;2026-12-10;négoce bois
+Débit;Charpente du préau;Poteau du préau;120×120;Résineux traité autoclave classe 4;2418;4;m;9,67;BOIS-C4-120x120;Poteau résineux traité classe 4, 120×120;10,64;m;18,00;191,52;2026-12-10;négoce bois
+Débit;Charpente du préau;Sablière;75×200;Résineux traité autoclave classe 3;4600;2;m;9,20;BOIS-C3-75x200;Résineux traité classe 3, 75×200;10,12;m;14,00;141,68;2026-12-10;négoce bois
+Débit;Charpente du préau;Écharpe de contreventement;45×145;Résineux traité autoclave classe 3;4209;2;m;8,42;BOIS-C3-45x145;Résineux traité classe 3, 45×145;9,26;m;4,90;45,37;2026-12-10;négoce bois
+Débit;Couverture du préau;Plaque de polycarbonate;16 mm, largeur 920;Polycarbonate alvéolaire opale 16 mm, face anti-UV;4342;5;m²;19,97;POLYCARBONATE-16;Plaque de polycarbonate alvéolaire opale 16 mm, anti-UV;21,98;m²;30,00;659,40;2026-12-10;couverture
+Débit;Couverture du préau;Profil à capot;60 mm;Aluminium, profil de jonction à capot et joints;4342;6;m;26,05;PROFIL-CAPOT-ALU;Profil de jonction aluminium à capot et joints, 16 mm;28,66;m;14,00;401,24;2026-12-10;couverture
+Débit;Clôture du préau;Cadre de porte de parc;45×95, 400×500 clair;Résineux traité autoclave classe 3;1580;2;m;3,16;BOIS-C3-45x95;Résineux traité classe 3, 45×95;3,48;m;3,20;11,14;2026-12-10;négoce bois
+Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;3906;4;m;15,62;BOIS-C3-45x95;Résineux traité classe 3, 45×95;17,19;m;3,20;55,01;2026-12-10;négoce bois
+Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;2908;2;m;5,82;BOIS-C3-45x95;Résineux traité classe 3, 45×95;6,40;m;3,20;20,48;2026-12-10;négoce bois
+Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;1548;6;m;9,29;BOIS-C3-45x95;Résineux traité classe 3, 45×95;10,22;m;3,20;32,70;2026-12-10;négoce bois
+Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;508;2;m;1,02;BOIS-C3-45x95;Résineux traité classe 3, 45×95;1,12;m;3,20;3,58;2026-12-10;négoce bois
+Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;449;6;m;2,69;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,97;m;3,20;9,50;2026-12-10;négoce bois
+Débit;Clôture du préau;Portillon;890×1780;Cadre bois et grillage soudé, gonds et loquet;890;1;u;1;PORTILLON;Portillon cadre bois et grillage soudé 890×1780, gonds et loquet;1;pièce;180,00;180,00;2026-12-10;GSB
+Débit;Grillage et filet;Filet;hauteur 1085;Filet anti-oiseaux polyéthylène, maille 25 mm;4000;1;m²;4,34;FILET-25;Filet anti-oiseaux polyéthylène, maille 25 mm;4,78;m²;0,80;3,82;2026-12-10;GSB
+Débit;Grillage et filet;Filet;hauteur 1647;Filet anti-oiseaux polyéthylène, maille 25 mm;3998;2;m²;13,17;FILET-25;Filet anti-oiseaux polyéthylène, maille 25 mm;14,49;m²;0,80;11,59;2026-12-10;GSB
+Débit;Grillage et filet;Filet;hauteur 1647;Filet anti-oiseaux polyéthylène, maille 25 mm;449;2;m²;1,48;FILET-25;Filet anti-oiseaux polyéthylène, maille 25 mm;1,63;m²;0,80;1,30;2026-12-10;GSB
+Débit;Grillage et filet;Grillage de clôture;hauteur 1800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;4000;1;m²;7,20;GRILLAGE-50x25;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;7,92;m²;3,50;27,72;2026-12-10;GSB
+Débit;Grillage et filet;Grillage de clôture;hauteur 1800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;3998;2;m²;14,39;GRILLAGE-50x25;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;15,84;m²;3,50;55,44;2026-12-10;GSB
+Débit;Grillage et filet;Grillage de clôture;hauteur 1800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;449;2;m²;1,62;GRILLAGE-50x25;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;1,78;m²;3,50;6,23;2026-12-10;GSB
+Débit;Grillage et filet;Grillage de clôture;hauteur 800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;3134;3;m²;7,52;GRILLAGE-50x25;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;8,28;m²;3,50;28,98;2026-12-10;GSB
+Débit;Grillage et filet;Jupe anti-renard;largeur 500, posée à plat;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;22272;1;m²;11,14;GRILLAGE-50x25;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;12,25;m²;3,50;42,88;2026-12-10;GSB
+Débit;Accès;Garde-corps de rampe;hauteur 300;Grillage soudé galvanisé maille 13 mm, agrafé sur cadre 27×40;2260;2;m²;1,36;GRILLAGE-13;Grillage soudé galvanisé, maille 13 mm;1,50;m²;6,00;9,00;2026-12-10;GSB
+Débit;Accès;Lame de platelage;27×145;Résineux traité autoclave classe 3;1000;7;m;7;BOIS-C3-27x145;Lame de platelage résineux traité classe 3, 27×145;7,70;m;3,40;26,18;2026-12-10;négoce bois
+Débit;Accès;Limon d’escalier de meunier;45×195;Résineux traité autoclave classe 3, crochets d’accrochage au palier (démontable);1335;2;m;2,67;BOIS-C3-45x195;Résineux traité classe 3, 45×195;2,94;m;7,20;21,17;2026-12-10;négoce bois
+Débit;Accès;Lisse de garde-corps;45×95;Résineux traité autoclave classe 3;810;2;m;1,62;BOIS-C3-45x95;Résineux traité classe 3, 45×95;1,79;m;3,20;5,73;2026-12-10;négoce bois
+Débit;Accès;Longeron de rampe;45×95;Résineux traité autoclave classe 3;2260;2;m;4,52;BOIS-C3-45x95;Résineux traité classe 3, 45×95;4,98;m;3,20;15,94;2026-12-10;négoce bois
+Débit;Accès;Main courante de palier;45×95;Résineux traité autoclave classe 3;1000;2;m;2;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,20;m;3,20;7,04;2026-12-10;négoce bois
+Débit;Accès;Marche d’escalier de meunier;30×160;Résineux traité autoclave classe 3;600;5;m;3;BOIS-C3-30x160;Résineux traité classe 3, 30×160;3,30;m;4,80;15,84;2026-12-10;négoce bois
+Débit;Accès;Montant de garde-corps;45×95;Résineux traité autoclave classe 3;1077;4;m;4,31;BOIS-C3-45x95;Résineux traité classe 3, 45×95;4,74;m;3,20;15,17;2026-12-10;négoce bois
+Débit;Accès;Plateau de rampe;22×400;Contreplaqué extérieur CTBX 22 mm;2260;1;m²;0,90;CTBX-22;Contreplaqué extérieur CTBX 22 mm;1;m²;38,00;38,00;2026-12-10;négoce bois
+Débit;Accès;Poteau de palier;90×90;Résineux traité autoclave classe 4;658;4;m;2,63;BOIS-C4-90x90;Poteau résineux traité classe 4, 90×90;2,90;m;10,50;30,45;2026-12-10;négoce bois
+Débit;Accès;Solive de palier;45×145;Résineux traité autoclave classe 3;1000;4;m;4;BOIS-C3-45x145;Résineux traité classe 3, 45×145;4,40;m;4,90;21,56;2026-12-10;négoce bois
+Débit;Accès;Sommier de palier;75×200;Résineux traité autoclave classe 3;1000;2;m;2;BOIS-C3-75x200;Résineux traité classe 3, 75×200;2,20;m;14,00;30,80;2026-12-10;négoce bois
+Débit;Accès;Tasseau de rampe;20×20;Résineux traité autoclave classe 3;400;15;m;6;BOIS-C3-20x20;Liteau résineux traité classe 3, 20×20;6,60;m;0,60;3,96;2026-12-10;négoce bois
+Débit;Console du pignon technique;Bras de console;Tube carré 60×60×4;Acier S235 galvanisé à chaud;1100;3;m;3,30;ACIER-TC-60x60x4;Tube carré 60×60×4 galvanisé à chaud;3,63;m;16,00;58,08;2026-12-10;métallerie
+Débit;Console du pignon technique;Plateau de console;Caillebotis acier galvanisé 30 mm, maille 30×30, largeur 1000;Acier S235 galvanisé à chaud;3000;1;m²;3;CAILLEBOTIS-ACIER-30;Caillebotis acier galvanisé 30 mm, maille 30×30, sur mesure;3,30;m²;95,00;313,50;2026-12-10;métallerie
+Quincaillerie;Châssis;Boulons poutres et traverses sur poteaux (2 par about);;;;36;u;36;BOULON-M12x140;Boulon HM12×140 galvanisé classe 8.8, écrou et 2 rondelles;36;pièces;1,60;57,60;2026-12-10;quincaillerie
+Quincaillerie;Châssis;Boulons des diagonales (1 par about);;;;16;u;16;BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;16;pièces;0,70;11,20;2026-12-10;quincaillerie
+Quincaillerie;Châssis;Retouche des coupes et perçages;;;;2;u;2;GALVA-FROID;Bombe de galvanisation à froid 400 ml;2;bombes;15,00;30,00;2026-12-10;quincaillerie
+Quincaillerie;Pieux;Boulons des platines de pieux (4 par pieu);;;;76;u;76;BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;76;pièces;0,70;53,20;2026-12-10;quincaillerie
+Quincaillerie;Ossature;Boulons des lisses basses sur le châssis (tous les 60 cm);;;;15;u;15;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;15;pièces;1,40;21,00;2026-12-10;quincaillerie
+Quincaillerie;Ossature;Vis des montants, potelets, appuis et entretoises (4 par pièce), Vis des linteaux (8 par linteau), Vis des lisses hautes et rampantes (tous les 30 cm);;;;300;u;300;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;3;boîtes de 100;18,00;54,00;2026-12-10;quincaillerie
+Quincaillerie;Plancher;Sabots des lambourdes (2 par lambourde);;;;14;u;14;SABOT-45x95;Sabot de charpente pour 45×95, galvanisé;14;pièces;1,20;16,80;2026-12-10;quincaillerie
+Quincaillerie;Plancher;Vis des sabots (12 par sabot);;;;168;u;168;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
+Quincaillerie;Plancher;Boulons des lisses de rive et d’appui (tous les 60 cm);;;;15;u;15;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;15;pièces;1,40;21,00;2026-12-10;quincaillerie
+Quincaillerie;Isolation et doublage;Vis inox des lames PVC (2 tous les 60 cm);;;;514;u;514;VIS-INOX-4x30;Vis inox A2 4×30;3;boîtes de 200;12,00;36,00;2026-12-10;quincaillerie
+Quincaillerie;Isolation et doublage;Mastic sanitaire des profils d’angle (1 cartouche par 5 m);;;;2;u;2;MASTIC-SANITAIRE;Mastic silicone sanitaire, cartouche 300 ml;2;cartouches;8,00;16,00;2026-12-10;GSB
+Quincaillerie;Isolation et doublage;Mousse colle des joints d’isolant;;;;4;u;4;MOUSSE-PU;Mousse polyuréthane colle, cartouche 750 ml;4;cartouches;9,00;36,00;2026-12-10;GSB
+Quincaillerie;Bardage;Vis inox des lames (2 à chaque tasseau, tous les 60 cm);;;;1204;u;1204;VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;3;boîtes de 500;35,00;105,00;2026-12-10;quincaillerie
+Quincaillerie;Bardage;Vis des tasseaux (tous les 60 cm);;;;215;u;215;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;3;boîtes de 100;13,00;39,00;2026-12-10;quincaillerie
+Quincaillerie;Toit;Vis autoforeuses à cavalier (3 par panneau et par panne);;;;36;u;36;VIS-SANDWICH-6x120;Vis autoforeuse 6,3×120 avec cavalier et rondelle étanche;1;boîte de 100;45,00;45,00;2026-12-10;couverture
+Quincaillerie;Toit;Équerres des pannes (2 par about);;;;12;u;12;EQUERRE-90;Équerre renforcée 90 mm, galvanisée;12;pièces;1,30;15,60;2026-12-10;quincaillerie
+Quincaillerie;Toit;Vis des équerres (10 par équerre) et closoirs;;;;136;u;136;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
+Quincaillerie;Toit;Bandes de rive des pignons;;;;8;m;7,66;BANDE-RIVE;Bande de rive acier laqué pour panneau sandwich;8;m;9,00;72,00;2026-12-10;couverture
+Quincaillerie;Toit;Closoirs mousse en haut et en bas des panneaux;;;;8;u;8;CLOSOIR-MOUSSE;Closoir mousse pour panneau sandwich, 1 m;8;pièces;2,50;20,00;2026-12-10;couverture
+Quincaillerie;Ouvertures;Vis des bâtis et cadres (8 par cadre);;;;24;u;24;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie
+Quincaillerie;Ouvertures;Agrafes inox des grillages de fenêtre et de ventilation;;;;1;u;1;AGRAFES-INOX;Agrafes inox 10 mm pour agrafeuse;1;boîte de 1000;8,00;8,00;2026-12-10;quincaillerie
+Quincaillerie;Aménagement;Supports de perchoirs (2 par perchoir);;;;4;u;4;SUPPORT-PERCHOIR;Support de perchoir galvanisé;4;pièces;4,00;16,00;2026-12-10;spécialiste avicole
+Quincaillerie;Aménagement;Vis des nids et des supports (4 par pièce);;;;32;u;32;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;1;boîte de 100;13,00;13,00;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Pieds de poteau en U (1 par poteau);;;;6;u;6;PIED-POTEAU-U120;Pied de poteau en U pour 120×120, à platine, galvanisé;6;pièces;9,00;54,00;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Boulons des pieds de poteau (2 par poteau), des jambes de force (2) et des écharpes (3);;;;26;u;26;BOULON-M12x160;Boulon HM12×160 galvanisé, écrou et 2 rondelles;26;pièces;1,90;49,40;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Boulons des sablières sur les poteaux (2 par poteau);;;;12;u;12;BOULON-M12x200;Boulon HM12×200 galvanisé, écrou et 2 rondelles;12;pièces;2,40;28,80;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Étriers des chevrons sur la sablière arrière;;;;6;u;6;ETRIER-63x175;Étrier à ailes extérieures pour 63×175, galvanisé;6;pièces;3,50;21,00;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Équerres des chevrons sur la sablière avant;;;;12;u;12;EQUERRE-90;Équerre renforcée 90 mm, galvanisée;12;pièces;1,30;15,60;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Vis des étriers et équerres (12 par connecteur);;;;216;u;216;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Vis des entretoises (4 par entretoise);;;;20;u;20;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie
+Quincaillerie;Couverture du préau;Vis inox des profils à capot (tous les 40 cm);;;;72;u;72;VIS-INOX-6x100;Vis inox A2 6×100;1;boîte de 100;25,00;25,00;2026-12-10;quincaillerie
+Quincaillerie;Couverture du préau;Obturation des alvéoles (bande et profil en U, haut et bas);;;;10;m;9,20;OBTURATION-POLYCARBONATE;Bande d’obturation des alvéoles et profil en U aluminium 16 mm;10;m;6,00;60,00;2026-12-10;couverture
+Quincaillerie;Clôture du préau;Vis des lisses (2 par about);;;;80;u;80;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie
+Quincaillerie;Clôture du préau;Gonds et loquet des portes des Parcs;;;;2;u;2;GONDS-LOQUET;Paire de gonds et loquet galvanisés;2;jeux;15,00;30,00;2026-12-10;quincaillerie
+Quincaillerie;Grillage et filet;Agrafes du grillage sur les lisses (30 par mètre);;;;669;u;669;AGRAFES-GRILLAGE;Cavaliers galvanisés pour grillage sur bois;1;boîte de 1000;15,00;15,00;2026-12-10;quincaillerie
+Quincaillerie;Grillage et filet;Attaches du filet (4 par mètre);;;;52;u;52;ATTACHES-FILET;Attaches de filet (colliers UV);1;sachet de 100;6,00;6,00;2026-12-10;GSB
+Quincaillerie;Grillage et filet;Agrafes de sol de la jupe (tous les 50 cm);;;;45;u;45;AGRAFES-SOL;Agrafes de sol en U galvanisées;1;lot de 50;20,00;20,00;2026-12-10;GSB
+Quincaillerie;Grillage et filet;Anneaux entre jupe et grillage (5 par mètre);;;;112;u;111;ANNEAUX-AGRAFAGE;Anneaux d’agrafage galvanisés;1;boîte de 500;15,00;15,00;2026-12-10;quincaillerie
+Quincaillerie;Accès;Pieds de poteau en U (1 par poteau de palier);;;;4;u;4;PIED-POTEAU-U90;Pied de poteau en U pour 90×90, à platine, galvanisé;4;pièces;7,00;28,00;2026-12-10;quincaillerie
+Quincaillerie;Accès;Boulons des pieds de poteau, sommiers et montants;;;;24;u;24;BOULON-M10x120;Boulon HM10×120 galvanisé, écrou et 2 rondelles;24;pièces;1,10;26,40;2026-12-10;quincaillerie
+Quincaillerie;Accès;Sabots des solives (2 par solive);;;;8;u;8;SABOT-45x145;Sabot de charpente pour 45×145, galvanisé;8;pièces;1,60;12,80;2026-12-10;quincaillerie
+Quincaillerie;Accès;Vis des sabots (12 par sabot);;;;96;u;96;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
+Quincaillerie;Accès;Vis inox du platelage, du plateau et des tasseaux de la Rampe;;;;118;u;118;VIS-INOX-5x60;Vis inox A2 5×60 pour terrasse;1;boîte de 200;22,00;22,00;2026-12-10;quincaillerie
+Quincaillerie;Accès;Vis des marches, lisses et mains courantes (4 par pièce);;;;36;u;36;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;1;boîte de 100;13,00;13,00;2026-12-10;quincaillerie
+Quincaillerie;Console du pignon technique;Boulons des bras sur les poteaux (2 par bras);;;;6;u;6;BOULON-M12x100;Boulon HM12×100 galvanisé classe 8.8, écrou et 2 rondelles;6;pièces;1,20;7,20;2026-12-10;quincaillerie
+Quincaillerie;Console du pignon technique;Agrafes du caillebotis sur les bras (4 par bras);;;;12;u;12;AGRAFE-CAILLEBOTIS;Agrafe de fixation de caillebotis acier;12;pièces;2,50;30,00;2026-12-10;métallerie
+Outils;Châssis;Couper les tubes et cornières;;;;1;u;1;MEULEUSE-125;Meuleuse d’angle 125 mm;1;pièce;60,00;60,00;2026-12-10;GSB
+Outils;Châssis;Disques à tronçonner l’acier;;;;1;u;1;DISQUES-METAL;Disques à tronçonner l’acier 125 mm;1;lot de 10;15,00;15,00;2026-12-10;GSB
+Outils;Châssis;Percer l’acier;;;;1;u;1;PERCEUSE-PERCUSSION;Perceuse à percussion filaire;1;pièce;90,00;90,00;2026-12-10;GSB
+Outils;Châssis;Forets acier;;;;1;u;1;FORETS-HSS;Coffret de forets HSS pour l’acier;1;coffret;25,00;25,00;2026-12-10;GSB
+Outils;Châssis;Serrer les boulons M10 et M12;;;;1;u;1;CLES-CLIQUET;Coffret de clés plates et cliquet (17, 19 mm);1;coffret;50,00;50,00;2026-12-10;GSB
+Outils;Pieux;Visser les pieux;;;;1;u;1;LOCATION-VISSEUSE-PIEUX;Location d’une visseuse à pieux;1;journée;120,00;120,00;2026-12-10;loueur
+Outils;Pieux;Implanter et mettre de niveau;;;;1;u;1;NIVEAU-LASER;Niveau laser en croix sur trépied;1;pièce;90,00;90,00;2026-12-10;GSB
+Outils;Ossature;Débiter le bois;;;;1;u;1;SCIE-CIRCULAIRE;Scie circulaire 190 mm;1;pièce;120,00;120,00;2026-12-10;GSB
+Outils;Ossature;Visser;;;;1;u;1;VISSEUSE-18V;Visseuse-perceuse sans fil 18 V, deux batteries;1;pièce;150,00;150,00;2026-12-10;GSB
+Outils;Ossature;Tracer d’équerre;;;;1;u;1;EQUERRE-CHARPENTIER;Équerre de charpentier;1;pièce;15,00;15,00;2026-12-10;GSB
+Outils;Ossature;Mesurer;;;;1;u;1;METRE-RUBAN;Mètre ruban 8 m;1;pièce;15,00;15,00;2026-12-10;GSB
+Outils;Ossature;Tenir les pièces;;;;1;u;1;SERRE-JOINTS;Serre-joints (lot de 4);1;lot de 4;30,00;30,00;2026-12-10;GSB
+Outils;Isolation et doublage;Couper l’isolant et le PVC;;;;1;u;1;CUTTER;Cutter à lame sécable 18 mm;1;pièce;10,00;10,00;2026-12-10;GSB
+Outils;Isolation et doublage;Poser le mastic et la mousse;;;;1;u;1;PISTOLET-MASTIC;Pistolet à mastic;1;pièce;10,00;10,00;2026-12-10;GSB
+Outils;Bardage;Couper les lames à longueur;;;;1;u;1;SCIE-ONGLET;Scie à onglet radiale;1;pièce;200,00;200,00;2026-12-10;GSB
+Outils;Toit;Couper les panneaux sandwich;;;;1;u;1;LAME-SANDWICH;Lame carbure pour panneau sandwich, 190 mm;1;pièce;40,00;40,00;2026-12-10;GSB
+Outils;Toit;Travailler en hauteur;;;;1;u;1;LOCATION-ECHAFAUDAGE;Location d’un échafaudage roulant;1;semaine;150,00;150,00;2026-12-10;loueur
+Outils;Grillage et filet;Couper le grillage;;;;1;u;1;PINCE-COUPANTE;Pince coupante;1;pièce;20,00;20,00;2026-12-10;GSB
+Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de grillage;1;pièce;20,00;20,00;2026-12-10;GSB
+Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB
+Sous-total;;Débit;;;;;;;;;;;;9879,31;;
+Sous-total;;Quincaillerie;;;;;;;;;;;;1283,60;;
+Sous-total;;Outils;;;;;;;;;;;;1255,00;;
+Total;;Total;;;;;;;;;;;;12417,91;2026-12-10;

@@ -1,0 +1,50 @@
+# Plans FreeCAD
+
+Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCAD.
+
+| Fichier | Rôle |
+| --- | --- |
+| `parametres.py` | **Le seul fichier de paramètres** : nombre de poules, densité, hauteur du plancher (0,80–1,80 m, PPRi), pente du toit de l’Abri et du Préau, débord, Préau, bandes du Tapis, ventilation par 10 poules, nombre de nids. |
+| `generer.py` | Script `freecadcmd` : régénère tous les livrables. |
+| `alektor/modele.py` | Construit le modèle (liste de pièces) depuis les paramètres. |
+| `alektor/chassis.py` | Châssis acier galvanisé et pieux vissés ; hypothèses de dimensionnement. |
+| `alektor/preau.py` | Le Préau (qui s’allonge si la Rampe n’y tient pas) : poteaux sur pieux, sablières, chevrons, toit en polycarbonate opale, grillage, filet, jupe anti-renard, portillon, portes des Parcs ; l’enclos et sa surface de confinement. |
+| `alektor/acces.py` | Les accès sous le Préau : la Rampe des poules (volées, paliers sur pieux, tasseaux, garde-corps) et le palier de la porte de service avec son escalier de meunier démontable ; la profondeur qu’ils demandent au Préau. |
+| `alektor/abri.py` | L’Abri : ossature bois, plénum (lisses d’appui, lambourdes) et caillebotis, murs en couches, toit, fenêtres, portes, ventilation, perchoirs et nids ; les bandes du Tapis et les passages du Pignon technique. |
+| `alektor/pignon.py` | La console du Pignon technique : bras sur les poteaux du châssis et plateau, hors de l’enclos, au-dessus de la PHE. |
+| `alektor/reservations.py` | Les Réservations : volumes nommés et colorés des automatismes futurs (portes, Tapis, Bac de rétention, console, gaines, RFID, gouttière…), et leurs couleurs. |
+| `alektor/piece.py` | Une pièce : forme FreeCAD et débit (désignation, section, longueur), et pour la quincaillerie dessinée sa `Fixation` (référence, sous-ensemble, pièces fixées) ; `Collecte` les range par groupe et les nomme. |
+| `alektor/quincaillerie.py` | La quincaillerie structurelle dessinée simplifiée (boulons, sabots, étriers, équerres, pieds de poteau, gonds et loquets) : formes et références, groupe « Quincaillerie » de la vue 3D ; le châssis, l’abri, le préau et les accès la placent. Le chiffrage compte les objets placés pour ces références ; les vis ne sont pas dessinées ; une ferrure vendue avec sa pièce (gonds du portillon et de la porte de service, crochets des limons) est dessinée sans référence, jamais chiffrée à part. |
+| `prix.csv` | **La table de prix**, tenue à la main : référence, article, mesure du besoin (u, m, m²), conditionnement, unité d’achat, prix unitaire TTC, date du relevé, type de fournisseur. Aucune récupération automatique. |
+| `alektor/prix.py` | Lit et valide `prix.csv` (colonnes, mesure, prix, date, référence en double). |
+| `alektor/chiffrage.py` | La liste des pièces chiffrée : débit relié aux références de la table, quincaillerie et outils par sous-ensemble, chutes, total daté du relevé le plus ancien ; une ligne sans prix est signalée, jamais comptée à zéro. |
+| `alektor/export.py` | Vue 3D glTF binaire (une couleur par matériau réel, grillage et filet en texture de maille), liste des pièces CSV (sans les Réservations ni la quincaillerie dessinée) et tableau des cotes des Réservations CSV, déterministes. |
+| `alektor/catalogue.py` | Le catalogue de quincaillerie : un modèle 3D détaillé par référence de la catégorie Quincaillerie de la liste chiffrée, construit depuis ses cotes — `VISSERIE` (tête, empreinte, tige, filet figuré en nervures au pas réel ; écrou et rondelles du boulon montés) et `AUTRES` (sabots, étriers, équerres et pieds de poteau en tôle percée de leurs trous de fixation, ferrures, fils, profilés en tronçon de 250 mm, produits dans leur contenant) — et sa fiche (article, quantité totale, achat, conditionnement, prix, sous-ensembles) : `catalogue.glb` (un nœud par référence, fiche dans les `extras`) et `catalogue.csv`, déterministes. Une quincaillerie chiffrée sans cotes est refusée. |
+| `alektor/etapes.py` | Étapes de montage : l’ordre du chantier (des pieux aux accès), une phrase et les groupes posés par étape ; numéro d’étape dans les extras de chaque pièce du .glb, liste des étapes et de leurs pièces dans ceux de la scène. |
+| `alektor/dessin.py` | Les vues des plans : projection TechDraw (lignes cachées retirées), coupe par un plan ; mise en page sur une planche A3 (échelle normalisée, cotes, niveaux, cartouche). |
+| `alektor/planches.py` | Les plans A3 : vue d’ensemble, élévations, châssis et pieux, détails ; plan de masse générique (DP2), coupe avec terrain, PHE et marge de 30 cm (DP3), façades et toitures (DP4). Rien qui localise le terrain. |
+| `alektor/pdf.py` | Écrivain PDF vectoriel minimal et déterministe (traits, texte Helvetica) : l’export PDF de TechDraw demande l’interface graphique et date les fichiers. |
+| `alektor/livrables.py` | Écrit les livrables dans un dossier. |
+
+## Régénérer
+
+FreeCAD 26.3 (même version que la CI) :
+
+```bash
+freecadcmd plans/generer.py
+```
+
+Sous macOS : `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd plans/generer.py`.
+
+Les livrables vont dans `docs-site/static/plans/` (publiés avec la documentation) : **commite-les**. `pieces-chiffrees.csv` y prend ses prix dans `prix.csv` : après un relevé, régénère. La CI (`.github/workflows/plans.yml`) relance le script, puis les tests, et échoue s’ils ne correspondent plus au modèle (`comparer_livrables.py`) : les CSV et les PDF octet pour octet, les `.glb` par ce qu’ils disent du modèle (pièces et leurs données, matériaux, étapes, textures, boîte englobante de chaque mesh à 2 mm près), car OCC ne découpe pas une forme en triangles de la même façon sous macOS et sous Linux.
+
+## Tests
+
+Les tests tournent avec le Python de FreeCAD. Une fois, créer le venv depuis lui :
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python -m venv --system-site-packages plans/.venv
+plans/.venv/bin/python -m pip install pytest
+```
+
+Puis `/t`, ou `cd plans && .venv/bin/python -m pytest`. `tests/conftest.py` rend les modules FreeCAD importables (`FREECAD_LIB` pour un autre emplacement) et relance la suite sous `freecadcmd`, comme la CI : le calcul des lignes cachées d’OCC (`TableauRejection`, libTKHLR) déborde parfois de son tas et plante au hasard depuis l’interpréteur du venv, pas sous `freecadcmd` (`ALEKTOR_SANS_FREECADCMD=1` garde le venv).

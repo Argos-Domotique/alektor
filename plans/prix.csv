@@ -1,0 +1,97 @@
+reference;article;mesure;conditionnement;unite_achat;prix_unitaire_eur;date_releve;type_fournisseur
+PIEU-VISSE-1600;Pieu vissé galvanisé Ø76 × 1600, hélice Ø250, platine 200×200;u;1;pièce;75,00;2026-12-10;fournisseur de pieux
+ACIER-TC-80x80x3;Tube carré 80×80×3 galvanisé à chaud;m;1;m;18,00;2026-12-10;métallerie
+ACIER-TR-120x60x4;Tube rectangulaire 120×60×4 galvanisé à chaud;m;1;m;30,00;2026-12-10;métallerie
+ACIER-CORNIERE-50x50x5;Cornière 50×50×5 galvanisée à chaud;m;1;m;9,00;2026-12-10;métallerie
+ACIER-TC-60x60x4;Tube carré 60×60×4 galvanisé à chaud;m;1;m;16,00;2026-12-10;métallerie
+CAILLEBOTIS-ACIER-30;Caillebotis acier galvanisé 30 mm, maille 30×30, sur mesure;m²;1;m²;95,00;2026-12-10;métallerie
+BATI-PORTE-SERVICE;Bâti de porte 800×1900 clair, résineux traité;u;1;pièce;40,00;2026-12-10;négoce bois
+CADRE-PORTE-POULES;Cadre de trappe 350×450 clair, résineux traité;u;1;pièce;15,00;2026-12-10;négoce bois
+FENETRE-GRILLAGEE;Cadre de fenêtre 1000×900 et châssis polycarbonate amovible;u;1;pièce;90,00;2026-12-10;GSB
+PORTE-SERVICE;Porte pleine bois isolée 800×1900 avec serrure;u;1;pièce;350,00;2026-12-10;GSB
+TRAPPE-GUILLOTINE;Trappe guillotine aluminium 4 mm 350×450;u;1;pièce;45,00;2026-12-10;spécialiste avicole
+VOLET-VENTILATION;Volet contreplaqué 15 mm, charnière et crémaillère;u;1;pièce;25,00;2026-12-10;GSB
+NID-ROULANT;Nid pondoir à œufs roulants, tôle galvanisée (par case);u;1;case;60,00;2026-12-10;spécialiste avicole
+PORTILLON;Portillon cadre bois et grillage soudé 890×1780, gonds et loquet;u;1;pièce;180,00;2026-12-10;GSB
+BOIS-C3-45x95;Résineux traité classe 3, 45×95;m;1;m;3,20;2026-12-10;négoce bois
+BOIS-C3-45x145;Résineux traité classe 3, 45×145;m;1;m;4,90;2026-12-10;négoce bois
+BOIS-C3-45x175;Résineux traité classe 3, 45×175;m;1;m;6,40;2026-12-10;négoce bois
+BOIS-C3-45x195;Résineux traité classe 3, 45×195;m;1;m;7,20;2026-12-10;négoce bois
+BOIS-C3-63x175;Résineux traité classe 3, 63×175;m;1;m;9,50;2026-12-10;négoce bois
+BOIS-C3-75x100;Résineux traité classe 3, 75×100;m;1;m;7,20;2026-12-10;négoce bois
+BOIS-C3-75x200;Résineux traité classe 3, 75×200;m;1;m;14,00;2026-12-10;négoce bois
+BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;m;1;m;1,10;2026-12-10;négoce bois
+BOIS-C3-27x145;Lame de platelage résineux traité classe 3, 27×145;m;1;m;3,40;2026-12-10;négoce bois
+BOIS-C3-30x160;Résineux traité classe 3, 30×160;m;1;m;4,80;2026-12-10;négoce bois
+BOIS-C3-20x20;Liteau résineux traité classe 3, 20×20;m;1;m;0,60;2026-12-10;négoce bois
+BOIS-C4-70x70;Poteau résineux traité classe 4, 70×70;m;1;m;7,00;2026-12-10;négoce bois
+BOIS-C4-90x90;Poteau résineux traité classe 4, 90×90;m;1;m;10,50;2026-12-10;négoce bois
+BOIS-C4-120x120;Poteau résineux traité classe 4, 120×120;m;1;m;18,00;2026-12-10;négoce bois
+BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;m;1;m;4,20;2026-12-10;négoce bois
+PERCHOIR-40x40;Sapin raboté 40×40;m;1;m;1,80;2026-12-10;négoce bois
+PROFIL-ANGLE-PVC;Profil d’angle rentrant PVC 20×20;m;1;m;3,50;2026-12-10;GSB
+PROFIL-CAPOT-ALU;Profil de jonction aluminium à capot et joints, 16 mm;m;1;m;14,00;2026-12-10;couverture
+XPS-30;Panneau de polystyrène extrudé XPS 30 mm;m²;1;m²;9,00;2026-12-10;GSB
+PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;m²;1;m²;22,00;2026-12-10;GSB
+CAILLEBOTIS-PLASTIQUE;Caillebotis plastique pour volailles, panneaux amovibles;m²;1;m²;45,00;2026-12-10;spécialiste avicole
+PANNEAU-SANDWICH-PIR40;Panneau sandwich bac acier, mousse PIR 40 mm;m²;1;m²;32,00;2026-12-10;couverture
+POLYCARBONATE-16;Plaque de polycarbonate alvéolaire opale 16 mm, anti-UV;m²;1;m²;30,00;2026-12-10;couverture
+CTBX-22;Contreplaqué extérieur CTBX 22 mm;m²;1;m²;38,00;2026-12-10;négoce bois
+GRILLAGE-13;Grillage soudé galvanisé, maille 13 mm;m²;1;m²;6,00;2026-12-10;GSB
+GRILLAGE-50x25;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;m²;1;m²;3,50;2026-12-10;GSB
+FILET-25;Filet anti-oiseaux polyéthylène, maille 25 mm;m²;1;m²;0,80;2026-12-10;GSB
+BOULON-M10x120;Boulon HM10×120 galvanisé, écrou et 2 rondelles;u;1;pièce;1,10;2026-12-10;quincaillerie
+BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;u;1;pièce;1,40;2026-12-10;quincaillerie
+BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;u;1;pièce;0,70;2026-12-10;quincaillerie
+BOULON-M12x100;Boulon HM12×100 galvanisé classe 8.8, écrou et 2 rondelles;u;1;pièce;1,20;2026-12-10;quincaillerie
+BOULON-M12x140;Boulon HM12×140 galvanisé classe 8.8, écrou et 2 rondelles;u;1;pièce;1,60;2026-12-10;quincaillerie
+BOULON-M12x160;Boulon HM12×160 galvanisé, écrou et 2 rondelles;u;1;pièce;1,90;2026-12-10;quincaillerie
+BOULON-M12x200;Boulon HM12×200 galvanisé, écrou et 2 rondelles;u;1;pièce;2,40;2026-12-10;quincaillerie
+GALVA-FROID;Bombe de galvanisation à froid 400 ml;u;1;bombe;15,00;2026-12-10;quincaillerie
+VIS-6x120;Vis bois tête fraisée 6×120 zinguée;u;100;boîte de 100;18,00;2026-12-10;quincaillerie
+VIS-6x80;Vis bois tête fraisée 6×80 zinguée;u;100;boîte de 100;13,00;2026-12-10;quincaillerie
+VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;u;250;boîte de 250;16,00;2026-12-10;quincaillerie
+VIS-INOX-4x30;Vis inox A2 4×30;u;200;boîte de 200;12,00;2026-12-10;quincaillerie
+VIS-INOX-5x60;Vis inox A2 5×60 pour terrasse;u;200;boîte de 200;22,00;2026-12-10;quincaillerie
+VIS-INOX-6x100;Vis inox A2 6×100;u;100;boîte de 100;25,00;2026-12-10;quincaillerie
+VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;u;500;boîte de 500;35,00;2026-12-10;quincaillerie
+VIS-SANDWICH-6x120;Vis autoforeuse 6,3×120 avec cavalier et rondelle étanche;u;100;boîte de 100;45,00;2026-12-10;couverture
+SABOT-45x95;Sabot de charpente pour 45×95, galvanisé;u;1;pièce;1,20;2026-12-10;quincaillerie
+SABOT-45x145;Sabot de charpente pour 45×145, galvanisé;u;1;pièce;1,60;2026-12-10;quincaillerie
+ETRIER-63x175;Étrier à ailes extérieures pour 63×175, galvanisé;u;1;pièce;3,50;2026-12-10;quincaillerie
+EQUERRE-90;Équerre renforcée 90 mm, galvanisée;u;1;pièce;1,30;2026-12-10;quincaillerie
+PIED-POTEAU-U120;Pied de poteau en U pour 120×120, à platine, galvanisé;u;1;pièce;9,00;2026-12-10;quincaillerie
+PIED-POTEAU-U90;Pied de poteau en U pour 90×90, à platine, galvanisé;u;1;pièce;7,00;2026-12-10;quincaillerie
+MASTIC-SANITAIRE;Mastic silicone sanitaire, cartouche 300 ml;u;1;cartouche;8,00;2026-12-10;GSB
+MOUSSE-PU;Mousse polyuréthane colle, cartouche 750 ml;u;1;cartouche;9,00;2026-12-10;GSB
+BANDE-RIVE;Bande de rive acier laqué pour panneau sandwich;m;1;m;9,00;2026-12-10;couverture
+CLOSOIR-MOUSSE;Closoir mousse pour panneau sandwich, 1 m;u;1;pièce;2,50;2026-12-10;couverture
+AGRAFES-INOX;Agrafes inox 10 mm pour agrafeuse;u;1;boîte de 1000;8,00;2026-12-10;quincaillerie
+SUPPORT-PERCHOIR;Support de perchoir galvanisé;u;1;pièce;4,00;2026-12-10;spécialiste avicole
+OBTURATION-POLYCARBONATE;Bande d’obturation des alvéoles et profil en U aluminium 16 mm;m;1;m;6,00;2026-12-10;couverture
+GONDS-LOQUET;Paire de gonds et loquet galvanisés;u;1;jeu;15,00;2026-12-10;quincaillerie
+AGRAFES-GRILLAGE;Cavaliers galvanisés pour grillage sur bois;u;1000;boîte de 1000;15,00;2026-12-10;quincaillerie
+ATTACHES-FILET;Attaches de filet (colliers UV);u;100;sachet de 100;6,00;2026-12-10;GSB
+AGRAFES-SOL;Agrafes de sol en U galvanisées;u;50;lot de 50;20,00;2026-12-10;GSB
+ANNEAUX-AGRAFAGE;Anneaux d’agrafage galvanisés;u;500;boîte de 500;15,00;2026-12-10;quincaillerie
+AGRAFE-CAILLEBOTIS;Agrafe de fixation de caillebotis acier;u;1;pièce;2,50;2026-12-10;métallerie
+MEULEUSE-125;Meuleuse d’angle 125 mm;u;1;pièce;60,00;2026-12-10;GSB
+DISQUES-METAL;Disques à tronçonner l’acier 125 mm;u;1;lot de 10;15,00;2026-12-10;GSB
+PERCEUSE-PERCUSSION;Perceuse à percussion filaire;u;1;pièce;90,00;2026-12-10;GSB
+FORETS-HSS;Coffret de forets HSS pour l’acier;u;1;coffret;25,00;2026-12-10;GSB
+CLES-CLIQUET;Coffret de clés plates et cliquet (17, 19 mm);u;1;coffret;50,00;2026-12-10;GSB
+LOCATION-VISSEUSE-PIEUX;Location d’une visseuse à pieux;u;1;journée;120,00;2026-12-10;loueur
+NIVEAU-LASER;Niveau laser en croix sur trépied;u;1;pièce;90,00;2026-12-10;GSB
+SCIE-CIRCULAIRE;Scie circulaire 190 mm;u;1;pièce;120,00;2026-12-10;GSB
+VISSEUSE-18V;Visseuse-perceuse sans fil 18 V, deux batteries;u;1;pièce;150,00;2026-12-10;GSB
+EQUERRE-CHARPENTIER;Équerre de charpentier;u;1;pièce;15,00;2026-12-10;GSB
+METRE-RUBAN;Mètre ruban 8 m;u;1;pièce;15,00;2026-12-10;GSB
+SERRE-JOINTS;Serre-joints (lot de 4);u;1;lot de 4;30,00;2026-12-10;GSB
+CUTTER;Cutter à lame sécable 18 mm;u;1;pièce;10,00;2026-12-10;GSB
+PISTOLET-MASTIC;Pistolet à mastic;u;1;pièce;10,00;2026-12-10;GSB
+SCIE-ONGLET;Scie à onglet radiale;u;1;pièce;200,00;2026-12-10;GSB
+LAME-SANDWICH;Lame carbure pour panneau sandwich, 190 mm;u;1;pièce;40,00;2026-12-10;GSB
+LOCATION-ECHAFAUDAGE;Location d’un échafaudage roulant;u;1;semaine;150,00;2026-12-10;loueur
+PINCE-COUPANTE;Pince coupante;u;1;pièce;20,00;2026-12-10;GSB
+TENDEUR-GRILLAGE;Tendeur de grillage;u;1;pièce;20,00;2026-12-10;GSB
+PINCE-ANNEAUX;Pince à anneaux d’agrafage;u;1;pièce;25,00;2026-12-10;GSB

@@ -6,9 +6,29 @@ Alektor est un poulailler pour une trentaine de poules, conçu dès le premier p
 
 Le nom vient du grec ancien *ἀλέκτωρ*, « coq » : Alektryon, chargé de monter la garde et d’annoncer le lever du soleil, fut changé en coq pour s’être endormi. Comme Argos, il veille.
 
+<!-- sync:avancement-feuille-de-route -->
+<p align="center">
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 8 % (1 versions livrées sur 12, 11 restantes)" width="760" /></a>
+</p>
+<p align="center">
+  <b>Ouvrables maintenant</b><br />
+  Choisir les portes et les dessiner dans les plans <i>(Prochaine)</i><br />
+  Choisir le tapis et le lavage et les dessiner dans les plans<br />
+  Guide de montage de l’abri et du préau<br />
+  Plans de la maternité et des parcs<br />
+  Inventaire des poules et des coqs<br />
+  Rendu photoréaliste de la vue 3D
+</p>
+<p align="center">
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/ouvrables-6-1b6b3a?style=for-the-badge" alt="6 versions ouvrables" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-5-1e3a5f?style=for-the-badge" alt="5 versions bloquées" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/feuille_de_route-%E2%86%92-0f2338?style=for-the-badge" alt="Toute la feuille de route" /></a>
+</p>
+<!-- /sync:avancement-feuille-de-route -->
+
 ## Ce que contient ce dépôt
 
-- **La conception** : l’abri, le préau, les parcs et la maternité, modélisés en code dans FreeCAD. Les plans cotés, la vue 3D et la liste des pièces (avec la quincaillerie et les outils) se régénèrent quand un paramètre change (nombre de poules, hauteur du plancher…).
+- **La conception** : l’abri et le préau, modélisés en code dans FreeCAD (la maternité et les parcs viendront ensuite). Les plans A3 cotés (dont les pièces de la déclaration préalable), la vue 3D et la liste des pièces chiffrée (avec la quincaillerie et les outils) se régénèrent quand un paramètre change (nombre de poules, hauteur du plancher…), et se consultent sur [la documentation](https://argos-domotique.github.io/alektor/docs/features/plans-abri-preau).
 - **L’automatisation** : le boîtier qui pilote les portes, le nettoyage et les mesures, avec ses propres règles. Le poulailler reste sûr même si ArgOS est arrêté.
 - **La feuille de route** : ce qui arrive, version par version, dans [`docs/dev/feuille-de-route/feuille-de-route-dev.md`](docs/dev/feuille-de-route/feuille-de-route-dev.md).
 
@@ -34,5 +54,7 @@ Le dépôt suit le cycle du pack `agents/` (voir [`AGENTS.md`](AGENTS.md)) :
 1. **« Augmente la feuille de route de dev »** (`/afr`) pour planifier une version.
 2. **« Ouvre la version »** pour la spécifier et créer ses tickets.
 3. `/implement` sur chaque ticket, puis **« Finalise la version »**.
+
+Les plans se régénèrent avec `freecadcmd plans/generer.py` après un changement de `plans/parametres.py` ; voir [`plans/README.md`](plans/README.md).
 
 Rien n’est construit physiquement tant que les portes et le nettoyage automatiques ne sont pas développés et validés sur un banc d’essai.

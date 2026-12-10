@@ -1,0 +1,219 @@
+.cadre {
+  position: relative;
+  width: 100%;
+  height: 32rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+  background: #e4edf4;
+}
+
+.canevas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.groupes {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--ifm-global-radius);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0.875rem;
+}
+
+.groupes label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.etat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ifm-color-emphasis-700);
+  pointer-events: none;
+}
+
+.panneau {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: min(18rem, calc(100% - 1.5rem));
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--ifm-global-radius);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1c1e21;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.titre {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.fermer {
+  border: none;
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 0 0.15rem;
+}
+
+.donnees {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.6rem;
+  margin: 0;
+}
+
+.donnees dt {
+  font-weight: 600;
+}
+
+.donnees dd {
+  margin: 0;
+}
+
+.vue {
+  margin-bottom: var(--ifm-leading);
+}
+
+.etapes {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.curseur {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.curseur input {
+  flex: 1;
+}
+
+.curseur button {
+  min-width: 2rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.curseur button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.nomEtape {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.phrase {
+  margin: 0 0 0.5rem;
+}
+
+.piecesEtape {
+  display: table;
+  width: 100%;
+  font-size: 0.8125rem;
+}
+
+.capture {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1c1e21;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.capture:hover {
+  background: #fff;
+}
+
+.lienFiche {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.legende {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  font-size: 0.875rem;
+}
+
+.legende summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.colonnes h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
+}
+
+.remarque {
+  margin: 0 0 0.4rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.pastilles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pastilles li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.15rem 0;
+}
+
+.pastille {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 3px;
+}

@@ -1,0 +1,285 @@
+---
+sidebar_position: 2
+title: Plans de l’abri et du préau
+---
+
+import Vue3D from '@site/src/components/Vue3D';
+import TableauReservations from '@site/src/components/TableauReservations';
+import TableauPieces from '@site/src/components/TableauPieces';
+import CatalogueQuincaillerie from '@site/src/components/CatalogueQuincaillerie';
+
+# Plans de l’abri et du préau
+
+Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plans/parametres.py`. Un seul script régénère la vue 3D, la liste des pièces et les [plans A3 cotés](plans-a3) (construction et déclaration préalable).
+
+## Vue 3D
+
+- **Tourner** : glisser. **Zoomer** : molette. **Déplacer** : clic droit.
+- **Cliquer une pièce** : son panneau s’ouvre ; un clic dans le vide ou sur la croix le ferme.
+- **Étapes de montage** : le curseur sous la vue montre le chantier pas à pas, des pieux aux accès.
+- **Cases** : elles affichent ou masquent chaque groupe de pièces.
+
+<Vue3D src="/plans/abri-preau.glb" />
+
+#### La sélection d’une pièce
+
+Le panneau donne :
+
+- son nom, sa désignation, sa section et son matériau ;
+- sa longueur de découpe ;
+- le nombre de pièces identiques.
+
+La pièce sélectionnée est mise en surbrillance. Une pièce d’un groupe masqué ne se sélectionne pas.
+
+Le panneau d’une quincaillerie dessinée (boulon, sabot, étrier, équerre, pied de poteau…) a un lien **Voir sa fiche du catalogue**. Il ouvre son modèle détaillé et sa fiche (voir [Liste des pièces](#liste-des-pièces)). Une ferrure vendue avec sa pièce n’a pas de fiche.
+
+#### Les étapes de montage
+
+Le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux accès. Il n’affiche que les pièces posées jusqu’à l’étape choisie, avec :
+
+- la phrase de l’étape ;
+- la liste de ses pièces (désignation, section, longueur, quantité).
+
+À la dernière étape, tout est posé. Les cases masquent toujours leur groupe, quelle que soit l’étape.
+
+#### Les cases et les boutons
+
+- **Terrain** : le terrain herbeux, translucide, est le terrain naturel ; seuls les pieux passent dessous. La case le masque avec les ombres portées.
+- **Réservations** : la case affiche la place des automatismes futurs, chacun de sa couleur, à toutes les étapes de montage. Les Réservations sont masquées par défaut ; elles n’ont pas d’étape et ne suivent que leur case.
+- **Capture d’écran** : télécharge l’image de la vue courante en PNG.
+
+#### Télécharger les modèles
+
+- [Le modèle 3D (.glb)](pathname:///plans/abri-preau.glb), pour l’ouvrir dans un logiciel 3D (Blender, visionneuse glTF…). Chaque pièce y porte son nom, sa désignation, sa section, son matériau, sa longueur de découpe, le nombre de pièces identiques et son étape de montage.
+- [Le catalogue de quincaillerie (.glb)](pathname:///plans/catalogue.glb) et son [résumé (CSV)](pathname:///plans/catalogue.csv).
+
+Le catalogue contient un modèle détaillé de chaque référence de quincaillerie de la liste chiffrée :
+
+- vis et boulons (tête, empreinte, tige, filet figuré ; le boulon avec son écrou et ses deux rondelles) ;
+- sabots, étriers, équerres et pieds de poteau, percés de leurs trous de fixation ;
+- gonds et loquet, agrafes et attaches ;
+- profilés de couverture, en tronçon ;
+- mastic, mousse et galvanisation, dans leur contenant.
+
+Chaque référence a sa fiche : référence, article, quantité totale, conditionnement, prix et sous-ensembles où elle sert.
+
+## Ce qui est modélisé
+
+<details>
+<summary>Châssis, pieux, abri, préau, accès et pignon technique, en détail</summary>
+
+#### Châssis et pieux
+
+- **Châssis** acier galvanisé : poteaux, poutres, traverses et diagonales de contreventement.
+  - Son dessus est la hauteur du plancher de l’Abri.
+  - 0,80 m par défaut, réglable de 0,80 à 1,80 m (PHE + 30 cm, PPRi).
+- **Pieux** vissés, un sous chaque poteau, entraxe au plus 1,50 m.
+  - Aucune fosse, aucune dalle, aucun remblai.
+  - Le nombre et la longueur des pieux sont à confirmer par le fournisseur selon le sol.
+
+#### Abri
+
+Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, plancher, isolation et doublage, bardage, toit, ouvertures et aménagement.
+
+- **Ossature** bois 45×95 boulonnée sur le châssis :
+  - lisses, montants (entraxe au plus 60 cm), potelets ;
+  - appuis et linteaux autour des baies ;
+  - lisses rampantes sur les pignons.
+- **Plancher** : caillebotis plastique en panneaux amovibles sur des lambourdes 45×95.
+  - Les lambourdes sont portées par des lisses d’appui 45×195 posées sur le châssis entre les bandes du Tapis, et par des lisses de rive dans l’ossature (sabots).
+  - Le plénum de 29 cm sous le caillebotis loge le Bac de rétention et le Tapis, et reçoit l’air des entrées basses.
+- **Murs**, de l’intérieur vers l’extérieur :
+  - lames PVC alvéolaire lisses et lavables, profils d’angle étanches ;
+  - 30 mm de XPS entre les montants ;
+  - lame d’air ventilée sur tasseaux ;
+  - bardage bois.
+- **Toit** monopente à 15° vers l’arrière :
+  - débord de 30 cm au-delà du bardage ;
+  - panneaux sandwich bac acier + 40 mm de PIR sur pannes ;
+  - le mur arrière s’arrête à 2,00 m au-dessus du caillebotis : c’est le point bas sous le toit.
+- **Façade** (côté Préau) :
+  - porte des poules ;
+  - fenêtres grillagées (au moins 1/10 du plancher) ;
+  - porte de service 0,80 × 1,90 m ;
+  - sorties d’air hautes avec volet réglable, sous le point haut du toit.
+- **Entrées d’air basses** dans le mur arrière (et la façade s’il en faut plus), sous le caillebotis.
+  - Grillage soudé de 13 mm partout.
+  - Section ≈ 0,1 m² par 10 poules, réglable dans `parametres.py`.
+- **Intérieur** :
+  - un Couloir libre de 80 cm le long de la façade ;
+  - 6 nids roulants en 2 rangées contre le pignon gauche (le Pignon technique), juste derrière le Couloir ;
+  - 2 perchoirs étagés à 50 et 80 cm sur la moitié arrière, de la largeur intérieure (2,79 m pour un Abri de 3 m).
+
+#### Préau
+
+4 × 4 m, centré devant la façade de l’Abri sans la toucher. Il s’allonge si la Rampe n’y tient pas, au-delà d’un plancher d’environ 1,35 m : 4,90 m pour un plancher à 1,80 m. Cases : charpente, couverture, clôture, grillage et filet.
+
+- **Charpente** :
+  - 6 poteaux 120×120 (classe 4) sur pieux vissés, aux coins et de part et d’autre du portillon ;
+  - sablières 75×200 ;
+  - chevrons 63×175 posés sur la sablière avant et pendus à la sablière arrière (étriers) ;
+  - jambes de force aux angles, une écharpe par côté.
+- **Toit**, séparé de celui de l’Abri :
+  - polycarbonate alvéolaire opale 16 mm sur toute la surface ;
+  - débord de 30 cm à l’avant et sur les côtés ;
+  - profils aluminium à capot sur chaque chevron ;
+  - pente de **8°** vers les Parcs (paramètre `pente_toit_preau`) : à 15° il masquait les sorties d’air hautes de l’Abri (ADR 0002) ;
+  - au moins 2,10 m libres sous le point bas, et 2,00 m au-dessus du palier de la porte de service : 2,52 m sous la sablière avant par défaut.
+- **Clôture** :
+  - grillage soudé de 1,80 m sur des lisses 45×95 ;
+  - filet anti-oiseaux du grillage jusqu’au toit ;
+  - jupe anti-renard de 50 cm posée à plat tout autour (aucun affouillement) ;
+  - le grillage ferme aussi le dessous de l’Abri, fixé au châssis : l’Enclos fait ≈ 25,8 m² de confinement par défaut.
+- **Ouvertures** (400 × 500 clair, motorisation réservée) :
+  - portillon d’homme au milieu de l’avant ;
+  - porte vers le Parc A dans le côté gauche ;
+  - porte vers le Parc B dans le côté droit.
+
+#### Accès
+
+Sous le Préau (case : accès).
+
+- **Rampe** des poules, droite et face à la porte des poules :
+  - 40 cm de large, pente de 30°, tasseaux tous les 15 cm ;
+  - garde-corps grillagés de 30 cm ;
+  - plateau en contreplaqué sur deux longerons ;
+  - volées égales d’au plus 1,20 m de hauteur, séparées par des paliers de 60 × 60 cm sur quatre poteaux et pieux vissés (aucun palier à 0,80 m, un à 1,80 m) ;
+  - 50 cm restent libres devant son pied : si elle ne tient pas, le Préau s’allonge.
+- **Porte de service** :
+  - palier de 1 × 1 m au niveau du caillebotis, sur quatre poteaux et pieux vissés ;
+  - garde-corps de 1 m sur ses deux côtés ;
+  - escalier de meunier à 65° accroché au palier, démontable ;
+  - contremarches égales d’au plus 20 cm (5 marches à 0,80 m, le palier fait la dernière).
+
+#### Pignon technique
+
+Le pignon gauche, côté nids (case : console du pignon technique).
+
+- **Console**, hors de l’Enclos et au-dessus de la PHE (plancher − 30 cm) :
+  - un bras en tube 60×60 prolonge chaque file de poteaux du châssis, boulonné sur leur face extérieure, à 2 cm au-dessus de la PHE ;
+  - un plateau en caillebotis acier y repose, au-delà du grillage du dessous de l’Abri (découpé au passage des bras) ;
+  - elle porte le coffret technique, le bac à fientes, le filtre et le départ d’épandage.
+- **Passages dans le mur** :
+  - un par bande du Tapis au ras du châssis (la lisse basse s’y interrompt, un linteau le couvre) ;
+  - un pour les gaines au-dessus des nids ;
+  - un pour la gouttière des œufs au bout des nids.
+
+#### Dimensionnement
+
+- Selon les règles de l’art, sans note de calcul certifiée.
+- Hypothèses : neige 45 daN/m², vent 60 daN/m², plancher 150 daN/m².
+- La taille de l’Abri se déduit du nombre de poules et de la densité (3,3 poules/m²), arrondie au module des panneaux (0,50 m) : 30 poules donnent un Abri de 3 × 3 m. Le plancher intérieur ne dépasse jamais 4 poules/m² (paramètre `densite_max`) : au-delà, l’Abri passe au module supérieur, comme avec 34 poules (3,5 m). Avec 30 poules, il en porte 3,85 (ADR 0003).
+
+</details>
+
+## Réservations
+
+<details>
+<summary>La place des automatismes futurs, sans mécanisme choisi</summary>
+
+Tout ce qui sera automatisé plus tard a sa place, sans mécanisme choisi (le banc d’essai choisira).
+
+- Chaque Réservation est un volume nommé et coloré qu’aucune pièce n’occupe (un test le vérifie pour plusieurs jeux de paramètres).
+- Elles ne sont pas dans la liste des pièces : on n’achète rien pour elles.
+
+#### Ce qui est réservé
+
+- **Portes** :
+  - la course et le moteur de la porte des poules, au-dessus d’elle sur le bardage côté Préau ;
+  - ceux des trappes vers le Parc A et le Parc B, contre les lisses du Préau, à l’intérieur.
+- **Fientes** :
+  - le Tapis, une bande par travée du plénum (2 bandes de 1,34 m dans un Abri de 3 m, entre deux lisses d’appui), sort par le Pignon technique ;
+  - un racleur par bande le vide dans le bac à fientes ;
+  - le moteur entraîne l’arbre commun au bout de la dernière bande.
+- **Eau du Lavage** :
+  - sous chaque bande, un Bac de rétention dont le fond descend de **2 %** vers le Pignon technique, jusqu’au-dessus du filtre ;
+  - l’eau filtrée part par le départ d’épandage ;
+  - buses de lavage : 4 en façade et 4 au mur arrière, au-dessus de la hauteur de circulation.
+- **Coffret technique** sur la console, d’où montent les **gaines** eau, 230 V et signaux : elles entrent par le Pignon technique au-dessus des nids et longent le mur arrière.
+- **Lecteurs RFID** à côté de la porte des poules et de chaque trappe, sous chaque nid.
+- **Gouttière des œufs** devant chaque rangée de nids, descente au bout des nids, sortie par le Pignon technique vers le **point de comptage**.
+- **Câble chauffant des pipettes** le long des deux lignes de pipettes du Préau.
+- **Éclairage d’hiver** en haut de la façade intérieure.
+
+#### Sans pompe
+
+Le chemin des fientes et de l’eau ne demande aucune pompe :
+
+- le Tapis et les Bacs de rétention sont dans le plénum, au-dessus du châssis ;
+- le bac à fientes et le filtre, posés sur la console, restent au-dessus de la PHE.
+
+C’est ce qui fixe le plénum à 29 cm.
+
+</details>
+
+### Tableau des cotes
+
+Coin bas de chaque volume et ses dimensions, en millimètres, pour les paramètres par défaut. [Télécharger le tableau (CSV)](pathname:///plans/reservations.csv).
+
+- **x** court le long de la façade depuis le Pignon technique (x = 0 au nu du châssis, négatif au-delà).
+- **y** va de la façade (y = 0, négatif sous le Préau) vers l’arrière.
+- **z** part du terrain naturel.
+
+<TableauReservations src="/plans/reservations.csv" />
+
+## Liste des pièces
+
+Pour acheter et découper, pour les paramètres par défaut. [Télécharger la liste chiffrée (CSV)](pathname:///plans/pieces-chiffrees.csv) ou le [débit brut sans prix (CSV)](pathname:///plans/pieces.csv).
+
+- **Débit** : chaque pièce du modèle avec sa section et sa longueur de découpe, une ligne par pièce identique.
+  - Le bois, l’acier et les profils s’achètent au mètre.
+  - Les panneaux, grillages et filets s’achètent à la surface (10 % de plus pour les chutes).
+  - Le reste s’achète à la pièce.
+- **Quincaillerie**, par sous-ensemble : boulons, vis, sabots, étriers, pieds de poteau, mastic…
+  - Comptée depuis les pièces du modèle selon les règles de l’art (deux sabots par lambourde, quatre boulons par pieu, une vis de bardage à chaque tasseau…), arrondie à la boîte.
+  - Les règles sont écrites dans `plans/alektor/chiffrage.py`.
+- **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois. Le sous-total à part permet de retirer ceux qu’on a déjà.
+
+#### D’où viennent les prix
+
+Les prix viennent de **`plans/prix.csv`**, une table tenue à la main et versionnée : référence, article, unité d’achat, prix unitaire TTC, date du relevé et type de fournisseur.
+
+- Rien n’est récupéré automatiquement : on relève un prix, on corrige la ligne et sa date, on régénère.
+- Le total affiche la date du relevé le plus ancien.
+- Une pièce sans prix (référence absente de la table) reste dans la liste, surlignée, marquée « sans prix ». Elle n’est jamais comptée à zéro, et le total se dit partiel.
+
+:::caution Prix estimés
+
+Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main, pas des devis : à remplacer par les prix des fournisseurs avant d’acheter. Le nombre et la longueur des pieux sont à confirmer par le fournisseur selon le sol.
+
+:::
+
+#### Voir une quincaillerie en 3D
+
+Dans le tableau **Quincaillerie**, le bouton **Voir en 3D** de chaque ligne ouvre la fiche de sa référence dans le catalogue de quincaillerie :
+
+- une petite vue de son modèle détaillé, qui tourne seule jusqu’au premier geste, puis se tourne, se zoome et se déplace comme la vue d’ensemble ;
+- sa fiche : article, description, quantité totale de tous les sous-ensembles, achat, conditionnement, prix et sous-ensembles où elle sert.
+
+Échap, la croix ou un clic hors de la fenêtre la ferment. Une fiche a sa propre adresse (`#fiche-` suivi de la référence, par exemple `#fiche-BOULON-M12x40`).
+
+<TableauPieces src="/plans/pieces-chiffrees.csv" />
+
+<CatalogueQuincaillerie src="/plans/catalogue.glb" />
+
+## Régénérer
+
+<details>
+<summary>La commande et les fichiers qu’elle écrit</summary>
+
+```bash
+freecadcmd plans/generer.py
+```
+
+Le script écrit, à commiter :
+
+- `docs-site/static/plans/abri-preau.glb` ;
+- `docs-site/static/plans/pieces.csv` ;
+- `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`) ;
+- `docs-site/static/plans/reservations.csv` ;
+- le catalogue de quincaillerie `docs-site/static/plans/catalogue.glb` et son résumé `docs-site/static/plans/catalogue.csv` ;
+- les [plans PDF](plans-a3).
+
+La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
+
+</details>
