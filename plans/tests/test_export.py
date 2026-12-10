@@ -1,6 +1,8 @@
 import csv
+import dataclasses
 import io
 import struct
+import zlib
 from collections import Counter
 
 import pytest
@@ -131,14 +133,144 @@ def test_csv_liste_des_pieces(modele):
     assert poutres[0]["quantite"] == "3"
 
 
-def test_couverture_du_preau_et_grillage_translucides(document):
-    """On voit à travers le polycarbonate opale et le grillage ; le reste est
-    opaque."""
+def _materiau_de(document, noeud):
+    primitive = document["meshes"][noeud["mesh"]]["primitives"][0]
+    return document["materials"][primitive["material"]]
+
+
+def _pieces_reelles(document):
+    """Les nœuds des pièces, sans les Réservations (qui ont leurs couleurs)."""
+    return [n for n in document["nodes"]
+            if "mesh" in n and not n["extras"]["materiau"].startswith("Réservation")]
+
+
+def test_un_materiau_3d_par_materiau_reel(document):
+    """Les pièces se distinguent par leur matériau, plus par leur groupe : deux
+    pièces de même matériau partagent le même matériau 3D, deux matériaux
+    différents ont des couleurs distinctes."""
+    par_materiau = {}
+    for noeud in _pieces_reelles(document):
+        materiau = _materiau_de(document, noeud)
+        assert materiau["name"] == noeud["extras"]["materiau"]
+        primitive = document["meshes"][noeud["mesh"]]["primitives"][0]
+        assert par_materiau.setdefault(materiau["name"], primitive["material"]) == primitive["material"]
+    assert {"Résineux traité autoclave classe 3", "Résineux traité autoclave classe 4",
+            "Douglas ou mélèze, sans traitement", "Acier S235 galvanisé à chaud",
+            "Contreplaqué extérieur CTBX 22 mm", "PVC alvéolaire lisse, lavable",
+            "Polycarbonate alvéolaire opale 16 mm, face anti-UV",
+            "Panneau sandwich bac acier / mousse PIR"} <= set(par_materiau)
+    couleurs = [tuple(document["materials"][i]["pbrMetallicRoughness"]["baseColorFactor"][:3])
+                for i in par_materiau.values()]
+    assert len(set(couleurs)) == len(couleurs)
+
+
+def test_un_materiau_inconnu_est_refuse(modele):
+    """Pas de couleur par défaut : un nouveau matériau doit recevoir la sienne."""
+    piece = dataclasses.replace(modele.groupe("Pieux")[0], materiau="Bambou")
+    with pytest.raises(KeyError, match="Bambou"):
+        glb(dataclasses.replace(modele, pieces=(piece,)))
+
+
+def _png(document, binaire, index_image):
+    image = document["images"][index_image]
+    assert image["mimeType"] == "image/png"
+    assert "uri" not in image
+    vue = document["bufferViews"][image["bufferView"]]
+    return binaire[vue["byteOffset"]:vue["byteOffset"] + vue["byteLength"]]
+
+
+def _pixels_gris_alpha(png):
+    """Décode le PNG gris + alpha 8 bits, sans filtre, qu’écrit l’export."""
+    assert png[:8] == b"\x89PNG\r\n\x1a\n"
+    decalage, idat, entete = 8, b"", None
+    while decalage < len(png):
+        (taille,), type_ = struct.unpack_from(">I", png, decalage), png[decalage + 4:decalage + 8]
+        contenu = png[decalage + 8:decalage + 8 + taille]
+        assert zlib.crc32(type_ + contenu) == struct.unpack_from(">I", png, decalage + 8 + taille)[0]
+        if type_ == b"IHDR":
+            entete = struct.unpack(">IIBBBBB", contenu)
+        elif type_ == b"IDAT":
+            idat += contenu
+        decalage += 12 + taille
+    largeur, hauteur, profondeur, genre = entete[:4]
+    assert (profondeur, genre) == (8, 4)  # 8 bits, gris + alpha
+    brut = zlib.decompress(idat)
+    lignes = [brut[y * (1 + 2 * largeur):(y + 1) * (1 + 2 * largeur)] for y in range(hauteur)]
+    assert all(ligne[0] == 0 for ligne in lignes)
+    return largeur, hauteur, [ligne[2::2] for ligne in lignes]
+
+
+MAILLES = {
+    "Grillage de clôture": "Maille 50×25 mm",
+    "Jupe anti-renard": "Maille 50×25 mm",
+    "Filet": "Maille 25 mm",
+    "Grille de ventilation haute": "Maille 13 mm",
+    "Grille de ventilation basse": "Maille 13 mm",
+    "Grillage de fenêtre": "Maille 13 mm",
+    "Garde-corps de rampe": "Maille 13 mm",
+}
+
+
+def test_grillage_filet_et_grilles_en_maille_transparente(document, binaire):
+    """Le grillage, le filet et les grilles de ventilation portent une texture
+    de maille embarquée, transparente entre les fils ; aucune autre pièce n’a
+    de texture."""
+    textures = document["textures"]
+    assert len(textures) == len(document["images"]) == 3
+    noms = {}
+    for noeud in _pieces_reelles(document):
+        materiau = _materiau_de(document, noeud)
+        primitive = document["meshes"][noeud["mesh"]]["primitives"][0]
+        texture = materiau["pbrMetallicRoughness"].get("baseColorTexture")
+        designation = noeud["extras"]["designation"]
+        if designation in MAILLES or designation == "Portillon":
+            assert texture is not None, designation
+            assert "TEXCOORD_0" in primitive["attributes"]
+            assert materiau["alphaMode"] == "BLEND"
+            assert materiau["doubleSided"] is True
+            image = document["images"][textures[texture["index"]]["source"]]
+            noms.setdefault(designation, image["name"])
+        else:
+            assert texture is None, designation
+            assert "TEXCOORD_0" not in primitive["attributes"]
+    assert {d: n for d, n in noms.items() if d in MAILLES} == MAILLES
+    for texture in textures:
+        echantillonneur = document["samplers"][texture["sampler"]]
+        assert echantillonneur["wrapS"] == echantillonneur["wrapT"] == 10497  # répété
+        largeur, hauteur, alphas = _pixels_gris_alpha(_png(document, binaire, texture["source"]))
+        valeurs = {a for ligne in alphas for a in ligne}
+        assert valeurs == {0, 255}  # des fils opaques, des trous transparents
+        trous = sum(a == 0 for ligne in alphas for a in ligne)
+        assert trous > largeur * hauteur * 0.6  # on voit à travers
+
+
+def test_la_maille_est_a_l_echelle(document, binaire):
+    """Une répétition de la texture couvre une maille réelle : sur le filet
+    (à plat, maille 25 mm), u et v sont les coordonnées au sol divisées par
+    0,025 m."""
+    filet = next(n for n in document["nodes"] if n.get("extras", {}).get("designation") == "Filet")
+    attributs = document["meshes"][filet["mesh"]]["primitives"][0]["attributes"]
+    positions = _positions(document, binaire, attributs["POSITION"])
+    accessor = document["accessors"][attributs["TEXCOORD_0"]]
+    vue = document["bufferViews"][accessor["bufferView"]]
+    assert accessor["type"] == "VEC2"
+    uv = struct.unpack_from(f"<{accessor['count'] * 2}f", binaire, vue["byteOffset"])
+    normales = _positions(document, binaire, attributs["NORMAL"])
+    for i in range(accessor["count"]):
+        if abs(normales[3 * i + 1]) > 0.99:  # face du dessus ou du dessous
+            assert uv[2 * i] == pytest.approx(positions[3 * i] / 0.025, abs=1e-2)
+            assert uv[2 * i + 1] == pytest.approx(positions[3 * i + 2] / 0.025, abs=1e-2)
+
+
+def test_seul_le_polycarbonate_est_translucide_sans_maille(document):
+    """On voit à travers le polycarbonate opale ; les matériaux pleins sont
+    opaques."""
     materiaux = {m["name"]: m for m in document["materials"]}
-    for nom in ("Couverture du préau", "Grillage et filet"):
-        assert materiaux[nom]["alphaMode"] == "BLEND"
-        assert materiaux[nom]["doubleSided"] is True
-        assert materiaux[nom]["pbrMetallicRoughness"]["baseColorFactor"][3] < 1
-    for nom in ("Châssis", "Charpente du préau", "Clôture du préau"):
+    poly = materiaux["Polycarbonate alvéolaire opale 16 mm, face anti-UV"]
+    assert poly["alphaMode"] == "BLEND"
+    assert poly["doubleSided"] is True
+    assert poly["pbrMetallicRoughness"]["baseColorFactor"][3] < 1
+    for nom in ("Acier S235 galvanisé à chaud", "Résineux traité autoclave classe 3",
+                "Panneau sandwich bac acier / mousse PIR"):
         assert "alphaMode" not in materiaux[nom]
         assert materiaux[nom]["pbrMetallicRoughness"]["baseColorFactor"][3] == 1

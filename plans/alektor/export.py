@@ -1,4 +1,5 @@
-"""Les livrables du modèle : vue 3D glTF binaire (.glb) et liste des pièces CSV.
+"""Les livrables du modèle : vue 3D glTF binaire (.glb), un matériau 3D par
+matériau réel, et liste des pièces CSV.
 
 Les deux sorties sont déterministes (coordonnées arrondies au millimètre,
 normales au millième, ordre fixe), y compris d’une plateforme à l’autre : la CI régénère et compare octet par octet avec les
@@ -12,71 +13,167 @@ import io
 import json
 import math
 import struct
+import zlib
 from array import array
 from collections import Counter
+from dataclasses import dataclass
 
-from alektor import pignon, reservations
+from alektor import reservations
 from alektor.modele import Modele
 from alektor.piece import Piece
 
 # Écart de corde de la triangulation (mm) : assez fin pour des tubes ronds.
 TOLERANCE_MAILLAGE = 1.0
 
-# Couleur (RVB linéaire) de chaque groupe dans la vue 3D.
-COULEURS = {
-    "Châssis": (0.55, 0.58, 0.62),
-    "Pieux": (0.30, 0.32, 0.36),
-    "Ossature": (0.62, 0.45, 0.25),
-    "Plancher": (0.20, 0.22, 0.24),
-    "Isolation et doublage": (0.85, 0.87, 0.88),
-    "Bardage": (0.40, 0.25, 0.13),
-    "Toit": (0.18, 0.20, 0.22),
-    "Ouvertures": (0.25, 0.45, 0.35),
-    "Aménagement": (0.80, 0.62, 0.35),
-    "Charpente du préau": (0.66, 0.50, 0.30),
-    "Couverture du préau": (0.92, 0.93, 0.90),
-    "Clôture du préau": (0.55, 0.40, 0.22),
-    "Grillage et filet": (0.45, 0.48, 0.50),
-    "Accès": (0.72, 0.56, 0.36),
-    pignon.GROUPE: (0.55, 0.58, 0.62),
-}
-COULEUR_PAR_DEFAUT = (0.8, 0.8, 0.8)
 
-# Opacité des groupes à travers lesquels on voit (les autres sont opaques).
-OPACITES = {
-    "Couverture du préau": 0.55,
-    "Grillage et filet": 0.35,
+@dataclass(frozen=True)
+class Maille:
+    """Une maille de grillage ou de filet, dessinée par une texture qui se
+    répète une fois par maille réelle : des fils opaques, des trous transparents."""
+    nom: str
+    pas_u_mm: float  # pas horizontal (ou le long de x sur une face à plat)
+    pas_v_mm: float
+    fil_mm: float
+
+
+MAILLE_50_25 = Maille("Maille 50×25 mm", 50, 25, 2.5)
+MAILLE_25 = Maille("Maille 25 mm", 25, 25, 1.2)
+MAILLE_13 = Maille("Maille 13 mm", 13, 13, 1.0)
+MAILLES = (MAILLE_50_25, MAILLE_25, MAILLE_13)
+COTE_TEXTURE = 64  # pixels, une maille par texture
+
+
+@dataclass(frozen=True)
+class Rendu:
+    """L’aspect d’un matériau réel dans la vue 3D : couleur (RVB linéaire),
+    brillance, et pour ce qu’on voit à travers, opacité ou maille."""
+    couleur: tuple[float, float, float]
+    metal: float
+    rugosite: float
+    opacite: float = 1.0
+    maille: Maille | None = None
+
+
+# Un rendu par matériau de la liste des pièces, sans couleur par défaut : un
+# nouveau matériau doit être ajouté ici (l’export le refuse sinon).
+MATERIAUX = {
+    "Acier S235 galvanisé à chaud": Rendu((0.56, 0.58, 0.60), 0.8, 0.45),
+    "Aluminium, profil de jonction à capot et joints": Rendu((0.80, 0.81, 0.83), 0.9, 0.30),
+    "Trappe guillotine aluminium 4 mm (motorisation réservée)": Rendu((0.74, 0.76, 0.79), 0.9, 0.35),
+    "Nid pondoir à œufs roulants, tôle galvanisée et tapis de ponte": Rendu((0.66, 0.68, 0.70), 0.7, 0.40),
+    "Panneau sandwich bac acier / mousse PIR": Rendu((0.10, 0.11, 0.12), 0.5, 0.45),
+    "Résineux traité autoclave classe 3": Rendu((0.52, 0.48, 0.28), 0.0, 0.80),
+    "Résineux traité autoclave classe 3, crochets d’accrochage au palier (démontable)":
+        Rendu((0.49, 0.45, 0.26), 0.0, 0.80),
+    "Résineux traité autoclave classe 4": Rendu((0.34, 0.38, 0.22), 0.0, 0.85),
+    "Douglas ou mélèze, sans traitement": Rendu((0.55, 0.30, 0.16), 0.0, 0.85),
+    "Sapin raboté": Rendu((0.85, 0.72, 0.50), 0.0, 0.70),
+    "Cadre bois, châssis polycarbonate amovible pour l’hiver": Rendu((0.45, 0.36, 0.20), 0.0, 0.75),
+    "Porte pleine bois isolée, serrure": Rendu((0.35, 0.22, 0.12), 0.0, 0.60),
+    "Contreplaqué extérieur CTBX 22 mm": Rendu((0.58, 0.36, 0.20), 0.0, 0.70),
+    "Contreplaqué extérieur 15 mm, charnière et crémaillère": Rendu((0.70, 0.52, 0.30), 0.0, 0.70),
+    "PVC alvéolaire lisse, lavable": Rendu((0.92, 0.92, 0.90), 0.0, 0.30),
+    "PVC, joint mastic sanitaire": Rendu((0.97, 0.97, 0.97), 0.0, 0.30),
+    "Polystyrène extrudé XPS": Rendu((0.55, 0.75, 0.90), 0.0, 0.90),
+    "Caillebotis plastique amovible pour volailles": Rendu((0.12, 0.13, 0.14), 0.0, 0.60),
+    "Polycarbonate alvéolaire opale 16 mm, face anti-UV": Rendu((0.93, 0.93, 0.88), 0.0, 0.20,
+                                                               opacite=0.55),
+    "Grillage soudé galvanisé, maille 50×25, fil 2,5 mm": Rendu((0.58, 0.60, 0.62), 0.7, 0.50,
+                                                              maille=MAILLE_50_25),
+    "Cadre bois et grillage soudé, gonds et loquet": Rendu((0.50, 0.47, 0.38), 0.3, 0.60,
+                                                         maille=MAILLE_50_25),
+    "Filet anti-oiseaux polyéthylène, maille 25 mm": Rendu((0.02, 0.02, 0.02), 0.0, 0.90,
+                                                         maille=MAILLE_25),
+    "Grillage soudé galvanisé, maille 13 mm": Rendu((0.62, 0.64, 0.66), 0.7, 0.50,
+                                                  maille=MAILLE_13),
+    "Grillage soudé galvanisé maille 13 mm, agrafé sur cadre 27×40": Rendu((0.60, 0.62, 0.63), 0.7, 0.50,
+                                                                         maille=MAILLE_13),
 }
+COULEUR_RESERVATION_PAR_DEFAUT = (0.8, 0.8, 0.8)
+PREFIXE_RESERVATION = "Réservation : "
 
 
 def _cle_materiau(piece: Piece) -> str:
-    """Un matériau par groupe, et un par Réservation : chacune a sa couleur."""
+    """Un matériau 3D par matériau réel, et un par Réservation : chacune a sa
+    couleur vive."""
     if piece.groupe == reservations.GROUPE:
-        return f"Réservation : {piece.designation}"
-    return piece.groupe
+        return PREFIXE_RESERVATION + piece.designation
+    if piece.materiau not in MATERIAUX:
+        raise KeyError(f"matériau sans rendu dans la vue 3D : {piece.materiau!r} "
+                       f"({piece.nom}) ; l’ajouter à export.MATERIAUX")
+    return piece.materiau
 
 
-def _couleur(cle: str) -> tuple[float, float, float]:
-    prefixe = "Réservation : "
-    if cle.startswith(prefixe):
-        return reservations.COULEURS.get(cle[len(prefixe):], COULEUR_PAR_DEFAUT)
-    return COULEURS.get(cle, COULEUR_PAR_DEFAUT)
+def _rendu(cle: str) -> Rendu:
+    if cle.startswith(PREFIXE_RESERVATION):
+        designation = cle[len(PREFIXE_RESERVATION):]
+        return Rendu(reservations.COULEURS.get(designation, COULEUR_RESERVATION_PAR_DEFAUT),
+                     0.3, 0.7)
+    return MATERIAUX[cle]
 
 
-def _materiau(groupe: str) -> dict:
-    opacite = OPACITES.get(groupe, 1.0)
-    materiau = {
-        "name": groupe,
-        "pbrMetallicRoughness": {
-            "baseColorFactor": [*_couleur(groupe), opacite],
-            "metallicFactor": 0.3,
-            "roughnessFactor": 0.7,
-        },
+def _materiau(cle: str, textures: list[Maille]) -> dict:
+    rendu = _rendu(cle)
+    pbr = {
+        "baseColorFactor": [*rendu.couleur, rendu.opacite],
+        "metallicFactor": rendu.metal,
+        "roughnessFactor": rendu.rugosite,
     }
-    if opacite < 1:
+    materiau = {"name": cle, "pbrMetallicRoughness": pbr}
+    if rendu.maille is not None:
+        pbr["baseColorTexture"] = {"index": textures.index(rendu.maille)}
+    if rendu.opacite < 1 or rendu.maille is not None:
         materiau["alphaMode"] = "BLEND"
         materiau["doubleSided"] = True
     return materiau
+
+
+def _png_maille(maille: Maille) -> bytes:
+    """La texture d’une maille : PNG gris + alpha, blanc (teinté par la couleur
+    du matériau), un fil opaque sur deux bords, transparent ailleurs. Écrit à
+    la main, en blocs deflate non compressés : les octets ne dépendent pas de
+    la version de zlib, le .glb reste identique d’une plateforme à l’autre."""
+    n = COTE_TEXTURE
+    fil_u = max(1, round(n * maille.fil_mm / maille.pas_u_mm))
+    fil_v = max(1, round(n * maille.fil_mm / maille.pas_v_mm))
+    brut = bytearray()
+    for y in range(n):
+        brut.append(0)  # pas de filtre
+        for x in range(n):
+            brut += b"\xff\xff" if x < fil_u or y < fil_v else b"\xff\x00"
+    flux = bytearray(b"\x78\x01")
+    for debut in range(0, len(brut), 0xFFFF):
+        bloc = bytes(brut[debut:debut + 0xFFFF])
+        final = debut + 0xFFFF >= len(brut)
+        flux += struct.pack("<BHH", final, len(bloc), 0xFFFF ^ len(bloc)) + bloc
+    flux += struct.pack(">I", zlib.adler32(bytes(brut)))
+
+    def chunk(type_: bytes, contenu: bytes) -> bytes:
+        return (struct.pack(">I", len(contenu)) + type_ + contenu
+                + struct.pack(">I", zlib.crc32(type_ + contenu)))
+
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", n, n, 8, 4, 0, 0, 0))
+            + chunk(b"IDAT", bytes(flux)) + chunk(b"IEND", b""))
+
+
+def _coordonnees_maille(positions: array, normales: array, maille: Maille) -> array:
+    """Coordonnées de texture (une unité par maille) projetées sur le plan de
+    chaque face : à plat, u le long de x et v le long de z ; debout, u à
+    l’horizontale et v vers le haut."""
+    pas_u, pas_v = maille.pas_u_mm / 1000, maille.pas_v_mm / 1000
+    uv = array("f")
+    for i in range(0, len(positions), 3):
+        x, y, z = positions[i:i + 3]
+        nx, ny, nz = (abs(v) for v in normales[i:i + 3])
+        if ny >= nx and ny >= nz:
+            u, v = x, z
+        elif nx >= nz:
+            u, v = z, y
+        else:
+            u, v = x, y
+        uv.extend((round(u / pas_u, 4) + 0.0, round(v / pas_v, 4) + 0.0))
+    return uv
 
 
 def _sommet(v) -> tuple[float, float, float]:
@@ -130,8 +227,9 @@ def glb(modele: Modele) -> bytes:
     """Le modèle en glTF 2.0 binaire (.glb) : un nœud par groupe, un nœud
     enfant par pièce, nommés pour être affichés ou masqués, chaque pièce avec
     ses données dans ses extras. Les pièces identiques partagent un même
-    maillage, placé par la translation du nœud. Chaque Réservation a son
-    matériau, donc sa couleur."""
+    maillage, placé par la translation du nœud. Un matériau 3D par matériau
+    réel (et par Réservation) ; grillage, filet et grilles portent une texture
+    de maille embarquée."""
     identiques = Counter(_cle_identique(p) for p in modele.pieces)
     donnees = bytearray()
     par_contenu: dict[tuple[bytes, int], int] = {}
@@ -139,25 +237,27 @@ def glb(modele: Modele) -> bytes:
     groupes = modele.groupes()
     cles = list(dict.fromkeys(_cle_materiau(piece) for g in groupes
                               for piece in modele.groupe(g)))
-    materiaux = [_materiau(cle) for cle in cles]
+    mailles = [m for m in MAILLES if any(_rendu(c).maille == m for c in cles)]
+    materiaux = [_materiau(cle, mailles) for cle in cles]
 
-    def ajouter(valeurs: array, avec_bornes: bool) -> int:
-        vues.append({
-            "buffer": 0,
-            "byteOffset": len(donnees),
-            "byteLength": len(valeurs) * 4,
-            "target": 34962,
-        })
-        donnees.extend(valeurs.tobytes())
+    def vue(octets: bytes, cible: int | None) -> int:
+        donnees.extend(b"\x00" * (-len(donnees) % 4))
+        vues.append({"buffer": 0, "byteOffset": len(donnees), "byteLength": len(octets)})
+        if cible is not None:
+            vues[-1]["target"] = cible
+        donnees.extend(octets)
+        return len(vues) - 1
+
+    def ajouter(valeurs: array, composantes: int, avec_bornes: bool) -> int:
         accesseur = {
-            "bufferView": len(vues) - 1,
+            "bufferView": vue(valeurs.tobytes(), 34962),
             "componentType": 5126,
-            "count": len(valeurs) // 3,
-            "type": "VEC3",
+            "count": len(valeurs) // composantes,
+            "type": f"VEC{composantes}",
         }
         if avec_bornes:
-            accesseur["min"] = [min(valeurs[i::3]) for i in range(3)]
-            accesseur["max"] = [max(valeurs[i::3]) for i in range(3)]
+            accesseur["min"] = [min(valeurs[i::composantes]) for i in range(composantes)]
+            accesseur["max"] = [max(valeurs[i::composantes]) for i in range(composantes)]
         accesseurs.append(accesseur)
         return len(accesseurs) - 1
 
@@ -168,15 +268,17 @@ def glb(modele: Modele) -> bytes:
             g = cles.index(_cle_materiau(piece))
             cle = (positions.tobytes(), g)
             if cle not in par_contenu:
+                attributs = {
+                    "POSITION": ajouter(positions, 3, True),
+                    "NORMAL": ajouter(normales, 3, False),
+                }
+                maille = _rendu(cles[g]).maille
+                if maille is not None:
+                    attributs["TEXCOORD_0"] = ajouter(
+                        _coordonnees_maille(positions, normales, maille), 2, False)
                 maillages.append({
                     "name": piece.designation,
-                    "primitives": [{
-                        "attributes": {
-                            "POSITION": ajouter(positions, True),
-                            "NORMAL": ajouter(normales, False),
-                        },
-                        "material": g,
-                    }],
+                    "primitives": [{"attributes": attributs, "material": g}],
                 })
                 par_contenu[cle] = len(maillages) - 1
             noeuds.append({
@@ -189,6 +291,9 @@ def glb(modele: Modele) -> bytes:
         noeuds.append({"name": groupe, "children": enfants})
         racines.append(len(noeuds) - 1)
 
+    images = [{"name": m.nom, "mimeType": "image/png",
+               "bufferView": vue(_png_maille(m), None)} for m in mailles]
+
     document = {
         "asset": {"version": "2.0", "generator": "alektor/plans"},
         "scene": 0,
@@ -200,6 +305,13 @@ def glb(modele: Modele) -> bytes:
         "bufferViews": vues,
         "buffers": [{"byteLength": len(donnees)}],
     }
+    if mailles:
+        # Répété dans les deux sens, lissé, avec mipmaps : de loin, la maille
+        # devient un voile léger.
+        document["samplers"] = [{"magFilter": 9729, "minFilter": 9987,
+                                 "wrapS": 10497, "wrapT": 10497}]
+        document["textures"] = [{"sampler": 0, "source": i} for i in range(len(mailles))]
+        document["images"] = images
     texte = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
     chunks = (_chunk(b"JSON", texte.encode("utf-8"), b" ")
               + _chunk(b"BIN\x00", bytes(donnees), b"\x00"))

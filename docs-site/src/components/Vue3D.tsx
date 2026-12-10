@@ -84,7 +84,7 @@ function Visionneuse({src}: Props): ReactNode {
       observateur.observe(element);
 
       // Surbrillance : la pièce choisie reçoit une copie lumineuse de son
-      // matériau (partagé avec tout son groupe), rendue à la désélection.
+      // matériau (partagé avec toutes les pièces du même matériau), rendue à la désélection.
       type Choix = {maillage: InstanceType<typeof THREE.Mesh>; materiau: unknown};
       let choix: Choix | null = null;
       const eteindre = () => {

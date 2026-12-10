@@ -17,7 +17,7 @@ Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCA
 | `prix.csv` | **La table de prix**, tenue à la main : référence, article, mesure du besoin (u, m, m²), conditionnement, unité d’achat, prix unitaire TTC, date du relevé, type de fournisseur. Aucune récupération automatique. |
 | `alektor/prix.py` | Lit et valide `prix.csv` (colonnes, mesure, prix, date, référence en double). |
 | `alektor/chiffrage.py` | La liste des pièces chiffrée : débit relié aux références de la table, quincaillerie et outils par sous-ensemble, chutes, total daté du relevé le plus ancien ; une ligne sans prix est signalée, jamais comptée à zéro. |
-| `alektor/export.py` | Vue 3D glTF, liste des pièces CSV (sans les Réservations) et tableau des cotes des Réservations CSV, déterministes. |
+| `alektor/export.py` | Vue 3D glTF binaire (une couleur par matériau réel, grillage et filet en texture de maille), liste des pièces CSV (sans les Réservations) et tableau des cotes des Réservations CSV, déterministes. |
 | `alektor/dessin.py` | Les vues des plans : projection TechDraw (lignes cachées retirées), coupe par un plan ; mise en page sur une planche A3 (échelle normalisée, cotes, niveaux, cartouche). |
 | `alektor/planches.py` | Les plans A3 : vue d’ensemble, élévations, châssis et pieux, détails ; plan de masse générique (DP2), coupe avec terrain, PHE et marge de 30 cm (DP3), façades et toitures (DP4). Rien qui localise le terrain. |
 | `alektor/pdf.py` | Écrivain PDF vectoriel minimal et déterministe (traits, texte Helvetica) : l’export PDF de TechDraw demande l’interface graphique et date les fichiers. |
