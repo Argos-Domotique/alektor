@@ -6,7 +6,9 @@ from collections import defaultdict
 import pytest
 
 from alektor import catalogue
-from alektor.chiffrage import QUINCAILLERIE, chiffrer, csv_chiffrage, unite_accordee
+from alektor import quincaillerie
+from alektor.chiffrage import (QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer, csv_chiffrage,
+                               unite_accordee)
 from alektor.modele import construire
 from alektor.prix import table_versionnee
 from lecture_glb import lire
@@ -40,10 +42,10 @@ def binaire(octets):
 
 @pytest.fixture(scope="module")
 def chiffree(chiffrage):
-    """Les lignes de visserie de pieces-chiffrees.csv, par référence."""
+    """Les lignes de quincaillerie de pieces-chiffrees.csv, par référence."""
     lignes = defaultdict(list)
     for ligne in csv.DictReader(io.StringIO(csv_chiffrage(chiffrage)), delimiter=";"):
-        if ligne["categorie"] == QUINCAILLERIE and catalogue.est_visserie(ligne["reference"]):
+        if ligne["categorie"] == QUINCAILLERIE:
             lignes[ligne["reference"]].append(ligne)
     return lignes
 
@@ -55,6 +57,10 @@ def _nombre(texte):
 def _noeuds(document):
     scene = document["scenes"][document["scene"]]
     return [document["nodes"][i] for i in scene["nodes"]]
+
+
+def _visserie(document):
+    return [n for n in _noeuds(document) if catalogue.est_visserie(n["name"])]
 
 
 def _positions(document, binaire, noeud):
@@ -74,11 +80,28 @@ def test_la_visserie_est_reconnue_a_sa_reference():
     assert not catalogue.est_visserie("SABOT-45x95")
 
 
-def test_chaque_reference_de_visserie_chiffree_a_un_noeud(document, chiffree):
-    assert chiffree, "la liste chiffrée par défaut compte de la visserie"
+def test_chaque_reference_de_quincaillerie_chiffree_a_un_noeud(document, chiffree):
+    assert any(catalogue.est_visserie(r) for r in chiffree)
+    assert any(not catalogue.est_visserie(r) for r in chiffree)
     noms = [n["name"] for n in _noeuds(document)]
     assert sorted(noms) == sorted(chiffree)
     assert len(noms) == len(set(noms))
+
+
+def test_toute_reference_de_quincaillerie_possible_a_ses_cotes():
+    """Pas seulement celles des paramètres par défaut : toute référence qu’une
+    règle de chiffrage ou une Sorte dessinée peut compter."""
+    possibles = {r.reference for r in REGLES_QUINCAILLERIE}
+    possibles |= {s.reference for s in vars(quincaillerie).values()
+                  if isinstance(s, quincaillerie.Sorte) and s.reference}
+    for reference in sorted(possibles):
+        catalogue.cotes(reference)
+
+
+def test_les_visseries_passent_avant_le_reste(document):
+    noms = [n["name"] for n in _noeuds(document)]
+    rang = [catalogue.est_visserie(n) for n in noms]
+    assert rang == sorted(rang, reverse=True)
 
 
 def test_chaque_noeud_porte_les_donnees_de_la_liste_chiffree(document, chiffree, prix):
@@ -113,7 +136,7 @@ def test_le_resume_du_catalogue_reprend_les_noeuds(chiffrage, document):
 def test_chaque_modele_est_detaille_et_a_ses_cotes(document, binaire):
     """Tête, empreinte, tige et filet figuré : bien plus qu’un cylindre, et la
     longueur et le diamètre de la référence (glTF : y le long de la tige)."""
-    for noeud in _noeuds(document):
+    for noeud in _visserie(document):
         cotes = catalogue.VISSERIE[noeud["name"]]
         points = _positions(document, binaire, noeud)
         assert len(points) / 3 > 500, noeud["name"]
@@ -125,7 +148,7 @@ def test_chaque_modele_est_detaille_et_a_ses_cotes(document, binaire):
 
 def test_le_filet_est_figure(document, binaire):
     """Le long du filet, le rayon alterne entre le fond et la crête."""
-    for noeud in _noeuds(document):
+    for noeud in _visserie(document):
         cotes = catalogue.VISSERIE[noeud["name"]]
         points = _positions(document, binaire, noeud)
         rayons = {round((p[0] ** 2 + p[2] ** 2) ** 0.5 * 1000, 2) for p in points}
@@ -134,13 +157,67 @@ def test_le_filet_est_figure(document, binaire):
         assert any(crete * 0.6 < r < crete * 0.9 for r in rayons), noeud["name"]
 
 
-def test_une_reference_de_visserie_sans_modele_est_refusee(chiffrage):
+def test_chaque_autre_modele_est_detaille_et_a_ses_cotes(document, binaire):
+    """Une plaque pliée, un contenant : plus qu’une boîte, et l’encombrement
+    annoncé par ses cotes (glTF : y vers le haut, z = −y de FreeCAD)."""
+    for noeud in _noeuds(document):
+        if catalogue.est_visserie(noeud["name"]):
+            continue
+        cotes = catalogue.cotes(noeud["name"])
+        points = _positions(document, binaire, noeud)
+        assert len(points) / 3 > 60, noeud["name"]
+        etendue = [(max(p[i] for p in points) - min(p[i] for p in points)) * 1000
+                   for i in range(3)]
+        x, y, z = cotes.encombrement_mm
+        assert etendue == pytest.approx([x, z, y], abs=0.5), noeud["name"]
+        assert noeud["extras"]["description"] == cotes.description
+
+
+def _trous(forme, diametre):
+    """Les trous de `diametre` d’une forme : un par axe et par tôle percée
+    (deux joues percées pour un même boulon font deux trous), même si OCC
+    coupe un trou en deux faces cylindriques."""
+    trous = set()
+    for face in forme.Faces:
+        s = face.Surface
+        if type(s).__name__ != "Cylinder" or abs(s.Radius - diametre / 2) > 1e-6:
+            continue
+        a, c = s.Axis, s.Center
+        a = a if (round(a.x, 6), round(a.y, 6), round(a.z, 6)) > (0, 0, 0) else -a
+        p = c - a * c.dot(a)
+        trous.add((round(a.x, 3), round(a.y, 3), round(a.z, 3),
+                   round(p.x, 2), round(p.y, 2), round(p.z, 2),
+                   round(face.BoundBox.Center.dot(a), 1)))
+    return trous
+
+
+@pytest.mark.parametrize("reference, attendus", [
+    ("SABOT-45x95", {5: 12}),
+    ("SABOT-45x145", {5: 12}),
+    ("ETRIER-63x175", {5: 12}),
+    ("EQUERRE-90", {5: 10, 11: 2}),
+    ("PIED-POTEAU-U120", {13: 4, 11: 4}),
+    ("PIED-POTEAU-U90", {11: 8}),
+])
+def test_les_connecteurs_montent_leurs_trous_de_fixation(reference, attendus):
+    """Les trous déclarés par les cotes sont percés dans la tôle : un
+    cylindre par trou, au diamètre annoncé ; 12 vis par sabot et par étrier
+    comme dans la liste chiffrée."""
+    cotes = catalogue.cotes(reference)
+    assert dict(cotes.trous) == attendus
+    forme = catalogue.forme(cotes)
+    for diametre, nombre in attendus.items():
+        assert len(_trous(forme, diametre)) == nombre, (reference, diametre)
+
+
+def test_une_reference_de_quincaillerie_sans_modele_est_refusee(chiffrage):
     from dataclasses import replace
 
-    ligne = next(l for l in chiffrage.lignes if l.reference == "VIS-6x120")
-    inconnue = replace(chiffrage, lignes=(*chiffrage.lignes, replace(ligne, reference="VIS-9x999")))
-    with pytest.raises(catalogue.VisserieSansModele, match="VIS-9x999"):
-        catalogue.glb(inconnue)
+    for reference in ("VIS-9x999", "CHEVILLE-INCONNUE"):
+        ligne = next(l for l in chiffrage.lignes if l.reference == "VIS-6x120")
+        inconnue = replace(chiffrage, lignes=(*chiffrage.lignes, replace(ligne, reference=reference)))
+        with pytest.raises(catalogue.QuincaillerieSansModele, match=reference):
+            catalogue.glb(inconnue)
 
 
 def test_catalogue_deterministe(chiffrage, octets, prix):

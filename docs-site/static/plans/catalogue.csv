@@ -14,3 +14,23 @@ VIS-6x80;Vis bois tête fraisée 6×80 zinguée;Vis 6 × 80 mm, tête fraisée, 
 VIS-INOX-6x100;Vis inox A2 6×100;Vis 6 × 100 mm, tête fraisée, empreinte Torx, filetage 60 mm, inox a2;72;1;boîte de 100;100;25,00;25,00;Couverture du préau
 VIS-6x120;Vis bois tête fraisée 6×120 zinguée;Vis 6 × 120 mm, tête fraisée, empreinte Torx, filetage 72 mm, acier zingué;424;6;boîtes de 100;100;18,00;108,00;Ossature, Ouvertures, Charpente du préau, Clôture du préau
 VIS-SANDWICH-6x120;Vis autoforeuse 6,3×120 avec cavalier et rondelle étanche;Vis 6,3 × 120 mm, tête hexagonale à collerette, rondelle étanche et cavalier, empreinte aucune (clé de 8), filetage 60 mm, pointe foret, acier zingué;36;1;boîte de 100;100;45,00;45,00;Toit
+SABOT-45x95;Sabot de charpente pour 45×95, galvanisé;Sabot pour solive de 45 mm, hauteur 85 mm, ailes intérieures, tôle 2 mm, 12 trous Ø5, acier galvanisé;14;14;pièces;1;1,20;16,80;Plancher
+SABOT-45x145;Sabot de charpente pour 45×145, galvanisé;Sabot pour solive de 45 mm, hauteur 100 mm, ailes extérieures, tôle 2 mm, 12 trous Ø5, acier galvanisé;8;8;pièces;1;1,60;12,80;Accès
+ETRIER-63x175;Étrier à ailes extérieures pour 63×175, galvanisé;Étrier pour solive de 63 mm, hauteur 140 mm, ailes extérieures, tôle 2 mm, 12 trous Ø5, acier galvanisé;6;6;pièces;1;3,50;21,00;Charpente du préau
+EQUERRE-90;Équerre renforcée 90 mm, galvanisée;Équerre renforcée 90 × 90 × 40 mm, tôle 3 mm, nervure, 10 trous Ø5 et 2 trous Ø11, acier galvanisé;24;24;pièces;1;1,30;31,20;Toit, Charpente du préau
+PIED-POTEAU-U120;Pied de poteau en U pour 120×120, à platine, galvanisé;Pied de poteau en U pour 120 × 120 mm, platine 180 × 180 mm, joues de 200 mm, tôle 4 mm, 4 trous Ø13 dans les joues et 4 trous Ø11 dans la platine, acier galvanisé;6;6;pièces;1;9,00;54,00;Charpente du préau
+PIED-POTEAU-U90;Pied de poteau en U pour 90×90, à platine, galvanisé;Pied de poteau en U pour 90 × 90 mm, platine 150 × 150 mm, joues de 150 mm, tôle 4 mm, 4 trous Ø11 dans les joues et 4 trous Ø11 dans la platine, acier galvanisé;4;4;pièces;1;7,00;28,00;Accès
+GONDS-LOQUET;Paire de gonds et loquet galvanisés;Paire de gonds à platine (pivot Ø12, 2 × 4 trous Ø6) et loquet à verrou (pêne Ø10, gâche), acier galvanisé;2;2;jeux;1;15,00;30,00;Clôture du préau
+SUPPORT-PERCHOIR;Support de perchoir galvanisé;Support de perchoir : platine murale, 4 trous Ø5, berceau en U pour 40 × 40 mm, tôle 2 mm, acier galvanisé;4;4;pièces;1;4,00;16,00;Aménagement
+AGRAFE-CAILLEBOTIS;Agrafe de fixation de caillebotis acier;Agrafe de caillebotis : selle, crochet et vis M8 à tête hexagonale, acier galvanisé;12;12;pièces;1;2,50;30,00;Console du pignon technique
+AGRAFES-GRILLAGE;Cavaliers galvanisés pour grillage sur bois;"Cavalier de clôture 3,1 × 30 mm, fil en U appointé, acier galvanisé ; vendu en boîte";669;1;boîte de 1000;1000;15,00;15,00;Grillage et filet
+AGRAFES-INOX;Agrafes inox 10 mm pour agrafeuse;"Barrette de 20 agrafes de 10 mm, dos de 11,4 mm, fil plat inox ; vendues en boîte";1;1;boîte de 1000;1;8,00;8,00;Ouvertures
+AGRAFES-SOL;Agrafes de sol en U galvanisées;"Agrafe de sol en U 150 × 25 mm, fil Ø3,5 appointé, acier galvanisé ; vendue en lot";45;1;lot de 50;50;20,00;20,00;Grillage et filet
+ANNEAUX-AGRAFAGE;Anneaux d’agrafage galvanisés;"Anneau d’agrafage ouvert, fil Ø2, Ø intérieur 12 mm, acier galvanisé ; vendu en boîte";112;1;boîte de 500;500;15,00;15,00;Grillage et filet
+ATTACHES-FILET;Attaches de filet (colliers UV);"Collier de serrage résistant aux UV, bande de 3,6 mm, montré fermé ; vendu en sachet";52;1;sachet de 100;100;6,00;6,00;Grillage et filet
+BANDE-RIVE;Bande de rive acier laqué pour panneau sandwich;"Bande de rive pour panneau sandwich, acier laqué 0,75 mm, retour sur le panneau et larmier ; tronçon de 250 mm, vendue au mètre";8;8;m;1;9,00;72,00;Toit
+CLOSOIR-MOUSSE;Closoir mousse pour panneau sandwich, 1 m;"Closoir mousse au profil du panneau sandwich, 30 mm d’épaisseur ; une onde de 333 mm, vendu par pièce de 1 m";8;8;pièces;1;2,50;20,00;Toit
+OBTURATION-POLYCARBONATE;Bande d’obturation des alvéoles et profil en U aluminium 16 mm;"Profil en U aluminium pour polycarbonate de 16 mm et bande d’obturation des alvéoles ; tronçon de 250 mm, vendus au mètre";10;10;m;1;6,00;60,00;Couverture du préau
+GALVA-FROID;Bombe de galvanisation à froid 400 ml;Bombe aérosol de galvanisation à froid, 400 ml, Ø65 mm, avec son capot;2;2;bombes;1;15,00;30,00;Châssis
+MASTIC-SANITAIRE;Mastic silicone sanitaire, cartouche 300 ml;Cartouche de mastic silicone sanitaire, 300 ml, Ø48 mm, avec sa canule;2;2;cartouches;1;8,00;16,00;Isolation et doublage
+MOUSSE-PU;Mousse polyuréthane colle, cartouche 750 ml;Cartouche de mousse polyuréthane colle pour pistolet, 750 ml, Ø65 mm, adaptateur fileté;4;4;cartouches;1;9,00;36,00;Isolation et doublage
