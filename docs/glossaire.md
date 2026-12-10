@@ -23,3 +23,6 @@
 - **Catalogue de quincaillerie** — chaque référence de quincaillerie de la liste chiffrée, vis comprises, montrée à part en 3D détaillée avec sa fiche (quantité, conditionnement, prix, sous-ensembles), ouverte par « Voir en 3D ».
 - **Étape de montage** — un pas du chantier dans l’ordre (pieux, châssis, plancher, ossature…) : le curseur de la vue 3D ajoute les pièces étape par étape, avec une phrase et la liste des pièces.
 - **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.
+- **Racleur** — la lame plaquée par des ressorts contre le bout de chaque bande du Tapis, sur la console : elle fait tomber les fientes dans le bac à fientes.
+- **Nourrice** — la rampe de distribution de l’eau de Lavage sur la console, à côté du Coffret technique : réducteur de pression, manomètre, une vanne motorisée par zone de lavage et robinet de purge.
+- **Scénario du nettoyage** — le déroulé du cycle écrit par le modèle dans la vue 3D (phases, pièces actives, trajets des fientes et de l’eau) et joué par l’animation du site.

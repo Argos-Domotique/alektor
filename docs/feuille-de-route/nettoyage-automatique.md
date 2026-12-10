@@ -7,7 +7,7 @@ sidebar_position: 7
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Banc d’essai des portes et du nettoyage](./banc-essai.md).
+**État.** Bloquée : il reste [Banc d’essai du nettoyage](./banc-essai.md).
 
 **Nom.** `nettoyage-automatique`
 
@@ -19,7 +19,7 @@ sidebar_position: 7
 
 **Bloquée par.**
 
-- [Banc d’essai des portes et du nettoyage](./banc-essai.md) — le moteur du tapis, le racleur et les électrovannes ne sont pas encore validés.
+- [Banc d’essai du nettoyage](./banc-essai.md) — le moteur du tapis, le racleur et les électrovannes ne sont pas encore validés.
 
 **Hors périmètre.**
 

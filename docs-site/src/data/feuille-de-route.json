@@ -2,13 +2,13 @@
   "versions": [
     {
       "version": null,
-      "titre": "Choisir les portes et les dessiner dans les plans",
-      "resume": "Le propriétaire choisit ses portes en connaissance de cause : un comparatif des portes et trappes automatiques pour poulailler qui existent déjà (guillotine ou battante,…",
+      "titre": "Intégrer la porte Thyra dans les plans",
+      "resume": "Le propriétaire voit ses vraies portes dans les plans et dans le prix : la porte automatique Thyra, conçue comme un produit à part entière dans son propre dépôt (mécanique,…",
       "href": "/docs/feuille-de-route/choix-portes",
       "slug": "choix-portes",
-      "etat": "ouvrable",
+      "etat": "bloquee",
       "attend": [],
-      "prochaine": true
+      "prochaine": false
     },
     {
       "version": null,
@@ -18,20 +18,16 @@
       "slug": "choix-nettoyage",
       "etat": "ouvrable",
       "attend": [],
-      "prochaine": false
+      "prochaine": true
     },
     {
       "version": null,
       "titre": "Choisir le coffret technique et le câblage et les dessiner",
-      "resume": "Le propriétaire sait quel coffret technique, quelle alimentation et quels câbles commander : à partir des portes et du matériel de nettoyage choisis, un comparatif mène au choix…",
+      "resume": "Le propriétaire sait quel coffret technique, quelle alimentation et quels câbles commander : à partir du matériel de nettoyage choisi et des besoins publiés par les portes Thyra…",
       "href": "/docs/feuille-de-route/choix-coffret",
       "slug": "choix-coffret",
       "etat": "bloquee",
       "attend": [
-        {
-          "titre": "Choisir les portes et les dessiner dans les plans",
-          "href": "/docs/feuille-de-route/choix-portes"
-        },
         {
           "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
           "href": "/docs/feuille-de-route/choix-nettoyage"
@@ -51,16 +47,12 @@
     },
     {
       "version": null,
-      "titre": "Banc d’essai des portes et du nettoyage",
-      "resume": "Avant de construire, une maquette à l’échelle 1 dans le hangar prouve que les produits choisis tiennent : une porte motorisée avec ses fins de course, une portion de tapis à…",
+      "titre": "Banc d’essai du nettoyage",
+      "resume": "Avant de construire, une maquette à l’échelle 1 dans le hangar prouve que les produits choisis tiennent : une portion de tapis à fientes avec son moteur et son racleur, une…",
       "href": "/docs/feuille-de-route/banc-essai",
       "slug": "banc-essai",
       "etat": "bloquee",
       "attend": [
-        {
-          "titre": "Choisir les portes et les dessiner dans les plans",
-          "href": "/docs/feuille-de-route/choix-portes"
-        },
         {
           "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
           "href": "/docs/feuille-de-route/choix-nettoyage"
@@ -81,8 +73,12 @@
       "etat": "bloquee",
       "attend": [
         {
-          "titre": "Banc d’essai des portes et du nettoyage",
-          "href": "/docs/feuille-de-route/banc-essai"
+          "titre": "Intégrer la porte Thyra dans les plans",
+          "href": "/docs/feuille-de-route/choix-portes"
+        },
+        {
+          "titre": "Choisir le coffret technique et le câblage et les dessiner",
+          "href": "/docs/feuille-de-route/choix-coffret"
         }
       ],
       "prochaine": false
@@ -96,7 +92,7 @@
       "etat": "bloquee",
       "attend": [
         {
-          "titre": "Banc d’essai des portes et du nettoyage",
+          "titre": "Banc d’essai du nettoyage",
           "href": "/docs/feuille-de-route/banc-essai"
         }
       ],
@@ -160,8 +156,8 @@
     "Le poulailler dans ArgOS",
     "Comptage des œufs et statistiques",
     "Suivi individuel par bague RFID",
+    "Aération automatique",
     "Mesure du grain",
-    "Compteurs d’eau",
-    "Arrosage automatique du parc au repos"
+    "Compteurs d’eau"
   ]
 }

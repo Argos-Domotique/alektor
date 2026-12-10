@@ -16,6 +16,7 @@
 
 - **ArgOS** ([UlyssouLV/ArgOS](https://github.com/UlyssouLV/ArgOS)) : plateforme domotique auto-hébergée, aujourd’hui la vidéosurveillance (Caméras). Demain : lampes, portails, téléviseurs…
 - Organisation GitHub **Argos-Domotique** : un dépôt par « direction » qui a sa propre technique et son propre rythme de versions. **alektor** est le premier. ArgOS y sera transféré plus tard.
+- **[Thyra](https://github.com/Argos-Domotique/thyra)** (du grec *θύρα*, « porte ») : la porte automatique du poulailler, conçue comme un produit à part entière dans son propre dépôt (mécanique, électronique et boîtier propres, matériaux, firmware, API publiée, documentation sur GitHub Pages). Alektor l’intègre dans ses plans quand sa première version est livrée (`choix-portes`, bloquée par `thyra/conception-porte`). Le contrat de la porte vit côté Thyra ; alektor ne fixe que ses contraintes (cotes des passages, place disponible, 12 V depuis le coffret, au-dessus de la PHE, extérieur poussiéreux). D’autres éléments (tapis, coffret) pourront suivre le même chemin.
 - Contrat : un appareil (ici le poulailler) est **autonome** ; ArgOS lit son état, modifie ses Règles et le supervise. Le document qui fixe ce dialogue vit côté ArgOS.
 - Méthode : le pack `agents/` (cycle Ouvre → `/implement` → Finalise, feuille de route au format du pack). Pas de SonarQube ni de suivi d’avancement HTML pour ce dépôt ; documentation Docusaurus sur GitHub Pages (plans, vue 3D, liste des pièces).
 
@@ -25,6 +26,7 @@
 - **Déclaration préalable** à déposer avec les plans ; issue inconnue.
 - **Emplacement exact** des parcs à ajuster sur place (contrainte de largeur) ; l’abri et le préau priment.
 - **Emplacement du compost** : un tas de compost est un stock polluant, interdit sous la PHE ; à placer hors zone inondable ou hors d’eau. À décider.
+- **Pression et débit du réseau d’eau** inconnus (entre 2 et 4 bar supposés) : à mesurer sur place, la pression statique avec un manomètre vissé sur un robinet, le débit avec un seau et un chronomètre. Le lavage demande au moins 18 L/min et règle son réducteur à ≈ 2,4 bar (voir Le nettoyage).
 
 # Conception initiale
 
@@ -70,13 +72,31 @@ Une structure de plus de 5 m² d’emprise, posée plus de trois mois, est une c
 | Confinement | ouverte | fermée | fermée |
 | Jour | ouverte | ouverte (semaine paire) | ouverte (semaine impaire) |
 
+Choix du 10 décembre 2026 (grilling de `choix-portes`), qui remplace « choisir une porte du commerce » :
+
+- **Concevoir nos portes** (Thyra) à partir de composants du commerce remplaçables (moteur, boîtier prévu plus large), plutôt qu’acheter une porte complète : plan exact dès maintenant et coûts maîtrisés. La seule porte du commerce pilotable de l’extérieur, l’AXT VSF/r (≈ 121 € le moteur seul, vantail et glissières en plus), reste la référence et la solution de repli ; Omlet (trou de 19,5 × 30 cm), ChickenGuard (fermé), Kerbl Duo Smart (cloud seul) et Run-Chicken (Bluetooth seul) sont écartés, et aucune porte toute faite ne fait 400 × 500.
+- Exigences remises à Thyra : qualité, esthétique, robustesse, sécurité (bord souple, force limitée, arrêt et recul sur obstacle, verrouillage contre renard et fouine), un boîtier électronique propre à la porte, deux capteurs de position par porte (l’état « fermée » ou « bloquée » vient d’eux, jamais du moteur), et une API.
+- Côté alektor : les gonds et le loquet orphelins posés sur les cadres des portes de parc (aucun volet n’y pend) sont à retirer ; la fenêtre de la façade, seule lumière du jour de l’abri (toit opaque, ADR 0001), est remontée si la porte des poules ouverte la masque ; la place de deux antennes RFID, une de chaque côté de chaque passage, reste réservée (le lecteur et la logique d’entrée et de sortie viennent avec le suivi RFID). Le coulissement latéral n’est possible pour la porte des poules que côté intérieur (les garde-corps de la rampe touchent le bardage côté préau), et pour les trappes de parc que vers l’arrière du préau ; Thyra tranche.
+
 ## Le nettoyage
 
 - Sol de l’abri entièrement en **caillebotis plastique**, posé en panneaux amovibles : les fientes traversent.
 - Dessous, un **tapis à fientes motorisé** qui avance chaque matin et se vide, par un racleur, dans un bac extérieur. Les perchoirs (2 × la largeur intérieure, soit 5,6 m dans un abri de 3 m : le doublage des murs prend la différence) sont au-dessus du tapis : c’est là que tombe l’essentiel des fientes, la nuit.
-- Chaque semaine, **trempage puis rinçage** par zones : buses basse pression (réseau, environ 2 bar et 15 L/min, soit 3 à 4 buses à la fois). Le trempage ramollit ce qui colle aux croisements des lattes.
+- Chaque semaine, **trempage puis rinçage** par zones : buses basse pression (réseau, environ 2 bar et 15 L/min, soit 3 à 4 buses à la fois ; ~~2 bar et 15 L/min~~ → 18 L/min et réducteur à ≈ 2,4 bar, voir les choix du 11 décembre ci-dessous). Le trempage ramollit ce qui colle aux croisements des lattes.
 - L’eau de lavage est **filtrée** (les solides vont au compost) puis **épandue** par un tuyau perforé posé au sol sur le parc au repos, loin du puits (plus de 35 m) : pas de rejet ponctuel, la nappe est proche.
 - Une fois par an, les panneaux sortent pour un grand nettoyage.
+
+Choix du 11 décembre 2026 (grilling de `choix-nettoyage`, spec `docs/specs/choix-nettoyage.md`), après une étude de marché : aucun tapis à fientes ne se vend pour un petit élevage.
+
+- Le nettoyage est un **sous-ensemble autonome** du modèle (module, section de la liste chiffrée, contraintes écrites) : il pourra devenir un produit à part, comme Thyra.
+- **Tapis** : une boucle sans fin par bande, en polypropylène de 1 mm soudée en usine, sur rouleaux en tube galvanisé de 60 à 76 mm (ils tiennent dans les ≈ 10 cm que le Bac de rétention laisse dans le plénum de 29 cm), paliers inox ou thermoplastique, tendeur à vis ; motoréducteur à vis sans fin **24 V** d’environ 25 N·m sur le rouleau extérieur commun ; capteur de rotation sur le rouleau du fond ; un racleur à ressorts par bande ([ADR 0004](adr/0004-tapis-en-boucle-sans-fin-assemble.md)). Le nettoyage est en 24 V, les portes Thyra en 12 V : le coffret fournit les deux.
+- **Bacs de rétention** : membrane EPDM 1,14 mm sur un fond en contreplaqué extérieur porté sur toute sa surface par des tasseaux taillés à 2 % (un bac plein pèse ≈ 270 kg), avec un trop-plein vers le filtre ; l’inox plié reste une évolution possible.
+- **Bacs à fientes** : quatre bacs norme Europe 600 × 400 × 220 mm, deux par bande, sous un capot fixe fendu sous la sortie du tapis.
+- **Filtre** : grille inclinée en inox perforé (0,5 à 1 mm) dont les solides glissent dans le bac à fientes, chaussette en nylon en finition.
+- **Épandage** : un drain annelé perforé Ø 80 par parc (25 m), aiguillé par une vanne 3 voies motorisée vers le parc au repos ; le tuyau poreux, qui demande 0,5 bar, est exclu (la gravité donne ≈ 0,1 bar).
+- **Lavage** : 8 buses Rain Bird 8 VAN en demi-cercle (1,0 à 2,1 bar, optimum 2,1) sur lignes en polyéthylène 25 mm, en 2 zones (façade, puis arrière). **Nourrice** sur la console : réducteur de pression, manomètre, une vanne à bille motorisée 24 V « 5 fils » par zone (pas de pression minimale, position lue par le boîtier), robinet de purge. Une coupure de courant laisse une vanne motorisée dans sa position : le boîtier ferme tout au redémarrage, le compteur d’eau surveille.
+- **Exigence d’installation** : pour 2,1 bar aux buses, le réducteur se règle à ≈ 2,4 bar (montée de ≈ 2,5 m, 0,25 bar ; tuyau ≈ 0,05 bar) et le réseau donne au moins 18 L/min. Sous ≈ 2,7 bar d’entrée, le réducteur ne régule plus : avec 2 bar, les buses reçoivent ≈ 1,4 à 1,5 bar, encore dans leur plage.
+- Le site montre une **animation du cycle** (avance du tapis, lavage par zones, écoulement jusqu’au drain du parc au repos), jouée depuis un scénario écrit par le modèle ; les tests prouvent que chaque trajet d’eau descend jusqu’au drain.
 
 ## Nourriture, eau, œufs
 

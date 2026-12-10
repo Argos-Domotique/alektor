@@ -12,16 +12,15 @@ Le nom vient du grec ancien *ἀλέκτωρ*, « coq » : Alektryon, chargé de
 </p>
 <p align="center">
   <b>Ouvrables maintenant</b><br />
-  Choisir les portes et les dessiner dans les plans <i>(Prochaine)</i><br />
-  Choisir le tapis et le lavage et les dessiner dans les plans<br />
+  Choisir le tapis et le lavage et les dessiner dans les plans <i>(Prochaine)</i><br />
   Guide de montage de l’abri et du préau<br />
   Plans de la maternité et des parcs<br />
   Inventaire des poules et des coqs<br />
   Rendu photoréaliste de la vue 3D
 </p>
 <p align="center">
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/ouvrables-6-1b6b3a?style=for-the-badge" alt="6 versions ouvrables" /></a>
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-5-1e3a5f?style=for-the-badge" alt="5 versions bloquées" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/ouvrables-5-1b6b3a?style=for-the-badge" alt="5 versions ouvrables" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-6-1e3a5f?style=for-the-badge" alt="6 versions bloquées" /></a>
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/feuille_de_route-%E2%86%92-0f2338?style=for-the-badge" alt="Toute la feuille de route" /></a>
 </p>
 <!-- /sync:avancement-feuille-de-route -->
