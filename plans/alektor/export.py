@@ -15,7 +15,9 @@ import math
 from array import array
 from collections import Counter
 
+from alektor import pignon, reservations
 from alektor.modele import Modele
+from alektor.piece import Piece
 
 # Écart de corde de la triangulation (mm) : assez fin pour des tubes ronds.
 TOLERANCE_MAILLAGE = 1.0
@@ -36,6 +38,7 @@ COULEURS = {
     "Clôture du préau": (0.55, 0.40, 0.22),
     "Grillage et filet": (0.45, 0.48, 0.50),
     "Accès": (0.72, 0.56, 0.36),
+    pignon.GROUPE: (0.55, 0.58, 0.62),
 }
 COULEUR_PAR_DEFAUT = (0.8, 0.8, 0.8)
 
@@ -46,12 +49,26 @@ OPACITES = {
 }
 
 
+def _cle_materiau(piece: Piece) -> str:
+    """Un matériau par groupe, et un par Réservation : chacune a sa couleur."""
+    if piece.groupe == reservations.GROUPE:
+        return f"Réservation : {piece.designation}"
+    return piece.groupe
+
+
+def _couleur(cle: str) -> tuple[float, float, float]:
+    prefixe = "Réservation : "
+    if cle.startswith(prefixe):
+        return reservations.COULEURS.get(cle[len(prefixe):], COULEUR_PAR_DEFAUT)
+    return COULEURS.get(cle, COULEUR_PAR_DEFAUT)
+
+
 def _materiau(groupe: str) -> dict:
     opacite = OPACITES.get(groupe, 1.0)
     materiau = {
         "name": groupe,
         "pbrMetallicRoughness": {
-            "baseColorFactor": [*COULEURS.get(groupe, COULEUR_PAR_DEFAUT), opacite],
+            "baseColorFactor": [*_couleur(groupe), opacite],
             "metallicFactor": 0.3,
             "roughnessFactor": 0.7,
         },
@@ -90,12 +107,15 @@ def _triangles(forme) -> tuple[array, array]:
 def gltf(modele: Modele) -> str:
     """Le modèle en glTF 2.0 (JSON, buffer embarqué) : un nœud par groupe, un
     nœud enfant par pièce, nommés pour être affichés ou masqués. Les pièces
-    identiques partagent un même maillage, placé par la translation du nœud."""
+    identiques partagent un même maillage, placé par la translation du nœud.
+    Chaque Réservation a son matériau, donc sa couleur."""
     donnees = bytearray()
     par_contenu: dict[tuple[bytes, int], int] = {}
     vues, accesseurs, maillages, noeuds, racines = [], [], [], [], []
     groupes = modele.groupes()
-    materiaux = [_materiau(groupe) for groupe in groupes]
+    cles = list(dict.fromkeys(_cle_materiau(piece) for g in groupes
+                              for piece in modele.groupe(g)))
+    materiaux = [_materiau(cle) for cle in cles]
 
     def ajouter(valeurs: array, avec_bornes: bool) -> int:
         vues.append({
@@ -117,10 +137,11 @@ def gltf(modele: Modele) -> str:
         accesseurs.append(accesseur)
         return len(accesseurs) - 1
 
-    for g, groupe in enumerate(groupes):
+    for groupe in groupes:
         enfants = []
         for piece in modele.groupe(groupe):
             positions, normales = _triangles(piece.locale)
+            g = cles.index(_cle_materiau(piece))
             cle = (positions.tobytes(), g)
             if cle not in par_contenu:
                 maillages.append({
@@ -166,10 +187,11 @@ COLONNES = ["groupe", "designation", "section", "materiau", "longueur_mm", "quan
 
 def csv_pieces(modele: Modele) -> str:
     """La liste des pièces brute (débit, sans prix) : une ligne par pièce
-    identique, séparateur « ; »."""
+    identique, séparateur « ; ». Les Réservations n’y sont pas : on n’achète
+    rien pour elles (voir csv_reservations)."""
     comptes = Counter(
         (p.groupe, p.designation, p.section, p.materiau, p.longueur_mm)
-        for p in modele.pieces
+        for p in modele.pieces if p.groupe != reservations.GROUPE
     )
     ordre = {groupe: i for i, groupe in enumerate(modele.groupes())}
     sortie = io.StringIO()
@@ -177,4 +199,27 @@ def csv_pieces(modele: Modele) -> str:
     ecrivain.writerow(COLONNES)
     for cle in sorted(comptes, key=lambda c: (ordre[c[0]], c[1], c[2], -c[4])):
         ecrivain.writerow([*cle, comptes[cle]])
+    return sortie.getvalue()
+
+
+COLONNES_RESERVATIONS = [
+    "reservation", "nom", "x_mm", "y_mm", "z_mm",
+    "longueur_x_mm", "largeur_y_mm", "hauteur_mm",
+]
+
+
+def csv_reservations(modele: Modele) -> str:
+    """Le tableau des cotes des Réservations : pour chacune, le coin bas de sa
+    boîte englobante dans le repère de l’Abri (x le long de la façade depuis le
+    Pignon technique, y de la façade vers l’arrière, z depuis le terrain) et ses
+    dimensions, au millimètre."""
+    sortie = io.StringIO()
+    ecrivain = csv.writer(sortie, delimiter=";", lineterminator="\n")
+    ecrivain.writerow(COLONNES_RESERVATIONS)
+    for piece in modele.groupe(reservations.GROUPE):
+        b = piece.forme.BoundBox
+        ecrivain.writerow([
+            piece.designation, piece.nom,
+            *(round(v) + 0 for v in (b.XMin, b.YMin, b.ZMin, b.XLength, b.YLength, b.ZLength)),
+        ])
     return sortie.getvalue()

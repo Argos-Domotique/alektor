@@ -18,6 +18,9 @@ from dataclasses import dataclass
 # défaut, réglable de 0,80 à 1,80 m.
 PLANCHER_MIN = 0.80
 PLANCHER_MAX = 1.80
+# Le plancher est à PHE + 30 cm : la PHE que les plans supposent s’en déduit.
+# Tout ce qui craint l’eau (coffret, bac à fientes, filtre) reste au-dessus.
+MARGE_PHE = 0.30
 
 
 # Le Préau : ses poteaux arrière se tiennent à côté de l’Abri.
@@ -117,6 +120,11 @@ class Parametres:
             )
         if self.debord_toit < 0:
             raise ParametreHorsLimites("Le débord du toit ne peut pas être négatif.")
+
+    @property
+    def phe(self) -> float:
+        """La PHE supposée : le plancher moins la marge de 30 cm du PPRi."""
+        return round(self.hauteur_plancher - MARGE_PHE, 3)
 
     @property
     def abri_cote(self) -> float:

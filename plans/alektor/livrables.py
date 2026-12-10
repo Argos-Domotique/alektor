@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from alektor.export import csv_pieces, gltf
+from alektor.export import csv_pieces, csv_reservations, gltf
 from alektor.modele import construire
 from parametres import Parametres
 
@@ -15,6 +15,7 @@ def ecrire_livrables(parametres: Parametres, dossier: Path) -> list[Path]:
     sorties = {
         "abri-preau.gltf": gltf(modele),
         "pieces.csv": csv_pieces(modele),
+        "reservations.csv": csv_reservations(modele),
     }
     ecrits = []
     for nom, contenu in sorties.items():

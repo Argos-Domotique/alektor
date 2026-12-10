@@ -6,10 +6,18 @@ Préau) vers l’arrière, z vers le haut. Le toit descend vers l’arrière. Le
 gauche (x = 0) est le Pignon technique : les nids y sont adossés et la gouttière
 des œufs le traverse.
 
-Plancher : le caillebotis repose sur des lambourdes 45×195 posées sur le
-châssis (fixées par sabots aux lisses basses de façade et arrière). Ce vide est
-le plénum où débouchent les entrées d’air basses ; l’air traverse ensuite le
-caillebotis. Le Sol de l’Abri est le dessus du caillebotis.
+Plancher : le caillebotis repose sur des lambourdes 45×95, portées par des
+lisses d’appui 45×195 posées sur le châssis entre les bandes du Tapis, et par
+des lisses de rive boulonnées dans l’ossature de façade et arrière (sabots). Le
+vide entre le châssis et le caillebotis est le plénum : en bas, le Bac de
+rétention et le Tapis (une bande entre deux lisses d’appui), qui sortent par le
+Pignon technique ; au-dessus, les lambourdes. Les entrées d’air basses y
+débouchent ; l’air traverse ensuite le caillebotis. Le Sol de l’Abri est le
+dessus du caillebotis.
+
+Le Pignon technique a quatre sortes de passages : un par bande du Tapis (au
+ras du châssis, sous un linteau), celui des gaines et celui de la gouttière des
+œufs.
 
 Murs, de l’intérieur vers l’extérieur : lames PVC alvéolaire lisses et
 lavables (10 mm), profils d’angle étanches dans les coins ; ossature 45×95 avec
@@ -63,8 +71,21 @@ EXT = TASSEAU[0] + BARD  # saillie du bardage
 LINTEAU = 145
 ENTRAXE_MONTANTS = 600
 
-LAMBOURDE = (45, 195)
+LISSE_APPUI = (45, 195)  # le long des bandes du Tapis
+LAMBOURDE = (45, 95)
+PLENUM = LISSE_APPUI[1] + LAMBOURDE[1]  # du châssis au dessous du caillebotis
 CAILLEBOTIS = 40
+
+# Les gaines (eau, 230 V, signaux) entrent par le Pignon technique, chacune à
+# son niveau au-dessus du Sol, au-dessus des nids.
+GAINES = ("eau", "230 V", "signaux")
+GAINE = 40  # section carrée réservée
+GAINES_Z = 1650  # dessous de la plus basse, au-dessus du Sol
+GAINES_PAS = (50, 60)  # entre deux gaines : en plan, en hauteur
+# La gouttière des œufs sort par le Pignon technique, au bout des nids.
+GOUTTIERE = (80, 60)  # largeur, hauteur
+GOUTTIERE_Z = 300  # dessous de la sortie, au-dessus du Sol
+JEU_PASSAGE = 20  # autour d’une gaine ou de la gouttière dans son passage
 
 PANNE = (63, 175)
 ENTRAXE_PANNES = 1500
@@ -142,7 +163,7 @@ class Implantation:
         self.debord = p.debord_toit * 1000
         self.module = p.module_panneaux * 1000
 
-        self.sol = self.H + LAMBOURDE[1] + CAILLEBOTIS
+        self.sol = self.H + PLENUM + CAILLEBOTIS
         self.xi0, self.xi1 = INT, self.L - INT
         self.yi0, self.yi1 = INT, self.P - INT
 
@@ -227,10 +248,59 @@ class Implantation:
             u += brut + 2 * OSS
         return fenetres
 
+    # Le plénum et le Pignon technique.
+    def bandes(self) -> list[tuple[float, float]]:
+        """(y0, y1) de chaque bande du Tapis : côte à côte entre les montants
+        d’angle du Pignon technique, séparées par une lisse d’appui."""
+        n = self.p.bandes_tapis
+        debut, fin = MUR + OSS, self.P - MUR - OSS
+        largeur = (fin - debut - (n - 1) * LISSE_APPUI[0]) / n
+        return [
+            (round(debut + k * (largeur + LISSE_APPUI[0]), 3),
+             round(debut + k * (largeur + LISSE_APPUI[0]) + largeur, 3))
+            for k in range(n)
+        ]
+
+    def fin_nids(self) -> float:
+        par_rangee = math.ceil(self.p.nombre_nids / len(NIDS_RANGEES))
+        return self.yi0 + COULOIR + par_rangee * NID[0]
+
+    def gaines(self) -> list[tuple[str, float, float]]:
+        """(nom, y, z) de l’axe de chaque gaine où elle traverse le Pignon
+        technique."""
+        pas_y, pas_z = GAINES_PAS
+        y0 = self.P / 2 - pas_y * (len(GAINES) - 1) / 2
+        z0 = self.sol + GAINES_Z + GAINE / 2
+        return [(nom, y0 + k * pas_y, z0 + k * pas_z) for k, nom in enumerate(GAINES)]
+
+    def sortie_oeufs(self) -> tuple[float, float, float, float]:
+        """(y0, y1, z0, z1) de la gouttière des œufs dans le Pignon technique."""
+        y0 = self.fin_nids()
+        z0 = self.sol + GOUTTIERE_Z
+        return y0, y0 + GOUTTIERE[0], z0, z0 + GOUTTIERE[1]
+
+    def baies_pignon_technique(self) -> list[Baie]:
+        baies = [
+            Baie(f"Passage du tapis {k}", "passage", y0, y1, self.H,
+                 self.H + LISSE_APPUI[1], (y0, y1, self.H, self.H + LISSE_APPUI[1]))
+            for k, (y0, y1) in enumerate(self.bandes(), 1)
+        ]
+        gaines = self.gaines()
+        j = JEU_PASSAGE + GAINE / 2
+        u0, u1 = gaines[0][1] - j, gaines[-1][1] + j
+        z0, z1 = gaines[0][2] - j, gaines[-1][2] + j
+        baies.append(Baie("Passage des gaines", "passage", u0, u1, z0, z1,
+                          (u0, u1, z0, z1)))
+        y0, y1, z0, z1 = self.sortie_oeufs()
+        j = JEU_PASSAGE
+        baies.append(Baie("Sortie de la gouttière", "passage", y0 - j, y1 + j,
+                          z0 - j, z1 + j, (y0 - j, y1 + j, z0 - j, z1 + j)))
+        return baies
+
     def murs(self) -> list[Mur]:
         facade = Mur(self, "façade", self.baies_facade())
         arriere = Mur(self, "arrière", [])
-        gauche = Mur(self, "gauche", [])
+        gauche = Mur(self, "gauche", self.baies_pignon_technique())
         droite = Mur(self, "droite", [])
         # Sorties hautes sous le point haut du toit, avec volet.
         haut = self.z_facade - OSS
@@ -402,8 +472,14 @@ def _ossature(mur: Mur, pieces: Collecte) -> list[Part.Shape]:
         pieces.ajouter(OSSATURE, designation, BOIS, section, longueur, forme, lieu)
 
     longueur = mur.u_fin - mur.u_debut
-    ajouter("Lisse basse", "45×95", longueur,
-            mur.boite(mur.u_debut, mur.u_fin, 0, MUR, imp.H, imp.H + OSS))
+    # La lisse basse s’interrompt sous un passage qui part du châssis.
+    lisse = mur.boite(mur.u_debut, mur.u_fin, 0, MUR, imp.H, imp.H + OSS)
+    au_ras = [mur.boite(b.u0, b.u1, -1, MUR + 1, b.z0 - 1, b.z1)
+              for b in mur.baies if b.z0 < mur.bas - TOL]
+    for morceau in _morceaux(lisse.cut(au_ras) if au_ras else lisse):
+        b = morceau.BoundBox
+        ajouter("Lisse basse", "45×95", b.YLength if mur.pignon else b.XLength,
+                morceau)
     if mur.pignon:
         x0, x1 = (0, MUR) if lieu == "gauche" else (imp.L - MUR, imp.L)
         grand = 2 * imp.P / imp.cos
@@ -529,6 +605,8 @@ def _ouvertures(mur: Mur, pieces: Collecte) -> None:
             pieces.ajouter(OUVERTURES, "Porte des poules",
                            "Trappe guillotine aluminium 4 mm (motorisation réservée)",
                            clair, cz1 - cz0, mur.boite(c0, c1, 45, 49, cz0, cz1), lieu)
+        elif baie.genre == "passage":
+            continue  # libre : une Réservation le traverse
         else:
             haute = baie.genre == "ventilation_haute"
             designation = "Grille de ventilation " + ("haute" if haute else "basse")
@@ -552,19 +630,36 @@ def _volet(mur: Mur, u0, u1, charniere, hauteur) -> Part.Shape:
 
 
 def _plancher(imp: Implantation, pieces: Collecte) -> None:
+    # Lisses d’appui entre les bandes du Tapis, posées sur le châssis.
+    bandes = imp.bandes()
+    for (_, fin), _ in zip(bandes, bandes[1:]):
+        pieces.ajouter(
+            PLANCHER, "Lisse d’appui", BOIS, "45×195", imp.L - 2 * MUR,
+            Part.makeBox(imp.L - 2 * MUR, LISSE_APPUI[0], LISSE_APPUI[1],
+                         V(MUR, fin, imp.H)),
+        )
+    z = imp.H + LISSE_APPUI[1]
+    # Lisses de rive dans l’ossature de façade et arrière : les lambourdes y
+    # sont pendues par des sabots.
+    for lieu, y in (("façade", MUR), ("arrière", imp.P - MUR - OSS)):
+        pieces.ajouter(
+            PLANCHER, "Lisse de rive", BOIS, "45×95", imp.L - 2 * MUR,
+            Part.makeBox(imp.L - 2 * MUR, OSS, LAMBOURDE[1], V(MUR, y, z)), lieu,
+        )
     centres = [imp.xi0 + k * imp.module for k in range(int((imp.xi1 - imp.xi0) // imp.module) + 1)]
     centres.append(imp.xi1)
     positions = sorted({
         round(min(max(c - LAMBOURDE[0] / 2, MUR), imp.L - MUR - LAMBOURDE[0]), 1)
         for c in centres
     })
+    longueur = imp.P - 2 * MUR - 2 * OSS
     for x in positions:
         pieces.ajouter(
-            PLANCHER, "Lambourde", BOIS, "45×195", imp.P - 2 * MUR,
-            Part.makeBox(LAMBOURDE[0], imp.P - 2 * MUR, LAMBOURDE[1],
-                         V(x, MUR, imp.H)),
+            PLANCHER, "Lambourde", BOIS, "45×95", longueur,
+            Part.makeBox(LAMBOURDE[0], longueur, LAMBOURDE[1],
+                         V(x, MUR + OSS, z)),
         )
-    dessous = imp.H + LAMBOURDE[1]
+    dessous = imp.H + PLENUM
 
     def bandes(debut, fin):
         u = debut

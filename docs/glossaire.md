@@ -12,7 +12,8 @@
 - **PHE** — cote des plus hautes eaux de la crue de référence ; le plancher de l’Abri est au-dessus de PHE + 30 cm.
 - **Réservation** — l’emplacement d’un automatisme futur (porte, tapis, buse, lecteur…) gardé libre et coté dans le modèle, sans mécanisme choisi.
 - **Bac de rétention** — le bac étanche sous le Tapis qui recueille l’eau du Lavage et la mène au filtre.
-- **Pignon technique** — le pignon de l’Abri, hors de l’enclos et au-dessus de la PHE, qui regroupe le Coffret technique, le bac à fientes et le filtre.
+- **Pignon technique** — le pignon gauche de l’Abri, côté nids : une console du châssis, hors de l’enclos et au-dessus de la PHE, y porte le Coffret technique, le bac à fientes, le filtre et le départ d’épandage.
+- **Plénum** — le vide entre le châssis et le caillebotis de l’Abri : le Bac de rétention et le Tapis y courent, l’air des entrées basses y débouche.
 - **Couloir** — la bande libre de 80 cm le long de la façade intérieure de l’Abri, entre la porte de service et les nids : on y circule sans toucher aux perchoirs.
 - **Enclos** — le Préau et le dessous de l’Abri, fermés par le même grillage : ce que les poules ont en confinement.
 - **Portillon** — la porte d’homme du Préau, au milieu de son côté avant.

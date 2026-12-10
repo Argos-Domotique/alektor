@@ -39,7 +39,7 @@ import math
 import FreeCAD
 import Part
 
-from alektor import abri, acces
+from alektor import abri, acces, pignon
 from alektor.chassis import PIEU_HORS_SOL, PIEU_PLATINE, pieu
 from alektor.piece import Collecte, Piece
 from parametres import Parametres
@@ -454,17 +454,21 @@ def _cloture(imp: Implantation, pieces: Collecte, charpente: list[Part.Shape]) -
                        f"hauteur {round(filet.BoundBox.ZLength)}", longueur, filet,
                        lieu)
 
-    # Le dessous de l’Abri, fermé sur ses trois côtés libres, fixé au châssis.
+    # Le dessous de l’Abri, fermé sur ses trois côtés libres, fixé au châssis,
+    # découpé au passage des bras de la console du Pignon technique.
     d, m, H = DEGAGEMENT_ABRI, MAILLE, imp.H
+    bras = pignon.Console.depuis(imp.p).bras()
     for lieu, (x0, x1, y0, y1) in (
         ("sous l’abri gauche", (-d - m, -d, imp.Y1, imp.P + d)),
         ("sous l’abri arrière", (-d - m, imp.L + d + m, imp.P + d, imp.P + d + m)),
         ("sous l’abri droite", (imp.L + d, imp.L + d + m, imp.Y1, imp.P + d)),
     ):
         longueur = max(x1 - x0, y1 - y0)
+        grillage = _boite(x0, x1, y0, y1, 0, H)
+        if lieu == "sous l’abri gauche":
+            grillage = grillage.cut(bras)
         pieces.ajouter(GRILLAGE_FILET, "Grillage de clôture", GRILLAGE,
-                       f"hauteur {round(H)}", longueur,
-                       _boite(x0, x1, y0, y1, 0, H), lieu)
+                       f"hauteur {round(H)}", longueur, grillage, lieu)
 
     # Jupe anti-renard : à plat sur le terrain, tout autour, vers l’extérieur.
     enclos = imp.enclos()

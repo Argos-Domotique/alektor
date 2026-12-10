@@ -232,7 +232,7 @@ def test_le_preau_s_allonge_pour_que_la_rampe_y_tienne():
     defaut = preau.Implantation(Parametres())
     assert defaut.D == pytest.approx(4000)
     haut = preau.Implantation(Parametres(hauteur_plancher=1.80))
-    assert haut.D == pytest.approx(4700)
+    assert haut.D == pytest.approx(4900)
     assert haut.D % 100 == pytest.approx(0)
     # Une profondeur demandée plus grande est gardée.
     grand = preau.Implantation(Parametres(hauteur_plancher=1.80, preau_profondeur=5))

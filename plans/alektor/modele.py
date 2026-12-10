@@ -9,8 +9,10 @@ import FreeCAD
 from alektor.abri import abri
 from alektor.acces import acces
 from alektor.chassis import chassis
+from alektor.pignon import console
 from alektor.piece import Piece
 from alektor.preau import preau
+from alektor.reservations import reservations
 from parametres import Parametres
 
 
@@ -41,4 +43,6 @@ def construire(parametres: Parametres) -> Modele:
     pieces += abri(p)
     pieces += preau(p)
     pieces += acces(p)
+    pieces += console(p)
+    pieces += reservations(p)
     return Modele(p, tuple(pieces))

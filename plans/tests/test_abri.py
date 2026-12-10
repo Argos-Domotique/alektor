@@ -65,7 +65,10 @@ def test_le_sol_est_le_dessus_du_caillebotis(jeu):
 def test_ossature_boulonnee_sur_le_chassis(jeu):
     p, modele, _ = jeu
     lisses = _de(modele, "Lisse basse")
-    assert len(lisses) == 4
+    # Une par mur ; celle du Pignon technique s’interrompt sous les passages
+    # du Tapis.
+    assert {x.nom.split()[2] for x in lisses} == {"façade", "arrière", "gauche", "droite"}
+    assert len([x for x in lisses if " gauche " in x.nom]) == p.bandes_tapis + 1
     chassis = modele.boite("Châssis")
     for lisse in lisses:
         boite = lisse.forme.BoundBox

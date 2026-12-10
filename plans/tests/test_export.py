@@ -84,7 +84,8 @@ def test_csv_liste_des_pieces(modele):
     assert list(lignes[0]) == [
         "groupe", "designation", "section", "materiau", "longueur_mm", "quantite",
     ]
-    assert sum(int(l["quantite"]) for l in lignes) == len(modele.pieces)
+    achetees = [p for p in modele.pieces if p.groupe != "Réservations"]
+    assert sum(int(l["quantite"]) for l in lignes) == len(achetees)
     pieux = [l for l in lignes if l["designation"] == "Pieu vissé"]
     assert pieux == [{
         "groupe": "Pieux",

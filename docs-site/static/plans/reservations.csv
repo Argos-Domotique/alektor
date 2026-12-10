@@ -1,0 +1,53 @@
+reservation;nom;x_mm;y_mm;z_mm;longueur_x_mm;largeur_y_mm;hauteur_mm
+Porte abri → préau;Porte abri → préau 1;275;-109;1610;410;60;600
+Lecteur RFID;Lecteur RFID porte des poules 1;720;-109;1130;100;60;300
+Trappe préau → Parc A;Trappe préau → Parc A 1;-453;-3514;100;60;490;1150
+Lecteur RFID;Lecteur RFID trappe Parc A 1;-453;-3014;100;60;100;300
+Trappe préau → Parc B;Trappe préau → Parc B 1;3393;-3514;100;60;490;1150
+Lecteur RFID;Lecteur RFID trappe Parc B 1;3393;-3014;100;60;100;300
+Câble chauffant des pipettes;Câble chauffant des pipettes gauche 1;-253;-2769;450;40;1000;40
+Câble chauffant des pipettes;Câble chauffant des pipettes droite 1;3213;-2769;450;40;1000;40
+Bac de rétention;Bac de rétention bande 1 1;-400;140;800;3295;1338;96
+Tapis;Tapis bande 1 1;-400;140;896;3295;1338;99
+Racleur;Racleur bande 1 1;-460;140;896;60;1338;99
+Bac de rétention;Bac de rétention bande 2 1;-400;1522;800;3295;1338;96
+Tapis;Tapis bande 2 1;-400;1522;896;3295;1338;99
+Racleur;Racleur bande 2 1;-460;1522;896;60;1338;99
+Moteur du tapis;Moteur du tapis 1;-460;2860;896;260;250;99
+Bac à fientes;Bac à fientes 1;-800;140;610;400;2720;276
+Filtre;Filtre 1;-400;140;610;300;2720;180
+Départ d’épandage;Départ d’épandage 1;-300;2870;610;200;130;150
+Coffret technique;Coffret technique 1;-1100;1200;610;250;600;800
+Gaine eau;Gaine eau 1;-995;1430;1390;40;40;1430
+Gaine eau;Gaine eau 2;-995;1430;2780;1165;40;40
+Gaine eau;Gaine eau 3;130;1430;2780;40;1440;40
+Gaine eau;Gaine eau 4;130;2830;2780;2740;40;40
+Gaine 230 V;Gaine 230 V 1;-995;1480;1390;40;40;1490
+Gaine 230 V;Gaine 230 V 2;-995;1480;2840;1215;40;40
+Gaine 230 V;Gaine 230 V 3;180;1480;2840;40;1340;40
+Gaine 230 V;Gaine 230 V 4;180;2780;2840;2690;40;40
+Gaine signaux;Gaine signaux 1;-995;1530;1390;40;40;1550
+Gaine signaux;Gaine signaux 2;-995;1530;2900;1265;40;40
+Gaine signaux;Gaine signaux 3;230;1530;2900;40;1240;40
+Gaine signaux;Gaine signaux 4;230;2730;2900;2640;40;40
+Buse de lavage;Buse de lavage façade 1;414;105;3180;80;80;80
+Buse de lavage;Buse de lavage façade 2;1111;105;3180;80;80;80
+Buse de lavage;Buse de lavage façade 3;1809;105;3180;80;80;80
+Buse de lavage;Buse de lavage façade 4;2506;105;3180;80;80;80
+Buse de lavage;Buse de lavage arrière 1;414;2815;2980;80;80;80
+Buse de lavage;Buse de lavage arrière 2;1111;2815;2980;80;80;80
+Buse de lavage;Buse de lavage arrière 3;1809;2815;2980;80;80;80
+Buse de lavage;Buse de lavage arrière 4;2506;2815;2980;80;80;80
+Éclairage d’hiver;Éclairage d’hiver 1;652;105;3280;300;60;60
+Éclairage d’hiver;Éclairage d’hiver 2;2048;105;3280;300;60;60
+Lecteur RFID;Lecteur RFID nid 1 1;105;905;1610;500;330;20
+Lecteur RFID;Lecteur RFID nid 2 1;105;1235;1610;500;330;20
+Lecteur RFID;Lecteur RFID nid 3 1;105;1565;1610;500;330;20
+Lecteur RFID;Lecteur RFID nid 4 1;105;905;2060;500;330;20
+Lecteur RFID;Lecteur RFID nid 5 1;105;1235;2060;500;330;20
+Lecteur RFID;Lecteur RFID nid 6 1;105;1565;2060;500;330;20
+Gouttière des œufs;Gouttière des œufs rangée 1 1;605;905;1630;80;1070;60
+Gouttière des œufs;Gouttière des œufs rangée 2 1;605;905;2080;80;1070;60
+Gouttière des œufs;Gouttière des œufs descente 1;605;1895;1430;80;80;710
+Gouttière des œufs;Gouttière des œufs sortie 1;-49;1895;1430;654;80;60
+Point de comptage des œufs;Point de comptage des œufs 1;-249;1845;1330;200;180;260

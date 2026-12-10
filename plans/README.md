@@ -10,9 +10,11 @@ Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCA
 | `alektor/chassis.py` | Châssis acier galvanisé et pieux vissés ; hypothèses de dimensionnement. |
 | `alektor/preau.py` | Le Préau (qui s’allonge si la Rampe n’y tient pas) : poteaux sur pieux, sablières, chevrons, toit en polycarbonate opale, grillage, filet, jupe anti-renard, portillon, portes des Parcs ; l’enclos et sa surface de confinement. |
 | `alektor/acces.py` | Les accès sous le Préau : la Rampe des poules (volées, paliers sur pieux, tasseaux, garde-corps) et le palier de la porte de service avec son escalier de meunier démontable ; la profondeur qu’ils demandent au Préau. |
-| `alektor/abri.py` | L’Abri : ossature bois, plancher en caillebotis, murs en couches, toit, fenêtres, portes, ventilation, perchoirs et nids. |
+| `alektor/abri.py` | L’Abri : ossature bois, plénum (lisses d’appui, lambourdes) et caillebotis, murs en couches, toit, fenêtres, portes, ventilation, perchoirs et nids ; les bandes du Tapis et les passages du Pignon technique. |
+| `alektor/pignon.py` | La console du Pignon technique : bras sur les poteaux du châssis et plateau, hors de l’enclos, au-dessus de la PHE. |
+| `alektor/reservations.py` | Les Réservations : volumes nommés et colorés des automatismes futurs (portes, Tapis, Bac de rétention, console, gaines, RFID, gouttière…), et leurs couleurs. |
 | `alektor/piece.py` | Une pièce : forme FreeCAD et débit (désignation, section, longueur) ; `Collecte` les range par groupe et les nomme. |
-| `alektor/export.py` | Vue 3D glTF et liste des pièces CSV, déterministes. |
+| `alektor/export.py` | Vue 3D glTF, liste des pièces CSV (sans les Réservations) et tableau des cotes des Réservations CSV, déterministes. |
 | `alektor/livrables.py` | Écrit les livrables dans un dossier. |
 
 ## Régénérer
