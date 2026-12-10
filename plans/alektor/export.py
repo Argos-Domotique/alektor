@@ -178,15 +178,27 @@ def _coordonnees_maille(positions: array, normales: array, maille: Maille) -> ar
     return uv
 
 
-def _sommet(v) -> tuple[float, float, float]:
-    """FreeCAD (mm, z vers le haut) → glTF (m, y vers le haut)."""
-    return (round(v.x / 1000, 3), round(v.z / 1000, 3), round(-v.y / 1000, 3) + 0.0)
+def _sommet(v, decimales: int = 3) -> tuple[float, float, float]:
+    """FreeCAD (mm, z vers le haut) → glTF (m, y vers le haut), arrondi au
+    millimètre par défaut."""
+    return (round(v.x / 1000, decimales), round(v.z / 1000, decimales),
+            round(-v.y / 1000, decimales) + 0.0)
 
 
-def _triangles(forme) -> tuple[array, array]:
-    """Positions et normales à plat (un sommet par coin de triangle)."""
-    points, faces = forme.tessellate(TOLERANCE_MAILLAGE)
-    sommets = [_sommet(p) for p in points]
+def _triangles(forme, tolerance: float = TOLERANCE_MAILLAGE,
+               decimales: int = 3, angle: float | None = None) -> tuple[array, array]:
+    """Positions et normales à plat (un sommet par coin de triangle). Avec un
+    `angle` (degrés), la déflexion angulaire borne aussi le nombre de facettes
+    d’un petit cylindre (catalogue de visserie)."""
+    if angle is None:
+        points, faces = forme.tessellate(tolerance)
+    else:
+        import MeshPart
+
+        points, faces = MeshPart.meshFromShape(
+            Shape=forme, LinearDeflection=tolerance,
+            AngularDeflection=math.radians(angle), Relative=False).Topology
+    sommets = [_sommet(p, decimales) for p in points]
     positions, normales = array("f"), array("f")
     for a, b, c in faces:
         pa, pb, pc = sommets[a], sommets[b], sommets[c]

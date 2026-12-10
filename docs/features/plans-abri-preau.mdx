@@ -21,6 +21,8 @@ Sous la vue, le curseur **Étapes de montage** suit l’ordre du chantier, des p
 
 [Télécharger le modèle 3D (.glb)](pathname:///plans/abri-preau.glb) pour l’ouvrir dans un logiciel 3D (Blender, visionneuse glTF…) : chaque pièce y porte son nom, sa désignation, sa section, son matériau, sa longueur de découpe, le nombre de pièces identiques et son étape de montage.
 
+[Télécharger le catalogue de visserie (.glb)](pathname:///plans/catalogue.glb) : un modèle détaillé de chaque vis et de chaque boulon de la liste chiffrée (tête, empreinte, tige, filet figuré ; le boulon avec son écrou et ses deux rondelles), avec sa fiche : référence, article, quantité totale, conditionnement, prix et sous-ensembles où il sert ; [résumé (CSV)](pathname:///plans/catalogue.csv).
+
 ## Ce qui est modélisé
 
 - **Châssis** acier galvanisé : poteaux, poutres, traverses et diagonales de contreventement. Son dessus est la hauteur du plancher de l’Abri (0,80 m par défaut, réglable de 0,80 à 1,80 m : PHE + 30 cm, PPRi).
@@ -96,4 +98,4 @@ Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main
 freecadcmd plans/generer.py
 ```
 
-Le script écrit `docs-site/static/plans/abri-preau.glb`, `docs-site/static/plans/pieces.csv`, `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`), `docs-site/static/plans/reservations.csv` et les [plans PDF](plans-a3), à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
+Le script écrit `docs-site/static/plans/abri-preau.glb`, `docs-site/static/plans/pieces.csv`, `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`), `docs-site/static/plans/reservations.csv`, le catalogue de visserie `docs-site/static/plans/catalogue.glb` et son résumé `docs-site/static/plans/catalogue.csv`, et les [plans PDF](plans-a3), à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.

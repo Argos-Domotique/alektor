@@ -1,10 +1,12 @@
 """Écrit les livrables du modèle dans un dossier : vue 3D, listes CSV (liste
-brute, liste chiffrée au prix de plans/prix.csv, Réservations) et plans PDF A3."""
+brute, liste chiffrée au prix de plans/prix.csv, Réservations), catalogue de
+quincaillerie (.glb et résumé CSV) et plans PDF A3."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
+from alektor import catalogue
 from alektor.chiffrage import chiffrer, csv_chiffrage
 from alektor.export import csv_pieces, csv_reservations, glb
 from alektor.modele import construire
@@ -18,12 +20,15 @@ def ecrire_livrables(parametres: Parametres, dossier: Path,
     modele = construire(parametres)
     prix = table_versionnee() if prix is None else prix
     dossier.mkdir(parents=True, exist_ok=True)
+    chiffrage = chiffrer(modele, prix)
     sorties = {
         "pieces.csv": csv_pieces(modele),
-        "pieces-chiffrees.csv": csv_chiffrage(chiffrer(modele, prix)),
+        "pieces-chiffrees.csv": csv_chiffrage(chiffrage),
         "reservations.csv": csv_reservations(modele),
+        "catalogue.csv": catalogue.csv_catalogue(chiffrage),
     }
-    binaires = {"abri-preau.glb": glb(modele), **planches(modele)}
+    binaires = {"abri-preau.glb": glb(modele), "catalogue.glb": catalogue.glb(chiffrage),
+                **planches(modele)}
     ecrits = []
     for nom, contenu in sorties.items():
         chemin = dossier / nom

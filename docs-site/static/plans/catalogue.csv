@@ -1,0 +1,16 @@
+reference;article;description;quantite_totale;quantite_achat;unite_achat;conditionnement;prix_unitaire_eur;montant_eur;sous_ensembles
+BOULON-M10x120;Boulon HM10×120 galvanisé, écrou et 2 rondelles;Boulon M10 × 120 mm, tête hexagonale, filetage 26 mm, écrou et 2 rondelles, acier galvanisé;24;24;pièces;1;1,10;26,40;Accès
+BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;Boulon M10 × 160 mm, tête hexagonale, filetage 32 mm, écrou et 2 rondelles, acier galvanisé;30;30;pièces;1;1,40;42,00;Ossature, Plancher
+BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;Boulon M12 × 40 mm, tête hexagonale, filetage 30 mm, écrou et 2 rondelles, acier galvanisé;92;92;pièces;1;0,70;64,40;Châssis, Pieux
+BOULON-M12x100;Boulon HM12×100 galvanisé classe 8.8, écrou et 2 rondelles;Boulon M12 × 100 mm, tête hexagonale, filetage 30 mm, écrou et 2 rondelles, acier galvanisé;6;6;pièces;1;1,20;7,20;Console du pignon technique
+BOULON-M12x140;Boulon HM12×140 galvanisé classe 8.8, écrou et 2 rondelles;Boulon M12 × 140 mm, tête hexagonale, filetage 36 mm, écrou et 2 rondelles, acier galvanisé;36;36;pièces;1;1,60;57,60;Châssis
+BOULON-M12x160;Boulon HM12×160 galvanisé, écrou et 2 rondelles;Boulon M12 × 160 mm, tête hexagonale, filetage 36 mm, écrou et 2 rondelles, acier galvanisé;26;26;pièces;1;1,90;49,40;Charpente du préau
+BOULON-M12x200;Boulon HM12×200 galvanisé, écrou et 2 rondelles;Boulon M12 × 200 mm, tête hexagonale, filetage 36 mm, écrou et 2 rondelles, acier galvanisé;12;12;pièces;1;2,40;28,80;Charpente du préau
+VIS-INOX-4x30;Vis inox A2 4×30;Vis 4 × 30 mm, tête fraisée, empreinte Torx, filetage total, inox a2;514;3;boîtes de 200;200;12,00;36,00;Isolation et doublage
+VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;Vis 4 × 50 mm, tête fraisée réduite, empreinte Torx, filetage 30 mm, inox a2;1204;3;boîtes de 500;500;35,00;105,00;Bardage
+VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;Vis 5 × 40 mm, tête cylindrique, empreinte Torx, filetage total, acier zingué;616;4;boîtes de 250;250;16,00;64,00;Plancher, Toit, Charpente du préau, Accès
+VIS-INOX-5x60;Vis inox A2 5×60 pour terrasse;Vis 5 × 60 mm, tête fraisée réduite, empreinte Torx, filetage 36 mm, inox a2;118;1;boîte de 200;200;22,00;22,00;Accès
+VIS-6x80;Vis bois tête fraisée 6×80 zinguée;Vis 6 × 80 mm, tête fraisée, empreinte Torx, filetage 50 mm, acier zingué;283;5;boîtes de 100;100;13,00;65,00;Bardage, Aménagement, Accès
+VIS-INOX-6x100;Vis inox A2 6×100;Vis 6 × 100 mm, tête fraisée, empreinte Torx, filetage 60 mm, inox a2;72;1;boîte de 100;100;25,00;25,00;Couverture du préau
+VIS-6x120;Vis bois tête fraisée 6×120 zinguée;Vis 6 × 120 mm, tête fraisée, empreinte Torx, filetage 72 mm, acier zingué;424;6;boîtes de 100;100;18,00;108,00;Ossature, Ouvertures, Charpente du préau, Clôture du préau
+VIS-SANDWICH-6x120;Vis autoforeuse 6,3×120 avec cavalier et rondelle étanche;Vis 6,3 × 120 mm, tête hexagonale à collerette, rondelle étanche et cavalier, empreinte aucune (clé de 8), filetage 60 mm, pointe foret, acier zingué;36;1;boîte de 100;100;45,00;45,00;Toit
