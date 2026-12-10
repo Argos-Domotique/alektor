@@ -1,0 +1,70 @@
+name: Plans
+
+# Régénère les livrables du modèle FreeCAD (plans/generer.py) et échoue s’ils
+# ne correspondent plus à ceux commités sous docs-site/static/plans/ ; lance
+# aussi les tests pytest sous freecadcmd. FreeCAD vient de l’AppImage officielle,
+# même version que celle qui génère en local.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plans-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FREECAD_VERSION: "26.3"
+
+jobs:
+  plans:
+    name: plans
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache FreeCAD
+        id: cache-freecad
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/freecad
+          key: freecad-appimage-${{ env.FREECAD_VERSION }}-x86_64
+
+      - name: Installer FreeCAD ${{ env.FREECAD_VERSION }}
+        if: steps.cache-freecad.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o FreeCAD.AppImage \
+            "https://github.com/FreeCAD/FreeCAD/releases/download/${FREECAD_VERSION}/FreeCAD_${FREECAD_VERSION}-Linux-x86_64.AppImage"
+          chmod +x FreeCAD.AppImage
+          ./FreeCAD.AppImage --appimage-extract > /dev/null
+          mv squashfs-root freecad
+          rm FreeCAD.AppImage
+
+      - name: Régénérer les livrables
+        run: |
+          "$RUNNER_TEMP/freecad/AppRun" freecadcmd plans/generer.py
+
+      - name: Comparer avec les livrables commités
+        run: |
+          if [ -n "$(git status --porcelain -- docs-site/static/plans)" ]; then
+            git status --short -- docs-site/static/plans
+            git diff --stat -- docs-site/static/plans
+            echo "::error::Les livrables commités ne correspondent plus au modèle : lance « freecadcmd plans/generer.py » et commite docs-site/static/plans/."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Tests pytest sous freecadcmd
+        working-directory: plans
+        run: |
+          python -m pip install --quiet --target "$RUNNER_TEMP/pytest" pytest
+          "$RUNNER_TEMP/freecad/AppRun" freecadcmd -c "import os, sys; sys.path.insert(0, '$RUNNER_TEMP/pytest'); import pytest; code = pytest.main(['-q', '-p', 'no:cacheprovider']); sys.stdout.flush(); os._exit(int(code))"

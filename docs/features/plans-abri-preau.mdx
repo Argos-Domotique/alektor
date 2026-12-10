@@ -1,0 +1,37 @@
+---
+sidebar_position: 2
+title: Plans de l’abri et du préau
+---
+
+import Vue3D from '@site/src/components/Vue3D';
+
+# Plans de l’abri et du préau
+
+Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plans/parametres.py`, et un seul script régénère la vue 3D et la liste des pièces.
+
+## Vue 3D
+
+Glisser pour tourner, molette pour zoomer, clic droit pour déplacer. Les cases affichent ou masquent chaque groupe de pièces. Le plan vert translucide est le terrain naturel : seuls les pieux passent dessous.
+
+<Vue3D src="/plans/abri-preau.gltf" />
+
+## Ce qui est modélisé
+
+- **Châssis** acier galvanisé : poteaux, poutres, traverses et diagonales de contreventement. Son dessus est la hauteur du plancher de l’Abri (0,80 m par défaut, réglable de 0,80 à 1,80 m : PHE + 30 cm, PPRi).
+- **Pieux** vissés, un sous chaque poteau, entraxe au plus 1,50 m. Aucune fosse, aucune dalle, aucun remblai. Le nombre et la longueur des pieux sont à confirmer par le fournisseur selon le sol.
+
+Dimensionnement selon les règles de l’art, sans note de calcul certifiée. Hypothèses : neige 45 daN/m², vent 60 daN/m², plancher 150 daN/m².
+
+La taille de l’Abri se déduit du nombre de poules et de la densité (3,3 poules/m²), arrondie au module des panneaux (0,50 m) : 30 poules donnent un Abri de 3 × 3 m.
+
+## Liste des pièces
+
+[Télécharger la liste des pièces (CSV)](pathname:///plans/pieces.csv) : débit brut, une ligne par pièce identique, sans prix.
+
+## Régénérer
+
+```bash
+freecadcmd plans/generer.py
+```
+
+Le script écrit `docs-site/static/plans/abri-preau.gltf` et `docs-site/static/plans/pieces.csv`, à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.

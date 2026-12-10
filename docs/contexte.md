@@ -90,7 +90,7 @@ Fixé contre l’abri, au-dessus de la PHE, ouvert depuis l’extérieur : arriv
 
 ## Ordre de réalisation
 
-1. Plans FreeCAD paramétriques et liste des pièces (le budget réel en sort ; cible ≈ 3 000 à 4 000 € de gros œuvre).
+1. Plans FreeCAD paramétriques et liste des pièces (le budget réel en sort ; cible ≈ 3 000 à 4 000 € de gros œuvre) Le modèle vit sous `plans/` (un seul fichier de paramètres, `plans/parametres.py`) ; ses livrables, commités sous `docs-site/static/plans/`, sont vérifiés par la CI contre une régénération avec FreeCAD 26.3. Le dessus du châssis acier est la cote du plancher réglée par le PPRi.
 2. Banc d’essai à l’échelle 1 dans le hangar : moteurs de porte, fins de course, tapis et racleur, électrovanne et buse.
 3. Portes automatiques et nettoyage automatique, autonomes, avec leur état visible dans ArgOS.
 4. Construction ; les poules emménagent au printemps 2027.

@@ -1,0 +1,156 @@
+"""Les livrables du modèle : vue 3D glTF et liste des pièces CSV.
+
+Les deux sorties sont déterministes (coordonnées arrondies au millimètre,
+normales au millième, ordre fixe), y compris d’une plateforme à l’autre : la CI régénère et compare octet par octet avec les
+livrables commités.
+"""
+
+from __future__ import annotations
+
+import base64
+import csv
+import io
+import json
+import math
+from array import array
+from collections import Counter
+
+from alektor.modele import Modele
+
+# Écart de corde de la triangulation (mm) : assez fin pour des tubes ronds.
+TOLERANCE_MAILLAGE = 1.0
+
+# Couleur (RVB linéaire) de chaque groupe dans la vue 3D.
+COULEURS = {
+    "Châssis": (0.55, 0.58, 0.62),
+    "Pieux": (0.30, 0.32, 0.36),
+}
+COULEUR_PAR_DEFAUT = (0.8, 0.8, 0.8)
+
+
+def _sommet(v) -> tuple[float, float, float]:
+    """FreeCAD (mm, z vers le haut) → glTF (m, y vers le haut)."""
+    return (round(v.x / 1000, 3), round(v.z / 1000, 3), round(-v.y / 1000, 3) + 0.0)
+
+
+def _triangles(forme) -> tuple[array, array]:
+    """Positions et normales à plat (un sommet par coin de triangle)."""
+    points, faces = forme.tessellate(TOLERANCE_MAILLAGE)
+    sommets = [_sommet(p) for p in points]
+    positions, normales = array("f"), array("f")
+    for a, b, c in faces:
+        pa, pb, pc = sommets[a], sommets[b], sommets[c]
+        u = [pb[i] - pa[i] for i in range(3)]
+        w = [pc[i] - pa[i] for i in range(3)]
+        n = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+        norme = math.sqrt(sum(x * x for x in n))
+        if norme < 1e-12:
+            continue  # triangle dégénéré après arrondi
+        n = tuple(round(x / norme, 3) + 0.0 for x in n)
+        for p in (pa, pb, pc):
+            positions.extend(p)
+            normales.extend(n)
+    return positions, normales
+
+
+def gltf(modele: Modele) -> str:
+    """Le modèle en glTF 2.0 (JSON, buffer embarqué) : un nœud par groupe, un
+    nœud enfant par pièce, nommés pour être affichés ou masqués. Les pièces
+    identiques partagent un même maillage, placé par la translation du nœud."""
+    donnees = bytearray()
+    par_contenu: dict[tuple[bytes, int], int] = {}
+    vues, accesseurs, maillages, noeuds, racines = [], [], [], [], []
+    groupes = modele.groupes()
+    materiaux = [
+        {
+            "name": groupe,
+            "pbrMetallicRoughness": {
+                "baseColorFactor": [*COULEURS.get(groupe, COULEUR_PAR_DEFAUT), 1.0],
+                "metallicFactor": 0.3,
+                "roughnessFactor": 0.7,
+            },
+        }
+        for groupe in groupes
+    ]
+
+    def ajouter(valeurs: array, avec_bornes: bool) -> int:
+        vues.append({
+            "buffer": 0,
+            "byteOffset": len(donnees),
+            "byteLength": len(valeurs) * 4,
+            "target": 34962,
+        })
+        donnees.extend(valeurs.tobytes())
+        accesseur = {
+            "bufferView": len(vues) - 1,
+            "componentType": 5126,
+            "count": len(valeurs) // 3,
+            "type": "VEC3",
+        }
+        if avec_bornes:
+            accesseur["min"] = [min(valeurs[i::3]) for i in range(3)]
+            accesseur["max"] = [max(valeurs[i::3]) for i in range(3)]
+        accesseurs.append(accesseur)
+        return len(accesseurs) - 1
+
+    for g, groupe in enumerate(groupes):
+        enfants = []
+        for piece in modele.groupe(groupe):
+            positions, normales = _triangles(piece.locale)
+            cle = (positions.tobytes(), g)
+            if cle not in par_contenu:
+                maillages.append({
+                    "name": piece.designation,
+                    "primitives": [{
+                        "attributes": {
+                            "POSITION": ajouter(positions, True),
+                            "NORMAL": ajouter(normales, False),
+                        },
+                        "material": g,
+                    }],
+                })
+                par_contenu[cle] = len(maillages) - 1
+            noeuds.append({
+                "name": piece.nom,
+                "mesh": par_contenu[cle],
+                "translation": list(_sommet(piece.position)),
+            })
+            enfants.append(len(noeuds) - 1)
+        noeuds.append({"name": groupe, "children": enfants})
+        racines.append(len(noeuds) - 1)
+
+    document = {
+        "asset": {"version": "2.0", "generator": "alektor/plans"},
+        "scene": 0,
+        "scenes": [{"name": "Alektor", "nodes": racines}],
+        "nodes": noeuds,
+        "meshes": maillages,
+        "materials": materiaux,
+        "accessors": accesseurs,
+        "bufferViews": vues,
+        "buffers": [{
+            "byteLength": len(donnees),
+            "uri": "data:application/octet-stream;base64,"
+            + base64.b64encode(bytes(donnees)).decode("ascii"),
+        }],
+    }
+    return json.dumps(document, ensure_ascii=False, indent=1) + "\n"
+
+
+COLONNES = ["groupe", "designation", "section", "materiau", "longueur_mm", "quantite"]
+
+
+def csv_pieces(modele: Modele) -> str:
+    """La liste des pièces brute (débit, sans prix) : une ligne par pièce
+    identique, séparateur « ; »."""
+    comptes = Counter(
+        (p.groupe, p.designation, p.section, p.materiau, p.longueur_mm)
+        for p in modele.pieces
+    )
+    ordre = {groupe: i for i, groupe in enumerate(modele.groupes())}
+    sortie = io.StringIO()
+    ecrivain = csv.writer(sortie, delimiter=";", lineterminator="\n")
+    ecrivain.writerow(COLONNES)
+    for cle in sorted(comptes, key=lambda c: (ordre[c[0]], c[1], c[2], -c[4])):
+        ecrivain.writerow([*cle, comptes[cle]])
+    return sortie.getvalue()

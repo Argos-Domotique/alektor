@@ -7,6 +7,7 @@ const sidebars: SidebarsConfig = {
       id: 'features/index',
       label: 'Sommaire',
     },
+    'features/plans-abri-preau',
   ],
   changelogSidebar: [
     {

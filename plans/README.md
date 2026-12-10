@@ -1,0 +1,36 @@
+# Plans FreeCAD
+
+Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCAD.
+
+| Fichier | Rôle |
+| --- | --- |
+| `parametres.py` | **Le seul fichier de paramètres** : nombre de poules, densité, hauteur du plancher (0,80–1,80 m, PPRi), toits, Préau, bandes du Tapis. |
+| `generer.py` | Script `freecadcmd` : régénère tous les livrables. |
+| `alektor/modele.py` | Construit le modèle (liste de pièces) depuis les paramètres. |
+| `alektor/chassis.py` | Châssis acier galvanisé et pieux vissés ; hypothèses de dimensionnement. |
+| `alektor/piece.py` | Une pièce : forme FreeCAD et débit (désignation, section, longueur). |
+| `alektor/export.py` | Vue 3D glTF et liste des pièces CSV, déterministes. |
+| `alektor/livrables.py` | Écrit les livrables dans un dossier. |
+
+## Régénérer
+
+FreeCAD 26.3 (même version que la CI) :
+
+```bash
+freecadcmd plans/generer.py
+```
+
+Sous macOS : `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd plans/generer.py`.
+
+Les livrables vont dans `docs-site/static/plans/` (publiés avec la documentation) : **commite-les**. La CI (`.github/workflows/plans.yml`) relance le script et échoue s’ils ne correspondent plus au modèle.
+
+## Tests
+
+Les tests tournent avec le Python de FreeCAD. Une fois, créer le venv depuis lui :
+
+```bash
+/Applications/FreeCAD.app/Contents/Resources/bin/python -m venv --system-site-packages plans/.venv
+plans/.venv/bin/python -m pip install pytest
+```
+
+Puis `/t`, ou `cd plans && .venv/bin/python -m pytest`. `tests/conftest.py` rend les modules FreeCAD importables (`FREECAD_LIB` pour un autre emplacement). La CI lance la même suite sous `freecadcmd`.

@@ -51,4 +51,6 @@ Le dépôt suit le cycle du pack `agents/` (voir [`AGENTS.md`](AGENTS.md)) :
 2. **« Ouvre la version »** pour la spécifier et créer ses tickets.
 3. `/implement` sur chaque ticket, puis **« Finalise la version »**.
 
+Les plans se régénèrent avec `freecadcmd plans/generer.py` après un changement de `plans/parametres.py` ; voir [`plans/README.md`](plans/README.md).
+
 Rien n’est construit physiquement tant que les portes et le nettoyage automatiques ne sont pas développés et validés sur un banc d’essai.
