@@ -3,7 +3,7 @@ Débit;Châssis;Diagonale de contreventement;Cornière 50×50×5;Acier S235 galv
 Débit;Châssis;Poteau;Tube carré 80×80×3;Acier S235 galvanisé à chaud;580;9;m;5,22;ACIER-TC-80x80x3;Tube carré 80×80×3 galvanisé à chaud;5,75;m;18,00;103,50;2026-12-10;métallerie
 Débit;Châssis;Poutre;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;3000;3;m;9;ACIER-TR-120x60x4;Tube rectangulaire 120×60×4 galvanisé à chaud;9,90;m;30,00;297,00;2026-12-10;métallerie
 Débit;Châssis;Traverse;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;1400;6;m;8,40;ACIER-TR-120x60x4;Tube rectangulaire 120×60×4 galvanisé à chaud;9,24;m;30,00;277,20;2026-12-10;métallerie
-Débit;Pieux;Pieu vissé;Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10;Acier S235 galvanisé à chaud;1600;19;u;19;PIEU-VISSE-1600;Pieu vissé galvanisé Ø76 × 1600, hélice Ø250, platine 200×200;19;pièce;75,00;1425,00;2026-12-10;fournisseur de pieux
+Débit;Pieux;Pieu vissé;Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10;Acier S235 galvanisé à chaud;1600;19;u;19;PIEU-VISSE-1600;Pieu vissé galvanisé Ø76 × 1600, hélice Ø250, platine 200×200;19;pièces;75,00;1425,00;2026-12-10;fournisseur de pieux
 Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;1060;1;m;1,06;BOIS-C3-45x95;Résineux traité classe 3, 45×95;1,17;m;3,20;3,74;2026-12-10;négoce bois
 Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;890;1;m;0,89;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,98;m;3,20;3,14;2026-12-10;négoce bois
 Débit;Ossature;Appui;45×95;Résineux traité autoclave classe 3;422;2;m;0,84;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,93;m;3,20;2,98;2026-12-10;négoce bois
@@ -164,9 +164,9 @@ Débit;Ouvertures;Grille de ventilation haute;280×250;Grillage soudé galvanis�
 Débit;Ouvertures;Grille de ventilation haute;330×250;Grillage soudé galvanisé, maille 13 mm;330;2;m²;0,17;GRILLAGE-13;Grillage soudé galvanisé, maille 13 mm;0,19;m²;6,00;1,14;2026-12-10;GSB
 Débit;Ouvertures;Porte de service;800×1900×40;Porte pleine bois isolée, serrure;1900;1;u;1;PORTE-SERVICE;Porte pleine bois isolée 800×1900 avec serrure;1;pièce;350,00;350,00;2026-12-10;GSB
 Débit;Ouvertures;Porte des poules;350×450;Trappe guillotine aluminium 4 mm (motorisation réservée);450;1;u;1;TRAPPE-GUILLOTINE;Trappe guillotine aluminium 4 mm 350×450;1;pièce;45,00;45,00;2026-12-10;spécialiste avicole
-Débit;Ouvertures;Volet de ventilation réglable;320×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;320;2;u;2;VOLET-VENTILATION;Volet contreplaqué 15 mm, charnière et crémaillère;2;pièce;25,00;50,00;2026-12-10;GSB
-Débit;Ouvertures;Volet de ventilation réglable;370×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;370;2;u;2;VOLET-VENTILATION;Volet contreplaqué 15 mm, charnière et crémaillère;2;pièce;25,00;50,00;2026-12-10;GSB
-Débit;Aménagement;Nid roulant;330×500×400;Nid pondoir à œufs roulants, tôle galvanisée et tapis de ponte;330;6;u;6;NID-ROULANT;Nid pondoir à œufs roulants, tôle galvanisée (par case);6;case;60,00;360,00;2026-12-10;spécialiste avicole
+Débit;Ouvertures;Volet de ventilation réglable;320×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;320;2;u;2;VOLET-VENTILATION;Volet contreplaqué 15 mm, charnière et crémaillère;2;pièces;25,00;50,00;2026-12-10;GSB
+Débit;Ouvertures;Volet de ventilation réglable;370×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;370;2;u;2;VOLET-VENTILATION;Volet contreplaqué 15 mm, charnière et crémaillère;2;pièces;25,00;50,00;2026-12-10;GSB
+Débit;Aménagement;Nid roulant;330×500×400;Nid pondoir à œufs roulants, tôle galvanisée et tapis de ponte;330;6;u;6;NID-ROULANT;Nid pondoir à œufs roulants, tôle galvanisée (par case);6;cases;60,00;360,00;2026-12-10;spécialiste avicole
 Débit;Aménagement;Perchoir;40×40, arêtes arrondies;Sapin raboté;2790;2;m;5,58;PERCHOIR-40x40;Sapin raboté 40×40;6,14;m;1,80;11,05;2026-12-10;négoce bois
 Débit;Charpente du préau;Chevron;63×175;Résineux traité autoclave classe 3;4196;6;m;25,18;BOIS-C3-63x175;Résineux traité classe 3, 63×175;27,70;m;9,50;263,15;2026-12-10;négoce bois
 Débit;Charpente du préau;Entretoise de chevrons;45×145;Résineux traité autoclave classe 3;857;3;m;2,57;BOIS-C3-45x145;Résineux traité classe 3, 45×145;2,83;m;4,90;13,87;2026-12-10;négoce bois
@@ -208,52 +208,52 @@ Débit;Accès;Sommier de palier;75×200;Résineux traité autoclave classe 3;100
 Débit;Accès;Tasseau de rampe;20×20;Résineux traité autoclave classe 3;400;15;m;6;BOIS-C3-20x20;Liteau résineux traité classe 3, 20×20;6,60;m;0,60;3,96;2026-12-10;négoce bois
 Débit;Console du pignon technique;Bras de console;Tube carré 60×60×4;Acier S235 galvanisé à chaud;1100;3;m;3,30;ACIER-TC-60x60x4;Tube carré 60×60×4 galvanisé à chaud;3,63;m;16,00;58,08;2026-12-10;métallerie
 Débit;Console du pignon technique;Plateau de console;Caillebotis acier galvanisé 30 mm, maille 30×30, largeur 1000;Acier S235 galvanisé à chaud;3000;1;m²;3;CAILLEBOTIS-ACIER-30;Caillebotis acier galvanisé 30 mm, maille 30×30, sur mesure;3,30;m²;95,00;313,50;2026-12-10;métallerie
-Quincaillerie;Châssis;Boulons poutres et traverses sur poteaux (2 par about);;;;36;u;36;BOULON-M12x140;Boulon HM12×140 galvanisé classe 8.8, écrou et 2 rondelles;36;pièce;1,60;57,60;2026-12-10;quincaillerie
-Quincaillerie;Châssis;Boulons des diagonales (1 par about);;;;16;u;16;BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;16;pièce;0,70;11,20;2026-12-10;quincaillerie
-Quincaillerie;Châssis;Retouche des coupes et perçages;;;;2;u;2;GALVA-FROID;Bombe de galvanisation à froid 400 ml;2;bombe;15,00;30,00;2026-12-10;quincaillerie
-Quincaillerie;Pieux;Boulons des platines de pieux (4 par pieu);;;;76;u;76;BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;76;pièce;0,70;53,20;2026-12-10;quincaillerie
-Quincaillerie;Ossature;Boulons des lisses basses sur le châssis (tous les 60 cm);;;;15;u;15;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;15;pièce;1,40;21,00;2026-12-10;quincaillerie
-Quincaillerie;Ossature;Vis des montants, potelets, appuis et entretoises (4 par pièce), Vis des linteaux (8 par linteau), Vis des lisses hautes et rampantes (tous les 30 cm);;;;300;u;300;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;3;boîte de 100;18,00;54,00;2026-12-10;quincaillerie
-Quincaillerie;Plancher;Sabots des lambourdes (2 par lambourde);;;;14;u;14;SABOT-45x95;Sabot de charpente pour 45×95, galvanisé;14;pièce;1,20;16,80;2026-12-10;quincaillerie
+Quincaillerie;Châssis;Boulons poutres et traverses sur poteaux (2 par about);;;;36;u;36;BOULON-M12x140;Boulon HM12×140 galvanisé classe 8.8, écrou et 2 rondelles;36;pièces;1,60;57,60;2026-12-10;quincaillerie
+Quincaillerie;Châssis;Boulons des diagonales (1 par about);;;;16;u;16;BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;16;pièces;0,70;11,20;2026-12-10;quincaillerie
+Quincaillerie;Châssis;Retouche des coupes et perçages;;;;2;u;2;GALVA-FROID;Bombe de galvanisation à froid 400 ml;2;bombes;15,00;30,00;2026-12-10;quincaillerie
+Quincaillerie;Pieux;Boulons des platines de pieux (4 par pieu);;;;76;u;76;BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;76;pièces;0,70;53,20;2026-12-10;quincaillerie
+Quincaillerie;Ossature;Boulons des lisses basses sur le châssis (tous les 60 cm);;;;15;u;15;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;15;pièces;1,40;21,00;2026-12-10;quincaillerie
+Quincaillerie;Ossature;Vis des montants, potelets, appuis et entretoises (4 par pièce), Vis des linteaux (8 par linteau), Vis des lisses hautes et rampantes (tous les 30 cm);;;;300;u;300;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;3;boîtes de 100;18,00;54,00;2026-12-10;quincaillerie
+Quincaillerie;Plancher;Sabots des lambourdes (2 par lambourde);;;;14;u;14;SABOT-45x95;Sabot de charpente pour 45×95, galvanisé;14;pièces;1,20;16,80;2026-12-10;quincaillerie
 Quincaillerie;Plancher;Vis des sabots (12 par sabot);;;;168;u;168;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
-Quincaillerie;Plancher;Boulons des lisses de rive et d’appui (tous les 60 cm);;;;15;u;15;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;15;pièce;1,40;21,00;2026-12-10;quincaillerie
-Quincaillerie;Isolation et doublage;Vis inox des lames PVC (2 tous les 60 cm);;;;514;u;514;VIS-INOX-4x30;Vis inox A2 4×30;3;boîte de 200;12,00;36,00;2026-12-10;quincaillerie
-Quincaillerie;Isolation et doublage;Mastic sanitaire des profils d’angle (1 cartouche par 5 m);;;;2;u;2;MASTIC-SANITAIRE;Mastic silicone sanitaire, cartouche 300 ml;2;cartouche;8,00;16,00;2026-12-10;GSB
-Quincaillerie;Isolation et doublage;Mousse colle des joints d’isolant;;;;4;u;4;MOUSSE-PU;Mousse polyuréthane colle, cartouche 750 ml;4;cartouche;9,00;36,00;2026-12-10;GSB
-Quincaillerie;Bardage;Vis inox des lames (2 à chaque tasseau, tous les 60 cm);;;;1204;u;1204;VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;3;boîte de 500;35,00;105,00;2026-12-10;quincaillerie
-Quincaillerie;Bardage;Vis des tasseaux (tous les 60 cm);;;;215;u;215;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;3;boîte de 100;13,00;39,00;2026-12-10;quincaillerie
+Quincaillerie;Plancher;Boulons des lisses de rive et d’appui (tous les 60 cm);;;;15;u;15;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;15;pièces;1,40;21,00;2026-12-10;quincaillerie
+Quincaillerie;Isolation et doublage;Vis inox des lames PVC (2 tous les 60 cm);;;;514;u;514;VIS-INOX-4x30;Vis inox A2 4×30;3;boîtes de 200;12,00;36,00;2026-12-10;quincaillerie
+Quincaillerie;Isolation et doublage;Mastic sanitaire des profils d’angle (1 cartouche par 5 m);;;;2;u;2;MASTIC-SANITAIRE;Mastic silicone sanitaire, cartouche 300 ml;2;cartouches;8,00;16,00;2026-12-10;GSB
+Quincaillerie;Isolation et doublage;Mousse colle des joints d’isolant;;;;4;u;4;MOUSSE-PU;Mousse polyuréthane colle, cartouche 750 ml;4;cartouches;9,00;36,00;2026-12-10;GSB
+Quincaillerie;Bardage;Vis inox des lames (2 à chaque tasseau, tous les 60 cm);;;;1204;u;1204;VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;3;boîtes de 500;35,00;105,00;2026-12-10;quincaillerie
+Quincaillerie;Bardage;Vis des tasseaux (tous les 60 cm);;;;215;u;215;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;3;boîtes de 100;13,00;39,00;2026-12-10;quincaillerie
 Quincaillerie;Toit;Vis autoforeuses à cavalier (3 par panneau et par panne);;;;36;u;36;VIS-SANDWICH-6x120;Vis autoforeuse 6,3×120 avec cavalier et rondelle étanche;1;boîte de 100;45,00;45,00;2026-12-10;couverture
-Quincaillerie;Toit;Équerres des pannes (2 par about);;;;12;u;12;EQUERRE-90;Équerre renforcée 90 mm, galvanisée;12;pièce;1,30;15,60;2026-12-10;quincaillerie
+Quincaillerie;Toit;Équerres des pannes (2 par about);;;;12;u;12;EQUERRE-90;Équerre renforcée 90 mm, galvanisée;12;pièces;1,30;15,60;2026-12-10;quincaillerie
 Quincaillerie;Toit;Vis des équerres et closoirs;;;;136;u;136;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
 Quincaillerie;Toit;Bandes de rive des pignons;;;;8;m;7,66;BANDE-RIVE;Bande de rive acier laqué pour panneau sandwich;8;m;9,00;72,00;2026-12-10;couverture
-Quincaillerie;Toit;Closoirs mousse en haut et en bas des panneaux;;;;8;u;8;CLOSOIR-MOUSSE;Closoir mousse pour panneau sandwich, 1 m;8;pièce;2,50;20,00;2026-12-10;couverture
+Quincaillerie;Toit;Closoirs mousse en haut et en bas des panneaux;;;;8;u;8;CLOSOIR-MOUSSE;Closoir mousse pour panneau sandwich, 1 m;8;pièces;2,50;20,00;2026-12-10;couverture
 Quincaillerie;Ouvertures;Vis des bâtis et cadres (8 par cadre);;;;24;u;24;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie
 Quincaillerie;Ouvertures;Agrafes inox des grillages de fenêtre et de ventilation;;;;1;u;1;AGRAFES-INOX;Agrafes inox 10 mm pour agrafeuse;1;boîte de 1000;8,00;8,00;2026-12-10;quincaillerie
-Quincaillerie;Aménagement;Supports de perchoirs (2 par perchoir);;;;4;u;4;SUPPORT-PERCHOIR;Support de perchoir galvanisé;4;pièce;4,00;16,00;2026-12-10;spécialiste avicole
+Quincaillerie;Aménagement;Supports de perchoirs (2 par perchoir);;;;4;u;4;SUPPORT-PERCHOIR;Support de perchoir galvanisé;4;pièces;4,00;16,00;2026-12-10;spécialiste avicole
 Quincaillerie;Aménagement;Vis des nids et des supports (4 par pièce);;;;32;u;32;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;1;boîte de 100;13,00;13,00;2026-12-10;quincaillerie
-Quincaillerie;Charpente du préau;Pieds de poteau en U (1 par poteau);;;;6;u;6;PIED-POTEAU-U120;Pied de poteau en U pour 120×120, à platine, galvanisé;6;pièce;9,00;54,00;2026-12-10;quincaillerie
-Quincaillerie;Charpente du préau;Boulons des pieds de poteau (2 par poteau), Boulons des jambes de force et des écharpes;;;;26;u;26;BOULON-M12x160;Boulon HM12×160 galvanisé, écrou et 2 rondelles;26;pièce;1,90;49,40;2026-12-10;quincaillerie
-Quincaillerie;Charpente du préau;Boulons des sablières sur les poteaux (2 par poteau);;;;12;u;12;BOULON-M12x200;Boulon HM12×200 galvanisé, écrou et 2 rondelles;12;pièce;2,40;28,80;2026-12-10;quincaillerie
-Quincaillerie;Charpente du préau;Étriers des chevrons sur la sablière arrière;;;;6;u;6;ETRIER-63x175;Étrier à ailes extérieures pour 63×175, galvanisé;6;pièce;3,50;21,00;2026-12-10;quincaillerie
-Quincaillerie;Charpente du préau;Équerres des chevrons sur la sablière avant;;;;12;u;12;EQUERRE-90;Équerre renforcée 90 mm, galvanisée;12;pièce;1,30;15,60;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Pieds de poteau en U (1 par poteau);;;;6;u;6;PIED-POTEAU-U120;Pied de poteau en U pour 120×120, à platine, galvanisé;6;pièces;9,00;54,00;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Boulons des pieds de poteau (2 par poteau), Boulons des jambes de force et des écharpes;;;;26;u;26;BOULON-M12x160;Boulon HM12×160 galvanisé, écrou et 2 rondelles;26;pièces;1,90;49,40;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Boulons des sablières sur les poteaux (2 par poteau);;;;12;u;12;BOULON-M12x200;Boulon HM12×200 galvanisé, écrou et 2 rondelles;12;pièces;2,40;28,80;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Étriers des chevrons sur la sablière arrière;;;;6;u;6;ETRIER-63x175;Étrier à ailes extérieures pour 63×175, galvanisé;6;pièces;3,50;21,00;2026-12-10;quincaillerie
+Quincaillerie;Charpente du préau;Équerres des chevrons sur la sablière avant;;;;12;u;12;EQUERRE-90;Équerre renforcée 90 mm, galvanisée;12;pièces;1,30;15,60;2026-12-10;quincaillerie
 Quincaillerie;Charpente du préau;Vis des étriers et équerres (12 par connecteur);;;;216;u;216;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
 Quincaillerie;Charpente du préau;Vis des entretoises (4 par entretoise);;;;20;u;20;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie
 Quincaillerie;Couverture du préau;Vis inox des profils à capot (tous les 40 cm);;;;72;u;72;VIS-INOX-6x100;Vis inox A2 6×100;1;boîte de 100;25,00;25,00;2026-12-10;quincaillerie
 Quincaillerie;Couverture du préau;Obturation des alvéoles (bande et profil en U, haut et bas);;;;10;m;9,20;OBTURATION-POLYCARBONATE;Bande d’obturation des alvéoles et profil en U aluminium 16 mm;10;m;6,00;60,00;2026-12-10;couverture
 Quincaillerie;Clôture du préau;Vis des lisses (2 par about);;;;80;u;80;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie
-Quincaillerie;Clôture du préau;Gonds et loquet des portes des Parcs;;;;2;u;2;GONDS-LOQUET;Paire de gonds et loquet galvanisés;2;jeu;15,00;30,00;2026-12-10;quincaillerie
+Quincaillerie;Clôture du préau;Gonds et loquet des portes des Parcs;;;;2;u;2;GONDS-LOQUET;Paire de gonds et loquet galvanisés;2;jeux;15,00;30,00;2026-12-10;quincaillerie
 Quincaillerie;Grillage et filet;Agrafes du grillage sur les lisses (30 par mètre);;;;669;u;669;AGRAFES-GRILLAGE;Cavaliers galvanisés pour grillage sur bois;1;boîte de 1000;15,00;15,00;2026-12-10;quincaillerie
 Quincaillerie;Grillage et filet;Attaches du filet (4 par mètre);;;;52;u;52;ATTACHES-FILET;Attaches de filet (colliers UV);1;sachet de 100;6,00;6,00;2026-12-10;GSB
 Quincaillerie;Grillage et filet;Agrafes de sol de la jupe (tous les 50 cm);;;;45;u;45;AGRAFES-SOL;Agrafes de sol en U galvanisées;1;lot de 50;20,00;20,00;2026-12-10;GSB
 Quincaillerie;Grillage et filet;Anneaux entre jupe et grillage (5 par mètre);;;;112;u;111;ANNEAUX-AGRAFAGE;Anneaux d’agrafage galvanisés;1;boîte de 500;15,00;15,00;2026-12-10;quincaillerie
-Quincaillerie;Accès;Pieds de poteau en U (1 par poteau de palier);;;;4;u;4;PIED-POTEAU-U90;Pied de poteau en U pour 90×90, à platine, galvanisé;4;pièce;7,00;28,00;2026-12-10;quincaillerie
-Quincaillerie;Accès;Boulons des pieds de poteau, sommiers et montants;;;;24;u;24;BOULON-M10x120;Boulon HM10×120 galvanisé, écrou et 2 rondelles;24;pièce;1,10;26,40;2026-12-10;quincaillerie
-Quincaillerie;Accès;Sabots des solives (2 par solive);;;;8;u;8;SABOT-45x145;Sabot de charpente pour 45×145, galvanisé;8;pièce;1,60;12,80;2026-12-10;quincaillerie
+Quincaillerie;Accès;Pieds de poteau en U (1 par poteau de palier);;;;4;u;4;PIED-POTEAU-U90;Pied de poteau en U pour 90×90, à platine, galvanisé;4;pièces;7,00;28,00;2026-12-10;quincaillerie
+Quincaillerie;Accès;Boulons des pieds de poteau, sommiers et montants;;;;24;u;24;BOULON-M10x120;Boulon HM10×120 galvanisé, écrou et 2 rondelles;24;pièces;1,10;26,40;2026-12-10;quincaillerie
+Quincaillerie;Accès;Sabots des solives (2 par solive);;;;8;u;8;SABOT-45x145;Sabot de charpente pour 45×145, galvanisé;8;pièces;1,60;12,80;2026-12-10;quincaillerie
 Quincaillerie;Accès;Vis des sabots (12 par sabot);;;;96;u;96;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
 Quincaillerie;Accès;Vis inox du platelage, du plateau et des tasseaux de la Rampe;;;;118;u;118;VIS-INOX-5x60;Vis inox A2 5×60 pour terrasse;1;boîte de 200;22,00;22,00;2026-12-10;quincaillerie
 Quincaillerie;Accès;Vis des marches, lisses et mains courantes (4 par pièce);;;;36;u;36;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;1;boîte de 100;13,00;13,00;2026-12-10;quincaillerie
-Quincaillerie;Console du pignon technique;Boulons des bras sur les poteaux (2 par bras);;;;6;u;6;BOULON-M12x100;Boulon HM12×100 galvanisé classe 8.8, écrou et 2 rondelles;6;pièce;1,20;7,20;2026-12-10;quincaillerie
-Quincaillerie;Console du pignon technique;Agrafes du caillebotis sur les bras (4 par bras);;;;12;u;12;AGRAFE-CAILLEBOTIS;Agrafe de fixation de caillebotis acier;12;pièce;2,50;30,00;2026-12-10;métallerie
+Quincaillerie;Console du pignon technique;Boulons des bras sur les poteaux (2 par bras);;;;6;u;6;BOULON-M12x100;Boulon HM12×100 galvanisé classe 8.8, écrou et 2 rondelles;6;pièces;1,20;7,20;2026-12-10;quincaillerie
+Quincaillerie;Console du pignon technique;Agrafes du caillebotis sur les bras (4 par bras);;;;12;u;12;AGRAFE-CAILLEBOTIS;Agrafe de fixation de caillebotis acier;12;pièces;2,50;30,00;2026-12-10;métallerie
 Outils;Châssis;Couper les tubes et cornières;;;;1;u;1;MEULEUSE-125;Meuleuse d’angle 125 mm;1;pièce;60,00;60,00;2026-12-10;GSB
 Outils;Châssis;Disques à tronçonner l’acier;;;;1;u;1;DISQUES-METAL;Disques à tronçonner l’acier 125 mm;1;lot de 10;15,00;15,00;2026-12-10;GSB
 Outils;Châssis;Percer l’acier;;;;1;u;1;PERCEUSE-PERCUSSION;Perceuse à percussion filaire;1;pièce;90,00;90,00;2026-12-10;GSB

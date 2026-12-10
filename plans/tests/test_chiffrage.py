@@ -186,3 +186,40 @@ def test_csv_chiffre_sans_guillemets(chiffrage):
     assert '"' not in sortie
     largeur = len(sortie.splitlines()[0].split(";"))
     assert all(len(l.split(";")) == largeur for l in sortie.splitlines())
+
+
+@pytest.mark.parametrize("plancher", [0.80, 1.80])
+@pytest.mark.parametrize("poules", [30, 40])
+def test_aucune_ligne_sans_prix_pour_un_parametre_admis(prix, plancher, poules):
+    """Aux bornes du plancher (0,80 et 1,80 m), à 30 et 40 poules : le palier
+    de rampe (plateau CTBX, poteaux 70×70) a aussi son prix."""
+    c = chiffrer(construire(Parametres(hauteur_plancher=plancher, nombre_poules=poules)), prix)
+    assert [(l.groupe, l.designation, l.section) for l in c.sans_prix] == []
+
+
+def _unites(chiffrage):
+    lignes = list(csv.DictReader(io.StringIO(csv_chiffrage(chiffrage)), delimiter=";"))
+    return {(l["reference"], l["quantite_achat"]): l["unite_achat"]
+            for l in lignes if l["categorie"] in (DEBIT, QUINCAILLERIE, OUTILS)}
+
+
+def test_l_unite_d_achat_s_accorde_au_pluriel(chiffrage):
+    unites = _unites(chiffrage)
+    pieux = next(u for (ref, q), u in unites.items() if ref == "PIEU-VISSE-1600")
+    assert pieux == "pièces"
+    for (ref, q), u in unites.items():
+        quantite = float(q.replace(",", "."))
+        if u in ("m", "m²"):
+            continue
+        assert u.split()[0].endswith(("s", "x")) == (quantite > 1), (ref, q, u)
+
+
+@pytest.mark.parametrize("unite, pluriel", [
+    ("pièce", "pièces"), ("boîte de 100", "boîtes de 100"), ("jeu", "jeux"),
+    ("lot de 10", "lots de 10"), ("m", "m"), ("m²", "m²"),
+])
+def test_pluriel_d_une_unite_d_achat(unite, pluriel):
+    from alektor.chiffrage import unite_accordee
+    assert unite_accordee(unite, 1) == unite
+    assert unite_accordee(unite, 2) == pluriel
+    assert unite_accordee(unite, 1.5) == pluriel

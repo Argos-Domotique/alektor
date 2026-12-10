@@ -11,7 +11,7 @@ son eau tombe loin des portes.
 L’emprise du Préau (preau_largeur × D) est le nu extérieur du grillage. D vaut
 preau_profondeur, ou plus si la Rampe des poules et l’escalier de service
 (acces.py) n’y tiennent pas avec 50 cm libres devant leur pied : le Préau
-s’allonge alors au décimètre (4,70 m pour un plancher à 1,80 m). De l’extérieur vers l’intérieur : le grillage (et le filet au-dessus),
+s’allonge alors au décimètre (4,90 m pour un plancher à 1,80 m). De l’extérieur vers l’intérieur : le grillage (et le filet au-dessus),
 les lisses de clôture 45×95 qui le portent, puis les poteaux 120×120 : le
 grillage passe ainsi devant les platines des pieux.
 

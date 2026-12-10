@@ -77,28 +77,30 @@ export default function TableauPieces({src}: Props): ReactNode {
           <summary>
             {categorie} : {euros(sousTotal(categorie)?.montant_eur ?? '')}
           </summary>
-          <table>
-            <thead>
-              <tr>
-                {colonnes.map((c) => (
-                  <th key={c.cle}>{c.titre}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {lignes
-                .filter((l) => l.categorie === categorie)
-                .map((l, i) => (
-                  <tr key={i} className={l.montant_eur === SANS_PRIX ? styles.sansPrix : undefined}>
-                    {colonnes.map((c) => (
-                      <td key={c.cle} className={c.nombre ? styles.nombre : undefined}>
-                        {c.rendu ? c.rendu(l) : l[c.cle]}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-            </tbody>
-          </table>
+          <div className={styles.defilement}>
+            <table>
+              <thead>
+                <tr>
+                  {colonnes.map((c) => (
+                    <th key={c.cle}>{c.titre}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {lignes
+                  .filter((l) => l.categorie === categorie)
+                  .map((l, i) => (
+                    <tr key={i} className={l.montant_eur === SANS_PRIX ? styles.sansPrix : undefined}>
+                      {colonnes.map((c) => (
+                        <td key={c.cle} className={c.nombre ? styles.nombre : undefined}>
+                          {c.rendu ? c.rendu(l) : l[c.cle]}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
         </details>
       ))}
     </>

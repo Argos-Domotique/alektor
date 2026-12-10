@@ -9,7 +9,9 @@ type Props = {
   src: string;
 };
 
-type Groupe = {nom: string; visible: boolean};
+// nom : celui du nœud three.js, unique ; libelle : celui du glTF, avec ses
+// espaces (le chargeur les remplace par « _ » dans le nom du nœud).
+type Groupe = {nom: string; libelle: string; visible: boolean};
 
 /**
  * Vue 3D à faire tourner (glisser), zoomer (molette) et déplacer (clic droit).
@@ -85,7 +87,13 @@ function Visionneuse({src}: Props): ReactNode {
         if (abandon) return;
         scene.add(gltf.scene);
         racines.current = new Map(gltf.scene.children.map((n) => [n.name, n]));
-        setGroupes(gltf.scene.children.map((n) => ({nom: n.name, visible: true})));
+        const libelle = (n: {name: string}) => {
+          const indice = gltf.parser.associations.get(n as never)?.nodes;
+          return (indice !== undefined && gltf.parser.json.nodes?.[indice]?.name) || n.name;
+        };
+        setGroupes(
+          gltf.scene.children.map((n) => ({nom: n.name, libelle: libelle(n), visible: true})),
+        );
 
         const boite = new THREE.Box3().setFromObject(gltf.scene);
         const centre = boite.getCenter(new THREE.Vector3());
@@ -128,7 +136,7 @@ function Visionneuse({src}: Props): ReactNode {
           {groupes.map((g) => (
             <label key={g.nom}>
               <input type="checkbox" checked={g.visible} onChange={() => basculer(g.nom)} />
-              {g.nom}
+              {g.libelle}
             </label>
           ))}
         </fieldset>

@@ -145,6 +145,7 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("BOIS-C3-27x145", "m", materiau=C3, section="27×145"),
     RegleDebit("BOIS-C3-30x160", "m", materiau=C3, section="30×160"),
     RegleDebit("BOIS-C3-20x20", "m", materiau=C3, section="20×20"),
+    RegleDebit("BOIS-C4-70x70", "m", materiau=C4, section="70×70"),
     RegleDebit("BOIS-C4-90x90", "m", materiau=C4, section="90×90"),
     RegleDebit("BOIS-C4-120x120", "m", materiau=C4, section="120×120"),
     RegleDebit("BARDAGE-DOUGLAS-22x145", "m", designation="Lame de bardage"),
@@ -158,6 +159,7 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("PANNEAU-SANDWICH-PIR40", "m²", designation="Panneau sandwich"),
     RegleDebit("POLYCARBONATE-16", "m²", designation="Plaque de polycarbonate"),
     RegleDebit("CTBX-22", "m²", designation="Plateau de rampe"),
+    RegleDebit("CTBX-22", "m²", designation="Plateau de palier de rampe"),
     RegleDebit("GRILLAGE-13", "m²", materiau="Grillage soudé galvanisé maille 13 mm"),
     RegleDebit("GRILLAGE-13", "m²", materiau="Grillage soudé galvanisé, maille 13 mm"),
     RegleDebit("GRILLAGE-50x25", "m²", materiau="Grillage soudé galvanisé, maille 50×25"),
@@ -502,6 +504,20 @@ def _euros(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
 
+_SYMBOLES = ("m", "m²")  # unités de mesure : invariables
+
+
+def unite_accordee(unite: str, quantite: float) -> str:
+    """L’unité d’achat accordée à sa quantité : « 19 pièces », « 2 boîtes de
+    100 », « 3 jeux » ; un symbole (m, m²) ne s’accorde pas."""
+    if quantite <= 1 or unite in _SYMBOLES or not unite:
+        return unite
+    nom, _, suite = unite.partition(" ")
+    if not nom.endswith(("s", "x", "z")):
+        nom += "x" if nom.endswith(("au", "eu")) else "s"
+    return f"{nom} {suite}" if suite else nom
+
+
 def csv_chiffrage(chiffrage: Chiffrage) -> str:
     """La liste chiffrée, séparateur « ; », décimales à la virgule : une ligne
     par débit, quincaillerie et outil, puis un sous-total par catégorie et le
@@ -517,7 +533,7 @@ def csv_chiffrage(chiffrage: Chiffrage) -> str:
             "" if l.longueur_mm is None else l.longueur_mm, l.quantite, l.mesure,
             _nombre(l.besoin, 0 if l.mesure == "u" else 2), l.reference,
             a.article if a else "", _nombre(l.quantite_achat),
-            a.unite_achat if a else "", _euros(a.prix_unitaire) if a else "",
+            unite_accordee(a.unite_achat, l.quantite_achat) if a else "", _euros(a.prix_unitaire) if a else "",
             SANS_PRIX if l.montant is None else _euros(l.montant),
             a.date_releve.isoformat() if a else "", a.type_fournisseur if a else "",
         ])
