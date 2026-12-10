@@ -65,6 +65,14 @@ Ajouté après les premiers tests humains (#9) : la vue 3D lisible comme un sch�
 - **Étapes de montage** : un curseur ajoute les pièces dans l’ordre du chantier (pieux, châssis, plancher, ossature, bardage, toit, préau, accès…), avec une phrase et la liste des pièces de l’étape. Pas de vue éclatée.
 - **Rendu** : ombres portées, lumière d’environnement, sol herbeux, bouton de capture d’écran. Pas de photo-réalisme poussé.
 
+### Lisibilité
+
+Ajouté après le second passage des tests humains (#9) : les blocs colorés des Réservations ne disaient pas ce qu’ils représentaient, ils encombraient les étapes de montage dès la première, et la page était trop dense pour s’y retrouver.
+
+- **Légende** : à côté de la vue 3D, une légende repliable donne la couleur de chaque Réservation (ce qu’elle réserve) et de chaque matériau des pièces ; elle se lit dans le modèle, pas dans une liste recopiée.
+- **Réservations masquées par défaut** : la case Réservations est décochée à l’ouverture de la vue ; on la coche pour voir la place des automatismes futurs.
+- **Page aérée** : la page des plans est découpée en intertitres courts et listes brèves ; les explications longues (ce qui est modélisé, Réservations, régénération) se replient.
+
 ### Génération
 
 Un script `freecadcmd` régénère tous les livrables en local ; les livrables sont commités pour que la documentation se publie sans FreeCAD. La CI relance le script (FreeCAD installé dans le runner) et échoue si les livrables commités ne correspondent plus au modèle.
@@ -95,6 +103,9 @@ Un script `freecadcmd` régénère tous les livrables en local ; les livrables s
 - L’emplacement du compost (stock polluant, terrain en zone rouge) : ajouté aux points ouverts du contexte.
 - Une note de calcul de structure certifiée.
 - Le plan de situation et tout ce qui localise le terrain.
+- Un guide de montage détaillé (sous-étapes, consignes techniques, vues zoomées sur chaque assemblage) → `guide-montage`.
+- Un rendu photoréaliste (textures, éclairage d’ambiance) → `rendu-realiste`.
+- Le choix des produits réels qui remplacent les Réservations, et leur dessin dans les plans → `choix-portes`, `choix-nettoyage` et `choix-coffret`.
 
 ## Changements apportés aux versions antérieures
 

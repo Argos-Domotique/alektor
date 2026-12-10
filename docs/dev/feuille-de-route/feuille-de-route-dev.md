@@ -25,9 +25,95 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 - Les modules de maternité et les parcs → `plans-maternite-parcs`.
 - Le choix des moteurs et des capteurs → `banc-essai`.
 
-## Ensuite : Banc d’essai des portes et du nettoyage
+## Ensuite : Choisir les portes et les dessiner dans les plans
 
 **État.** Bloquée : il reste **plans-abri-preau**.
+
+**Nom.** `choix-portes`
+
+**Type.** documentation
+
+**N° prévu.** Aucun (pas de Release).
+
+**Objectif.** Le propriétaire choisit ses portes en connaissance de cause : un comparatif des portes et trappes automatiques pour poulailler qui existent déjà (guillotine ou battante, dimensions, alimentation, fins de course, sécurité anti-écrasement, prix, où les acheter) mène à un choix. La porte abri → préau et les trappes vers le Parc A et le Parc B sont ensuite dessinées pour de vrai dans la vue 3D et les plans, à la place de leurs Réservations, et entrent dans la liste des pièces chiffrée.
+
+**Bloquée par.**
+
+- **plans-abri-preau** — les Réservations à remplacer sont dans les plans de l’abri et du préau.
+
+**Hors périmètre.**
+
+- Le programme qui ouvre et ferme les portes → `portes-automatiques`.
+- L’essai physique des portes choisies → `banc-essai`.
+- Le coffret et le câblage → `choix-coffret`.
+
+## Ensuite : Choisir le tapis et le lavage et les dessiner dans les plans
+
+**État.** Bloquée : il reste **plans-abri-preau**.
+
+**Nom.** `choix-nettoyage`
+
+**Type.** documentation
+
+**N° prévu.** Aucun (pas de Release).
+
+**Objectif.** Le propriétaire choisit le matériel du nettoyage en connaissance de cause : un comparatif de ce qui existe déjà pour le tapis à fientes, le racleur, le moteur du tapis, le bac à fientes, les bacs de rétention, le filtre, le départ d’épandage, les buses de lavage et les électrovannes (dimensions, matériaux, alimentation, entretien, prix, où les acheter) mène à un choix. Chaque élément choisi est dessiné pour de vrai dans la vue 3D et les plans, à la place de sa Réservation, et entre dans la liste des pièces chiffrée.
+
+**Bloquée par.**
+
+- **plans-abri-preau** — les Réservations à remplacer sont dans les plans de l’abri et du préau.
+
+**Hors périmètre.**
+
+- Le programme de nettoyage → `nettoyage-automatique`.
+- L’essai physique du tapis et du lavage → `banc-essai`.
+- Le coffret et le câblage → `choix-coffret`.
+
+## Ensuite : Choisir le coffret technique et le câblage et les dessiner
+
+**État.** Bloquée : il reste **choix-portes** et **choix-nettoyage**.
+
+**Nom.** `choix-coffret`
+
+**Type.** documentation
+
+**N° prévu.** Aucun (pas de Release).
+
+**Objectif.** Le propriétaire sait quel coffret technique, quelle alimentation et quels câbles commander : à partir des portes et du matériel de nettoyage choisis, un comparatif mène au choix du coffret, de son contenu (alimentation, protections, place du boîtier de commande) et des gaines eau, 230 V et signaux. Le coffret et les gaines sont dessinés pour de vrai dans la vue 3D et les plans, à la place de leurs Réservations, et entrent dans la liste des pièces chiffrée.
+
+**Bloquée par.**
+
+- **choix-portes** — ce que le coffret alimente et commande dépend des portes choisies.
+- **choix-nettoyage** — ce que le coffret alimente et commande dépend du tapis et du lavage choisis.
+
+**Hors périmètre.**
+
+- Le programme du boîtier → `portes-automatiques` et `nettoyage-automatique`.
+
+## Ensuite : Guide de montage de l’abri et du préau
+
+**État.** Bloquée : il reste **plans-abri-preau**.
+
+**Nom.** `guide-montage`
+
+**Type.** documentation
+
+**N° prévu.** Aucun (pas de Release).
+
+**Objectif.** Le propriétaire construit l’abri et le préau en suivant un guide pas à pas, à la manière d’une notice de meuble en kit : chaque étape du chantier se découpe en sous-étapes, chacune avec ses consignes techniques (quelles pièces, quelle quincaillerie, quel outil, dans quel ordre, quel réglage), des vues zoomées sur l’assemblage concerné et des repères numérotés qui renvoient à la liste des pièces.
+
+**Bloquée par.**
+
+- **plans-abri-preau** — le guide se construit sur le modèle détaillé, ses pièces et ses étapes de montage.
+
+**Hors périmètre.**
+
+- Le montage des portes, du tapis et du coffret → leurs versions de choix, puis `mise-en-service`.
+- Le guide de la maternité et des parcs → `plans-maternite-parcs`.
+
+## Ensuite : Banc d’essai des portes et du nettoyage
+
+**État.** Bloquée : il reste **choix-portes**, **choix-nettoyage** et **choix-coffret**.
 
 **Nom.** `banc-essai`
 
@@ -35,14 +121,17 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Avant de construire, une maquette à l’échelle 1 dans le hangar prouve que les mécanismes tiennent : une porte motorisée avec ses fins de course, une portion de tapis à fientes avec son moteur et son racleur, une électrovanne et une buse de trempage. Le propriétaire sait quels moteurs, capteurs et pièces commander, et les plans sont corrigés si la maquette le demande.
+**Objectif.** Avant de construire, une maquette à l’échelle 1 dans le hangar prouve que les produits choisis tiennent : une porte motorisée avec ses fins de course, une portion de tapis à fientes avec son moteur et son racleur, une électrovanne et une buse de trempage, branchées sur le coffret choisi. Le propriétaire commande en confiance, et les plans sont corrigés si la maquette le demande.
 
 **Bloquée par.**
 
-- **plans-abri-preau** — les dimensions des portes et du tapis viennent des plans.
+- **choix-portes** — la porte à essayer est choisie et dessinée dans les plans.
+- **choix-nettoyage** — le tapis, le racleur, l’électrovanne et la buse à essayer sont choisis et dessinés dans les plans.
+- **choix-coffret** — la maquette se branche sur le coffret et l’alimentation choisis.
 
 **Hors périmètre.**
 
+- Le choix des produits → `choix-portes`, `choix-nettoyage` et `choix-coffret`.
 - Le logiciel qui pilote les portes → `portes-automatiques`.
 - Le programme de nettoyage → `nettoyage-automatique`.
 
@@ -89,7 +178,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Mise en service du poulailler
 
-**État.** Bloquée : il reste **portes-automatiques** et **nettoyage-automatique**.
+**État.** Bloquée : il reste **portes-automatiques**, **nettoyage-automatique** et **guide-montage**.
 
 **Nom.** `mise-en-service`
 
@@ -103,6 +192,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 - **portes-automatiques** — sans portes automatiques, rien n’est construit.
 - **nettoyage-automatique** — sans nettoyage automatique, rien n’est construit.
+- **guide-montage** — l’abri et le préau se construisent en suivant le guide de montage.
 
 **À trancher au grilling.** La cote PHE retenue pour la hauteur du plancher, l’ordre du chantier, la clôture provisoire tant que les parcs ne sont pas faits.
 
@@ -150,6 +240,26 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 - La ponte par poule, la localisation (quel parc) et les bagues RFID → Plus tard.
 
+## Ensuite : Rendu photoréaliste de la vue 3D
+
+**État.** Bloquée : il reste **plans-abri-preau**.
+
+**Nom.** `rendu-realiste`
+
+**Type.** documentation
+
+**N° prévu.** Aucun (pas de Release).
+
+**Objectif.** Le propriétaire voit à quoi l’abri et le préau ressembleront vraiment : la vue 3D passe d’un rendu schématique à un rendu photoréaliste (veinage du bois, tôle, grillage, polycarbonate, éclairage d’ambiance, sol réaliste), sans perdre la sélection des pièces, les cases ni les étapes de montage.
+
+**Bloquée par.**
+
+- **plans-abri-preau** — le rendu habille la vue 3D du modèle détaillé.
+
+**Hors périmètre.**
+
+- Une visite animée ou une vidéo du poulailler.
+
 ## Plus tard (pas encore planifié)
 
 ### Le poulailler dans ArgOS
@@ -158,11 +268,11 @@ Voir l’état du poulailler (portes, nettoyage, alertes) dans ArgOS, puis modif
 
 ### Comptage des œufs et statistiques
 
-Compter chaque jour les œufs qui arrivent au point de ramassage, et suivre la ponte dans le temps (par jour, par mois, par saison).
+Compter chaque jour les œufs qui arrivent au point de ramassage, et suivre la ponte dans le temps (par jour, par mois, par saison). Commencera par choisir le produit réel parmi ce qui existe et le dessiner dans les plans à la place de sa Réservation, avant le programme.
 
 ### Suivi individuel par bague RFID
 
-Savoir quelle poule est dans quel parc ou dans l’abri, et quelle poule pond (lecteurs aux trappes et sous les nids), relié à l’inventaire.
+Savoir quelle poule est dans quel parc ou dans l’abri, et quelle poule pond (lecteurs aux trappes et sous les nids), relié à l’inventaire. Commencera par choisir le produit réel parmi ce qui existe et le dessiner dans les plans à la place de sa Réservation, avant le programme.
 
 ### Mesure du grain
 
@@ -182,8 +292,12 @@ Rafraîchir l’abri et le préau pendant les fortes chaleurs.
 
 ### Éclairage d’hiver
 
-Compléter la lumière du jour en hiver pour soutenir la ponte.
+Compléter la lumière du jour en hiver pour soutenir la ponte. Commencera par choisir le produit réel parmi ce qui existe et le dessiner dans les plans à la place de sa Réservation, avant le programme.
 
 ### Ramassage automatique des œufs
 
-Amener les œufs jusqu’à un point de collecte sans intervention.
+Amener les œufs jusqu’à un point de collecte sans intervention. Commencera par choisir le produit réel parmi ce qui existe et le dessiner dans les plans à la place de sa Réservation, avant le programme.
+
+### Câble chauffant des pipettes
+
+Garder l’eau des pipettes du préau hors gel en hiver. Commencera par choisir le produit réel parmi ce qui existe et le dessiner dans les plans à la place de sa Réservation, avant le programme.
