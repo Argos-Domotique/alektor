@@ -4,6 +4,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import {etapesDeLaScene, posee, type Etape} from './etapesMontage';
 import {ancreFiche} from './ficheCatalogue';
+import {visibleAOuverture} from './groupes';
 import {legendeDesMateriaux, type Legende} from './legende';
 import {cadrer, chargerGlb, ouvrirScene} from './scene3D';
 import {
@@ -29,7 +30,8 @@ type Groupe = {nom: string; libelle: string; visible: boolean};
 /**
  * Vue 3D à faire tourner (glisser), zoomer (molette) et déplacer (clic droit).
  * Chaque nœud racine du glTF est un groupe (Châssis, Pieux, Réservations…)
- * que l’on affiche ou masque. Un clic sur une pièce la met en surbrillance et
+ * que l’on affiche ou masque ; tous sont affichés à l’ouverture, sauf les
+ * Réservations. Un clic sur une pièce la met en surbrillance et
  * ouvre son panneau (données lues dans les extras de son nœud) ; un clic dans
  * le vide ou sur la croix le ferme. Sous la vue, le curseur des étapes de
  * montage n’affiche que les pièces posées jusqu’à l’étape choisie (les
@@ -229,8 +231,12 @@ function Visionneuse({src}: Props): ReactNode {
           const indice = gltf.parser.associations.get(n as never)?.nodes;
           return (indice !== undefined && gltf.parser.json.nodes?.[indice]?.name) || n.name;
         };
+        // Les Réservations sont masquées à l’ouverture ; leur case les affiche.
         setGroupes(
-          gltf.scene.children.map((n) => ({nom: n.name, libelle: libelle(n), visible: true})),
+          gltf.scene.children.map((n) => {
+            n.visible = visibleAOuverture(libelle(n));
+            return {nom: n.name, libelle: libelle(n), visible: n.visible};
+          }),
         );
         const etapesLues = etapesDeLaScene(gltf.scene.userData);
         const etapees: typeof piecesEtapees.current = [];

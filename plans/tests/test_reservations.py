@@ -3,6 +3,7 @@ géométrie du modèle pour plusieurs jeux de paramètres."""
 
 import csv
 import io
+from pathlib import Path
 
 import FreeCAD
 import Part
@@ -227,3 +228,23 @@ def test_reservations_nommees_colorees_et_masquables_dans_la_vue_3d():
         assert materiau["name"] == f"Réservation : {designation}"
         couleurs[designation] = tuple(materiau["pbrMetallicRoughness"]["baseColorFactor"][:3])
     assert len(set(couleurs.values())) == len(couleurs)
+
+
+SITE = Path(__file__).resolve().parents[2] / "docs-site" / "src" / "components"
+PAGE_PLANS = Path(__file__).resolve().parents[2] / "docs" / "features" / "plans-abri-preau.mdx"
+
+
+def test_les_reservations_sont_masquees_a_l_ouverture_de_la_vue():
+    """La vue 3D s’ouvre Réservations masquées (ticket #23) : la règle vit dans
+    groupes.ts, sur le nom du groupe exporté, et Vue3D l’applique au chargement
+    aux cases comme aux nœuds."""
+    groupes = (SITE / "groupes.ts").read_text("utf-8")
+    assert f"GROUPE_RESERVATIONS = '{reservations.GROUPE}'" in groupes
+    vue = (SITE / "Vue3D.tsx").read_text("utf-8")
+    assert "visibleAOuverture(" in vue
+    assert "visible: true}" not in vue
+
+
+def test_la_page_dit_que_les_reservations_sont_masquees_par_defaut():
+    texte = PAGE_PLANS.read_text("utf-8")
+    assert "Les Réservations sont masquées par défaut" in texte
