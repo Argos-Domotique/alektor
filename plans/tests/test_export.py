@@ -92,7 +92,7 @@ def test_csv_liste_des_pieces(modele):
         "section": "Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10",
         "materiau": "Acier S235 galvanisé à chaud",
         "longueur_mm": "1600",
-        "quantite": "15",  # 9 sous le châssis, 6 sous les poteaux du Préau
+        "quantite": "19",  # 9 sous le châssis, 6 sous le Préau, 4 sous le palier de service
     }]
     poutres = [l for l in lignes if l["designation"] == "Poutre"]
     assert poutres[0]["longueur_mm"] == "3000"

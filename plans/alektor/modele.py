@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import FreeCAD
 
 from alektor.abri import abri
+from alektor.acces import acces
 from alektor.chassis import chassis
 from alektor.piece import Piece
 from alektor.preau import preau
@@ -39,4 +40,5 @@ def construire(parametres: Parametres) -> Modele:
     )
     pieces += abri(p)
     pieces += preau(p)
+    pieces += acces(p)
     return Modele(p, tuple(pieces))

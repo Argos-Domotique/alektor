@@ -62,10 +62,10 @@ def test_le_chassis_porte_le_plancher_sur_toute_l_emprise(jeu):
 
 
 def test_un_pieu_sous_chaque_poteau(jeu):
-    """Poteaux du châssis et poteaux du Préau."""
+    """Poteaux du châssis, du Préau et des paliers des accès."""
     _, modele = jeu
     poteaux = [
-        x for x in modele.pieces if x.designation in ("Poteau", "Poteau du préau")
+        x for x in modele.pieces if x.designation in ("Poteau", "Poteau du préau", "Poteau de palier")
     ]
     pieux = modele.groupe("Pieux")
     assert len(poteaux) == len(pieux)

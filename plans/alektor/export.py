@@ -35,6 +35,7 @@ COULEURS = {
     "Couverture du préau": (0.92, 0.93, 0.90),
     "Clôture du préau": (0.55, 0.40, 0.22),
     "Grillage et filet": (0.45, 0.48, 0.50),
+    "Accès": (0.72, 0.56, 0.36),
 }
 COULEUR_PAR_DEFAUT = (0.8, 0.8, 0.8)
 

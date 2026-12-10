@@ -8,7 +8,8 @@ Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCA
 | `generer.py` | Script `freecadcmd` : régénère tous les livrables. |
 | `alektor/modele.py` | Construit le modèle (liste de pièces) depuis les paramètres. |
 | `alektor/chassis.py` | Châssis acier galvanisé et pieux vissés ; hypothèses de dimensionnement. |
-| `alektor/preau.py` | Le Préau : poteaux sur pieux, sablières, chevrons, toit en polycarbonate opale, grillage, filet, jupe anti-renard, portillon, portes des Parcs ; l’enclos et sa surface de confinement. |
+| `alektor/preau.py` | Le Préau (qui s’allonge si la Rampe n’y tient pas) : poteaux sur pieux, sablières, chevrons, toit en polycarbonate opale, grillage, filet, jupe anti-renard, portillon, portes des Parcs ; l’enclos et sa surface de confinement. |
+| `alektor/acces.py` | Les accès sous le Préau : la Rampe des poules (volées, paliers sur pieux, tasseaux, garde-corps) et le palier de la porte de service avec son escalier de meunier démontable ; la profondeur qu’ils demandent au Préau. |
 | `alektor/abri.py` | L’Abri : ossature bois, plancher en caillebotis, murs en couches, toit, fenêtres, portes, ventilation, perchoirs et nids. |
 | `alektor/piece.py` | Une pièce : forme FreeCAD et débit (désignation, section, longueur) ; `Collecte` les range par groupe et les nomme. |
 | `alektor/export.py` | Vue 3D glTF et liste des pièces CSV, déterministes. |

@@ -49,6 +49,8 @@ class Parametres:
     debord_toit: float = 0.30
 
     # Le Préau. Il déborde l’Abri d’au moins PREAU_DEBORD_MIN de chaque côté.
+    # La profondeur est un minimum : le Préau s’allonge pour que la Rampe des
+    # poules y tienne (4,70 m pour un plancher à 1,80 m).
     preau_largeur: float = 4.0
     preau_profondeur: float = 4.0
     # Pente propre au toit du Préau (polycarbonate : 5° au moins). À 15° comme

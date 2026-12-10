@@ -13,7 +13,7 @@ Un modèle FreeCAD écrit en Python, piloté par un seul fichier de paramètres,
 
 ### Paramètres
 
-Un seul fichier : nombre de poules (30), densité (3,3 poules/m²), hauteur du plancher (0,80 m, de 0,80 à 1,80 m), pente du toit de l’abri (15°) et du préau (8°), débord des toits (30 cm), dimensions du préau (4 × 4 m), nombre de bandes de tapis (2). La taille de l’abri se déduit du nombre de poules et de la densité, arrondie au module des panneaux (3 × 3 m par défaut). Une valeur hors des limites du PPRi (plancher hors 0,80–1,80 m) est refusée avec un message clair.
+Un seul fichier : nombre de poules (30), densité (3,3 poules/m²), hauteur du plancher (0,80 m, de 0,80 à 1,80 m), pente du toit de l’abri (15°) et du préau (8°), débord des toits (30 cm), dimensions du préau (4 × 4 m ; la profondeur est un minimum, le préau s’allonge si la rampe des poules n’y tient pas), nombre de bandes de tapis (2). La taille de l’abri se déduit du nombre de poules et de la densité, arrondie au module des panneaux (3 × 3 m par défaut). Une valeur hors des limites du PPRi (plancher hors 0,80–1,80 m) est refusée avec un message clair.
 
 ### Structure
 

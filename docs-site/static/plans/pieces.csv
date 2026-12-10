@@ -3,7 +3,7 @@ Châssis;Diagonale de contreventement;Cornière 50×50×5;Acier S235 galvanisé 
 Châssis;Poteau;Tube carré 80×80×3;Acier S235 galvanisé à chaud;580;9
 Châssis;Poutre;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;3000;3
 Châssis;Traverse;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;1400;6
-Pieux;Pieu vissé;Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10;Acier S235 galvanisé à chaud;1600;15
+Pieux;Pieu vissé;Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10;Acier S235 galvanisé à chaud;1600;19
 Ossature;Appui;45×95;Résineux traité autoclave classe 3;1060;1
 Ossature;Appui;45×95;Résineux traité autoclave classe 3;890;1
 Ossature;Appui;45×95;Résineux traité autoclave classe 3;422;2
@@ -153,3 +153,16 @@ Grillage et filet;Grillage de clôture;hauteur 1800;Grillage soudé galvanisé, 
 Grillage et filet;Grillage de clôture;hauteur 1800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;449;2
 Grillage et filet;Grillage de clôture;hauteur 800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;3134;3
 Grillage et filet;Jupe anti-renard;largeur 500, posée à plat;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;22272;1
+Accès;Garde-corps de rampe;hauteur 300;Grillage soudé galvanisé maille 13 mm, agrafé sur cadre 27×40;2070;2
+Accès;Lame de platelage;27×145;Résineux traité autoclave classe 3;1000;7
+Accès;Limon d’escalier de meunier;45×195;Résineux traité autoclave classe 3, crochets d’accrochage au palier (démontable);1230;2
+Accès;Lisse de garde-corps;45×95;Résineux traité autoclave classe 3;810;2
+Accès;Longeron de rampe;45×95;Résineux traité autoclave classe 3;2070;2
+Accès;Main courante de palier;45×95;Résineux traité autoclave classe 3;1000;2
+Accès;Marche d’escalier de meunier;30×160;Résineux traité autoclave classe 3;600;5
+Accès;Montant de garde-corps;45×95;Résineux traité autoclave classe 3;1077;4
+Accès;Plateau de rampe;22×400;Contreplaqué extérieur CTBX 22 mm;2070;1
+Accès;Poteau de palier;90×90;Résineux traité autoclave classe 4;563;4
+Accès;Solive de palier;45×145;Résineux traité autoclave classe 3;1000;4
+Accès;Sommier de palier;75×200;Résineux traité autoclave classe 3;1000;2
+Accès;Tasseau de rampe;20×20;Résineux traité autoclave classe 3;400;14

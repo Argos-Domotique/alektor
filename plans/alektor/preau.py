@@ -8,8 +8,10 @@ porté par ses propres poteaux. Le toit descend vers l’avant (vers les Parcs) 
 son point haut est contre l’Abri, sous les sorties d’air hautes de la façade, et
 son eau tombe loin des portes.
 
-L’emprise du Préau (preau_largeur × preau_profondeur) est le nu extérieur du
-grillage. De l’extérieur vers l’intérieur : le grillage (et le filet au-dessus),
+L’emprise du Préau (preau_largeur × D) est le nu extérieur du grillage. D vaut
+preau_profondeur, ou plus si la Rampe des poules et l’escalier de service
+(acces.py) n’y tiennent pas avec 50 cm libres devant leur pied : le Préau
+s’allonge alors au décimètre (4,70 m pour un plancher à 1,80 m). De l’extérieur vers l’intérieur : le grillage (et le filet au-dessus),
 les lisses de clôture 45×95 qui le portent, puis les poteaux 120×120 : le
 grillage passe ainsi devant les platines des pieux.
 
@@ -37,7 +39,7 @@ import math
 import FreeCAD
 import Part
 
-from alektor import abri
+from alektor import abri, acces
 from alektor.chassis import PIEU_HORS_SOL, PIEU_PLATINE, pieu
 from alektor.piece import Collecte, Piece
 from parametres import Parametres
@@ -81,8 +83,8 @@ PORTE_PARC_SEUIL = PIEU_HORS_SOL
 PORTE_PARC_AXE = 800  # depuis l’avant du Préau
 CADRE = 45
 
-# Palier de la porte de service (escalier de meunier, ticket #5).
-PALIER = 1000
+# Palier de la porte de service (escalier de meunier, voir acces.py).
+PALIER = acces.PALIER_SERVICE
 HAUTEUR_SUR_PALIER = 2000
 
 # Grillage sous l’Abri : hors des platines des pieux (100 mm autour de l’axe d’un
@@ -105,7 +107,10 @@ class Implantation:
         a = abri.Implantation(p)
         self.L, self.P, self.H, self.sol = a.L, a.P, a.H, a.sol
         self.W = p.preau_largeur * 1000
-        self.D = p.preau_profondeur * 1000
+        # preau_profondeur est un minimum : le Préau s’allonge (au décimètre)
+        # pour que la Rampe et l’escalier y tiennent, pied abordable compris.
+        requis = acces.emprise(self.sol) - JOUR + RETRAIT
+        self.D = max(p.preau_profondeur * 1000, math.ceil(requis / 100 - 1e-9) * 100)
         self.debord = p.debord_toit * 1000
         self.alpha = math.radians(p.pente_toit_preau)
         self.tan, self.sin, self.cos = (

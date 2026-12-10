@@ -211,7 +211,7 @@ def test_surface_de_confinement_calculee(jeu):
     p, _, imp = jeu
     sous_abri = (p.abri_largeur + 0.134) * (p.abri_profondeur + 0.136)
     assert imp.surface_confinement == pytest.approx(
-        p.preau_largeur * p.preau_profondeur + sous_abri, abs=0.01
+        p.preau_largeur * imp.D / 1000 + sous_abri, abs=0.01
     )
 
 
