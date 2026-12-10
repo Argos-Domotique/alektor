@@ -2,6 +2,7 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+import {donneesPiece, estUnClic, longueur, pieceTouchee, quantite, type DonneesPiece} from './selectionPiece';
 import styles from './vue3D.module.css';
 
 type Props = {
@@ -16,12 +17,18 @@ type Groupe = {nom: string; libelle: string; visible: boolean};
 /**
  * Vue 3D à faire tourner (glisser), zoomer (molette) et déplacer (clic droit).
  * Chaque nœud racine du glTF est un groupe (Châssis, Pieux, Réservations…)
- * que l’on affiche ou masque.
+ * que l’on affiche ou masque. Un clic sur une pièce la met en surbrillance et
+ * ouvre son panneau (données lues dans les extras de son nœud) ; un clic dans
+ * le vide ou sur la croix le ferme.
  */
 function Visionneuse({src}: Props): ReactNode {
   const canevas = useRef<HTMLCanvasElement>(null);
   const racines = useRef(new Map<string, {visible: boolean}>());
   const rendre = useRef<() => void>(() => {});
+  // Retire la surbrillance et ferme le panneau ; `groupe` restreint à une
+  // pièce de ce groupe racine (quand on le masque).
+  const deselectionner = useRef<(groupe?: string) => void>(() => {});
+  const [piece, setPiece] = useState<DonneesPiece | null>(null);
   const [groupes, setGroupes] = useState<Groupe[]>([]);
   const [etat, setEtat] = useState<string | null>('Chargement de la vue 3D…');
 
@@ -76,7 +83,69 @@ function Visionneuse({src}: Props): ReactNode {
       const observateur = new ResizeObserver(ajuster);
       observateur.observe(element);
 
+      // Surbrillance : la pièce choisie reçoit une copie lumineuse de son
+      // matériau (partagé avec tout son groupe), rendue à la désélection.
+      type Choix = {maillage: InstanceType<typeof THREE.Mesh>; materiau: unknown};
+      let choix: Choix | null = null;
+      const eteindre = () => {
+        if (!choix) return;
+        const copie = choix.maillage.material as InstanceType<typeof THREE.Material>;
+        choix.maillage.material = choix.materiau as typeof choix.maillage.material;
+        copie.dispose();
+        choix = null;
+      };
+      deselectionner.current = (groupe) => {
+        if (!choix) return;
+        if (groupe !== undefined) {
+          let racine: InstanceType<typeof THREE.Object3D> = choix.maillage;
+          while (racine.parent && racine.parent !== modele) racine = racine.parent;
+          if (racine.name !== groupe) return;
+        }
+        eteindre();
+        setPiece(null);
+        dessiner();
+      };
+      const selectionner = (objet: InstanceType<typeof THREE.Object3D> | null) => {
+        eteindre();
+        const donnees = objet && donneesPiece(objet.userData);
+        if (objet && donnees && objet instanceof THREE.Mesh) {
+          const materiau = objet.material as InstanceType<typeof THREE.MeshStandardMaterial>;
+          const copie = materiau.clone();
+          copie.emissive = new THREE.Color(0xff7a00);
+          copie.emissiveIntensity = 0.6;
+          choix = {maillage: objet, materiau};
+          objet.material = copie;
+        }
+        setPiece(choix ? donnees : null);
+        dessiner();
+      };
+
+      // Le modèle chargé : seul lui est sélectionnable (pas le sol).
+      let modele: InstanceType<typeof THREE.Object3D> | null = null;
+      const rayon = new THREE.Raycaster();
+      let appui: {x: number; y: number} | null = null;
+      const appuyer = (e: PointerEvent) => {
+        appui = e.button === 0 && e.isPrimary ? {x: e.clientX, y: e.clientY} : null;
+      };
+      const relacher = (e: PointerEvent) => {
+        const depart = appui;
+        appui = null;
+        if (!depart || e.button !== 0 || !estUnClic(depart, {x: e.clientX, y: e.clientY})) return;
+        const cadre = element.getBoundingClientRect();
+        const ecran = new THREE.Vector2(
+          ((e.clientX - cadre.left) / cadre.width) * 2 - 1,
+          -((e.clientY - cadre.top) / cadre.height) * 2 + 1,
+        );
+        rayon.setFromCamera(ecran, camera);
+        selectionner(modele ? pieceTouchee(rayon.intersectObject(modele, true)) : null);
+      };
+      element.addEventListener('pointerdown', appuyer);
+      element.addEventListener('pointerup', relacher);
+
       nettoyer = () => {
+        element.removeEventListener('pointerdown', appuyer);
+        element.removeEventListener('pointerup', relacher);
+        eteindre();
         observateur.disconnect();
         controles.dispose();
         renderer.dispose();
@@ -86,6 +155,7 @@ function Visionneuse({src}: Props): ReactNode {
         const gltf = await new GLTFLoader().loadAsync(src);
         if (abandon) return;
         scene.add(gltf.scene);
+        modele = gltf.scene;
         racines.current = new Map(gltf.scene.children.map((n) => [n.name, n]));
         const libelle = (n: {name: string}) => {
           const indice = gltf.parser.associations.get(n as never)?.nodes;
@@ -97,11 +167,11 @@ function Visionneuse({src}: Props): ReactNode {
 
         const boite = new THREE.Box3().setFromObject(gltf.scene);
         const centre = boite.getCenter(new THREE.Vector3());
-        const rayon = boite.getSize(new THREE.Vector3()).length();
+        const taille = boite.getSize(new THREE.Vector3()).length();
         sol.position.x = centre.x;
         sol.position.z = centre.z;
         controles.target.copy(centre);
-        camera.position.set(centre.x - rayon, centre.y + rayon * 0.6, centre.z + rayon * 1.2);
+        camera.position.set(centre.x - taille, centre.y + taille * 0.6, centre.z + taille * 1.2);
         controles.update();
         setEtat(null);
         ajuster();
@@ -117,14 +187,14 @@ function Visionneuse({src}: Props): ReactNode {
   }, [src]);
 
   const basculer = (nom: string) => {
-    setGroupes((avant) =>
-      avant.map((g) => {
-        if (g.nom !== nom) return g;
-        const noeud = racines.current.get(nom);
-        if (noeud) noeud.visible = !g.visible;
-        return {...g, visible: !g.visible};
-      }),
-    );
+    const groupe = groupes.find((g) => g.nom === nom);
+    if (!groupe) return;
+    const visible = !groupe.visible;
+    const noeud = racines.current.get(nom);
+    if (noeud) noeud.visible = visible;
+    // Une pièce d’un groupe qu’on masque ne reste pas sélectionnée.
+    if (!visible) deselectionner.current(nom);
+    setGroupes((avant) => avant.map((g) => (g.nom === nom ? {...g, visible} : g)));
     requestAnimationFrame(() => rendre.current());
   };
 
@@ -140,6 +210,32 @@ function Visionneuse({src}: Props): ReactNode {
             </label>
           ))}
         </fieldset>
+      )}
+      {piece && (
+        <section className={styles.panneau} aria-label="Pièce sélectionnée">
+          <header className={styles.entete}>
+            <h3 className={styles.titre}>{piece.nom}</h3>
+            <button
+              type="button"
+              className={styles.fermer}
+              aria-label="Fermer"
+              onClick={() => deselectionner.current()}>
+              ×
+            </button>
+          </header>
+          <dl className={styles.donnees}>
+            <dt>Désignation</dt>
+            <dd>{piece.designation}</dd>
+            <dt>Section</dt>
+            <dd>{piece.section || '—'}</dd>
+            <dt>Matériau</dt>
+            <dd>{piece.materiau || '—'}</dd>
+            <dt>Longueur</dt>
+            <dd>{longueur(piece.longueur_mm)}</dd>
+            <dt>Quantité</dt>
+            <dd>{quantite(piece.identiques)}</dd>
+          </dl>
+        </section>
       )}
       {etat && <div className={styles.etat}>{etat}</div>}
     </div>

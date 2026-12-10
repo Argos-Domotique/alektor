@@ -43,3 +43,53 @@
   color: var(--ifm-color-emphasis-700);
   pointer-events: none;
 }
+
+.panneau {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: min(18rem, calc(100% - 1.5rem));
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--ifm-global-radius);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1c1e21;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.titre {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.fermer {
+  border: none;
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 0 0.15rem;
+}
+
+.donnees {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.6rem;
+  margin: 0;
+}
+
+.donnees dt {
+  font-weight: 600;
+}
+
+.donnees dd {
+  margin: 0;
+}
