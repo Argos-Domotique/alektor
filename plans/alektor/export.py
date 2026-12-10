@@ -1,4 +1,4 @@
-"""Les livrables du modèle : vue 3D glTF et liste des pièces CSV.
+"""Les livrables du modèle : vue 3D glTF binaire (.glb) et liste des pièces CSV.
 
 Les deux sorties sont déterministes (coordonnées arrondies au millimètre,
 normales au millième, ordre fixe), y compris d’une plateforme à l’autre : la CI régénère et compare octet par octet avec les
@@ -7,11 +7,11 @@ livrables commités.
 
 from __future__ import annotations
 
-import base64
 import csv
 import io
 import json
 import math
+import struct
 from array import array
 from collections import Counter
 
@@ -104,11 +104,35 @@ def _triangles(forme) -> tuple[array, array]:
     return positions, normales
 
 
-def gltf(modele: Modele) -> str:
-    """Le modèle en glTF 2.0 (JSON, buffer embarqué) : un nœud par groupe, un
-    nœud enfant par pièce, nommés pour être affichés ou masqués. Les pièces
-    identiques partagent un même maillage, placé par la translation du nœud.
-    Chaque Réservation a son matériau, donc sa couleur."""
+def _extras(piece: Piece, identiques: Counter) -> dict:
+    """Ce qu’un logiciel 3D montre de la pièce : de quoi la débiter, et combien
+    il y en a d’identiques (même désignation, section et longueur)."""
+    return {
+        "nom": piece.nom,
+        "designation": piece.designation,
+        "section": piece.section,
+        "materiau": piece.materiau,
+        "longueur_mm": piece.longueur_mm,
+        "identiques": identiques[_cle_identique(piece)],
+    }
+
+
+def _cle_identique(piece: Piece) -> tuple[str, str, int]:
+    return piece.designation, piece.section, piece.longueur_mm
+
+
+def _chunk(type_: bytes, contenu: bytes, bourrage: bytes) -> bytes:
+    contenu += bourrage * (-len(contenu) % 4)
+    return struct.pack("<I4s", len(contenu), type_) + contenu
+
+
+def glb(modele: Modele) -> bytes:
+    """Le modèle en glTF 2.0 binaire (.glb) : un nœud par groupe, un nœud
+    enfant par pièce, nommés pour être affichés ou masqués, chaque pièce avec
+    ses données dans ses extras. Les pièces identiques partagent un même
+    maillage, placé par la translation du nœud. Chaque Réservation a son
+    matériau, donc sa couleur."""
+    identiques = Counter(_cle_identique(p) for p in modele.pieces)
     donnees = bytearray()
     par_contenu: dict[tuple[bytes, int], int] = {}
     vues, accesseurs, maillages, noeuds, racines = [], [], [], [], []
@@ -159,6 +183,7 @@ def gltf(modele: Modele) -> str:
                 "name": piece.nom,
                 "mesh": par_contenu[cle],
                 "translation": list(_sommet(piece.position)),
+                "extras": _extras(piece, identiques),
             })
             enfants.append(len(noeuds) - 1)
         noeuds.append({"name": groupe, "children": enfants})
@@ -173,13 +198,12 @@ def gltf(modele: Modele) -> str:
         "materials": materiaux,
         "accessors": accesseurs,
         "bufferViews": vues,
-        "buffers": [{
-            "byteLength": len(donnees),
-            "uri": "data:application/octet-stream;base64,"
-            + base64.b64encode(bytes(donnees)).decode("ascii"),
-        }],
+        "buffers": [{"byteLength": len(donnees)}],
     }
-    return json.dumps(document, ensure_ascii=False, indent=1) + "\n"
+    texte = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
+    chunks = (_chunk(b"JSON", texte.encode("utf-8"), b" ")
+              + _chunk(b"BIN\x00", bytes(donnees), b"\x00"))
+    return struct.pack("<4sII", b"glTF", 2, 12 + len(chunks)) + chunks
 
 
 COLONNES = ["groupe", "designation", "section", "materiau", "longueur_mm", "quantite"]

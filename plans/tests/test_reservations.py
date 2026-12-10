@@ -3,15 +3,15 @@ géométrie du modèle pour plusieurs jeux de paramètres."""
 
 import csv
 import io
-import json
 
 import FreeCAD
 import Part
 import pytest
 
 from alektor import abri, pignon, preau, reservations
-from alektor.export import csv_pieces, csv_reservations, gltf
+from alektor.export import csv_pieces, csv_reservations, glb
 from alektor.modele import construire
+from lecture_glb import lire
 from parametres import Parametres
 
 JEUX = {
@@ -210,7 +210,7 @@ def test_tableau_des_cotes_des_reservations(jeu):
 
 def test_reservations_nommees_colorees_et_masquables_dans_la_vue_3d():
     modele = construire(Parametres())
-    document = json.loads(gltf(modele))
+    document, _ = lire(glb(modele))
     scene = document["scenes"][document["scene"]]
     racines = {document["nodes"][i]["name"]: document["nodes"][i] for i in scene["nodes"]}
     # Un seul nœud racine : la case « Réservations » les affiche ou les masque.

@@ -5,7 +5,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './vue3D.module.css';
 
 type Props = {
-  /** Chemin du glTF sous static/, ex. « /plans/abri-preau.gltf ». */
+  /** Chemin du glTF binaire sous static/, ex. « /plans/abri-preau.glb ». */
   src: string;
 };
 

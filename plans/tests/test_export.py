@@ -1,13 +1,13 @@
-import base64
 import csv
 import io
-import json
 import struct
+from collections import Counter
 
 import pytest
 
-from alektor.export import csv_pieces, gltf
+from alektor.export import csv_pieces, glb
 from alektor.modele import construire
+from lecture_glb import lire
 from parametres import Parametres
 
 
@@ -17,15 +17,23 @@ def modele():
 
 
 @pytest.fixture(scope="module")
-def document(modele):
-    return json.loads(gltf(modele))
+def lu(modele):
+    return lire(glb(modele))
 
 
-def _positions(document, accessor_index):
+@pytest.fixture(scope="module")
+def document(lu):
+    return lu[0]
+
+
+@pytest.fixture(scope="module")
+def binaire(lu):
+    return lu[1]
+
+
+def _positions(document, donnees, accessor_index):
     accessor = document["accessors"][accessor_index]
     vue = document["bufferViews"][accessor["bufferView"]]
-    uri = document["buffers"][vue["buffer"]]["uri"]
-    donnees = base64.b64decode(uri.split(",", 1)[1])
     debut = vue.get("byteOffset", 0) + accessor.get("byteOffset", 0)
     n = accessor["count"] * 3
     return struct.unpack_from(f"<{n}f", donnees, debut)
@@ -41,15 +49,18 @@ def test_gltf_2_0_avec_un_noeud_par_groupe_et_par_piece(modele, document):
         assert enfants == [p.nom for p in modele.groupe(racine["name"])]
 
 
-def test_gltf_buffer_complet(document):
+def test_glb_buffer_unique_dans_le_chunk_binaire(document, binaire):
+    """Un .glb : le buffer n’a pas d’URI, il est le chunk BIN (complété à un
+    multiple de 4 octets)."""
+    assert len(document["buffers"]) == 1
     buffer = document["buffers"][0]
-    donnees = base64.b64decode(buffer["uri"].split(",", 1)[1])
-    assert len(donnees) == buffer["byteLength"]
+    assert "uri" not in buffer
+    assert buffer["byteLength"] <= len(binaire) < buffer["byteLength"] + 4
     for vue in document["bufferViews"]:
-        assert vue.get("byteOffset", 0) + vue["byteLength"] <= len(donnees)
+        assert vue.get("byteOffset", 0) + vue["byteLength"] <= buffer["byteLength"]
 
 
-def test_gltf_en_metres_y_vers_le_haut(modele, document):
+def test_gltf_en_metres_y_vers_le_haut(modele, document, binaire):
     """Le glTF a y vers le haut : le sommet est le haut du toit de l’Abri, la
     pointe des pieux sous zéro."""
     y_max, y_min = -1e9, 1e9
@@ -61,7 +72,7 @@ def test_gltf_en_metres_y_vers_le_haut(modele, document):
             accessor = document["accessors"][primitive["attributes"]["POSITION"]]
             y_max = max(y_max, accessor["max"][1] + ty)
             y_min = min(y_min, accessor["min"][1] + ty)
-            ys = _positions(document, primitive["attributes"]["POSITION"])[1::3]
+            ys = _positions(document, binaire, primitive["attributes"]["POSITION"])[1::3]
             assert min(ys) == pytest.approx(accessor["min"][1], abs=1e-4)
             assert max(ys) == pytest.approx(accessor["max"][1], abs=1e-4)
     assert y_max == pytest.approx(modele.boite("Toit").ZMax / 1000, abs=1e-3)
@@ -75,8 +86,28 @@ def test_les_pieces_identiques_partagent_un_maillage(modele, document):
     assert len({tuple(n["translation"]) for n in pieux}) == len(pieux)
 
 
-def test_gltf_identique_d_une_generation_a_l_autre(modele):
-    assert gltf(modele) == gltf(construire(Parametres()))
+def test_glb_identique_octet_par_octet_d_une_generation_a_l_autre(modele):
+    assert glb(modele) == glb(construire(Parametres()))
+
+
+def test_chaque_piece_porte_ses_donnees_dans_ses_extras(modele, document):
+    """Ouvert dans un logiciel 3D, chaque pièce dit ce qu’elle est et combien
+    il y en a d’identiques (même désignation, section et longueur)."""
+    identiques = Counter((p.designation, p.section, p.longueur_mm) for p in modele.pieces)
+    par_nom = {n["name"]: n for n in document["nodes"] if "mesh" in n}
+    assert len(par_nom) == len(modele.pieces)
+    for piece in modele.pieces:
+        assert par_nom[piece.nom]["extras"] == {
+            "nom": piece.nom,
+            "designation": piece.designation,
+            "section": piece.section,
+            "materiau": piece.materiau,
+            "longueur_mm": piece.longueur_mm,
+            "identiques": identiques[(piece.designation, piece.section, piece.longueur_mm)],
+        }
+    pieu = next(n for n in document["nodes"] if n["name"].startswith("Pieu "))
+    assert pieu["extras"]["identiques"] == 19
+    assert pieu["extras"]["longueur_mm"] == 1600
 
 
 def test_csv_liste_des_pieces(modele):

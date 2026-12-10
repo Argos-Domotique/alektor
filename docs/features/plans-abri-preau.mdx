@@ -15,7 +15,9 @@ Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plan
 
 Glisser pour tourner, molette pour zoomer, clic droit pour déplacer. Les cases affichent ou masquent chaque groupe de pièces. Le plan vert translucide est le terrain naturel : seuls les pieux passent dessous. La case **Réservations** affiche ou masque la place des automatismes futurs, chacun de sa couleur.
 
-<Vue3D src="/plans/abri-preau.gltf" />
+<Vue3D src="/plans/abri-preau.glb" />
+
+[Télécharger le modèle 3D (.glb)](pathname:///plans/abri-preau.glb) pour l’ouvrir dans un logiciel 3D (Blender, visionneuse glTF…) : chaque pièce y porte son nom, sa désignation, sa section, son matériau, sa longueur de découpe et le nombre de pièces identiques.
 
 ## Ce qui est modélisé
 
@@ -92,4 +94,4 @@ Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main
 freecadcmd plans/generer.py
 ```
 
-Le script écrit `docs-site/static/plans/abri-preau.gltf`, `docs-site/static/plans/pieces.csv`, `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`), `docs-site/static/plans/reservations.csv` et les [plans PDF](plans-a3), à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
+Le script écrit `docs-site/static/plans/abri-preau.glb`, `docs-site/static/plans/pieces.csv`, `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`), `docs-site/static/plans/reservations.csv` et les [plans PDF](plans-a3), à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.

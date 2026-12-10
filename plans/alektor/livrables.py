@@ -6,7 +6,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from alektor.chiffrage import chiffrer, csv_chiffrage
-from alektor.export import csv_pieces, csv_reservations, gltf
+from alektor.export import csv_pieces, csv_reservations, glb
 from alektor.modele import construire
 from alektor.planches import planches
 from alektor.prix import Article, table_versionnee
@@ -19,17 +19,17 @@ def ecrire_livrables(parametres: Parametres, dossier: Path,
     prix = table_versionnee() if prix is None else prix
     dossier.mkdir(parents=True, exist_ok=True)
     sorties = {
-        "abri-preau.gltf": gltf(modele),
         "pieces.csv": csv_pieces(modele),
         "pieces-chiffrees.csv": csv_chiffrage(chiffrer(modele, prix)),
         "reservations.csv": csv_reservations(modele),
     }
+    binaires = {"abri-preau.glb": glb(modele), **planches(modele)}
     ecrits = []
     for nom, contenu in sorties.items():
         chemin = dossier / nom
         chemin.write_text(contenu, encoding="utf-8", newline="\n")
         ecrits.append(chemin)
-    for nom, octets in planches(modele).items():
+    for nom, octets in binaires.items():
         chemin = dossier / nom
         chemin.write_bytes(octets)
         ecrits.append(chemin)
