@@ -4,6 +4,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import {etapesDeLaScene, posee, type Etape} from './etapesMontage';
 import {ancreFiche} from './ficheCatalogue';
+import {legendeDesMateriaux, type Legende} from './legende';
 import {cadrer, chargerGlb, ouvrirScene} from './scene3D';
 import {
   affiche,
@@ -39,6 +40,9 @@ type Groupe = {nom: string; libelle: string; visible: boolean};
  * terrain, lumière d’environnement douce (aucune face noire), terrain herbeux
  * translucide (les pieux restent visibles dessous) que la case « Terrain »
  * masque. « Capture d’écran » télécharge la vue courante en PNG.
+ *
+ * Sous la vue, une légende repliable donne la couleur de chaque Réservation et
+ * de chaque matériau des pièces, lue dans les matériaux du modèle chargé.
  */
 function Visionneuse({src}: Props): ReactNode {
   const canevas = useRef<HTMLCanvasElement>(null);
@@ -55,6 +59,7 @@ function Visionneuse({src}: Props): ReactNode {
   const [piece, setPiece] = useState<DonneesPiece | null>(null);
   const [groupes, setGroupes] = useState<Groupe[]>([]);
   const [etapes, setEtapes] = useState<Etape[]>([]);
+  const [legende, setLegende] = useState<Legende | null>(null);
   const [curseur, setCurseur] = useState(0);
   const [etat, setEtat] = useState<string | null>('Chargement de la vue 3D…');
 
@@ -203,12 +208,20 @@ function Visionneuse({src}: Props): ReactNode {
       try {
         const gltf = await chargerGlb(src);
         if (abandon) return;
+        // Les matériaux, lus avant toute surbrillance (qui en pose une copie).
+        const teintes: {nom: string; couleur: string}[] = [];
         gltf.scene.traverse((n) => {
           if (n instanceof THREE.Mesh) {
             n.castShadow = true;
             n.receiveShadow = true;
+            for (const m of [n.material].flat()) {
+              if (m instanceof THREE.MeshStandardMaterial) {
+                teintes.push({nom: m.name, couleur: `#${m.color.getHexString()}`});
+              }
+            }
           }
         });
+        setLegende(legendeDesMateriaux(teintes));
         scene.add(gltf.scene);
         modele = gltf.scene;
         racines.current = new Map(gltf.scene.children.map((n) => [n.name, n]));
@@ -345,6 +358,7 @@ function Visionneuse({src}: Props): ReactNode {
         )}
         {etat && <div className={styles.etat}>{etat}</div>}
       </div>
+      {legende && <LegendeCouleurs legende={legende} />}
       {etape && (
         <section className={styles.etapes} aria-label="Étapes de montage">
           <div className={styles.curseur}>
@@ -400,6 +414,41 @@ function Visionneuse({src}: Props): ReactNode {
         </section>
       )}
     </div>
+  );
+}
+
+/** La légende repliable, sous la vue : Réservations puis Matériaux. */
+function LegendeCouleurs({legende}: {legende: Legende}): ReactNode {
+  const liste = (teintes: Legende['materiaux']) => (
+    <ul className={styles.pastilles}>
+      {teintes.map((t) => (
+        <li key={t.nom}>
+          <span className={styles.pastille} style={{background: t.couleur}} aria-hidden="true" />
+          {t.nom}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <details className={styles.legende}>
+      <summary>Légende des couleurs</summary>
+      <div className={styles.colonnes}>
+        {legende.reservations.length > 0 && (
+          <section aria-label="Réservations">
+            <h4>Réservations</h4>
+            <p className={styles.remarque}>
+              La place gardée pour les automatismes futurs, pas des pièces à acheter : leur
+              mécanisme sera choisi au banc d’essai.
+            </p>
+            {liste(legende.reservations)}
+          </section>
+        )}
+        <section aria-label="Matériaux">
+          <h4>Matériaux</h4>
+          {liste(legende.materiaux)}
+        </section>
+      </div>
+    </details>
   );
 }
 

@@ -166,3 +166,54 @@
   margin-top: 0.5rem;
   font-weight: 600;
 }
+
+.legende {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  font-size: 0.875rem;
+}
+
+.legende summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.colonnes h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
+}
+
+.remarque {
+  margin: 0 0 0.4rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.pastilles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pastilles li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.15rem 0;
+}
+
+.pastille {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 3px;
+}

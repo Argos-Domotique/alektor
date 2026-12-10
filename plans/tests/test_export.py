@@ -8,7 +8,10 @@ from collections import Counter
 import pytest
 
 from alektor.etapes import etape, par_etape
-from alektor.export import csv_pieces, glb
+from pathlib import Path
+
+from alektor import reservations
+from alektor.export import PREFIXE_RESERVATION, csv_pieces, glb
 from alektor.modele import construire
 from lecture_glb import lire
 from parametres import Parametres
@@ -188,6 +191,33 @@ def test_un_materiau_3d_par_materiau_reel(document):
     couleurs = [tuple(document["materials"][i]["pbrMetallicRoughness"]["baseColorFactor"][:3])
                 for i in par_materiau.values()]
     assert len(set(couleurs)) == len(couleurs)
+
+
+LEGENDE = Path(__file__).resolve().parents[2] / "docs-site" / "src" / "components" / "legende.ts"
+
+
+def test_les_materiaux_du_glb_se_lisent_en_legende(modele, document):
+    """La légende de la vue 3D se lit dans les matériaux du .glb : un matériau
+    « Réservation : <désignation> » par Réservation, avec sa couleur, et un
+    matériau par matériau réel des pièces, nommé comme lui. Rien d’autre."""
+    noms = [m["name"] for m in document["materials"]]
+    assert len(set(noms)) == len(noms)
+    attendues = {p.designation for p in modele.groupe(reservations.GROUPE)}
+    lues = {}
+    for m in document["materials"]:
+        if m["name"].startswith(PREFIXE_RESERVATION):
+            lues[m["name"][len(PREFIXE_RESERVATION):]] = m["pbrMetallicRoughness"]["baseColorFactor"][:3]
+    assert set(lues) == attendues
+    for designation, couleur in lues.items():
+        assert tuple(couleur) == reservations.COULEURS[designation]
+    reels = {p.materiau for g in modele.groupes() if g != reservations.GROUPE
+             for p in modele.groupe(g)}
+    assert {n for n in noms if not n.startswith(PREFIXE_RESERVATION)} == reels
+
+
+def test_la_legende_du_site_lit_le_prefixe_des_reservations():
+    """Le site trie Réservations et Matériaux sur le même préfixe que l’export."""
+    assert f"'{PREFIXE_RESERVATION}'" in LEGENDE.read_text("utf-8")
 
 
 def test_un_materiau_inconnu_est_refuse(modele):
