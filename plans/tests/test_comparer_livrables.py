@@ -93,3 +93,22 @@ def test_un_fichier_present_d_un_seul_cote_est_un_ecart(tmp_path, manque):
     regeneres.mkdir()
     (tmp_path / ("regeneres" if manque == "commites" else "commites") / "dp3-coupe.pdf").write_bytes(b"%PDF")
     assert len(comparer_dossiers(commites, regeneres)) == 1
+
+
+def test_deux_pieces_qui_partagent_ou_non_un_mesh_sont_equivalentes():
+    """L’export partage un mesh entre pièces aux sommets identiques à l’octet
+    près : selon la triangulation, deux poteaux partagent un mesh ou en ont un
+    chacun."""
+    partage, binaire = _document()
+    partage["nodes"].append({**partage["nodes"][0], "name": "Poteau 2"})
+    partage["scenes"][0]["nodes"] = [0, 1]
+    separe = json.loads(json.dumps(partage))
+    separe["meshes"].append(json.loads(json.dumps(separe["meshes"][0])))
+    separe["nodes"][1]["mesh"] = 1
+    assert comparer_glb(_glb(partage, binaire), _glb(separe, binaire)) == []
+
+    separe["meshes"][1]["primitives"][0]["material"] = 1
+    separe["materials"].append({"name": "Douglas"})
+    partage["materials"].append({"name": "Douglas"})
+    ecarts = comparer_glb(_glb(partage, binaire), _glb(separe, binaire))
+    assert ecarts and "nodes" in ecarts[0]
