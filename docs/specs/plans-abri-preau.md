@@ -1,0 +1,85 @@
+# Plans de l’abri et du préau
+
+Nom : `plans-abri-preau`
+Type : documentation (pas de Release)
+
+## Problème
+
+Le propriétaire veut sortir ses 30 poules et 2 coqs du hangar et construire lui-même un abri et un préau sur un terrain en zone rouge d’un PPRi. Il ne dessine pas : il lui faut des plans cotés, la liste des pièces avec leurs longueurs de découpe, la quincaillerie, les outils et le prix, pour chiffrer, déposer la déclaration préalable et construire. Tout ce qui sera automatisé plus tard (portes, tapis, lavage, coffret, capteurs) doit avoir sa place dès les plans, pour ne rien démonter le jour où on l’ajoute.
+
+## Solution
+
+Un modèle FreeCAD écrit en Python, piloté par un seul fichier de paramètres, régénère tout : une vue 3D à faire tourner sur la documentation, des plans PDF A3 cotés et une liste des pièces chiffrée. Les emplacements des automatismes futurs y sont des **Réservations** : des volumes nommés, sans mécanisme choisi.
+
+### Paramètres
+
+Un seul fichier : nombre de poules (30), densité (3,3 poules/m²), hauteur du plancher (0,80 m, de 0,80 à 1,80 m), pente (15°) et débord (30 cm) des toits, dimensions du préau (4 × 4 m), nombre de bandes de tapis (2). La taille de l’abri se déduit du nombre de poules et de la densité, arrondie au module des panneaux (3 × 3 m par défaut). Une valeur hors des limites du PPRi (plancher hors 0,80–1,80 m) est refusée avec un message clair.
+
+### Structure
+
+- Châssis acier galvanisé sur pieux vissés : aucune fosse, aucune dalle, aucun remblai.
+- Dimensionnement selon les règles de l’art, hypothèses écrites (neige, vent, charge du plancher), sans note de calcul certifiée ; les plans le disent. Le nombre et la longueur des pieux sont à confirmer par le fournisseur selon le sol.
+
+### Abri
+
+- Ossature bois boulonnée sur le châssis. Au moins 2,00 m sous le point bas du toit.
+- Toit monopente à 15°, pente vers l’arrière (à l’opposé du préau), débord de 30 cm, en panneaux sandwich bac acier + 40 mm de PIR : opaque et isolé (voir l’ADR « Toit de l’abri opaque et isolé »).
+- Murs, de l’intérieur vers l’extérieur : lames PVC alvéolaire lisses et lavables (angles fermés par des profils étanches), ossature avec 30 mm de XPS entre les montants, lame d’air ventilée, bardage bois.
+- Lumière : fenêtres grillagées en façade, surface d’au moins 1/10 du plancher, éclairant les nids sans éblouir les perchoirs.
+- Ventilation : entrées basses sous le plancher (l’air traverse le caillebotis), sorties hautes sous le point haut du toit avec volet réglable à la main ; grillage soudé de 13 mm partout ; section ≈ 0,1 m² par 10 poules (paramètre).
+- Intérieur : sol en caillebotis plastique en panneaux amovibles ; perchoirs 2 × 3 m étagés à 50 et 80 cm au-dessus du caillebotis, sur la moitié arrière, au-dessus du tapis ; 6 nids roulants sur le mur latéral, gouttière des œufs qui sort côté pignon technique ; couloir de circulation de 80 cm.
+- Dessous : tapis à fientes en 2 bandes parallèles de 1,40 m sous toute la surface, même arbre, un racleur par bande (emprise réservée). Sous le tapis, un **Bac de rétention** étanche en pente de 2 % vers le pignon technique recueille l’eau du lavage. Le dessous reste sec : ombre et bain de poussière.
+- Accès du propriétaire : porte de service 0,80 × 1,90 m côté préau, escalier de meunier démontable avec palier de 1 × 1 m, nombre de marches calculé depuis la hauteur du plancher.
+- **Rampe** des poules : 40 cm de large, pente ≤ 30°, tasseaux tous les 15 cm, garde-corps grillagés de 30 cm, palier de 60 × 60 cm tous les 1,20 m de hauteur, droite et face à la porte automatique.
+
+### Préau
+
+- Poteaux bois sur pieux vissés, 2,10 m libres sous le point bas, toit séparé de celui de l’abri en polycarbonate alvéolaire opale 16 mm sur toute la surface.
+- Côtés en grillage soudé de 1,80 m, filet entre le grillage et le toit, jupe anti-renard posée à plat.
+- Deux trappes automatiques (réservées) vers le Parc A et le Parc B, un portillon d’homme.
+- Le grillage enveloppe aussi le dessous de l’abri : environ 25 m² de confinement.
+
+### Pignon technique
+
+Sur un pignon de l’abri, hors de l’enclos, au-dessus de la PHE, sur une console du châssis : coffret technique, bac à fientes (sortie du racleur), filtre de l’eau de lavage (solides au compost), départ du tuyau d’épandage vers le parc au repos, sortie de la gouttière des œufs.
+
+### Réservations
+
+Volumes nommés, colorés, masquables dans la vue 3D, et tableau de leurs cotes : porte abri → préau, trappes préau → Parc A et Parc B, tapis et racleurs, moteur du tapis, buses de lavage, bac de rétention, filtre, bac à fientes, coffret technique, gaines (eau, 230 V, signaux), lecteurs RFID (trappes et nids), gouttière des œufs et point de comptage, câble chauffant des pipettes, éclairage d’hiver. Aucun mécanisme n’est choisi (→ `banc-essai`).
+
+### Livrables
+
+- Vue 3D glTF sur la documentation, à faire tourner, réservations affichables ou masquables.
+- Plans PDF A3 (FreeCAD TechDraw) : vue d’ensemble, élévations, plan du châssis et des pieux, détails ; pour la déclaration préalable, façades, coupe cotée (plancher, PHE et marge de 30 cm) et plan de masse générique sans parcelle. Le plan de situation et le plan de masse sur la parcelle réelle se font **hors du dépôt** (dépôt public).
+- Liste des pièces en CSV et en tableau sur la documentation : débit (pièces et longueurs de découpe), quincaillerie, outils, prix. Les prix viennent d’une table tenue à la main et versionnée (référence, prix unitaire, date du relevé, type de fournisseur) ; aucune récupération automatique ; le total affiche la date du relevé le plus ancien.
+
+### Génération
+
+Un script `freecadcmd` régénère tous les livrables en local ; les livrables sont commités pour que la documentation se publie sans FreeCAD. La CI relance le script (FreeCAD installé dans le runner) et échoue si les livrables commités ne correspondent plus au modèle.
+
+## User stories
+
+1. En tant que propriétaire, je change le nombre de poules ou la hauteur du plancher et je relance un seul script pour obtenir des plans, une vue 3D et une liste des pièces à jour.
+2. En tant que propriétaire, je fais tourner l’abri et le préau en 3D sur la documentation, et j’affiche ou masque les emplacements des automatismes futurs.
+3. En tant que propriétaire, j’imprime des plans A3 cotés pour construire le châssis, l’abri et le préau.
+4. En tant que propriétaire, je lis la liste des pièces avec les longueurs de découpe, la quincaillerie, les outils et un prix total daté.
+5. En tant que propriétaire, je joins à ma déclaration préalable les façades, la coupe avec la PHE et le plan de masse générique.
+6. En tant que propriétaire, je suis prévenu si un paramètre sort des règles du PPRi.
+
+## Implémentation et tests
+
+- Code Python du modèle et du script de génération dans le dépôt ; paramètres dans un seul fichier.
+- Tests pytest sous `freecadcmd` : le modèle se construit pour plusieurs jeux de paramètres (plancher à 0,80 et 1,80 m, 20 et 40 poules) ; un plancher hors 0,80–1,80 m est refusé ; aucune pièce sous le niveau du sol à part les pieux ; la densité est respectée ; les réservations ne chevauchent pas la structure ; la rampe respecte pente, largeur et paliers ; la liste des pièces est cohérente (quantités, débit, total).
+- Contrôle CI : régénération et comparaison avec les livrables commités.
+
+## Hors périmètre
+
+- Les modules de maternité et les parcs → `plans-maternite-parcs`.
+- Le choix des moteurs, capteurs, bande du tapis, bac et électrovannes → `banc-essai`.
+- L’emplacement du compost (stock polluant, terrain en zone rouge) : ajouté aux points ouverts du contexte.
+- Une note de calcul de structure certifiée.
+- Le plan de situation et tout ce qui localise le terrain.
+
+## Changements apportés aux versions antérieures
+
+Aucun.

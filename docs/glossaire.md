@@ -10,3 +10,7 @@
 - **Coffret technique** — le boîtier hors d’eau qui regroupe l’arrivée d’eau, ses compteurs et vannes, le 230 V et le boîtier de règles.
 - **Règles** — ce que le poulailler applique seul (horaires, programmes, seuils). ArgOS les modifie ; il ne les remplace pas.
 - **PHE** — cote des plus hautes eaux de la crue de référence ; le plancher de l’Abri est au-dessus de PHE + 30 cm.
+- **Réservation** — l’emplacement d’un automatisme futur (porte, tapis, buse, lecteur…) gardé libre et coté dans le modèle, sans mécanisme choisi.
+- **Bac de rétention** — le bac étanche sous le Tapis qui recueille l’eau du Lavage et la mène au filtre.
+- **Pignon technique** — le pignon de l’Abri, hors de l’enclos et au-dessus de la PHE, qui regroupe le Coffret technique, le bac à fientes et le filtre.
+- **Rampe** — le plan incliné à tasseaux par lequel les poules montent du Préau à la porte de l’Abri.

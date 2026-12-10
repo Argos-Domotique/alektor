@@ -24,6 +24,7 @@
 - **Cote PHE** du terrain inconnue : à obtenir (DDTM, repère de crue). Plancher dessiné à 0,80 m par défaut, réglable.
 - **Déclaration préalable** à déposer avec les plans ; issue inconnue.
 - **Emplacement exact** des parcs à ajuster sur place (contrainte de largeur) ; l’abri et le préau priment.
+- **Emplacement du compost** : un tas de compost est un stock polluant, interdit sous la PHE ; à placer hors zone inondable ou hors d’eau. À décider.
 
 # Conception initiale
 
@@ -54,8 +55,10 @@ Une structure de plus de 5 m² d’emprise, posée plus de trois mois, est une c
 ## L’ensemble
 
 - **30 poules, 2 coqs.** Environ 1 coq pour 10 à 15 poules ; au-delà, combats et poules abîmées.
-- **Abri 3 × 3 m** (≈ 3,3 poules/m²), ossature bois boulonnée sur châssis acier galvanisé et pieux vissés. Murs intérieurs lisses et lavables. Toit clair et isolé, ventilation haute et basse. Le dessous reste ouvert : ombre l’été, bain de poussière au sec.
-- **Préau 4 × 4 m**, couvert et sous filet : sas entre l’abri et les parcs, lieu de confinement (influenza aviaire, crue). Sol en terre et copeaux, renouvelé à la main.
+- **Abri 3 × 3 m** (≈ 3,3 poules/m²), ossature bois boulonnée sur châssis acier galvanisé et pieux vissés, au moins 2,00 m sous plafond. Murs : PVC alvéolaire lisse et lavable à l’intérieur, 30 mm de XPS, bardage bois. ~~Toit clair et isolé~~ → **toit opaque et isolé** (panneaux sandwich bac acier + PIR), la lumière par des fenêtres grillagées en façade : un toit translucide fait serre l’été et goutte de condensation l’hiver ([ADR 0001](adr/0001-toit-abri-opaque-isole.md)). Ventilation basse sous le caillebotis et haute avec volet réglable, grillage de 13 mm. Le dessous reste ouvert et sec (un bac de rétention sous le tapis recueille l’eau du lavage) : ombre l’été, bain de poussière ; il est inclus dans l’enclos du préau.
+- **Accès** : les poules montent par une rampe à tasseaux (40 cm, pente ≤ 30°, garde-corps, paliers) ; le propriétaire par une porte de service et un escalier de meunier démontable, sous le préau.
+- **Pignon technique** : sur un pignon de l’abri, hors de l’enclos et au-dessus de la PHE, sont regroupés le coffret technique, le bac à fientes, le filtre de l’eau de lavage et la sortie de la gouttière des œufs.
+- **Préau 4 × 4 m**, toit séparé en polycarbonate opale, couvert et sous filet : sas entre l’abri et les parcs, lieu de confinement (influenza aviaire, crue). Sol en terre et copeaux, renouvelé à la main.
 - **Deux parcs de 10 × 15 m**, ouverts en alternance une semaine sur deux. L’herbe tient à partir d’environ 10 m² par poule avec 4 à 6 semaines de repos par parc. Grillage 1,80 m, jupe anti-renard à plat.
 - **Maternité : 3 modules** accolés au préau, chacun un nid-cabane surélevé de 1 × 1 m et un parc couvert de 1 × 2 m. Couvaison (21 jours) isolée, puis élevage des poussins (6 à 8 semaines) avec la mère. Les jeunes coqs quittent le groupe vers 3 mois.
 
