@@ -39,6 +39,7 @@ from dataclasses import dataclass
 import FreeCAD
 import Part
 
+from alektor import quincaillerie as q
 from alektor.piece import Collecte, Piece
 from parametres import ParametreHorsLimites, Parametres
 
@@ -189,10 +190,20 @@ class Implantation:
         return self.dessous_toit(y) - PANNE[1] / self.cos
 
     def incline(self, x0, x1, s0, s1, n0, n1) -> Part.Shape:
-        boite = Part.makeBox(x1 - x0, s1 - s0, n1 - n0, V(x0, s0, n0))
-        boite.rotate(V(0, 0, 0), V(1, 0, 0), -self.p.pente_toit)
-        boite.translate(V(0, 0, self.z_toit0))
-        return boite
+        return self.dans_le_toit(Part.makeBox(x1 - x0, s1 - s0, n1 - n0), x0, s0, n0)
+
+    def dans_le_toit(self, forme: Part.Shape, x, s, n) -> Part.Shape:
+        """Une forme dessinée dans le repère du toit (x, s, n), posée en (x, s,
+        n) puis mise à sa place dans le modèle."""
+        forme = forme.copy()
+        forme.translate(V(x, s, n))
+        forme.rotate(V(0, 0, 0), V(1, 0, 0), -self.p.pente_toit)
+        forme.translate(V(0, 0, self.z_toit0))
+        return forme
+
+    def y_du_toit(self, s: float, n: float) -> float:
+        """L’ordonnée y, dans le modèle, d’un point (s, n) du repère du toit."""
+        return s * self.cos + n * self.sin
 
     def sous(self, forme: Part.Shape, n: float) -> Part.Shape:
         """La partie de `forme` sous le plan parallèle au toit, à `n` du dessous
@@ -469,7 +480,8 @@ def _ossature(mur: Mur, pieces: Collecte) -> list[Part.Shape]:
 
     def ajouter(designation, section, longueur, forme):
         formes.append(forme)
-        pieces.ajouter(OSSATURE, designation, BOIS, section, longueur, forme, lieu)
+        return pieces.ajouter(OSSATURE, designation, BOIS, section, longueur,
+                              forme, lieu)
 
     longueur = mur.u_fin - mur.u_debut
     # La lisse basse s’interrompt sous un passage qui part du châssis.
@@ -478,8 +490,10 @@ def _ossature(mur: Mur, pieces: Collecte) -> list[Part.Shape]:
               for b in mur.baies if b.z0 < mur.bas - TOL]
     for morceau in _morceaux(lisse.cut(au_ras) if au_ras else lisse):
         b = morceau.BoundBox
-        ajouter("Lisse basse", "45×95", b.YLength if mur.pignon else b.XLength,
-                morceau)
+        longueur_lisse = b.YLength if mur.pignon else b.XLength
+        piece = ajouter("Lisse basse", "45×95", longueur_lisse, morceau)
+        if longueur_lisse >= BOULONS_LISSE_DES:
+            _boulonner_sur_le_chassis(piece, OSSATURE, pieces)
     if mur.pignon:
         x0, x1 = (0, MUR) if lieu == "gauche" else (imp.L - MUR, imp.L)
         grand = 2 * imp.P / imp.cos
@@ -510,6 +524,40 @@ def _ossature(mur: Mur, pieces: Collecte) -> list[Part.Shape]:
         ajouter(t.designation, "45×95", t.u1 - t.u0,
                 mur.boite(t.u0, t.u1, 0, MUR, t.z0, t.z1))
     return formes
+
+
+BOULONS_LISSE_PAS = 600  # un boulon tous les 60 cm, deux au moins par lisse
+BOULONS_LISSE_DES = 300  # pas de boulon dans un bout de lisse plus court
+JEU_BOULON = 4  # la tige entre dans l’aile du tube d’acier
+
+
+def _le_long(piece: Piece) -> list[tuple[float, float]]:
+    """Les points (x, y), sur l’axe d’une pièce droite, de ses boulons répartis
+    tous les BOULONS_LISSE_PAS, deux au moins."""
+    b = piece.forme.BoundBox
+    le_long_de_x = b.XLength >= b.YLength
+    longueur = b.XLength if le_long_de_x else b.YLength
+    n = max(2, math.ceil(longueur / BOULONS_LISSE_PAS))
+    points = [(k + 0.5) * longueur / n for k in range(n)]
+    if le_long_de_x:
+        return [(b.XMin + u, b.Center.y) for u in points]
+    return [(b.Center.x, b.YMin + u) for u in points]
+
+
+def _boulonner_sur_le_chassis(piece: Piece, sous_ensemble: str,
+                              pieces: Collecte) -> None:
+    """Boulons verticaux d’une lisse posée sur le châssis, la tête noyée dans un
+    lamage (rien ne dépasse sous ce qui s’y pose), l’écrou dans le tube."""
+    b = piece.forme.BoundBox
+    for x, y in _le_long(piece):
+        forme = q.boulon(q.BOULON_M10x160.diametre, V(x, y, b.ZMax),
+                         V(x, y, b.ZMin - JEU_BOULON), tete="noyee", ecrou=False)
+        q.ajouter(pieces, q.BOULON_M10x160, forme, sous_ensemble, piece)
+
+
+def _de_l_ossature(pieces: Collecte, designation: str, lieu: str) -> list[Piece]:
+    return [x for x in pieces.par_groupe[OSSATURE]
+            if x.designation == designation and f" {lieu} " in f" {x.nom} "]
 
 
 def _decoupes(mur: Mur) -> list[Part.Shape]:
@@ -633,19 +681,31 @@ def _plancher(imp: Implantation, pieces: Collecte) -> None:
     # Lisses d’appui entre les bandes du Tapis, posées sur le châssis.
     bandes = imp.bandes()
     for (_, fin), _ in zip(bandes, bandes[1:]):
-        pieces.ajouter(
+        lisse = pieces.ajouter(
             PLANCHER, "Lisse d’appui", BOIS, "45×195", imp.L - 2 * MUR,
             Part.makeBox(imp.L - 2 * MUR, LISSE_APPUI[0], LISSE_APPUI[1],
                          V(MUR, fin, imp.H)),
         )
+        _boulonner_sur_le_chassis(lisse, PLANCHER, pieces)
     z = imp.H + LISSE_APPUI[1]
     # Lisses de rive dans l’ossature de façade et arrière : les lambourdes y
-    # sont pendues par des sabots.
-    for lieu, y in (("façade", MUR), ("arrière", imp.P - MUR - OSS)):
-        pieces.ajouter(
+    # sont pendues par des sabots. Elles sont boulonnées au travers du mur, la
+    # tête noyée côté intérieur, l’écrou sur la face extérieure de l’ossature
+    # (dans la lame d’air du bardage).
+    rives = {}
+    for lieu, y, dehors in (("façade", MUR, 0), ("arrière", imp.P - MUR - OSS, imp.P)):
+        rive = pieces.ajouter(
             PLANCHER, "Lisse de rive", BOIS, "45×95", imp.L - 2 * MUR,
             Part.makeBox(imp.L - 2 * MUR, OSS, LAMBOURDE[1], V(MUR, y, z)), lieu,
         )
+        rives[lieu] = rive
+        dedans = y + OSS if lieu == "façade" else y
+        for x, _ in _le_long(rive):
+            forme = q.boulon(q.BOULON_M10x160.diametre,
+                             V(x, dedans, z + LAMBOURDE[1] / 2),
+                             V(x, dehors, z + LAMBOURDE[1] / 2), tete="noyee")
+            q.ajouter(pieces, q.BOULON_M10x160, forme, PLANCHER, rive,
+                      *_de_l_ossature(pieces, "Lisse basse", lieu))
     centres = [imp.xi0 + k * imp.module for k in range(int((imp.xi1 - imp.xi0) // imp.module) + 1)]
     centres.append(imp.xi1)
     positions = sorted({
@@ -654,11 +714,18 @@ def _plancher(imp: Implantation, pieces: Collecte) -> None:
     })
     longueur = imp.P - 2 * MUR - 2 * OSS
     for x in positions:
-        pieces.ajouter(
+        lambourde = pieces.ajouter(
             PLANCHER, "Lambourde", BOIS, "45×95", longueur,
             Part.makeBox(LAMBOURDE[0], longueur, LAMBOURDE[1],
                          V(x, MUR + OSS, z)),
         )
+        # Un sabot à chaque bout, pendu à la lisse de rive.
+        for lieu, y, sens in (("façade", MUR + OSS, 1),
+                              ("arrière", MUR + OSS + longueur, -1)):
+            joues = (x > MUR + TOL, x + LAMBOURDE[0] < imp.L - MUR - TOL)
+            forme = q.sabot(LAMBOURDE[0], q.SABOT_45x95.longueur_mm, sens, joues)
+            forme.translate(V(x, y, z))
+            q.ajouter(pieces, q.SABOT_45x95, forme, PLANCHER, lambourde, rives[lieu])
     dessous = imp.H + PLENUM
 
     def bandes(debut, fin):
@@ -701,8 +768,9 @@ def _toit(imp: Implantation, pieces: Collecte) -> None:
     n = max(1, math.ceil((s_arriere - s_avant) * imp.cos / ENTRAXE_PANNES - 1e-9))
     pannes = [s_avant + k * (s_arriere - s_avant) / n for k in range(n + 1)]
     for s in pannes:
-        pieces.ajouter(TOIT, "Panne", BOIS, "63×175", x1 - x0,
-                       imp.incline(x0, x1, s, s + largeur, -hauteur, 0))
+        panne = pieces.ajouter(TOIT, "Panne", BOIS, "63×175", x1 - x0,
+                               imp.incline(x0, x1, s, s + largeur, -hauteur, 0))
+        _equerres(imp, panne, s, pieces)
     for lieu, (a, b) in (("gauche", (0, OSS)), ("droite", (imp.L - OSS, imp.L))):
         for s0, s1 in zip(pannes, pannes[1:]):
             closoir = imp.entre_facade_et_arriere(
@@ -722,6 +790,45 @@ def _toit(imp: Implantation, pieces: Collecte) -> None:
             imp.incline(x, x + utile, s0, s1, 0, PANNEAU_TOIT[1]),
         )
         x += utile
+
+
+RETRAIT_EQUERRE = 5  # de la face intérieure du pignon, ou des closoirs
+
+
+def _equerres(imp: Implantation, panne: Piece, s: float, pieces: Collecte) -> None:
+    """Deux équerres là où la panne passe sur chaque pignon, une contre chaque
+    face, l’aile posée sur l’appui (lisse rampante, ou lisse haute de la façade
+    ou du mur arrière sous les pannes de rive), entre les closoirs et la face
+    intérieure du pignon. Une face sans appui au-delà (face avant de la panne
+    de façade) laisse son équerre à l’autre face, juste dans l’abri."""
+    largeur, hauteur = PANNE
+    l_equerre, _, aile = q.EQUERRE
+    n = -hauteur
+
+    def appuyee(face, sens):
+        return 0 <= imp.y_du_toit(face + sens * aile, n) <= imp.P
+
+    faces = [(face, sens) for face, sens in ((s, -1), (s + largeur, 1))
+             if appuyee(face, sens)]
+    for lieu in ("gauche", "droite"):
+        if lieu == "gauche":
+            dans_le_mur = MUR - RETRAIT_EQUERRE - l_equerre
+            dans_l_abri = MUR + RETRAIT_EQUERRE
+        else:
+            dans_le_mur = imp.L - MUR + RETRAIT_EQUERRE
+            dans_l_abri = imp.L - MUR - RETRAIT_EQUERRE - l_equerre
+        poses = [(face, sens, dans_le_mur) for face, sens in faces]
+        if len(poses) == 1:
+            poses.append((faces[0][0], faces[0][1], dans_l_abri))
+        for face, sens, x in poses:
+            y = imp.y_du_toit(face + sens * aile / 2, n)
+            if MUR <= y <= imp.P - MUR and x == dans_le_mur:
+                appui = _de_l_ossature(pieces, "Lisse rampante", lieu)
+            else:
+                appui = _de_l_ossature(pieces, "Lisse haute",
+                                       "façade" if y < imp.P / 2 else "arrière")
+            forme = imp.dans_le_toit(q.equerre(sens), x, face, n)
+            q.ajouter(pieces, q.EQUERRE_90, forme, TOIT, panne, *appui)
 
 
 def _amenagement(imp: Implantation, pieces: Collecte) -> None:
@@ -756,7 +863,7 @@ def _amenagement(imp: Implantation, pieces: Collecte) -> None:
 
 def abri(p: Parametres) -> list[Piece]:
     imp = Implantation(p)
-    pieces = Collecte(GROUPES)
+    pieces = Collecte(GROUPES + (q.GROUPE,))
     for mur in imp.murs():
         ossature = _ossature(mur, pieces)
         _couches(mur, ossature, pieces)

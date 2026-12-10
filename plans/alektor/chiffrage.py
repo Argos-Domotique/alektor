@@ -9,6 +9,8 @@ sous-ensemble, au prix de la table tenue à la main (prix.py, plans/prix.csv).
 - **Quincaillerie** : boulons, vis, sabots, étriers… comptés depuis les pièces
   du modèle, sous-ensemble par sous-ensemble (REGLES_QUINCAILLERIE). Ce sont
   des quantités selon les règles de l’art, écrites ici, pas une note de calcul.
+  Une référence dessinée dans la vue 3D (quincaillerie.py) est comptée sur les
+  objets placés, `_places` : une seule source ; les vis gardent leurs règles.
 - **Outils** : ce qu’il faut pour monter chaque sous-ensemble ; un outil n’est
   compté qu’une fois, au premier sous-ensemble qui le demande.
 
@@ -207,7 +209,8 @@ def _debit(modele: Modele, prix: dict[str, Article],
            regles: list[RegleDebit]) -> list[Ligne]:
     comptes = Counter(
         (p.groupe, p.designation, p.section, p.materiau, p.longueur_mm)
-        for p in modele.pieces if p.groupe != reservations.GROUPE
+        for p in modele.pieces
+        if p.groupe != reservations.GROUPE and p.fixation is None
     )
     ordre = {g: i for i, g in enumerate(modele.groupes())}
     lignes = []
@@ -253,6 +256,12 @@ def _par(pas_mm: float, *designations: str, minimum: int = 0, plus: int = 0,
     return compte
 
 
+def _places(reference: str) -> Compte:
+    """Le nombre d’objets de cette référence dessinés pour le sous-ensemble."""
+    return lambda pieces: sum(1 for p in pieces if p.fixation is not None
+                              and p.fixation.reference == reference)
+
+
 def _fois(k: float, compte: Compte) -> Compte:
     return lambda pieces: k * compte(pieces)
 
@@ -292,15 +301,15 @@ OSSATURE_MONTANTS = ("Montant", "Potelet", "Appui", "Entretoise")
 
 REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     Q("Châssis", "Boulons poutres et traverses sur poteaux (2 par about)",
-      "BOULON-M12x140", _fois(4, _n("Poutre", "Traverse"))),
+      "BOULON-M12x140", _places("BOULON-M12x140")),
     Q("Châssis", "Boulons des diagonales (1 par about)",
-      "BOULON-M12x40", _fois(2, _n("Diagonale de contreventement"))),
+      "BOULON-M12x40", _places("BOULON-M12x40")),
     Q("Châssis", "Retouche des coupes et perçages",
       "GALVA-FROID", lambda pieces: 2),
     Q("Pieux", "Boulons des platines de pieux (4 par pieu)",
-      "BOULON-M12x40", _fois(4, _n("Pieu vissé"))),
+      "BOULON-M12x40", _places("BOULON-M12x40")),
     Q("Ossature", "Boulons des lisses basses sur le châssis (tous les 60 cm)",
-      "BOULON-M10x160", _par(600, "Lisse basse", minimum=2, des_mm=300)),
+      "BOULON-M10x160", _places("BOULON-M10x160")),
     Q("Ossature", "Vis des montants, potelets, appuis et entretoises (4 par pièce)",
       "VIS-6x120", _fois(4, _n(*OSSATURE_MONTANTS))),
     Q("Ossature", "Vis des linteaux (8 par linteau)",
@@ -308,11 +317,11 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     Q("Ossature", "Vis des lisses hautes et rampantes (tous les 30 cm)",
       "VIS-6x120", _par(300, "Lisse haute", "Lisse rampante")),
     Q("Plancher", "Sabots des lambourdes (2 par lambourde)",
-      "SABOT-45x95", _fois(2, _n("Lambourde"))),
+      "SABOT-45x95", _places("SABOT-45x95")),
     Q("Plancher", "Vis des sabots (12 par sabot)",
-      "VIS-CONNECTEUR-5x40", _fois(24, _n("Lambourde"))),
+      "VIS-CONNECTEUR-5x40", _fois(12, _places("SABOT-45x95"))),
     Q("Plancher", "Boulons des lisses de rive et d’appui (tous les 60 cm)",
-      "BOULON-M10x160", _par(600, "Lisse de rive", "Lisse d’appui", minimum=2)),
+      "BOULON-M10x160", _places("BOULON-M10x160")),
     Q("Isolation et doublage", "Vis inox des lames PVC (2 tous les 60 cm)",
       "VIS-INOX-4x30", _fois(2, _par(600, "Lame PVC alvéolaire", plus=1))),
     Q("Isolation et doublage", "Mastic sanitaire des profils d’angle (1 cartouche par 5 m)",
@@ -326,9 +335,10 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     Q("Toit", "Vis autoforeuses à cavalier (3 par panneau et par panne)",
       "VIS-SANDWICH-6x120", _fois(3, _croisements)),
     Q("Toit", "Équerres des pannes (2 par about)",
-      "EQUERRE-90", _fois(4, _n("Panne"))),
-    Q("Toit", "Vis des équerres et closoirs",
-      "VIS-CONNECTEUR-5x40", _somme(_fois(40, _n("Panne")), _fois(4, _n("Closoir de pignon")))),
+      "EQUERRE-90", _places("EQUERRE-90")),
+    Q("Toit", "Vis des équerres (10 par équerre) et closoirs",
+      "VIS-CONNECTEUR-5x40", _somme(_fois(10, _places("EQUERRE-90")),
+                                    _fois(4, _n("Closoir de pignon")))),
     Q("Toit", "Bandes de rive des pignons", "BANDE-RIVE", _premier("Panneau sandwich", 2)),
     Q("Toit", "Closoirs mousse en haut et en bas des panneaux",
       "CLOSOIR-MOUSSE", _fois(2, _n("Panneau sandwich"))),
@@ -449,7 +459,7 @@ def _quincaillerie(modele: Modele, prix: dict[str, Article],
     référence s’additionnent avant d’arrondir à l’unité d’achat."""
     besoins: dict[tuple[str, str], tuple[list[str], float]] = {}
     for groupe in modele.groupes():
-        pieces = modele.groupe(groupe)
+        pieces = modele.groupe(groupe) + modele.quincaillerie(groupe)
         for r in regles:
             if r.groupe != groupe:
                 continue

@@ -315,6 +315,8 @@ def test_aucune_piece_des_acces_ne_chevauche_une_autre(hauteur):
                 "palier" in a.nom or "palier" in b.nom
             ):
                 continue
+            if a.fixation or b.fixation:
+                continue  # un boulon traverse ce qu’il fixe : test_quincaillerie
             bb = fb.BoundBox
             if (
                 ba.XMax - 0.5 < bb.XMin or bb.XMax - 0.5 < ba.XMin

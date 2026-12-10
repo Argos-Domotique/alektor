@@ -110,6 +110,11 @@ def test_chaque_piece_porte_ses_donnees_dans_ses_extras(modele, document):
         }
         if etape(piece) is not None:
             attendu["etape"] = etape(piece).numero
+        if piece.fixation is not None:
+            # La quincaillerie dit sa référence d’achat et ce qu’elle fixe.
+            attendu["reference"] = piece.fixation.reference
+            attendu["sous_ensemble"] = piece.fixation.sous_ensemble
+            attendu["fixe"] = list(piece.fixation.fixe)
         assert par_nom[piece.nom]["extras"] == attendu
     pieu = next(n for n in document["nodes"] if n["name"].startswith("Pieu "))
     assert pieu["extras"]["identiques"] == 19
@@ -136,7 +141,9 @@ def test_csv_liste_des_pieces(modele):
     assert list(lignes[0]) == [
         "groupe", "designation", "section", "materiau", "longueur_mm", "quantite",
     ]
-    achetees = [p for p in modele.pieces if p.groupe != "Réservations"]
+    # Ni Réservations ni quincaillerie dessinée (comptée dans la liste chiffrée).
+    achetees = [p for p in modele.pieces
+                if p.groupe != "Réservations" and p.fixation is None]
     assert sum(int(l["quantite"]) for l in lignes) == len(achetees)
     pieux = [l for l in lignes if l["designation"] == "Pieu vissé"]
     assert pieux == [{

@@ -272,6 +272,8 @@ def test_aucune_piece_de_l_abri_ne_chevauche_une_autre():
         for b, fb in pieces[i + 1:]:
             if a.groupe not in abri.GROUPES and b.groupe not in abri.GROUPES:
                 continue  # châssis et pieux : ticket #2
+            if a.fixation or b.fixation:
+                continue  # un boulon traverse ce qu’il fixe : test_quincaillerie
             bb = fb.BoundBox
             if (
                 ba.XMax - 0.5 < bb.XMin or bb.XMax - 0.5 < ba.XMin

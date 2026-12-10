@@ -74,7 +74,9 @@ def test_l_achat_couvre_le_besoin_avec_les_chutes(chiffrage):
 
 
 def test_quincaillerie_et_outils_par_sous_ensemble(modele, chiffrage):
-    groupes = set(modele.groupes()) - {"Réservations"}
+    # Ni Réservations ni groupe Quincaillerie : la quincaillerie dessinée est
+    # chiffrée avec le sous-ensemble qu’elle fixe.
+    groupes = set(modele.groupes()) - {"Réservations", "Quincaillerie"}
     quincaillerie = _lignes(chiffrage, QUINCAILLERIE)
     outils = _lignes(chiffrage, OUTILS)
     assert {l.groupe for l in quincaillerie} == groupes

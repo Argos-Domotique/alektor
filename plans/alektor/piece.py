@@ -9,6 +9,16 @@ import Part
 
 
 @dataclass(frozen=True)
+class Fixation:
+    """Ce qu’un objet de quincaillerie dessiné fixe, et sous quelle référence
+    il s’achète : le chiffrage compte les objets placés (une seule source)."""
+
+    reference: str  # référence de plans/prix.csv
+    sous_ensemble: str  # groupe des pièces qu’il fixe : sa ligne du chiffrage
+    fixe: tuple[str, ...]  # noms des pièces qu’il assemble
+
+
+@dataclass(frozen=True)
 class Piece:
     nom: str  # unique dans le modèle, ex. « Poteau x1 y2 »
     groupe: str  # ce que la vue 3D affiche ou masque, ex. « Châssis »
@@ -18,6 +28,7 @@ class Piece:
     longueur_mm: int  # longueur de découpe
     locale: Part.Shape  # la forme dans son propre repère
     position: FreeCAD.Vector  # où son repère est posé dans le modèle (mm)
+    fixation: Fixation | None = None  # quincaillerie dessinée seulement
 
     @property
     def forme(self) -> Part.Shape:
@@ -28,7 +39,7 @@ class Piece:
 
 
 def depuis_forme(nom, groupe, designation, materiau, section, longueur,
-                 forme: Part.Shape) -> Piece:
+                 forme: Part.Shape, fixation: Fixation | None = None) -> Piece:
     """Une pièce dont la forme est déjà à sa place : son repère est posé au coin
     bas de sa boîte englobante (au millième de mm, pour un export stable)."""
     boite = forme.BoundBox
@@ -38,7 +49,7 @@ def depuis_forme(nom, groupe, designation, materiau, section, longueur,
     locale = forme.copy()
     locale.translate(-position)
     return Piece(nom, groupe, designation, materiau, section, round(longueur),
-                 locale, position)
+                 locale, position, fixation)
 
 
 class Collecte:
@@ -51,13 +62,15 @@ class Collecte:
         self.compte: dict[str, int] = {}
 
     def ajouter(self, groupe, designation, materiau, section, longueur, forme,
-                lieu=""):
+                lieu="", fixation: Fixation | None = None) -> Piece:
         cle = f"{designation} {lieu}".strip()
         self.compte[cle] = self.compte.get(cle, 0) + 1
         nom = f"{cle} {self.compte[cle]}"
-        self.par_groupe[groupe].append(depuis_forme(
-            nom, groupe, designation, materiau, section, longueur, forme
-        ))
+        piece = depuis_forme(
+            nom, groupe, designation, materiau, section, longueur, forme, fixation
+        )
+        self.par_groupe[groupe].append(piece)
+        return piece
 
     def liste(self) -> list[Piece]:
         return [piece for g in self.groupes for piece in self.par_groupe[g]]

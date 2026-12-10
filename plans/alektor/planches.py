@@ -21,7 +21,7 @@ from __future__ import annotations
 import FreeCAD
 import Part
 
-from alektor import pignon, reservations
+from alektor import pignon, quincaillerie, reservations
 from alektor.dessin import (
     Case, Planche, Repere, axes, couper, echelle_pour, formes, metres,
     niveau, projeter,
@@ -33,7 +33,9 @@ from alektor.preau import Implantation as ImplantationPreau
 
 V = FreeCAD.Vector
 
-CACHES = {GRILLAGE_FILET, reservations.GROUPE}
+# La quincaillerie dessinée reste dans la vue 3D : à l’échelle des planches A3
+# elle n’apporterait que du bruit (et des lignes cachées à calculer).
+CACHES = {GRILLAGE_FILET, reservations.GROUPE, quincaillerie.GROUPE}
 
 FACE = (0, -1, 0)  # depuis le Préau
 ARRIERE = (0, 1, 0)

@@ -30,7 +30,9 @@ def test_etapes_ordonnees_nommees_avec_une_phrase():
 
 def test_chaque_piece_hors_reservations_appartient_a_exactement_une_etape(modele):
     for piece in modele.pieces:
-        dans = [e for e in ETAPES if piece.groupe in e.groupes]
+        # La quincaillerie dessinée se pose avec le sous-ensemble qu’elle fixe.
+        groupe = piece.fixation.sous_ensemble if piece.fixation else piece.groupe
+        dans = [e for e in ETAPES if groupe in e.groupes]
         if piece.groupe == reservations.GROUPE:
             assert dans == [] and etape(piece) is None
         else:
@@ -47,7 +49,8 @@ def test_un_groupe_sans_etape_est_refuse(modele):
 def test_les_pieux_sont_la_premiere_etape(modele):
     assert _numero(modele, "Pieux") == 1
     premiere = [p for p in modele.pieces if etape(p) and etape(p).numero == 1]
-    assert {p.groupe for p in premiere} == {"Pieux"}
+    assert {p.groupe for p in premiere} == {"Pieux", "Quincaillerie"}
+    assert {p.fixation.sous_ensemble for p in premiere if p.fixation} == {"Pieux"}
 
 
 @pytest.mark.parametrize("porteur, porte", [

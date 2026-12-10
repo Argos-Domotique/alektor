@@ -95,10 +95,14 @@ _PAR_GROUPE = {groupe: e for e in ETAPES for groupe in e.groupes}
 
 
 def etape(piece: Piece) -> Etape | None:
-    """L’étape où la pièce est posée ; aucune pour une Réservation. Un groupe
+    """L’étape où la pièce est posée ; aucune pour une Réservation ; celle de
+    son sous-ensemble pour la quincaillerie dessinée. Un groupe
     sans étape est refusé : un nouveau groupe doit être rangé dans ETAPES."""
     if piece.groupe == reservations.GROUPE:
         return None
+    if piece.fixation is not None:
+        # La quincaillerie se pose avec ce qu’elle fixe.
+        return _PAR_GROUPE[piece.fixation.sous_ensemble]
     if piece.groupe not in _PAR_GROUPE:
         raise KeyError(f"groupe sans étape de montage : {piece.groupe!r} "
                        f"({piece.nom}) ; le ranger dans etapes.ETAPES")

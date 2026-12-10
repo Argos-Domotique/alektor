@@ -59,6 +59,7 @@ class Rendu:
 # nouveau matériau doit être ajouté ici (l’export le refuse sinon).
 MATERIAUX = {
     "Acier S235 galvanisé à chaud": Rendu((0.56, 0.58, 0.60), 0.8, 0.45),
+    "Acier galvanisé, quincaillerie": Rendu((0.78, 0.80, 0.82), 0.9, 0.30),
     "Aluminium, profil de jonction à capot et joints": Rendu((0.80, 0.81, 0.83), 0.9, 0.30),
     "Trappe guillotine aluminium 4 mm (motorisation réservée)": Rendu((0.74, 0.76, 0.79), 0.9, 0.35),
     "Nid pondoir à œufs roulants, tôle galvanisée et tapis de ponte": Rendu((0.66, 0.68, 0.70), 0.7, 0.40),
@@ -217,6 +218,10 @@ def _extras(piece: Piece, identiques: Counter) -> dict:
     e = etape(piece)
     if e is not None:
         extras["etape"] = e.numero
+    if piece.fixation is not None:
+        extras["reference"] = piece.fixation.reference
+        extras["sous_ensemble"] = piece.fixation.sous_ensemble
+        extras["fixe"] = list(piece.fixation.fixe)
     return extras
 
 
@@ -332,10 +337,12 @@ COLONNES = ["groupe", "designation", "section", "materiau", "longueur_mm", "quan
 def csv_pieces(modele: Modele) -> str:
     """La liste des pièces brute (débit, sans prix) : une ligne par pièce
     identique, séparateur « ; ». Les Réservations n’y sont pas : on n’achète
-    rien pour elles (voir csv_reservations)."""
+    rien pour elles (voir csv_reservations) ; la quincaillerie dessinée non
+    plus : elle est comptée dans la liste chiffrée."""
     comptes = Counter(
         (p.groupe, p.designation, p.section, p.materiau, p.longueur_mm)
-        for p in modele.pieces if p.groupe != reservations.GROUPE
+        for p in modele.pieces
+        if p.groupe != reservations.GROUPE and p.fixation is None
     )
     ordre = {groupe: i for i, groupe in enumerate(modele.groupes())}
     sortie = io.StringIO()

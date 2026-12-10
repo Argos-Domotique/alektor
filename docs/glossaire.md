@@ -19,4 +19,5 @@
 - **Portillon** — la porte d’homme du Préau, au milieu de son côté avant.
 - **Jupe anti-renard** — le grillage posé à plat sur le terrain tout autour de l’Enclos, vers l’extérieur : un renard qui creuse contre la clôture bute dessus. Aucun affouillement.
 - **Rampe** — le plan incliné à tasseaux par lequel les poules montent du Préau à la porte de l’Abri.
+- **Quincaillerie dessinée** — boulons, sabots et équerres structurels dessinés simplifiés à leur place dans la vue 3D (groupe « Quincaillerie », masquable) ; le chiffrage compte ces objets pour leur référence. Les vis ne sont pas dessinées.
 - **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.

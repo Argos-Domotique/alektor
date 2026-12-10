@@ -8,7 +8,7 @@ import FreeCAD
 
 from alektor.abri import abri
 from alektor.acces import acces
-from alektor.chassis import chassis
+from alektor.chassis import boulons_des_pieux, chassis
 from alektor.pignon import console
 from alektor.piece import Piece
 from alektor.preau import preau
@@ -28,6 +28,11 @@ class Modele:
         """Les groupes, dans l’ordre de première apparition."""
         return list(dict.fromkeys(piece.groupe for piece in self.pieces))
 
+    def quincaillerie(self, sous_ensemble: str) -> list[Piece]:
+        """La quincaillerie dessinée qui sert ce sous-ensemble."""
+        return [piece for piece in self.pieces if piece.fixation is not None
+                and piece.fixation.sous_ensemble == sous_ensemble]
+
     def boite(self, groupe: str) -> FreeCAD.BoundBox:
         boite = FreeCAD.BoundBox()
         for piece in self.groupe(groupe):
@@ -45,4 +50,8 @@ def construire(parametres: Parametres) -> Modele:
     pieces += acces(p)
     pieces += console(p)
     pieces += reservations(p)
+    pieces += boulons_des_pieux([x for x in pieces if x.designation == "Pieu vissé"])
+    # La quincaillerie dessinée en dernier : son groupe ferme la liste.
+    pieces = ([x for x in pieces if x.fixation is None]
+              + [x for x in pieces if x.fixation is not None])
     return Modele(p, tuple(pieces))
