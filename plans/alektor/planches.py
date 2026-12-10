@@ -175,7 +175,8 @@ def _vue_d_ensemble(c: Contexte) -> Planche:
     lignes = [
         ("Troupeau", f"{p.nombre_poules} poules"),
         ("Abri", f"{metres(c.L)} × {metres(c.P)} ({virgule(f'{surface:.1f}')} m²)"),
-        ("Densité", virgule(f"{p.nombre_poules / surface:.1f} poules/m²")),
+        ("Densité", virgule(f"{p.nombre_poules / surface:.2f} poules/m² "
+                            f"({p.densite_interieure:.2f} à l’intérieur)")),
         ("Plancher", f"{niveau(c.plancher)} (dessus du châssis)"),
         ("PHE supposée", f"{niveau(c.phe)} (plancher - 30 cm)"),
         ("Sol de l’Abri", f"{niveau(c.sol)} (caillebotis)"),

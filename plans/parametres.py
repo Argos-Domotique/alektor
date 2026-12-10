@@ -28,6 +28,11 @@ PREAU_DEBORD_MIN = 0.25
 PREAU_PROFONDEUR_MIN = 2.0
 PENTE_POLYCARBONATE_MIN = 5.0
 
+# Retrait de la face intérieure des murs de l’Abri depuis leur face extérieure
+# d’ossature (ossature 95 mm + PVC 10 mm, abri.INT) : le plancher intérieur
+# perd deux fois cette épaisseur sur chaque côté (ADR 0003).
+RETRAIT_INTERIEUR = 0.105
+
 
 class ParametreHorsLimites(ValueError):
     """Un paramètre sort des limites admises (PPRi ou bon sens)."""
@@ -42,7 +47,10 @@ def _m(valeur: float) -> str:
 class Parametres:
     # Le troupeau : la taille de l’Abri s’en déduit.
     nombre_poules: int = 30
-    densite: float = 3.3  # poules par m² de plancher
+    densite: float = 3.3  # poules par m², visée : donne la taille de l’Abri
+    # Plafond, en poules par m² de plancher intérieur : jamais dépassé, l’Abri
+    # passe au module supérieur plutôt (ADR 0003).
+    densite_max: float = 4.0
 
     # Le plancher de l’Abri : dessus du châssis acier, au-dessus de PHE + 30 cm.
     hauteur_plancher: float = 0.80
@@ -83,6 +91,7 @@ class Parametres:
         for champ in (
             "nombre_poules",
             "densite",
+            "densite_max",
             "bandes_tapis",
             "module_panneaux",
             "preau_largeur",
@@ -129,10 +138,29 @@ class Parametres:
     @property
     def abri_cote(self) -> float:
         """Côté de l’Abri carré : √(poules / densité), arrondi au module le plus
-        proche (30 poules à 3,3/m² → 3,0 m)."""
+        proche (30 poules à 3,3/m² → 3,0 m), puis agrandi d’un module tant que le
+        plancher intérieur dépasse densite_max (34 poules → 3,5 m)."""
         cote = math.sqrt(self.nombre_poules / self.densite)
         modules = max(1, round(cote / self.module_panneaux))
+        while (self.nombre_poules
+               > self.densite_max * self._interieur(modules * self.module_panneaux)):
+            modules += 1
         return round(modules * self.module_panneaux, 3)
+
+    @staticmethod
+    def _interieur(cote: float) -> float:
+        """Surface du plancher intérieur, en m², d’un Abri carré de ce côté."""
+        return max(0.0, cote - 2 * RETRAIT_INTERIEUR) ** 2
+
+    @property
+    def plancher_interieur(self) -> float:
+        """Surface du plancher entre les faces intérieures des murs, en m²."""
+        return self._interieur(self.abri_cote)
+
+    @property
+    def densite_interieure(self) -> float:
+        """Poules par m² de plancher intérieur : au plus densite_max."""
+        return self.nombre_poules / self.plancher_interieur
 
     @property
     def abri_largeur(self) -> float:

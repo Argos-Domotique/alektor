@@ -13,7 +13,7 @@ Un modèle FreeCAD écrit en Python, piloté par un seul fichier de paramètres,
 
 ### Paramètres
 
-Un seul fichier : nombre de poules (30), densité (3,3 poules/m²), hauteur du plancher (0,80 m, de 0,80 à 1,80 m), pente du toit de l’abri (15°) et du préau (8°), débord des toits (30 cm), dimensions du préau (4 × 4 m ; la profondeur est un minimum, le préau s’allonge si la rampe des poules n’y tient pas), nombre de bandes de tapis (2). La taille de l’abri se déduit du nombre de poules et de la densité, arrondie au module des panneaux (3 × 3 m par défaut). Une valeur hors des limites du PPRi (plancher hors 0,80–1,80 m) est refusée avec un message clair.
+Un seul fichier : nombre de poules (30), densité (3,3 poules/m²), hauteur du plancher (0,80 m, de 0,80 à 1,80 m), pente du toit de l’abri (15°) et du préau (8°), débord des toits (30 cm), dimensions du préau (4 × 4 m ; la profondeur est un minimum, le préau s’allonge si la rampe des poules n’y tient pas), nombre de bandes de tapis (2). La taille de l’abri se déduit du nombre de poules et de la densité, arrondie au module des panneaux (3 × 3 m par défaut) ; elle grandit d’un module si le plancher intérieur dépasse le plafond de 4 poules/m² (paramètre `densite_max`, ADR 0003). Une valeur hors des limites du PPRi (plancher hors 0,80–1,80 m) est refusée avec un message clair.
 
 ### Structure
 
@@ -93,7 +93,7 @@ Un script `freecadcmd` régénère tous les livrables en local ; les livrables s
 ## Implémentation et tests
 
 - Code Python du modèle et du script de génération dans le dépôt ; paramètres dans un seul fichier.
-- Tests pytest sous `freecadcmd` : le modèle se construit pour plusieurs jeux de paramètres (plancher à 0,80 et 1,80 m, 20 et 40 poules) ; un plancher hors 0,80–1,80 m est refusé ; aucune pièce sous le niveau du sol à part les pieux ; la densité est respectée ; les réservations ne chevauchent pas la structure ; la rampe respecte pente, largeur et paliers ; la liste des pièces est cohérente (quantités, débit, total).
+- Tests pytest sous `freecadcmd` : le modèle se construit pour plusieurs jeux de paramètres (plancher à 0,80 et 1,80 m, 20 et 40 poules) ; un plancher hors 0,80–1,80 m est refusé ; aucune pièce sous le niveau du sol à part les pieux ; la densité ne dépasse jamais le plafond sur le plancher intérieur ; les réservations ne chevauchent pas la structure ; la rampe respecte pente, largeur et paliers ; la liste des pièces est cohérente (quantités, débit, total).
 - Contrôle CI : régénération et comparaison avec les livrables commités.
 
 ## Hors périmètre

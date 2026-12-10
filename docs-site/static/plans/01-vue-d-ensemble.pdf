@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 110228 >>
+<< /Length 110252 >>
 stream
 0 g 0 G 1 J 1 j
 1.42 w 0 G [] 0 d 42.52 28.35 m 1162.2 28.35 l 1162.2 813.54 l 42.52 813.54 l s
@@ -2088,7 +2088,7 @@ BT /F1 5.95 Tf 1 0 0 1 753.66 749.17 Tm (Abri) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 861.38 749.17 Tm (3,00 m × 3,00 m \(9,0 m²\)) Tj ET
 0.28 w 0 G [] 0 d 750.83 746.33 m 1090.98 746.33 l S
 BT /F1 5.95 Tf 1 0 0 1 753.66 739.05 Tm (Densité) Tj ET
-BT /F1 5.95 Tf 1 0 0 1 861.38 739.05 Tm (3,3 poules/m²) Tj ET
+BT /F1 5.95 Tf 1 0 0 1 861.38 739.05 Tm (3,33 poules/m² \(3,85 à l’intérieur\)) Tj ET
 0.28 w 0 G [] 0 d 750.83 736.21 m 1090.98 736.21 l S
 BT /F1 5.95 Tf 1 0 0 1 753.66 728.93 Tm (Plancher) Tj ET
 BT /F1 5.95 Tf 1 0 0 1 861.38 728.93 Tm (+0,80 m \(dessus du châssis\)) Tj ET
@@ -2135,5 +2135,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-110744
+110768
 %%EOF

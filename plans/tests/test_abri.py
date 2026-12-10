@@ -282,3 +282,11 @@ def test_aucune_piece_de_l_abri_ne_chevauche_une_autre():
             ):
                 continue
             assert fa.common(fb).Volume < 1.0, f"{a.nom} × {b.nom}"
+
+
+def test_le_plancher_interieur_des_parametres_est_celui_du_modele():
+    # La densité est plafonnée sur le plancher intérieur (ADR 0003) : le retrait
+    # supposé par parametres.py doit rester celui des murs dessinés.
+    from parametres import RETRAIT_INTERIEUR
+
+    assert abri.INT == pytest.approx(RETRAIT_INTERIEUR * 1000)
