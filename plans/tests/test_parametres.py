@@ -12,6 +12,8 @@ def test_valeurs_par_defaut_de_la_spec():
     assert p.debord_toit == pytest.approx(0.30)
     assert (p.preau_largeur, p.preau_profondeur) == (4.0, 4.0)
     assert p.bandes_tapis == 2
+    assert p.ventilation_par_10_poules == pytest.approx(0.10)
+    assert p.nombre_nids == 6
 
 
 @pytest.mark.parametrize("hauteur", [0.80, 1.20, 1.80])
@@ -38,7 +40,10 @@ def test_taille_abri_depuis_poules_et_densite(poules, cote):
     assert (p.abri_largeur, p.abri_profondeur) == (cote, cote)
 
 
-@pytest.mark.parametrize("champ", ["nombre_poules", "densite", "bandes_tapis"])
+@pytest.mark.parametrize(
+    "champ",
+    ["nombre_poules", "densite", "bandes_tapis", "ventilation_par_10_poules", "nombre_nids"],
+)
 def test_valeur_nulle_refusee(champ):
     with pytest.raises(ParametreHorsLimites):
         Parametres(**{champ: 0})

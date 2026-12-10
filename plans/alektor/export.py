@@ -24,6 +24,13 @@ TOLERANCE_MAILLAGE = 1.0
 COULEURS = {
     "Châssis": (0.55, 0.58, 0.62),
     "Pieux": (0.30, 0.32, 0.36),
+    "Ossature": (0.62, 0.45, 0.25),
+    "Plancher": (0.20, 0.22, 0.24),
+    "Isolation et doublage": (0.85, 0.87, 0.88),
+    "Bardage": (0.40, 0.25, 0.13),
+    "Toit": (0.18, 0.20, 0.22),
+    "Ouvertures": (0.25, 0.45, 0.35),
+    "Aménagement": (0.80, 0.62, 0.35),
 }
 COULEUR_PAR_DEFAUT = (0.8, 0.8, 0.8)
 

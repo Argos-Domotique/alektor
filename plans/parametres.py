@@ -52,6 +52,13 @@ class Parametres:
     # Module des panneaux : le côté de l’Abri en est un multiple.
     module_panneaux: float = 0.5
 
+    # Ventilation de l’Abri : section des entrées basses, et autant pour les
+    # sorties hautes, en m² par tranche de 10 poules.
+    ventilation_par_10_poules: float = 0.10
+
+    # Nids à œufs roulants, sur le mur latéral (Pignon technique), en 2 rangées.
+    nombre_nids: int = 6
+
     def __post_init__(self) -> None:
         if not PLANCHER_MIN <= self.hauteur_plancher <= PLANCHER_MAX:
             raise ParametreHorsLimites(
@@ -66,6 +73,8 @@ class Parametres:
             "module_panneaux",
             "preau_largeur",
             "preau_profondeur",
+            "ventilation_par_10_poules",
+            "nombre_nids",
         ):
             if getattr(self, champ) <= 0:
                 raise ParametreHorsLimites(

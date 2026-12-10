@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 import FreeCAD
 
+from alektor.abri import abri
 from alektor.chassis import chassis
 from alektor.piece import Piece
 from parametres import Parametres
@@ -35,4 +36,5 @@ def construire(parametres: Parametres) -> Modele:
     pieces = chassis(
         p.abri_largeur * 1000, p.abri_profondeur * 1000, p.hauteur_plancher * 1000
     )
+    pieces += abri(p)
     return Modele(p, tuple(pieces))

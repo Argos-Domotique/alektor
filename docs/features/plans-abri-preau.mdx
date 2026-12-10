@@ -20,6 +20,14 @@ Glisser pour tourner, molette pour zoomer, clic droit pour déplacer. Les cases 
 - **Châssis** acier galvanisé : poteaux, poutres, traverses et diagonales de contreventement. Son dessus est la hauteur du plancher de l’Abri (0,80 m par défaut, réglable de 0,80 à 1,80 m : PHE + 30 cm, PPRi).
 - **Pieux** vissés, un sous chaque poteau, entraxe au plus 1,50 m. Aucune fosse, aucune dalle, aucun remblai. Le nombre et la longueur des pieux sont à confirmer par le fournisseur selon le sol.
 
+- **Abri**, sur le châssis (les cases de la vue 3D séparent ossature, plancher, isolation et doublage, bardage, toit, ouvertures et aménagement) :
+  - **Ossature** bois 45×95 boulonnée sur le châssis : lisses, montants (entraxe au plus 60 cm), potelets, appuis et linteaux autour des baies, lisses rampantes sur les pignons.
+  - **Plancher** : caillebotis plastique en panneaux amovibles sur des lambourdes 45×195. Le vide sous le caillebotis reçoit l’air des entrées basses.
+  - **Murs**, de l’intérieur vers l’extérieur : lames PVC alvéolaire lisses et lavables, profils d’angle étanches, 30 mm de XPS entre les montants, lame d’air ventilée sur tasseaux, bardage bois.
+  - **Toit** monopente à 15° vers l’arrière, débord de 30 cm au-delà du bardage, panneaux sandwich bac acier + 40 mm de PIR sur pannes. Le mur arrière s’arrête à 2,00 m au-dessus du caillebotis : c’est le point bas sous le toit.
+  - **Façade** (côté Préau) : porte des poules, fenêtres grillagées (au moins 1/10 du plancher), porte de service 0,80 × 1,90 m, sorties d’air hautes avec volet réglable sous le point haut du toit. Entrées d’air basses dans le mur arrière (et la façade s’il en faut plus), sous le caillebotis. Grillage soudé de 13 mm partout ; section ≈ 0,1 m² par 10 poules, réglable dans `parametres.py`.
+  - **Intérieur** : un Couloir libre de 80 cm le long de la façade ; 6 nids roulants en 2 rangées contre le pignon gauche (le Pignon technique), juste derrière le Couloir ; 2 perchoirs étagés à 50 et 80 cm sur la moitié arrière, de la largeur intérieure (2,79 m pour un Abri de 3 m).
+
 Dimensionnement selon les règles de l’art, sans note de calcul certifiée. Hypothèses : neige 45 daN/m², vent 60 daN/m², plancher 150 daN/m².
 
 La taille de l’Abri se déduit du nombre de poules et de la densité (3,3 poules/m²), arrondie au module des panneaux (0,50 m) : 30 poules donnent un Abri de 3 × 3 m.

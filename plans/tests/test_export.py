@@ -50,8 +50,8 @@ def test_gltf_buffer_complet(document):
 
 
 def test_gltf_en_metres_y_vers_le_haut(modele, document):
-    """Le glTF a y vers le haut : le dessus du châssis est à la hauteur du
-    plancher, la pointe des pieux sous zéro."""
+    """Le glTF a y vers le haut : le sommet est le haut du toit de l’Abri, la
+    pointe des pieux sous zéro."""
     y_max, y_min = -1e9, 1e9
     for noeud in document["nodes"]:
         if "mesh" not in noeud:
@@ -64,7 +64,7 @@ def test_gltf_en_metres_y_vers_le_haut(modele, document):
             ys = _positions(document, primitive["attributes"]["POSITION"])[1::3]
             assert min(ys) == pytest.approx(accessor["min"][1], abs=1e-4)
             assert max(ys) == pytest.approx(accessor["max"][1], abs=1e-4)
-    assert y_max == pytest.approx(modele.parametres.hauteur_plancher, abs=1e-3)
+    assert y_max == pytest.approx(modele.boite("Toit").ZMax / 1000, abs=1e-3)
     assert y_min == pytest.approx(-1.5, abs=1e-3)
 
 

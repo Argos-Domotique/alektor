@@ -73,7 +73,7 @@ Une structure de plus de 5 m² d’emprise, posée plus de trois mois, est une c
 ## Le nettoyage
 
 - Sol de l’abri entièrement en **caillebotis plastique**, posé en panneaux amovibles : les fientes traversent.
-- Dessous, un **tapis à fientes motorisé** qui avance chaque matin et se vide, par un racleur, dans un bac extérieur. Les perchoirs (6 m) sont au-dessus du tapis : c’est là que tombe l’essentiel des fientes, la nuit.
+- Dessous, un **tapis à fientes motorisé** qui avance chaque matin et se vide, par un racleur, dans un bac extérieur. Les perchoirs (2 × la largeur intérieure, soit 5,6 m dans un abri de 3 m : le doublage des murs prend la différence) sont au-dessus du tapis : c’est là que tombe l’essentiel des fientes, la nuit.
 - Chaque semaine, **trempage puis rinçage** par zones : buses basse pression (réseau, environ 2 bar et 15 L/min, soit 3 à 4 buses à la fois). Le trempage ramollit ce qui colle aux croisements des lattes.
 - L’eau de lavage est **filtrée** (les solides vont au compost) puis **épandue** par un tuyau perforé posé au sol sur le parc au repos, loin du puits (plus de 35 m) : pas de rejet ponctuel, la nappe est proche.
 - Une fois par an, les panneaux sortent pour un grand nettoyage.

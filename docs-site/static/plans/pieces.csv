@@ -4,3 +4,127 @@ Châssis;Poteau;Tube carré 80×80×3;Acier S235 galvanisé à chaud;580;9
 Châssis;Poutre;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;3000;3
 Châssis;Traverse;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;1400;6
 Pieux;Pieu vissé;Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10;Acier S235 galvanisé à chaud;1600;9
+Ossature;Appui;45×95;Résineux traité autoclave classe 3;1060;1
+Ossature;Appui;45×95;Résineux traité autoclave classe 3;890;1
+Ossature;Appui;45×95;Résineux traité autoclave classe 3;422;2
+Ossature;Appui;45×95;Résineux traité autoclave classe 3;410;1
+Ossature;Appui;45×95;Résineux traité autoclave classe 3;368;2
+Ossature;Entretoise;45×95;Résineux traité autoclave classe 3;546;5
+Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;1060;1
+Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;890;1
+Ossature;Linteau;2 × 45×145;Résineux traité autoclave classe 3;410;1
+Ossature;Lisse basse;45×95;Résineux traité autoclave classe 3;3000;2
+Ossature;Lisse basse;45×95;Résineux traité autoclave classe 3;2810;2
+Ossature;Lisse haute;45×95;Résineux traité autoclave classe 3;3000;2
+Ossature;Lisse rampante;45×95;Résineux traité autoclave classe 3;2909;2
+Ossature;Montant;45×95;Résineux traité autoclave classe 3;2920;6
+Ossature;Montant;45×95;Résineux traité autoclave classe 3;2910;2
+Ossature;Montant;45×95;Résineux traité autoclave classe 3;2761;2
+Ossature;Montant;45×95;Résineux traité autoclave classe 3;2613;2
+Ossature;Montant;45×95;Résineux traité autoclave classe 3;2465;2
+Ossature;Montant;45×95;Résineux traité autoclave classe 3;2317;2
+Ossature;Montant;45×95;Résineux traité autoclave classe 3;2169;2
+Ossature;Montant;45×95;Résineux traité autoclave classe 3;2145;6
+Ossature;Potelet;45×95;Résineux traité autoclave classe 3;2105;1
+Ossature;Potelet;45×95;Résineux traité autoclave classe 3;1015;2
+Ossature;Potelet;45×95;Résineux traité autoclave classe 3;755;2
+Ossature;Potelet;45×95;Résineux traité autoclave classe 3;640;1
+Ossature;Potelet;45×95;Résineux traité autoclave classe 3;145;2
+Plancher;Lambourde;45×195;Résineux traité autoclave classe 3;2810;7
+Plancher;Panneau de caillebotis;40×290;Caillebotis plastique amovible pour volailles;500;5
+Plancher;Panneau de caillebotis;40×290;Caillebotis plastique amovible pour volailles;290;1
+Plancher;Panneau de caillebotis;40×500;Caillebotis plastique amovible pour volailles;500;25
+Plancher;Panneau de caillebotis;40×500;Caillebotis plastique amovible pour volailles;290;5
+Isolation et doublage;Isolant XPS 30 mm;30×120;Polystyrène extrudé XPS;2920;1
+Isolation et doublage;Isolant XPS 30 mm;30×130;Polystyrène extrudé XPS;2105;1
+Isolation et doublage;Isolant XPS 30 mm;30×130;Polystyrène extrudé XPS;145;1
+Isolation et doublage;Isolant XPS 30 mm;30×185;Polystyrène extrudé XPS;2920;1
+Isolation et doublage;Isolant XPS 30 mm;30×235;Polystyrène extrudé XPS;755;1
+Isolation et doublage;Isolant XPS 30 mm;30×235;Polystyrène extrudé XPS;200;1
+Isolation et doublage;Isolant XPS 30 mm;30×235;Polystyrène extrudé XPS;145;1
+Isolation et doublage;Isolant XPS 30 mm;30×300;Polystyrène extrudé XPS;2920;1
+Isolation et doublage;Isolant XPS 30 mm;30×368;Polystyrène extrudé XPS;1015;2
+Isolation et doublage;Isolant XPS 30 mm;30×368;Polystyrène extrudé XPS;460;2
+Isolation et doublage;Isolant XPS 30 mm;30×422;Polystyrène extrudé XPS;345;2
+Isolation et doublage;Isolant XPS 30 mm;30×422;Polystyrène extrudé XPS;145;2
+Isolation et doublage;Isolant XPS 30 mm;30×44;Polystyrène extrudé XPS;250;4
+Isolation et doublage;Isolant XPS 30 mm;30×46;Polystyrène extrudé XPS;250;4
+Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2898;2
+Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2749;2
+Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2601;2
+Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2453;2
+Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2305;2
+Isolation et doublage;Isolant XPS 30 mm;30×546;Polystyrène extrudé XPS;1950;5
+Isolation et doublage;Isolant XPS 30 mm;30×73;Polystyrène extrudé XPS;150;10
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2775;5
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2764;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2697;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2630;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2563;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2496;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2429;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2362;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2295;3
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2228;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2161;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2094;2
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2000;11
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;945;3
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;870;3
+Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;830;2
+Isolation et doublage;Lame PVC alvéolaire;10×40;PVC alvéolaire lisse, lavable;2775;1
+Isolation et doublage;Lame PVC alvéolaire;10×40;PVC alvéolaire lisse, lavable;2027;2
+Isolation et doublage;Lame PVC alvéolaire;10×40;PVC alvéolaire lisse, lavable;2000;1
+Isolation et doublage;Profil d’angle PVC;Angle rentrant 20×20;PVC, joint mastic sanitaire;2758;2
+Isolation et doublage;Profil d’angle PVC;Angle rentrant 20×20;PVC, joint mastic sanitaire;2000;2
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;3098;27
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;3054;36
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;2590;2
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;2105;2
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1949;5
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1620;2
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1215;3
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1134;2
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;823;1
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;649;2
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;499;6
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;480;1
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;390;6
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;324;3
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;305;1
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;259;14
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;164;2
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;138;1
+Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;132;1
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;3034;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;3010;6
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;3001;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2852;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2704;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2556;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2408;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2295;1
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2260;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2235;6
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;2226;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;1105;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;945;2
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;830;1
+Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;235;2
+Toit;Closoir de pignon;45×175;Résineux traité autoclave classe 3;1435;4
+Toit;Panne;63×175;Résineux traité autoclave classe 3;3698;3
+Toit;Panneau sandwich;PIR 40 mm, largeur utile 1000;Panneau sandwich bac acier / mousse PIR;3828;3
+Toit;Panneau sandwich;PIR 40 mm, largeur utile 698;Panneau sandwich bac acier / mousse PIR;3828;1
+Ouvertures;Bâti de porte de service;800×1900 clair;Résineux traité autoclave classe 3;1945;1
+Ouvertures;Cadre de fenêtre;1000×900 clair;Cadre bois, châssis polycarbonate amovible pour l’hiver;1060;1
+Ouvertures;Cadre de porte des poules;350×450 clair;Résineux traité autoclave classe 3;480;1
+Ouvertures;Grillage de fenêtre;1000×900;Grillage soudé galvanisé, maille 13 mm;1000;1
+Ouvertures;Grille de ventilation basse;400×150;Grillage soudé galvanisé, maille 13 mm;400;5
+Ouvertures;Grille de ventilation haute;280×250;Grillage soudé galvanisé, maille 13 mm;280;2
+Ouvertures;Grille de ventilation haute;330×250;Grillage soudé galvanisé, maille 13 mm;330;2
+Ouvertures;Porte de service;800×1900×40;Porte pleine bois isolée, serrure;1900;1
+Ouvertures;Porte des poules;350×450;Trappe guillotine aluminium 4 mm (motorisation réservée);450;1
+Ouvertures;Volet de ventilation réglable;320×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;320;2
+Ouvertures;Volet de ventilation réglable;370×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;370;2
+Aménagement;Nid roulant;330×500×400;Nid pondoir à œufs roulants, tôle galvanisée et tapis de ponte;330;6
+Aménagement;Perchoir;40×40, arêtes arrondies;Sapin raboté;2790;2
