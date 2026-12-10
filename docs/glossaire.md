@@ -1,0 +1,12 @@
+# Glossary
+
+- **Abri** — la partie fermée et surélevée où les poules dorment et pondent. Sol en caillebotis, tapis à fientes dessous.
+- **Préau** — l’enclos couvert et sous filet, de plain-pied, entre l’Abri et les Parcs. Sas, lieu de confinement, nourriture et eau.
+- **Parc** — un enclos extérieur grillagé (Parc A, Parc B). Un seul est ouvert à la fois ; l’autre se repose.
+- **Maternité** — les modules où une poule couve, puis élève ses poussins à l’écart du groupe.
+- **Porte** — une ouverture motorisée entre deux espaces : Abri → Préau, Préau → Parc A, Préau → Parc B.
+- **Tapis** — la bande sous le caillebotis de l’Abri qui évacue les fientes chaque jour vers le bac extérieur.
+- **Lavage** — le cycle hebdomadaire de trempage puis rinçage par zones de l’Abri.
+- **Coffret technique** — le boîtier hors d’eau qui regroupe l’arrivée d’eau, ses compteurs et vannes, le 230 V et le boîtier de règles.
+- **Règles** — ce que le poulailler applique seul (horaires, programmes, seuils). ArgOS les modifie ; il ne les remplace pas.
+- **PHE** — cote des plus hautes eaux de la crue de référence ; le plancher de l’Abri est au-dessus de PHE + 30 cm.

@@ -1,0 +1,103 @@
+# Contexte du projet
+
+**À lire en premier par tout agent qui travaille dans ce dépôt.** C’est la mémoire du projet : pourquoi il existe, ce qui est décidé et pourquoi, ce qui reste ouvert. Les plans FreeCAD traduisent ces choix en cotes ; la feuille de route les découpe en versions.
+
+**Tenir ce fichier à jour.** Toute décision qui change un choix ci-dessous met ce fichier à jour dans le même commit (et un ADR sous `docs/adr/` si la décision est structurante). Une décision remplacée reste citée avec ce qui l’a remplacée.
+
+**Dépôt public.** Ne jamais écrire ici, ni ailleurs dans le dépôt, l’adresse, les coordonnées, le numéro de parcelle ou toute donnée qui localise le terrain ou identifie son propriétaire.
+
+## Pourquoi ce projet
+
+- Le poulailler actuel occupe une partie d’un hangar qui sert aussi au matériel professionnel du propriétaire. **Objectif : sortir les poules du hangar** dans un poulailler extérieur, avec des parcs délimités (aujourd’hui les poules circulent partout).
+- Le propriétaire construit tout lui-même, à condition d’avoir les pièces, les cotes, les quantités, la quincaillerie et les outils. Il ne dessine pas : **les plans sont du code** (FreeCAD piloté par Python, paramétrique).
+- Projet personnel, mais pensé comme une **brique de l’écosystème ArgOS**.
+
+## L’écosystème ArgOS
+
+- **ArgOS** ([UlyssouLV/ArgOS](https://github.com/UlyssouLV/ArgOS)) : plateforme domotique auto-hébergée, aujourd’hui la vidéosurveillance (Caméras). Demain : lampes, portails, téléviseurs…
+- Organisation GitHub **Argos-Domotique** : un dépôt par « direction » qui a sa propre technique et son propre rythme de versions. **alektor** est le premier. ArgOS y sera transféré plus tard.
+- Contrat : un appareil (ici le poulailler) est **autonome** ; ArgOS lit son état, modifie ses Règles et le supervise. Le document qui fixe ce dialogue vit côté ArgOS.
+- Méthode : le pack `agents/` (cycle Ouvre → `/implement` → Finalise, feuille de route au format du pack). Pas de SonarQube ni de suivi d’avancement HTML pour ce dépôt ; documentation Docusaurus sur GitHub Pages (plans, vue 3D, liste des pièces).
+
+## Ouvert à ce jour
+
+- **Cote PHE** du terrain inconnue : à obtenir (DDTM, repère de crue). Plancher dessiné à 0,80 m par défaut, réglable.
+- **Déclaration préalable** à déposer avec les plans ; issue inconnue.
+- **Emplacement exact** des parcs à ajuster sur place (contrainte de largeur) ; l’abri et le préau priment.
+
+# Conception initiale
+
+Issue du grilling du 10 décembre 2026.
+
+## Contraintes du terrain
+
+Le terrain est en **zone rouge de danger (Rn)** d’un plan de prévention du risque inondation (PPRi), et en zone A (agricole) du PLU. La crue de référence a dépassé **0,5 m** d’eau sur le terrain (définition de l’aléa fort du PPRi).
+
+Ce que le règlement du PPRi impose ou interdit, et ce qu’on en fait :
+
+| Règle du PPRi | Conséquence pour Alektor |
+| --- | --- |
+| Construction nouvelle interdite par principe | Déclaration préalable déposée **avec les plans** ; abri démontable, transparent aux crues |
+| Plancher à la cote des plus hautes eaux (PHE) + 30 cm | Plancher réglable de **0,80 à 1,80 m** ; 0,80 m par défaut tant que la PHE n’est pas connue |
+| Pas de remblai ni d’affouillement | Pieux vissés, aucune fosse, aucune dalle ; jupe anti-renard posée à plat |
+| Clôtures transparentes à l’écoulement | Grillage uniquement, aucun muret |
+| Équipements électriques au-dessus de la PHE ; réseaux coupables | Coffret technique en hauteur, vanne générale d’eau |
+| Pas de stock polluant sous la PHE | Bac à fientes et eaux de lavage hors d’eau |
+
+Une structure de plus de 5 m² d’emprise, posée plus de trois mois, est une construction même démontable. Construire sans autorisation en zone PPRi expose aussi au refus d’indemnisation catastrophe naturelle (Code des assurances, L125-6).
+
+## Principe de fonctionnement
+
+- Le poulailler est **autonome** : ses règles (horaires du soleil, programme de nettoyage, seuils) vivent dans son boîtier. ArgOS **modifie ces règles et supervise** ; une panne d’ArgOS ne laisse jamais la porte ouverte la nuit.
+- **Tout ce qui sera automatisé plus tard est prévu dès les plans** (gaines, supports, emplacements) : aucune déconstruction le jour où on l’ajoute.
+
+## L’ensemble
+
+- **30 poules, 2 coqs.** Environ 1 coq pour 10 à 15 poules ; au-delà, combats et poules abîmées.
+- **Abri 3 × 3 m** (≈ 3,3 poules/m²), ossature bois boulonnée sur châssis acier galvanisé et pieux vissés. Murs intérieurs lisses et lavables. Toit clair et isolé, ventilation haute et basse. Le dessous reste ouvert : ombre l’été, bain de poussière au sec.
+- **Préau 4 × 4 m**, couvert et sous filet : sas entre l’abri et les parcs, lieu de confinement (influenza aviaire, crue). Sol en terre et copeaux, renouvelé à la main.
+- **Deux parcs de 10 × 15 m**, ouverts en alternance une semaine sur deux. L’herbe tient à partir d’environ 10 m² par poule avec 4 à 6 semaines de repos par parc. Grillage 1,80 m, jupe anti-renard à plat.
+- **Maternité : 3 modules** accolés au préau, chacun un nid-cabane surélevé de 1 × 1 m et un parc couvert de 1 × 2 m. Couvaison (21 jours) isolée, puis élevage des poussins (6 à 8 semaines) avec la mère. Les jeunes coqs quittent le groupe vers 3 mois.
+
+## Les portes
+
+| Situation | Abri → préau | Préau → parc A | Préau → parc B |
+| --- | --- | --- | --- |
+| Nuit | fermée | fermée | fermée |
+| Confinement | ouverte | fermée | fermée |
+| Jour | ouverte | ouverte (semaine paire) | ouverte (semaine impaire) |
+
+## Le nettoyage
+
+- Sol de l’abri entièrement en **caillebotis plastique**, posé en panneaux amovibles : les fientes traversent.
+- Dessous, un **tapis à fientes motorisé** qui avance chaque matin et se vide, par un racleur, dans un bac extérieur. Les perchoirs (6 m) sont au-dessus du tapis : c’est là que tombe l’essentiel des fientes, la nuit.
+- Chaque semaine, **trempage puis rinçage** par zones : buses basse pression (réseau, environ 2 bar et 15 L/min, soit 3 à 4 buses à la fois). Le trempage ramollit ce qui colle aux croisements des lattes.
+- L’eau de lavage est **filtrée** (les solides vont au compost) puis **épandue** par un tuyau perforé posé au sol sur le parc au repos, loin du puits (plus de 35 m) : pas de rejet ponctuel, la nappe est proche.
+- Une fois par an, les panneaux sortent pour un grand nettoyage.
+
+## Nourriture, eau, œufs
+
+- **3 mangeoires à pédale** (anti-rats), environ 20 kg chacune, espacées sous le préau et chacune pesée. Consommation : environ 3,5 kg de grain par jour.
+- **6 pipettes** sur le réseau, après un réducteur de pression et un compteur, en deux points ; une cuvette de secours l’été.
+- **6 nids à œufs roulants** ; la gouttière mène tous les œufs à un point unique (emplacement du futur comptage). Ordre de grandeur : environ 500 œufs par mois en moyenne pour 30 poules, la moitié en hiver.
+
+## Coffret technique
+
+Fixé contre l’abri, au-dessus de la PHE, ouvert depuis l’extérieur : arrivée d’eau avec une électrovanne et un compteur par circuit (abreuvoir, lavage, arrosage, brumisation), arrivée 230 V protégée, et le boîtier qui porte les règles du poulailler et parle à ArgOS.
+
+## Ordre de réalisation
+
+1. Plans FreeCAD paramétriques et liste des pièces (le budget réel en sort ; cible ≈ 3 000 à 4 000 € de gros œuvre).
+2. Banc d’essai à l’échelle 1 dans le hangar : moteurs de porte, fins de course, tapis et racleur, électrovanne et buse.
+3. Portes automatiques et nettoyage automatique, autonomes, avec leur état visible dans ArgOS.
+4. Construction ; les poules emménagent au printemps 2027.
+5. Ensuite, sans rien démonter : comptage des œufs, inventaire des poules (bagues RFID, âge, ponte, localisation), pesées du grain, compteurs d’eau, arrosage, brumisation, éclairage d’hiver.
+
+## Côté ArgOS
+
+Hors de ce dépôt, dans la feuille de route d’ArgOS : le contrat « comment ArgOS parle à un appareil », l’alerte de crue (Vigicrues), les Caméras sur les parcs.
+
+## Sources
+
+- Règlement et rapport de présentation du PPRi applicable au terrain (Géorisques) ; références exactes hors du dépôt.
+- [GitHub Actions — usage gratuit des runners standard en dépôt public](https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions)
