@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Choisir le coffret technique et le câblage et les dessiner"
-sidebar_position: 4
+sidebar_position: 3
 ---
 
 # Choisir le coffret technique et le câblage et les dessiner

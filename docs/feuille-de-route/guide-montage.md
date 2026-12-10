@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Guide de montage de l’abri et du préau"
-sidebar_position: 5
+sidebar_position: 4
 ---
 
 # Guide de montage de l’abri et du préau
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Plans de l’abri et du préau](./plans-abri-preau.md).
+**État.** Ouvrable.
 
 **Nom.** `guide-montage`
 
@@ -19,7 +19,7 @@ sidebar_position: 5
 
 **Bloquée par.**
 
-- [Plans de l’abri et du préau](./plans-abri-preau.md) — le guide se construit sur le modèle détaillé, ses pièces et ses étapes de montage.
+- **plans-abri-preau** — le guide se construit sur le modèle détaillé, ses pièces et ses étapes de montage.
 
 **Hors périmètre.**
 

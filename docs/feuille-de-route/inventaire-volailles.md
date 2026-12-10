@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Inventaire des poules et des coqs"
-sidebar_position: 11
+sidebar_position: 10
 ---
 
 # Inventaire des poules et des coqs

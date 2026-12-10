@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Choisir le tapis et le lavage et les dessiner dans les plans"
-sidebar_position: 3
+sidebar_position: 2
 ---
 
 # Choisir le tapis et le lavage et les dessiner dans les plans
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Plans de l’abri et du préau](./plans-abri-preau.md).
+**État.** Ouvrable.
 
 **Nom.** `choix-nettoyage`
 
@@ -19,7 +19,7 @@ sidebar_position: 3
 
 **Bloquée par.**
 
-- [Plans de l’abri et du préau](./plans-abri-preau.md) — les Réservations à remplacer sont dans les plans de l’abri et du préau.
+- **plans-abri-preau** — les Réservations à remplacer sont dans les plans de l’abri et du préau.
 
 **Hors périmètre.**
 

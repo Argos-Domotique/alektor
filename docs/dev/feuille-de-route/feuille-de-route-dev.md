@@ -4,30 +4,11 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Déjà livré
 
-## Prochaine : Plans de l’abri et du préau
+- **plans-abri-preau** — Plans de l’abri et du préau ([#1](https://github.com/Argos-Domotique/alektor/issues/1), [spec](../../specs/plans-abri-preau.md)) : un modèle FreeCAD piloté par un seul fichier de paramètres régénère la vue 3D (`.glb` téléchargeable, sélection d’une pièce, matériaux réels, quincaillerie dessinée, étapes de montage, légende des couleurs, Réservations masquables), les plans A3 cotés (dont DP2, DP3 et DP4 de la déclaration préalable) et la liste des pièces chiffrée avec son catalogue de quincaillerie ; tous les automatismes futurs y sont réservés, et la CI vérifie les livrables publiés sur la documentation. Premier relevé : ≈ 12 400 € TTC, au-dessus de la cible. Sans Release.
+
+## Prochaine : Choisir les portes et les dessiner dans les plans
 
 **État.** Ouvrable.
-
-**Nom.** `plans-abri-preau`
-
-**Type.** documentation
-
-**N° prévu.** Aucun (pas de Release).
-
-**Objectif.** Le propriétaire a tout ce qu’il faut pour chiffrer, déclarer et construire l’abri et le préau : un modèle FreeCAD piloté par des paramètres (nombre de poules, hauteur du plancher), une vue 3D à faire tourner, des plans cotés imprimables, et la liste des pièces avec leurs longueurs de découpe, la quincaillerie, les outils et le prix. Les emplacements de tout ce qui sera automatisé plus tard (portes, tapis, buses, coffret technique, gaines, lecteurs, gouttière des œufs) sont réservés dans le modèle. Les plans sont publiés sur la documentation du projet.
-
-**Bloquée par.** Aucune.
-
-**À trancher au grilling.** Le choix des panneaux intérieurs lavables, la pente et le débord du toit, l’accès du propriétaire à l’abri (porte, marche, plateforme).
-
-**Hors périmètre.**
-
-- Les modules de maternité et les parcs → `plans-maternite-parcs`.
-- Le choix des moteurs et des capteurs → `banc-essai`.
-
-## Ensuite : Choisir les portes et les dessiner dans les plans
-
-**État.** Bloquée : il reste **plans-abri-preau**.
 
 **Nom.** `choix-portes`
 
@@ -49,7 +30,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Choisir le tapis et le lavage et les dessiner dans les plans
 
-**État.** Bloquée : il reste **plans-abri-preau**.
+**État.** Ouvrable.
 
 **Nom.** `choix-nettoyage`
 
@@ -92,7 +73,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Guide de montage de l’abri et du préau
 
-**État.** Bloquée : il reste **plans-abri-preau**.
+**État.** Ouvrable.
 
 **Nom.** `guide-montage`
 
@@ -202,7 +183,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Plans de la maternité et des parcs
 
-**État.** Bloquée : il reste **plans-abri-preau**.
+**État.** Ouvrable.
 
 **Nom.** `plans-maternite-parcs`
 
@@ -242,7 +223,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Rendu photoréaliste de la vue 3D
 
-**État.** Bloquée : il reste **plans-abri-preau**.
+**État.** Ouvrable.
 
 **Nom.** `rendu-realiste`
 

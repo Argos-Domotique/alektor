@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Rendu photoréaliste de la vue 3D"
-sidebar_position: 12
+sidebar_position: 11
 ---
 
 # Rendu photoréaliste de la vue 3D
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Plans de l’abri et du préau](./plans-abri-preau.md).
+**État.** Ouvrable.
 
 **Nom.** `rendu-realiste`
 
@@ -19,7 +19,7 @@ sidebar_position: 12
 
 **Bloquée par.**
 
-- [Plans de l’abri et du préau](./plans-abri-preau.md) — le rendu habille la vue 3D du modèle détaillé.
+- **plans-abri-preau** — le rendu habille la vue 3D du modèle détaillé.
 
 **Hors périmètre.**
 

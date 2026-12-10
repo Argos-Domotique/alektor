@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Banc d’essai des portes et du nettoyage"
-sidebar_position: 6
+sidebar_position: 5
 ---
 
 # Banc d’essai des portes et du nettoyage

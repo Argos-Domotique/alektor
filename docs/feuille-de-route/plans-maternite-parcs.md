@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Plans de la maternité et des parcs"
-sidebar_position: 10
+sidebar_position: 9
 ---
 
 # Plans de la maternité et des parcs
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Plans de l’abri et du préau](./plans-abri-preau.md).
+**État.** Ouvrable.
 
 **Nom.** `plans-maternite-parcs`
 
@@ -19,7 +19,7 @@ sidebar_position: 10
 
 **Bloquée par.**
 
-- [Plans de l’abri et du préau](./plans-abri-preau.md) — la maternité et les parcs se raccordent au préau.
+- **plans-abri-preau** — la maternité et les parcs se raccordent au préau.
 
 **Hors périmètre.**
 

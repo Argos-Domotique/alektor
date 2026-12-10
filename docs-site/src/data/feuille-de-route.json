@@ -2,28 +2,13 @@
   "versions": [
     {
       "version": null,
-      "titre": "Plans de l’abri et du préau",
-      "resume": "Le propriétaire a tout ce qu’il faut pour chiffrer, déclarer et construire l’abri et le préau : un modèle FreeCAD piloté par des paramètres (nombre de poules, hauteur du…",
-      "href": "/docs/feuille-de-route/plans-abri-preau",
-      "slug": "plans-abri-preau",
-      "etat": "ouvrable",
-      "attend": [],
-      "prochaine": true
-    },
-    {
-      "version": null,
       "titre": "Choisir les portes et les dessiner dans les plans",
       "resume": "Le propriétaire choisit ses portes en connaissance de cause : un comparatif des portes et trappes automatiques pour poulailler qui existent déjà (guillotine ou battante,…",
       "href": "/docs/feuille-de-route/choix-portes",
       "slug": "choix-portes",
-      "etat": "bloquee",
-      "attend": [
-        {
-          "titre": "Plans de l’abri et du préau",
-          "href": "/docs/feuille-de-route/plans-abri-preau"
-        }
-      ],
-      "prochaine": false
+      "etat": "ouvrable",
+      "attend": [],
+      "prochaine": true
     },
     {
       "version": null,
@@ -31,13 +16,8 @@
       "resume": "Le propriétaire choisit le matériel du nettoyage en connaissance de cause : un comparatif de ce qui existe déjà pour le tapis à fientes, le racleur, le moteur du tapis, le bac à…",
       "href": "/docs/feuille-de-route/choix-nettoyage",
       "slug": "choix-nettoyage",
-      "etat": "bloquee",
-      "attend": [
-        {
-          "titre": "Plans de l’abri et du préau",
-          "href": "/docs/feuille-de-route/plans-abri-preau"
-        }
-      ],
+      "etat": "ouvrable",
+      "attend": [],
       "prochaine": false
     },
     {
@@ -65,13 +45,8 @@
       "resume": "Le propriétaire construit l’abri et le préau en suivant un guide pas à pas, à la manière d’une notice de meuble en kit : chaque étape du chantier se découpe en sous-étapes,…",
       "href": "/docs/feuille-de-route/guide-montage",
       "slug": "guide-montage",
-      "etat": "bloquee",
-      "attend": [
-        {
-          "titre": "Plans de l’abri et du préau",
-          "href": "/docs/feuille-de-route/plans-abri-preau"
-        }
-      ],
+      "etat": "ouvrable",
+      "attend": [],
       "prochaine": false
     },
     {
@@ -156,13 +131,8 @@
       "resume": "Le propriétaire a les plans, la liste des pièces et le prix des trois modules de maternité accolés au préau et des deux parcs (grillage, poteaux, jupe anti-renard, portillons),…",
       "href": "/docs/feuille-de-route/plans-maternite-parcs",
       "slug": "plans-maternite-parcs",
-      "etat": "bloquee",
-      "attend": [
-        {
-          "titre": "Plans de l’abri et du préau",
-          "href": "/docs/feuille-de-route/plans-abri-preau"
-        }
-      ],
+      "etat": "ouvrable",
+      "attend": [],
       "prochaine": false
     },
     {
@@ -181,13 +151,8 @@
       "resume": "Le propriétaire voit à quoi l’abri et le préau ressembleront vraiment : la vue 3D passe d’un rendu schématique à un rendu photoréaliste (veinage du bois, tôle, grillage,…",
       "href": "/docs/feuille-de-route/rendu-realiste",
       "slug": "rendu-realiste",
-      "etat": "bloquee",
-      "attend": [
-        {
-          "titre": "Plans de l’abri et du préau",
-          "href": "/docs/feuille-de-route/plans-abri-preau"
-        }
-      ],
+      "etat": "ouvrable",
+      "attend": [],
       "prochaine": false
     }
   ],

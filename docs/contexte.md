@@ -90,7 +90,7 @@ Fixé contre l’abri, au-dessus de la PHE, ouvert depuis l’extérieur : arriv
 
 ## Ordre de réalisation
 
-1. Plans FreeCAD paramétriques et liste des pièces (le budget réel en sort ; cible ≈ 3 000 à 4 000 € de gros œuvre).
+1. Plans FreeCAD paramétriques et liste des pièces (le budget réel en sort ; cible ≈ 3 000 à 4 000 € de gros œuvre). Livré par la version `plans-abri-preau` pour l’abri et le préau ; la maternité et les parcs restent à dessiner (`plans-maternite-parcs`).
    - Le modèle vit sous `plans/` (un seul fichier de paramètres, `plans/parametres.py`) ; ses livrables, commités sous `docs-site/static/plans/`, sont vérifiés par la CI contre une régénération avec FreeCAD 26.3.
    - Les plans A3 (construction, et DP2 plan de masse générique, DP3 coupe, DP4 façades pour la déclaration préalable) en font partie : TechDraw calcule les vues, un petit écrivain PDF les met en page sans date ni métadonnée (l’export PDF de TechDraw demande l’interface graphique). Le plan de situation (DP1) et le plan de masse sur la parcelle réelle se font hors du dépôt. Le dessus du châssis acier est la cote du plancher réglée par le PPRi.
    - La liste des pièces chiffrée (débit, quincaillerie et outils par sous-ensemble) prend ses prix dans `plans/prix.csv`, tenue à la main et versionnée, sans récupération automatique ; le total est daté du relevé le plus ancien, une pièce sans prix est signalée et jamais comptée à zéro.
