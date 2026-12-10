@@ -86,7 +86,7 @@ Choix du 10 décembre 2026 (grilling de `choix-portes`), qui remplace « choisir
 - L’eau de lavage est **filtrée** (les solides vont au compost) puis **épandue** par un tuyau perforé posé au sol sur le parc au repos, loin du puits (plus de 35 m) : pas de rejet ponctuel, la nappe est proche.
 - Une fois par an, les panneaux sortent pour un grand nettoyage.
 
-Choix du 11 décembre 2026 (grilling de `choix-nettoyage`, spec `docs/specs/choix-nettoyage.md`), après une étude de marché : aucun tapis à fientes ne se vend pour un petit élevage.
+Choix du 11 décembre 2026 (grilling de `choix-nettoyage`, spec `docs/specs/choix-nettoyage.md`), après une étude de marché : aucun tapis à fientes ne se vend pour un petit élevage. Les options comparées, leurs prix relevés et leurs sources sont sur la page « Matériel du nettoyage » du site (`docs/features/materiel-nettoyage.mdx`, ticket #26).
 
 - Le nettoyage est un **sous-ensemble autonome** du modèle (module, section de la liste chiffrée, contraintes écrites) : il pourra devenir un produit à part, comme Thyra.
 - **Tapis** : une boucle sans fin par bande, en polypropylène de 1 mm soudée en usine, sur rouleaux en tube galvanisé de 60 à 76 mm (ils tiennent dans les ≈ 10 cm que le Bac de rétention laisse dans le plénum de 29 cm), paliers inox ou thermoplastique, tendeur à vis ; motoréducteur à vis sans fin **24 V** d’environ 25 N·m sur le rouleau extérieur commun ; capteur de rotation sur le rouleau du fond ; un racleur à ressorts par bande ([ADR 0004](adr/0004-tapis-en-boucle-sans-fin-assemble.md)). Le nettoyage est en 24 V, les portes Thyra en 12 V : le coffret fournit les deux.

@@ -9,6 +9,7 @@ const sidebars: SidebarsConfig = {
     },
     'features/plans-abri-preau',
     'features/plans-a3',
+    'features/materiel-nettoyage',
   ],
   changelogSidebar: [
     {
