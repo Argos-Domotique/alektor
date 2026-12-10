@@ -6,6 +6,7 @@ title: Plans de l’abri et du préau
 import Vue3D from '@site/src/components/Vue3D';
 import TableauReservations from '@site/src/components/TableauReservations';
 import TableauPieces from '@site/src/components/TableauPieces';
+import CatalogueQuincaillerie from '@site/src/components/CatalogueQuincaillerie';
 
 # Plans de l’abri et du préau
 
@@ -13,7 +14,7 @@ Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plan
 
 ## Vue 3D
 
-Glisser pour tourner, molette pour zoomer, clic droit pour déplacer. Un clic sur une pièce la met en surbrillance et affiche son nom, sa désignation, sa section, son matériau, sa longueur de découpe et le nombre de pièces identiques ; un clic dans le vide ou sur la croix ferme le panneau. Une pièce d’un groupe masqué ne se sélectionne pas. Les cases affichent ou masquent chaque groupe de pièces. Le terrain herbeux, translucide, est le terrain naturel : seuls les pieux passent dessous, et la case **Terrain** le masque avec les ombres portées. Le bouton **Capture d’écran** télécharge l’image de la vue courante en PNG. La case **Réservations** affiche ou masque la place des automatismes futurs, chacun de sa couleur.
+Glisser pour tourner, molette pour zoomer, clic droit pour déplacer. Un clic sur une pièce la met en surbrillance et affiche son nom, sa désignation, sa section, son matériau, sa longueur de découpe et le nombre de pièces identiques ; un clic dans le vide ou sur la croix ferme le panneau. Une pièce d’un groupe masqué ne se sélectionne pas. Le panneau d’une quincaillerie dessinée (boulon, sabot, étrier, équerre, pied de poteau…) a un lien **Voir sa fiche du catalogue**, qui ouvre son modèle détaillé et sa fiche (voir [Liste des pièces](#liste-des-pièces)) ; une ferrure vendue avec sa pièce n’a pas de fiche. Les cases affichent ou masquent chaque groupe de pièces. Le terrain herbeux, translucide, est le terrain naturel : seuls les pieux passent dessous, et la case **Terrain** le masque avec les ombres portées. Le bouton **Capture d’écran** télécharge l’image de la vue courante en PNG. La case **Réservations** affiche ou masque la place des automatismes futurs, chacun de sa couleur.
 
 Sous la vue, le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux accès : il n’affiche que les pièces posées jusqu’à l’étape choisie, avec la phrase de l’étape et la liste de ses pièces (désignation, section, longueur, quantité). À la dernière étape, tout est posé. Les cases masquent toujours leur groupe, quelle que soit l’étape ; les Réservations n’ont pas d’étape et ne suivent que leur case.
 
@@ -90,7 +91,11 @@ Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main
 
 :::
 
+Dans le tableau **Quincaillerie**, le bouton **Voir en 3D** de chaque ligne ouvre la fiche de sa référence dans le catalogue de quincaillerie : une petite vue de son modèle détaillé, qui tourne seule jusqu’au premier geste puis se tourne, se zoome et se déplace comme la vue d’ensemble, et sa fiche — article, description, quantité totale de tous les sous-ensembles, achat, conditionnement, prix et sous-ensembles où elle sert. Échap, la croix ou un clic hors de la fenêtre la ferment. Une fiche a sa propre adresse (`#fiche-` suivi de la référence, par exemple `#fiche-BOULON-M12x40`).
+
 <TableauPieces src="/plans/pieces-chiffrees.csv" />
+
+<CatalogueQuincaillerie src="/plans/catalogue.glb" />
 
 ## Régénérer
 

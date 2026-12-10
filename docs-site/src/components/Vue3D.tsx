@@ -3,6 +3,8 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import {etapesDeLaScene, posee, type Etape} from './etapesMontage';
+import {ancreFiche} from './ficheCatalogue';
+import {cadrer, chargerGlb, ouvrirScene} from './scene3D';
 import {
   affiche,
   donneesPiece,
@@ -63,30 +65,14 @@ function Visionneuse({src}: Props): ReactNode {
     let nettoyer = () => {};
 
     (async () => {
-      const THREE = await import('three');
-      const {OrbitControls} = await import('three/examples/jsm/controls/OrbitControls.js');
-      const {GLTFLoader} = await import('three/examples/jsm/loaders/GLTFLoader.js');
-      if (abandon) return;
-
-      const {RoomEnvironment} = await import('three/examples/jsm/environments/RoomEnvironment.js');
-      if (abandon) return;
-
-      const renderer = new THREE.WebGLRenderer({canvas: element, antialias: true});
-      renderer.setPixelRatio(window.devicePixelRatio);
+      const vue = await ouvrirScene(element);
+      if (abandon) {
+        vue.nettoyer();
+        return;
+      }
+      const {THREE, renderer, scene, camera, dessiner, ajuster} = vue;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xe4edf4);
-      const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
-
-      // Lumière d’environnement : une pièce neutre, floutée, éclaire chaque
-      // face et donne un reflet aux métaux (sans elle, l’acier sort noir).
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const environnement = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      pmrem.dispose();
-      scene.environment = environnement;
-      scene.environmentIntensity = 0.6;
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.2));
 
       // Le soleil projette les ombres ; sa caméra d’ombre est cadrée sur le
       // modèle une fois chargé.
@@ -138,8 +124,6 @@ function Visionneuse({src}: Props): ReactNode {
       scene.add(sol, ombres);
       terrain.current = [sol, ombres];
 
-      const controles = new OrbitControls(camera, element);
-      const dessiner = () => renderer.render(scene, camera);
       rendre.current = dessiner;
       // Rendu puis lecture dans la même tâche : le tampon est encore plein.
       capturer.current = () => {
@@ -153,17 +137,6 @@ function Visionneuse({src}: Props): ReactNode {
           setTimeout(() => URL.revokeObjectURL(lien.href), 0);
         }, 'image/png');
       };
-      controles.addEventListener('change', dessiner);
-
-      const ajuster = () => {
-        const {clientWidth: l, clientHeight: h} = element;
-        renderer.setSize(l, h, false);
-        camera.aspect = l / h;
-        camera.updateProjectionMatrix();
-        dessiner();
-      };
-      const observateur = new ResizeObserver(ajuster);
-      observateur.observe(element);
 
       // Surbrillance : la pièce choisie reçoit une copie lumineuse de son
       // matériau (partagé avec toutes les pièces du même matériau), rendue à la désélection.
@@ -223,15 +196,12 @@ function Visionneuse({src}: Props): ReactNode {
         element.removeEventListener('pointerdown', appuyer);
         element.removeEventListener('pointerup', relacher);
         eteindre();
-        observateur.disconnect();
-        controles.dispose();
         texture.dispose();
-        environnement.dispose();
-        renderer.dispose();
+        vue.nettoyer();
       };
 
       try {
-        const gltf = await new GLTFLoader().loadAsync(src);
+        const gltf = await chargerGlb(src);
         if (abandon) return;
         gltf.scene.traverse((n) => {
           if (n instanceof THREE.Mesh) {
@@ -259,9 +229,7 @@ function Visionneuse({src}: Props): ReactNode {
         // À la dernière étape, tout est posé.
         setCurseur(etapesLues.length > 0 ? etapesLues[etapesLues.length - 1].numero : 0);
 
-        const boite = new THREE.Box3().setFromObject(gltf.scene);
-        const centre = boite.getCenter(new THREE.Vector3());
-        const taille = boite.getSize(new THREE.Vector3()).length();
+        const {centre, taille} = cadrer(vue, gltf.scene, [-1, 0.6, 1.2]);
         sol.position.x = ombres.position.x = centre.x;
         sol.position.z = ombres.position.z = centre.z;
         // Le soleil vise le centre ; sa caméra d’ombre couvre tout le modèle
@@ -274,9 +242,6 @@ function Visionneuse({src}: Props): ReactNode {
         ombre.near = 0.1;
         ombre.far = taille * 3;
         ombre.updateProjectionMatrix();
-        controles.target.copy(centre);
-        camera.position.set(centre.x - taille, centre.y + taille * 0.6, centre.z + taille * 1.2);
-        controles.update();
         setEtat(null);
         ajuster();
       } catch {
@@ -371,6 +336,11 @@ function Visionneuse({src}: Props): ReactNode {
               <dt>Quantité</dt>
               <dd>{quantite(piece.identiques)}</dd>
             </dl>
+            {piece.reference && (
+              <a className={styles.lienFiche} href={`#${ancreFiche(piece.reference)}`}>
+                Voir sa fiche du catalogue
+              </a>
+            )}
           </section>
         )}
         {etat && <div className={styles.etat}>{etat}</div>}

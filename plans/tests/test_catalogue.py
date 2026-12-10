@@ -21,8 +21,13 @@ def prix():
 
 
 @pytest.fixture(scope="module")
-def chiffrage(prix):
-    return chiffrer(construire(Parametres()), prix)
+def modele():
+    return construire(Parametres())
+
+
+@pytest.fixture(scope="module")
+def chiffrage(modele, prix):
+    return chiffrer(modele, prix)
 
 
 @pytest.fixture(scope="module")
@@ -224,3 +229,17 @@ def test_catalogue_deterministe(chiffrage, octets, prix):
     autre = chiffrer(construire(Parametres()), prix)
     assert catalogue.glb(autre) == octets
     assert catalogue.csv_catalogue(autre) == catalogue.csv_catalogue(chiffrage)
+
+
+def test_chaque_quincaillerie_dessinee_mene_a_sa_fiche(modele, document):
+    """Le panneau d’une quincaillerie de la vue d’ensemble mène à la fiche de sa
+    référence : chaque référence portée par un objet dessiné a son nœud dans le
+    catalogue. Une ferrure vendue avec sa pièce n’a pas de référence, et pas de
+    lien."""
+    from alektor import export
+
+    vue = lire(export.glb(modele))[0]
+    dessinees = {n["extras"]["reference"] for n in vue["nodes"]
+                 if n.get("extras", {}).get("reference")}
+    assert dessinees
+    assert dessinees <= {n["name"] for n in _noeuds(document)}

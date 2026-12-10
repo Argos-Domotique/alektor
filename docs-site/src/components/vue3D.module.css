@@ -160,3 +160,9 @@
 .capture:hover {
   background: #fff;
 }
+
+.lienFiche {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}

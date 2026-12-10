@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import {useCsv, type Ligne} from './csv';
+import {ancreFiche} from './ficheCatalogue';
 import styles from './tableauPieces.module.css';
 
 type Props = {
@@ -10,10 +11,17 @@ type Props = {
 // Valeur de montant_eur d’une ligne sans prix (plans/alektor/chiffrage.py).
 const SANS_PRIX = 'sans prix';
 
-type Colonne = {cle: string; titre: string; nombre?: boolean; rendu?: (l: Ligne) => string};
+type Colonne = {cle: string; titre: string; nombre?: boolean; rendu?: (l: Ligne) => ReactNode};
 
 const achat = (l: Ligne) => (l.quantite_achat ? `${l.quantite_achat} ${l.unite_achat}` : '');
 const euros = (valeur: string) => (valeur && valeur !== SANS_PRIX ? `${valeur} €` : valeur);
+// Ouvre la vue du catalogue (CatalogueQuincaillerie, montée sur la page).
+const voirEn3D = (l: Ligne) =>
+  l.reference ? (
+    <a className="button button--secondary button--sm" href={`#${ancreFiche(l.reference)}`}>
+      Voir en 3D
+    </a>
+  ) : null;
 
 // Colonnes de chaque catégorie du CSV (csv_chiffrage) et leur titre.
 const CATEGORIES: [string, Colonne[]][] = [
@@ -36,6 +44,7 @@ const CATEGORIES: [string, Colonne[]][] = [
     {cle: 'achat', titre: 'Achat', nombre: true, rendu: achat},
     {cle: 'prix', titre: 'P.U.', nombre: true, rendu: (l) => euros(l.prix_unitaire_eur)},
     {cle: 'montant', titre: 'Montant', nombre: true, rendu: (l) => euros(l.montant_eur)},
+    {cle: 'catalogue', titre: 'Catalogue', rendu: voirEn3D},
   ]],
   ['Outils', [
     {cle: 'groupe', titre: 'Premier sous-ensemble'},
@@ -55,7 +64,8 @@ function date(iso: string): string {
  * La liste des pièces chiffrée, lue dans le CSV que génère le modèle : un
  * tableau par catégorie (débit, quincaillerie, outils) et son sous-total, puis
  * le total daté du relevé de prix le plus ancien. Une ligne sans prix est
- * surlignée, et le total se dit partiel.
+ * surlignée, et le total se dit partiel. Chaque ligne de quincaillerie a son
+ * bouton « Voir en 3D », qui ouvre sa fiche du catalogue.
  */
 export default function TableauPieces({src}: Props): ReactNode {
   const lignes = useCsv(src);
