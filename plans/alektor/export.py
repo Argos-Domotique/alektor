@@ -19,6 +19,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from alektor import reservations
+from alektor.chassis import ACIER
 from alektor.etapes import etape, par_etape
 from alektor.modele import Modele
 from alektor.piece import Piece
@@ -58,7 +59,7 @@ class Rendu:
 # Un rendu par matériau de la liste des pièces, sans couleur par défaut : un
 # nouveau matériau doit être ajouté ici (l’export le refuse sinon).
 MATERIAUX = {
-    "Acier S235 galvanisé à chaud": Rendu((0.56, 0.58, 0.60), 0.8, 0.45),
+    ACIER: Rendu((0.56, 0.58, 0.60), 0.8, 0.45),
     "Acier galvanisé, quincaillerie": Rendu((0.78, 0.80, 0.82), 0.9, 0.30),
     "Aluminium, profil de jonction à capot et joints": Rendu((0.80, 0.81, 0.83), 0.9, 0.30),
     "Trappe guillotine aluminium 4 mm (motorisation réservée)": Rendu((0.74, 0.76, 0.79), 0.9, 0.35),

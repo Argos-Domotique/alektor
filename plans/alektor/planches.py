@@ -22,6 +22,9 @@ import FreeCAD
 import Part
 
 from alektor import pignon, quincaillerie, reservations
+from alektor.abri import OSSATURE, PLANCHER, TOIT
+from alektor.acces import GROUPE as GROUPE_ACCES
+from alektor.chassis import GROUPE_CHASSIS, GROUPE_PIEUX
 from alektor.dessin import (
     Case, Planche, Repere, axes, couper, echelle_pour, formes, metres,
     niveau, projeter,
@@ -69,8 +72,8 @@ class Contexte:
         self.P = p.abri_profondeur * 1000
         self.plancher = p.hauteur_plancher * 1000
         self.phe = p.phe * 1000
-        self.sol = modele.boite("Plancher").ZMax
-        self.faitage = modele.boite("Toit").ZMax
+        self.sol = modele.boite(PLANCHER).ZMax
+        self.faitage = modele.boite(TOIT).ZMax
         self.haut_preau = modele.boite(COUVERTURE).ZMax
         self.visibles = [x for x in modele.pieces if x.groupe not in CACHES]
 
@@ -82,12 +85,12 @@ class Contexte:
         def cle(piece):
             b = piece.forme.BoundBox
             return (-round(b.Center.y), round(b.Center.x))
-        return sorted(self.modele.groupe("Pieux"), key=cle)
+        return sorted(self.modele.groupe(GROUPE_PIEUX), key=cle)
 
     def pieux_sous(self, pieces: list[Piece]) -> list[Piece]:
         """Les pieux dont l’axe passe sous l’une des pièces."""
         sortie = []
-        for pieu in self.modele.groupe("Pieux"):
+        for pieu in self.modele.groupe(GROUPE_PIEUX):
             c = pieu.forme.BoundBox.Center
             for piece in pieces:
                 b = piece.forme.BoundBox
@@ -201,15 +204,15 @@ def _vue_d_ensemble(c: Contexte) -> Planche:
 def _elevations(c: Contexte) -> Planche:
     planche = c.planche("02-elevations.pdf")
     (haut,), (bas,) = planche.zone().grille(2, 1)
-    ossature = c.groupes("Châssis", "Ossature", "Plancher", "Toit", pignon.GROUPE)
-    abri = formes(ossature + c.pieux_sous(c.groupes("Châssis")))
+    ossature = c.groupes(GROUPE_CHASSIS, OSSATURE, PLANCHER, TOIT, pignon.GROUPE)
+    abri = formes(ossature + c.pieux_sous(c.groupes(GROUPE_CHASSIS)))
     cases = haut.grille(1, 4)[0]
     marges = (6, 24, 30, 4)
     vues = [projeter(abri, d) for _, d, _ in FACADES]
     n = _echelle_commune(zip(vues, cases), marges)
     for (titre, direction, mur), vue, case in zip(FACADES, vues, cases):
         r = planche.placer(vue, case, marges=marges, echelle=n)
-        montants = [x for x in c.modele.groupe("Ossature")
+        montants = [x for x in c.modele.groupe(OSSATURE)
                     if x.designation == "Montant" and f"Montant {mur} " in x.nom]
         r.chaine([_centre(m, _u(direction)) for m in montants], r.v0, -5)
         for z in (c.plancher, c.sol, c.faitage):
@@ -254,7 +257,7 @@ def _chassis_et_pieux(c: Contexte) -> Planche:
     planche = c.planche("03-chassis-et-pieux.pdf")
     gauche, droite = planche.zone().grille(1, 2)[0]
     pieux = c.pieux()
-    chassis = c.groupes("Châssis", pignon.GROUPE)
+    chassis = c.groupes(GROUPE_CHASSIS, pignon.GROUPE)
 
     # Plan : châssis, console et tous les pieux.
     r = planche.placer(projeter(formes(chassis + pieux), DESSUS), gauche,
@@ -277,7 +280,7 @@ def _chassis_et_pieux(c: Contexte) -> Planche:
 
     # Élévation : châssis et pieux de l’Abri, terrain et PHE.
     (haut,), (bas,) = droite.grille(2, 1)
-    vue = projeter(formes(chassis + c.pieux_sous(c.groupes("Châssis"))), FACE)
+    vue = projeter(formes(chassis + c.pieux_sous(c.groupes(GROUPE_CHASSIS))), FACE)
     r = planche.placer(vue, haut, marges=(24, 24, 44, 4))
     _terrain(r, c, allonge=6)
     r.niveau(c.plancher, f"{niveau(c.plancher)} Plancher")
@@ -310,7 +313,7 @@ def _chassis_et_pieux(c: Contexte) -> Planche:
 def _details(c: Contexte) -> Planche:
     planche = c.planche("04-details.pdf")
     (a, b), (cc, d) = planche.zone().grille(2, 2)
-    acces = c.modele.groupe("Accès")
+    acces = c.modele.groupe(GROUPE_ACCES)
     rampe = [x for x in acces if "rampe" in x.nom.lower()]
     service = [x for x in acces if x not in rampe]
     marges = (12, 24, 44, 4)
@@ -334,7 +337,7 @@ def _details(c: Contexte) -> Planche:
             f"1:{r.echelle} ; palier 1 × 1 m, escalier de meunier démontable")
 
     console = c.modele.groupe(pignon.GROUPE)
-    bord = [x for x in c.modele.groupe("Châssis") if x.forme.BoundBox.XMax < 300]
+    bord = [x for x in c.modele.groupe(GROUPE_CHASSIS) if x.forme.BoundBox.XMax < 300]
     pieces = console + bord + c.pieux_sous(bord)
     plateau = max(x.forme.BoundBox.ZMax for x in console)
     r = planche.placer(projeter(_hors_sol(pieces), FACE), cc, marges=(26, 24, 44, 4))
@@ -364,7 +367,7 @@ def _emprise(c: Contexte) -> float:
     faces = []
     for x in c.visibles:
         b = x.forme.BoundBox
-        if x.groupe == "Pieux" or b.XLength < 1 or b.YLength < 1:
+        if x.groupe == GROUPE_PIEUX or b.XLength < 1 or b.YLength < 1:
             continue
         faces.append(Part.makePlane(b.XLength, b.YLength, V(b.XMin, b.YMin, 0)))
     return faces[0].fuse(faces[1:]).Area / 1e6
@@ -372,7 +375,7 @@ def _emprise(c: Contexte) -> float:
 
 def _axe_coupe(c: Contexte) -> float:
     """Le plan de la coupe A–A : l’axe de la Rampe et de la porte des poules."""
-    plateau = [x for x in c.modele.groupe("Accès") if x.designation == "Plateau de rampe"]
+    plateau = [x for x in c.modele.groupe(GROUPE_ACCES) if x.designation == "Plateau de rampe"]
     return round(plateau[0].forme.BoundBox.Center.x)
 
 
@@ -383,7 +386,7 @@ def _plan_de_masse(c: Contexte) -> Planche:
                        marges=(26, 34, 26, 16))
     _largeur_hors_tout(r)
     r.cote((r.u0, r.v0), (r.u0, r.v1), -10)
-    toit = c.modele.boite("Toit")
+    toit = c.modele.boite(TOIT)
     r.cote((toit.XMin, toit.YMax), (toit.XMax, toit.YMax), 6)
     r.cote((toit.XMax, toit.YMin), (toit.XMax, toit.YMax), 8)
     # La trace de la coupe A–A, et le sens où l’on regarde (vers le Pignon
@@ -395,7 +398,7 @@ def _plan_de_masse(c: Contexte) -> Planche:
     for y in (r.bas - 600 / r.echelle, r.haut + 600 / r.echelle):
         planche.page.plein([(x - 4.5, y), (x - 1.5, y + 1.3), (x - 1.5, y - 1.3)])
         planche.page.texte(x - 6, y - 1.2, "A", taille=3.2, ancre="droite", gras=True)
-    for nom, boite in (("Abri", c.modele.boite("Toit")),
+    for nom, boite in (("Abri", c.modele.boite(TOIT)),
                        ("Préau", c.modele.boite(COUVERTURE)),
                        ("Console", c.modele.boite(pignon.GROUPE))):
         x, y = r.p(boite.Center.x, boite.Center.y)

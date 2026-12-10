@@ -1,4 +1,202 @@
 {
-  "versions": [],
-  "plusTard": []
+  "versions": [
+    {
+      "version": null,
+      "titre": "Plans de l’abri et du préau",
+      "resume": "Le propriétaire a tout ce qu’il faut pour chiffrer, déclarer et construire l’abri et le préau : un modèle FreeCAD piloté par des paramètres (nombre de poules, hauteur du…",
+      "href": "/docs/feuille-de-route/plans-abri-preau",
+      "slug": "plans-abri-preau",
+      "etat": "ouvrable",
+      "attend": [],
+      "prochaine": true
+    },
+    {
+      "version": null,
+      "titre": "Choisir les portes et les dessiner dans les plans",
+      "resume": "Le propriétaire choisit ses portes en connaissance de cause : un comparatif des portes et trappes automatiques pour poulailler qui existent déjà (guillotine ou battante,…",
+      "href": "/docs/feuille-de-route/choix-portes",
+      "slug": "choix-portes",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Plans de l’abri et du préau",
+          "href": "/docs/feuille-de-route/plans-abri-preau"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
+      "resume": "Le propriétaire choisit le matériel du nettoyage en connaissance de cause : un comparatif de ce qui existe déjà pour le tapis à fientes, le racleur, le moteur du tapis, le bac à…",
+      "href": "/docs/feuille-de-route/choix-nettoyage",
+      "slug": "choix-nettoyage",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Plans de l’abri et du préau",
+          "href": "/docs/feuille-de-route/plans-abri-preau"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Choisir le coffret technique et le câblage et les dessiner",
+      "resume": "Le propriétaire sait quel coffret technique, quelle alimentation et quels câbles commander : à partir des portes et du matériel de nettoyage choisis, un comparatif mène au choix…",
+      "href": "/docs/feuille-de-route/choix-coffret",
+      "slug": "choix-coffret",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Choisir les portes et les dessiner dans les plans",
+          "href": "/docs/feuille-de-route/choix-portes"
+        },
+        {
+          "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
+          "href": "/docs/feuille-de-route/choix-nettoyage"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Guide de montage de l’abri et du préau",
+      "resume": "Le propriétaire construit l’abri et le préau en suivant un guide pas à pas, à la manière d’une notice de meuble en kit : chaque étape du chantier se découpe en sous-étapes,…",
+      "href": "/docs/feuille-de-route/guide-montage",
+      "slug": "guide-montage",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Plans de l’abri et du préau",
+          "href": "/docs/feuille-de-route/plans-abri-preau"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Banc d’essai des portes et du nettoyage",
+      "resume": "Avant de construire, une maquette à l’échelle 1 dans le hangar prouve que les produits choisis tiennent : une porte motorisée avec ses fins de course, une portion de tapis à…",
+      "href": "/docs/feuille-de-route/banc-essai",
+      "slug": "banc-essai",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Choisir les portes et les dessiner dans les plans",
+          "href": "/docs/feuille-de-route/choix-portes"
+        },
+        {
+          "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
+          "href": "/docs/feuille-de-route/choix-nettoyage"
+        },
+        {
+          "titre": "Choisir le coffret technique et le câblage et les dessiner",
+          "href": "/docs/feuille-de-route/choix-coffret"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Portes automatiques",
+      "resume": "Les trois portes (abri → préau, préau → parc A, préau → parc B) s’ouvrent et se ferment seules : l’abri se ferme à la tombée de la nuit et s’ouvre au lever du jour, les parcs…",
+      "href": "/docs/feuille-de-route/portes-automatiques",
+      "slug": "portes-automatiques",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Banc d’essai des portes et du nettoyage",
+          "href": "/docs/feuille-de-route/banc-essai"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Nettoyage automatique",
+      "resume": "L’abri se nettoie sans intervention : chaque matin, le tapis avance et vide les fientes dans le bac extérieur ; chaque semaine, quand les poules sont dehors, un trempage puis un…",
+      "href": "/docs/feuille-de-route/nettoyage-automatique",
+      "slug": "nettoyage-automatique",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Banc d’essai des portes et du nettoyage",
+          "href": "/docs/feuille-de-route/banc-essai"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Mise en service du poulailler",
+      "resume": "Les poules quittent le hangar : l’abri et le préau sont construits d’après les plans, les portes et le nettoyage automatiques y sont installés et fonctionnent, et le hangar est…",
+      "href": "/docs/feuille-de-route/mise-en-service",
+      "slug": "mise-en-service",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Portes automatiques",
+          "href": "/docs/feuille-de-route/portes-automatiques"
+        },
+        {
+          "titre": "Nettoyage automatique",
+          "href": "/docs/feuille-de-route/nettoyage-automatique"
+        },
+        {
+          "titre": "Guide de montage de l’abri et du préau",
+          "href": "/docs/feuille-de-route/guide-montage"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Plans de la maternité et des parcs",
+      "resume": "Le propriétaire a les plans, la liste des pièces et le prix des trois modules de maternité accolés au préau et des deux parcs (grillage, poteaux, jupe anti-renard, portillons),…",
+      "href": "/docs/feuille-de-route/plans-maternite-parcs",
+      "slug": "plans-maternite-parcs",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Plans de l’abri et du préau",
+          "href": "/docs/feuille-de-route/plans-abri-preau"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Inventaire des poules et des coqs",
+      "resume": "Le propriétaire suit son troupeau dans un espace dédié : chaque poule et chaque coq a une fiche (nom ou numéro, race, date de naissance ou d’arrivée, origine, mère, sortie et…",
+      "href": "/docs/feuille-de-route/inventaire-volailles",
+      "slug": "inventaire-volailles",
+      "etat": "ouvrable",
+      "attend": [],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Rendu photoréaliste de la vue 3D",
+      "resume": "Le propriétaire voit à quoi l’abri et le préau ressembleront vraiment : la vue 3D passe d’un rendu schématique à un rendu photoréaliste (veinage du bois, tôle, grillage,…",
+      "href": "/docs/feuille-de-route/rendu-realiste",
+      "slug": "rendu-realiste",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Plans de l’abri et du préau",
+          "href": "/docs/feuille-de-route/plans-abri-preau"
+        }
+      ],
+      "prochaine": false
+    }
+  ],
+  "plusTard": [
+    "Le poulailler dans ArgOS",
+    "Comptage des œufs et statistiques",
+    "Suivi individuel par bague RFID",
+    "Mesure du grain",
+    "Compteurs d’eau",
+    "Arrosage automatique du parc au repos"
+  ]
 }

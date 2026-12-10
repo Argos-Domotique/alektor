@@ -32,6 +32,7 @@ from dataclasses import dataclass
 from typing import Callable, Iterable
 
 from alektor import reservations
+from alektor.chassis import ACIER
 from alektor.modele import Modele
 from alektor.piece import Piece
 from alektor.prix import Article
@@ -116,7 +117,6 @@ class RegleDebit:
 
 C3 = "Résineux traité autoclave classe 3"
 C4 = "Résineux traité autoclave classe 4"
-ACIER = "Acier S235 galvanisé à chaud"
 
 REGLES_DEBIT: list[RegleDebit] = [
     # Acier
