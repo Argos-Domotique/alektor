@@ -5,7 +5,7 @@
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--ifm-global-radius);
   overflow: hidden;
-  background: #eef1f4;
+  background: #e4edf4;
 }
 
 .canevas {
@@ -142,4 +142,21 @@
   display: table;
   width: 100%;
   font-size: 0.8125rem;
+}
+
+.capture {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1c1e21;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.capture:hover {
+  background: #fff;
 }

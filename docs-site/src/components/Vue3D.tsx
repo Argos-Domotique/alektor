@@ -32,6 +32,11 @@ type Groupe = {nom: string; libelle: string; visible: boolean};
  * montage n’affiche que les pièces posées jusqu’à l’étape choisie (les
  * Réservations, sans étape, ne suivent que leur case), avec la phrase et la
  * liste des pièces de l’étape.
+ *
+ * Le rendu reste simple : soleil qui projette les ombres des pièces sur le
+ * terrain, lumière d’environnement douce (aucune face noire), terrain herbeux
+ * translucide (les pieux restent visibles dessous) que la case « Terrain »
+ * masque. « Capture d’écran » télécharge la vue courante en PNG.
  */
 function Visionneuse({src}: Props): ReactNode {
   const canevas = useRef<HTMLCanvasElement>(null);
@@ -39,6 +44,9 @@ function Visionneuse({src}: Props): ReactNode {
   // Les nœuds des pièces qui ont une étape de montage.
   const piecesEtapees = useRef<{visible: boolean; userData: Record<string, unknown>}[]>([]);
   const rendre = useRef<() => void>(() => {});
+  const capturer = useRef<() => void>(() => {});
+  const terrain = useRef<{visible: boolean}[]>([]);
+  const [terrainVisible, setTerrainVisible] = useState(true);
   // Retire la surbrillance et ferme le panneau ; avec `siMasquee`, seulement
   // si la pièce choisie n’est plus affichée (groupe masqué, étape à venir).
   const deselectionner = useRef<(siMasquee?: boolean) => void>(() => {});
@@ -60,33 +68,91 @@ function Visionneuse({src}: Props): ReactNode {
       const {GLTFLoader} = await import('three/examples/jsm/loaders/GLTFLoader.js');
       if (abandon) return;
 
+      const {RoomEnvironment} = await import('three/examples/jsm/environments/RoomEnvironment.js');
+      if (abandon) return;
+
       const renderer = new THREE.WebGLRenderer({canvas: element, antialias: true});
       renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xeef1f4);
+      scene.background = new THREE.Color(0xe4edf4);
       const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 2.2));
-      const soleil = new THREE.DirectionalLight(0xffffff, 2);
-      soleil.position.set(6, 10, 8);
-      scene.add(soleil);
 
-      // Le terrain naturel (z = 0), translucide : les pieux passent dessous.
+      // Lumière d’environnement : une pièce neutre, floutée, éclaire chaque
+      // face et donne un reflet aux métaux (sans elle, l’acier sort noir).
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const environnement = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+      scene.environment = environnement;
+      scene.environmentIntensity = 0.6;
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.2));
+
+      // Le soleil projette les ombres ; sa caméra d’ombre est cadrée sur le
+      // modèle une fois chargé.
+      const soleil = new THREE.DirectionalLight(0xfff4e0, 2.2);
+      soleil.castShadow = true;
+      soleil.shadow.mapSize.set(2048, 2048);
+      soleil.shadow.bias = -0.0005;
+      soleil.shadow.normalBias = 0.02;
+      soleil.position.set(6, 10, 8);
+      scene.add(soleil, soleil.target);
+
+      // Le terrain naturel (z = 0) : une herbe simple et translucide (les
+      // pieux passent dessous), et par-dessus un plan qui ne montre que les ombres.
+      const herbe = document.createElement('canvas');
+      herbe.width = herbe.height = 256;
+      const pinceau = herbe.getContext('2d');
+      if (pinceau) {
+        pinceau.fillStyle = '#6f9450';
+        pinceau.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 3000; i++) {
+          const clarte = 30 + Math.random() * 25;
+          pinceau.fillStyle = `hsl(${85 + Math.random() * 25}, 38%, ${clarte}%)`;
+          pinceau.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 3 + Math.random() * 3);
+        }
+      }
+      const texture = new THREE.CanvasTexture(herbe);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(20, 20);
       const sol = new THREE.Mesh(
         new THREE.PlaneGeometry(30, 30),
         new THREE.MeshStandardMaterial({
-          color: 0x7a9a5a,
+          map: texture,
+          roughness: 1,
           transparent: true,
-          opacity: 0.35,
+          opacity: 0.55,
           side: THREE.DoubleSide,
           depthWrite: false,
         }),
       );
       sol.rotation.x = -Math.PI / 2;
-      scene.add(sol);
+      const ombres = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        new THREE.ShadowMaterial({opacity: 0.35, depthWrite: false}),
+      );
+      ombres.rotation.x = -Math.PI / 2;
+      ombres.position.y = 0.002;
+      ombres.receiveShadow = true;
+      scene.add(sol, ombres);
+      terrain.current = [sol, ombres];
 
       const controles = new OrbitControls(camera, element);
       const dessiner = () => renderer.render(scene, camera);
       rendre.current = dessiner;
+      // Rendu puis lecture dans la même tâche : le tampon est encore plein.
+      capturer.current = () => {
+        dessiner();
+        element.toBlob((image) => {
+          if (!image) return;
+          const lien = document.createElement('a');
+          lien.href = URL.createObjectURL(image);
+          lien.download = nomCapture(src);
+          lien.click();
+          setTimeout(() => URL.revokeObjectURL(lien.href), 0);
+        }, 'image/png');
+      };
       controles.addEventListener('change', dessiner);
 
       const ajuster = () => {
@@ -159,12 +225,20 @@ function Visionneuse({src}: Props): ReactNode {
         eteindre();
         observateur.disconnect();
         controles.dispose();
+        texture.dispose();
+        environnement.dispose();
         renderer.dispose();
       };
 
       try {
         const gltf = await new GLTFLoader().loadAsync(src);
         if (abandon) return;
+        gltf.scene.traverse((n) => {
+          if (n instanceof THREE.Mesh) {
+            n.castShadow = true;
+            n.receiveShadow = true;
+          }
+        });
         scene.add(gltf.scene);
         modele = gltf.scene;
         racines.current = new Map(gltf.scene.children.map((n) => [n.name, n]));
@@ -188,8 +262,18 @@ function Visionneuse({src}: Props): ReactNode {
         const boite = new THREE.Box3().setFromObject(gltf.scene);
         const centre = boite.getCenter(new THREE.Vector3());
         const taille = boite.getSize(new THREE.Vector3()).length();
-        sol.position.x = centre.x;
-        sol.position.z = centre.z;
+        sol.position.x = ombres.position.x = centre.x;
+        sol.position.z = ombres.position.z = centre.z;
+        // Le soleil vise le centre ; sa caméra d’ombre couvre tout le modèle
+        // et l’ombre qu’il porte au sol.
+        soleil.target.position.copy(centre);
+        soleil.position.copy(centre).add(new THREE.Vector3(0.5, 1, 0.65).multiplyScalar(taille));
+        const ombre = soleil.shadow.camera;
+        ombre.left = ombre.bottom = -taille;
+        ombre.right = ombre.top = taille;
+        ombre.near = 0.1;
+        ombre.far = taille * 3;
+        ombre.updateProjectionMatrix();
         controles.target.copy(centre);
         camera.position.set(centre.x - taille, centre.y + taille * 0.6, centre.z + taille * 1.2);
         controles.update();
@@ -215,6 +299,13 @@ function Visionneuse({src}: Props): ReactNode {
     // Une pièce d’un groupe qu’on masque ne reste pas sélectionnée.
     if (!visible) deselectionner.current(true);
     setGroupes((avant) => avant.map((g) => (g.nom === nom ? {...g, visible} : g)));
+    requestAnimationFrame(() => rendre.current());
+  };
+
+  const basculerTerrain = () => {
+    const visible = !terrainVisible;
+    for (const plan of terrain.current) plan.visible = visible;
+    setTerrainVisible(visible);
     requestAnimationFrame(() => rendre.current());
   };
 
@@ -245,7 +336,16 @@ function Visionneuse({src}: Props): ReactNode {
                 {g.libelle}
               </label>
             ))}
+            <label>
+              <input type="checkbox" checked={terrainVisible} onChange={basculerTerrain} />
+              Terrain
+            </label>
           </fieldset>
+        )}
+        {groupes.length > 0 && (
+          <button type="button" className={styles.capture} onClick={() => capturer.current()}>
+            Capture d’écran
+          </button>
         )}
         {piece && (
           <section className={styles.panneau} aria-label="Pièce sélectionnée">
@@ -331,6 +431,12 @@ function Visionneuse({src}: Props): ReactNode {
       )}
     </div>
   );
+}
+
+/** « /plans/abri-preau.glb » → « abri-preau-vue-3d.png ». */
+function nomCapture(src: string): string {
+  const fichier = src.split('/').pop()?.replace(/\.[^.]*$/, '') || 'vue';
+  return `${fichier}-vue-3d.png`;
 }
 
 export default function Vue3D({src}: Props): ReactNode {
