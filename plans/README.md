@@ -15,6 +15,9 @@ Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCA
 | `alektor/reservations.py` | Les Réservations : volumes nommés et colorés des automatismes futurs (portes, Tapis, Bac de rétention, console, gaines, RFID, gouttière…), et leurs couleurs. |
 | `alektor/piece.py` | Une pièce : forme FreeCAD et débit (désignation, section, longueur) ; `Collecte` les range par groupe et les nomme. |
 | `alektor/export.py` | Vue 3D glTF, liste des pièces CSV (sans les Réservations) et tableau des cotes des Réservations CSV, déterministes. |
+| `alektor/dessin.py` | Les vues des plans : projection TechDraw (lignes cachées retirées), coupe par un plan ; mise en page sur une planche A3 (échelle normalisée, cotes, niveaux, cartouche). |
+| `alektor/planches.py` | Les plans A3 : vue d’ensemble, élévations, châssis et pieux, détails ; plan de masse générique (DP2), coupe avec terrain, PHE et marge de 30 cm (DP3), façades et toitures (DP4). Rien qui localise le terrain. |
+| `alektor/pdf.py` | Écrivain PDF vectoriel minimal et déterministe (traits, texte Helvetica) : l’export PDF de TechDraw demande l’interface graphique et date les fichiers. |
 | `alektor/livrables.py` | Écrit les livrables dans un dossier. |
 
 ## Régénérer
@@ -38,4 +41,4 @@ Les tests tournent avec le Python de FreeCAD. Une fois, créer le venv depuis lu
 plans/.venv/bin/python -m pip install pytest
 ```
 
-Puis `/t`, ou `cd plans && .venv/bin/python -m pytest`. `tests/conftest.py` rend les modules FreeCAD importables (`FREECAD_LIB` pour un autre emplacement). La CI lance la même suite sous `freecadcmd`.
+Puis `/t`, ou `cd plans && .venv/bin/python -m pytest`. `tests/conftest.py` rend les modules FreeCAD importables (`FREECAD_LIB` pour un autre emplacement) et relance la suite sous `freecadcmd`, comme la CI : le calcul des lignes cachées d’OCC (`TableauRejection`, libTKHLR) déborde parfois de son tas et plante au hasard depuis l’interpréteur du venv, pas sous `freecadcmd` (`ALEKTOR_SANS_FREECADCMD=1` garde le venv).

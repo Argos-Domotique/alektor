@@ -1,4 +1,5 @@
-"""Écrit les livrables du modèle dans un dossier."""
+"""Écrit les livrables du modèle dans un dossier : vue 3D, listes CSV et plans
+PDF A3."""
 
 from __future__ import annotations
 
@@ -6,6 +7,7 @@ from pathlib import Path
 
 from alektor.export import csv_pieces, csv_reservations, gltf
 from alektor.modele import construire
+from alektor.planches import planches
 from parametres import Parametres
 
 
@@ -21,5 +23,9 @@ def ecrire_livrables(parametres: Parametres, dossier: Path) -> list[Path]:
     for nom, contenu in sorties.items():
         chemin = dossier / nom
         chemin.write_text(contenu, encoding="utf-8", newline="\n")
+        ecrits.append(chemin)
+    for nom, octets in planches(modele).items():
+        chemin = dossier / nom
+        chemin.write_bytes(octets)
         ecrits.append(chemin)
     return ecrits

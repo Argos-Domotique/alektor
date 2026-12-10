@@ -3,7 +3,8 @@
     freecadcmd plans/generer.py
 
 Écrit dans docs-site/static/plans/ (publié avec la documentation) : la vue 3D
-glTF et la liste des pièces CSV. Ces fichiers sont commités ; la CI relance ce
+glTF, la liste des pièces et le tableau des Réservations en CSV, et les plans
+PDF A3 (construction et déclaration préalable). Ces fichiers sont commités ; la CI relance ce
 script et échoue s’ils ne correspondent plus au modèle.
 
 freecadcmd importe ce fichier comme un module (pas en __main__) et rend 0 même

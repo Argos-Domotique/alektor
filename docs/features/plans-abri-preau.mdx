@@ -8,7 +8,7 @@ import TableauReservations from '@site/src/components/TableauReservations';
 
 # Plans de l’abri et du préau
 
-Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plans/parametres.py`, et un seul script régénère la vue 3D et la liste des pièces.
+Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plans/parametres.py`, et un seul script régénère la vue 3D, la liste des pièces et les [plans A3 cotés](plans-a3) (construction et déclaration préalable).
 
 ## Vue 3D
 
@@ -77,4 +77,4 @@ Coin bas de chaque volume et ses dimensions, en millimètres, pour les paramètr
 freecadcmd plans/generer.py
 ```
 
-Le script écrit `docs-site/static/plans/abri-preau.gltf`, `docs-site/static/plans/pieces.csv` et `docs-site/static/plans/reservations.csv`, à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
+Le script écrit `docs-site/static/plans/abri-preau.gltf`, `docs-site/static/plans/pieces.csv`, `docs-site/static/plans/reservations.csv` et les [plans PDF](plans-a3), à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.

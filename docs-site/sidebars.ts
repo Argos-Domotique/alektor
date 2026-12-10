@@ -8,6 +8,7 @@ const sidebars: SidebarsConfig = {
       label: 'Sommaire',
     },
     'features/plans-abri-preau',
+    'features/plans-a3',
   ],
   changelogSidebar: [
     {
