@@ -53,6 +53,18 @@ Volumes nommés, colorés, masquables dans la vue 3D, et tableau de leurs cotes 
 - Plans PDF A3 (FreeCAD TechDraw) : vue d’ensemble, élévations, plan du châssis et des pieux, détails ; pour la déclaration préalable, façades, coupe cotée (plancher, PHE et marge de 30 cm) et plan de masse générique sans parcelle. Le plan de situation et le plan de masse sur la parcelle réelle se font **hors du dépôt** (dépôt public).
 - Liste des pièces en CSV et en tableau sur la documentation : débit (pièces et longueurs de découpe), quincaillerie, outils, prix. Les prix viennent d’une table tenue à la main et versionnée (référence, prix unitaire, date du relevé, type de fournisseur) ; aucune récupération automatique ; le total affiche la date du relevé le plus ancien.
 
+### Modèle détaillé
+
+Ajouté après les premiers tests humains (#9) : la vue 3D lisible comme un schéma ne laissait pas voir chaque pièce, les portes des parcs se perdaient dans le grillage. Priorité : comprendre et vérifier, puis construire avec, puis montrer.
+
+- **Format** : la vue 3D passe au `.glb` (glTF binaire), toujours déterministe et contrôlé par la CI, téléchargeable depuis la page (« Télécharger le modèle 3D (.glb) ») pour l’ouvrir dans un logiciel 3D. Pas de fichier FreeCAD ni STEP livré : ils se datent et casseraient le contrôle CI.
+- **Sélection d’une pièce** : un clic met la pièce en surbrillance et affiche son nom, sa désignation, sa section, son matériau, sa longueur de découpe et sa quantité (« 1 des 6 identiques »), portés par le modèle (`extras` de chaque nœud). Pas de prix par pièce : il se calcule par référence d’achat.
+- **Matériaux** : une couleur et un aspect par matériau réel (résineux classe 3 et 4, douglas, acier galvanisé, CTBX, PVC, polycarbonate, aluminium…), sans texture image ; seule exception, le grillage et le filet en texture de maille transparente.
+- **Quincaillerie** : la quincaillerie structurelle visible (platines et boulons des pieux, pieds de poteau, sabots, équerres, étriers, gonds, loquets) est dessinée simplifiée dans la vue d’ensemble, à sa place ; les vis n’y figurent pas. Pour une référence dessinée, le chiffrage compte les objets placés (une seule source) ; les autres gardent leurs règles de calcul.
+- **Catalogue de quincaillerie** : chaque référence de quincaillerie, vis comprises, a un modèle 3D détaillé et une fiche (quantité, prix, conditionnement, sous-ensembles où elle sert), ouverts par « Voir en 3D » dans le tableau Quincaillerie ou depuis le panneau d’une pièce.
+- **Étapes de montage** : un curseur ajoute les pièces dans l’ordre du chantier (pieux, châssis, plancher, ossature, bardage, toit, préau, accès…), avec une phrase et la liste des pièces de l’étape. Pas de vue éclatée.
+- **Rendu** : ombres portées, lumière d’environnement, sol herbeux, bouton de capture d’écran. Pas de photo-réalisme poussé.
+
 ### Génération
 
 Un script `freecadcmd` régénère tous les livrables en local ; les livrables sont commités pour que la documentation se publie sans FreeCAD. La CI relance le script (FreeCAD installé dans le runner) et échoue si les livrables commités ne correspondent plus au modèle.
@@ -65,6 +77,10 @@ Un script `freecadcmd` régénère tous les livrables en local ; les livrables s
 4. En tant que propriétaire, je lis la liste des pièces avec les longueurs de découpe, la quincaillerie, les outils et un prix total daté.
 5. En tant que propriétaire, je joins à ma déclaration préalable les façades, la coupe avec la PHE et le plan de masse générique.
 6. En tant que propriétaire, je suis prévenu si un paramètre sort des règles du PPRi.
+7. En tant que propriétaire, je clique sur une pièce de la vue 3D pour savoir ce que c’est, sa section, son matériau et sa longueur de découpe.
+8. En tant que propriétaire, je vois comment les pièces tiennent ensemble (quincaillerie à sa place) et je consulte chaque référence de quincaillerie en 3D avec sa quantité et son prix.
+9. En tant que propriétaire, je suis les étapes de montage dans l’ordre du chantier.
+10. En tant que propriétaire, je télécharge le modèle 3D pour l’ouvrir dans un logiciel, et je fais une capture d’écran lisible pour la montrer.
 
 ## Implémentation et tests
 
