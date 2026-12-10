@@ -37,3 +37,49 @@ def test_la_page_des_plans_ouvre_les_fiches_du_catalogue():
     assert "Voir en 3D" in texte
     assert "Voir sa fiche du catalogue" in texte
     assert (DEPOT / "docs-site" / "static" / "plans" / "catalogue.glb").is_file()
+
+
+def _paragraphes(texte):
+    """Les paragraphes de prose de la page (hors front matter, imports,
+    intertitres, listes, composants, blocs de code et admonitions), en texte
+    lu : la cible d’un lien ne compte pas."""
+    import re
+
+    corps = texte.split("---", 2)[2]
+    corps = re.sub(r"```.*?```", "", corps, flags=re.S)
+    for bloc in re.split(r"\n\s*\n", corps):
+        ligne = bloc.strip()
+        if not ligne or ligne.startswith(("#", "-", "<", ":::", "import ", "|")):
+            continue
+        yield re.sub(r"\]\([^)]*\)", "]", ligne).replace("**", "").replace("`", "")
+
+
+def test_aucun_paragraphe_de_la_page_des_plans_ne_depasse_cinq_lignes():
+    """Cinq lignes à 1 400 px font environ 400 caractères dans la colonne du
+    site (ticket #24) : au-delà, le texte passe en liste ou se découpe."""
+    trop_longs = [p[:60] for p in _paragraphes(PAGE_PLANS.read_text("utf-8")) if len(p) > 400]
+    assert trop_longs == []
+
+
+def test_les_explications_longues_de_la_page_des_plans_se_replient():
+    texte = PAGE_PLANS.read_text("utf-8")
+    for titre in ("Ce qui est modélisé", "Réservations", "Régénérer"):
+        assert f"## {titre}\n\n<details>" in texte, titre
+
+
+def test_la_vue_3d_et_ses_consignes_viennent_en_haut_de_la_page_des_plans():
+    texte = PAGE_PLANS.read_text("utf-8")
+    vue = texte.index('<Vue3D src="/plans/abri-preau.glb" />')
+    assert vue < texte.index("<details>")
+    assert vue < texte.index("## Liste des pièces")
+
+
+def test_les_ancres_de_la_page_des_plans_restent_hors_des_blocs_replies():
+    """La table des matières et plans-a3 visent #liste-des-pièces et
+    #tableau-des-cotes : un intertitre dans un bloc replié serait invisible."""
+    import re
+
+    texte = PAGE_PLANS.read_text("utf-8")
+    hors_blocs = re.sub(r"<details>.*?</details>", "", texte, flags=re.S)
+    assert "\n## Liste des pièces\n" in hors_blocs
+    assert "\n### Tableau des cotes\n" in hors_blocs
