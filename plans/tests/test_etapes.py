@@ -56,7 +56,9 @@ def test_les_pieux_sont_la_premiere_etape(modele):
 @pytest.mark.parametrize("porteur, porte", [
     ("Pieux", "Châssis"),
     ("Châssis", "Console du pignon technique"),
-    ("Châssis", "Plancher"),
+    ("Châssis", "Lisses d’appui"),
+    ("Lisses d’appui", "Nettoyage"),
+    ("Nettoyage", "Plancher"),
     ("Châssis", "Ossature"),
     ("Ossature", "Isolation et doublage"),
     ("Ossature", "Bardage"),

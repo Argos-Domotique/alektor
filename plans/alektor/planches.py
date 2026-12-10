@@ -22,7 +22,7 @@ import FreeCAD
 import Part
 
 from alektor import pignon, quincaillerie, reservations
-from alektor.abri import OSSATURE, PLANCHER, TOIT
+from alektor.abri import LISSES_APPUI, OSSATURE, PLANCHER, TOIT
 from alektor.acces import GROUPE as GROUPE_ACCES
 from alektor.chassis import GROUPE_CHASSIS, GROUPE_PIEUX
 from alektor.dessin import (
@@ -205,7 +205,8 @@ def _vue_d_ensemble(c: Contexte) -> Planche:
 def _elevations(c: Contexte) -> Planche:
     planche = c.planche("02-elevations.pdf")
     (haut,), (bas,) = planche.zone().grille(2, 1)
-    ossature = c.groupes(GROUPE_CHASSIS, OSSATURE, PLANCHER, TOIT, pignon.GROUPE)
+    ossature = c.groupes(GROUPE_CHASSIS, OSSATURE, LISSES_APPUI, PLANCHER, TOIT,
+                         pignon.GROUPE)
     abri = formes(ossature + c.pieux_sous(c.groupes(GROUPE_CHASSIS)))
     cases = haut.grille(1, 4)[0]
     marges = (6, 24, 30, 4)

@@ -7,13 +7,6 @@ Trappe préau → Parc B;Trappe préau → Parc B 1;3393;-3514;100;60;490;1150
 Lecteur RFID;Lecteur RFID trappe Parc B 1;3393;-3014;100;60;100;300
 Câble chauffant des pipettes;Câble chauffant des pipettes gauche 1;-253;-2769;450;40;1000;40
 Câble chauffant des pipettes;Câble chauffant des pipettes droite 1;3213;-2769;450;40;1000;40
-Bac de rétention;Bac de rétention bande 1 1;-400;140;800;3295;1338;96
-Tapis;Tapis bande 1 1;-400;140;896;3295;1338;99
-Racleur;Racleur bande 1 1;-460;140;896;60;1338;99
-Bac de rétention;Bac de rétention bande 2 1;-400;1522;800;3295;1338;96
-Tapis;Tapis bande 2 1;-400;1522;896;3295;1338;99
-Racleur;Racleur bande 2 1;-460;1522;896;60;1338;99
-Moteur du tapis;Moteur du tapis 1;-460;2860;896;260;250;99
 Bac à fientes;Bac à fientes 1;-800;140;610;400;2720;276
 Filtre;Filtre 1;-400;140;610;300;2720;180
 Départ d’épandage;Départ d’épandage 1;-300;2870;610;200;130;150

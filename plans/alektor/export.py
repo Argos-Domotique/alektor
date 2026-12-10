@@ -91,6 +91,16 @@ MATERIAUX = {
                                                   maille=MAILLE_13),
     "Grillage soudé galvanisé maille 13 mm, agrafé sur cadre 27×40": Rendu((0.60, 0.62, 0.63), 0.7, 0.50,
                                                                          maille=MAILLE_13),
+    # Le Nettoyage (nettoyage.py).
+    "Contreplaqué extérieur CTBX 15 mm": Rendu((0.62, 0.42, 0.24), 0.0, 0.70),
+    "Membrane EPDM 1,14 mm": Rendu((0.05, 0.05, 0.05), 0.0, 0.85),
+    "PVC gris d’évacuation": Rendu((0.55, 0.57, 0.58), 0.0, 0.40),
+    "Polypropylène blanc 1 mm, boucle soudée en usine": Rendu((0.90, 0.90, 0.87), 0.0, 0.35),
+    "Polymère sans graissage (palier igus)": Rendu((0.85, 0.65, 0.10), 0.0, 0.50),
+    "Inox A2": Rendu((0.75, 0.76, 0.77), 0.9, 0.25),
+    "Lame polyuréthane sur cornière galvanisée, deux ressorts": Rendu((0.80, 0.45, 0.10), 0.3, 0.55),
+    "Motoréducteur à vis sans fin, carter aluminium": Rendu((0.30, 0.32, 0.35), 0.8, 0.40),
+    "Boîtier plastique étanche, aimant": Rendu((0.15, 0.30, 0.60), 0.0, 0.40),
 }
 COULEUR_RESERVATION_PAR_DEFAUT = (0.8, 0.8, 0.8)
 PREFIXE_RESERVATION = "Réservation : "

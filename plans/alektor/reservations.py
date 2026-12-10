@@ -5,15 +5,11 @@ gardé libre : aucune pièce de la structure n’y entre.
 Repère : celui de l’Abri (voir abri.py) ; le Pignon technique est le mur
 gauche (x = 0), sa console est décrite dans pignon.py.
 
-Le chemin des fientes et de l’eau, de l’Abri vers la console :
-
-- le Tapis, une bande par travée du plénum (entre deux lisses d’appui), court
-  sous le caillebotis et sort par le Pignon technique ; au bout, un racleur par
-  bande le vide dans le bac à fientes, posé sur la console ; le moteur du Tapis
-  entraîne l’arbre commun des bandes, au bout de la dernière ;
-- sous chaque bande, un Bac de rétention étanche recueille l’eau du Lavage. Son
-  fond descend de 2 % vers le Pignon technique, jusqu’au-dessus du filtre posé
-  sur la console ; l’eau filtrée part par le départ d’épandage.
+Le Tapis, ses racleurs et son moteur, et les Bacs de rétention sous lui, ne
+sont plus réservés : ils sont dessinés (nettoyage.py, groupe « Nettoyage »).
+Au bout du Tapis, sur la console, restent réservés le bac à fientes (sous les
+racleurs) et le filtre (sous le point bas des Bacs de rétention), d’où l’eau
+filtrée part par le départ d’épandage.
 
 La console porte aussi le coffret technique, d’où montent les gaines (eau,
 230 V, signaux) : elles entrent dans l’Abri par le Pignon technique, au-dessus
@@ -50,11 +46,7 @@ COULEURS = {
     "Porte abri → préau": (0.90, 0.10, 0.10),
     "Trappe préau → Parc A": (0.95, 0.45, 0.05),
     "Trappe préau → Parc B": (0.95, 0.70, 0.05),
-    "Tapis": (0.10, 0.55, 0.95),
-    "Racleur": (0.05, 0.25, 0.70),
-    "Moteur du tapis": (0.55, 0.10, 0.85),
     "Buse de lavage": (0.00, 0.80, 0.80),
-    "Bac de rétention": (0.20, 0.80, 0.30),
     "Filtre": (0.05, 0.45, 0.15),
     "Bac à fientes": (0.55, 0.35, 0.10),
     "Coffret technique": (0.95, 0.10, 0.60),
@@ -69,14 +61,13 @@ COULEURS = {
     "Éclairage d’hiver": (1.00, 1.00, 0.40),
 }
 
-# Le plénum et la console.
+# Le plénum et la console. Les cotes de l’ancien Bac de rétention réservé
+# (pente, profondeur) placent encore le bac à fientes et le filtre.
 PENTE_BAC = 0.02  # vers le Pignon technique
 BAC_PROFONDEUR = 30  # au point haut
 JEU = 10
 FILTRE = 300  # le long de x, sous le point bas des Bacs de rétention
-RACLEUR = 60
 BAC_FIENTES = 400  # le long de x, sous les racleurs
-MOTEUR = (260, 250)  # le long de x, de y
 DEPART = (200, 150)  # le long de x, hauteur
 COFFRET = (250, 600, 800)  # profondeur, largeur, hauteur
 
@@ -142,23 +133,7 @@ def _plenum(imp: abri.Implantation, c: pignon.Console, pieces: Collecte) -> None
     z_bas = imp.H
     z_haut = z_bas + PENTE_BAC * (x_haut - x_bas)
     bord = z_haut + BAC_PROFONDEUR
-    dessus = imp.H + abri.LISSE_APPUI[1]
-    for k, (y0, y1) in enumerate(bandes, 1):
-        lieu = f"bande {k}"
-        # Le Bac de rétention : fond en pente, bord horizontal.
-        contour = Part.makePolygon([
-            V(x_bas, y0, z_bas), V(x_haut, y0, z_haut), V(x_haut, y0, bord),
-            V(x_bas, y0, bord), V(x_bas, y0, z_bas),
-        ])
-        bac = Part.Face(contour).extrude(V(0, y1 - y0, 0))
-        _volume(pieces, "Bac de rétention", bac, lieu)
-        _volume(pieces, "Tapis", _boite(x_bas, x_haut, y0, y1, bord, dessus), lieu)
-        _volume(pieces, "Racleur",
-                _boite(x_bas - RACLEUR, x_bas, y0, y1, bord, dessus), lieu)
     y_a, y_b = bandes[0][0], bandes[-1][1]
-    mx, my = MOTEUR
-    _volume(pieces, "Moteur du tapis",
-            _boite(x_bas - RACLEUR, x_bas - RACLEUR + mx, y_b, y_b + my, bord, dessus))
 
     # Sur la console.
     _volume(pieces, "Bac à fientes",

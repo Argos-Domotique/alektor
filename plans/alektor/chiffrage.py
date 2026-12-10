@@ -166,6 +166,17 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("GRILLAGE-13", "m²", materiau="Grillage soudé galvanisé, maille 13 mm"),
     RegleDebit("GRILLAGE-50x25", "m²", materiau="Grillage soudé galvanisé, maille 50×25"),
     RegleDebit("FILET-25", "m²", designation="Filet"),
+    # Nettoyage
+    RegleDebit("CTBX-15", "m²", designation="Fond de bac"),
+    RegleDebit("MEMBRANE-EPDM-114", "m²", designation="Membrane de bac"),
+    RegleDebit("TROP-PLEIN-40", "u", designation="Trop-plein"),
+    RegleDebit("BANDE-PP-1", "m²", designation="Bande du tapis"),
+    RegleDebit("TUBE-GALVA-60", "m", section="Tube Ø60,3×2,9, axes Ø20"),
+    RegleDebit("PALIER-POLYMERE-20", "u", designation="Palier"),
+    RegleDebit("TENDEUR-VIS-M12", "u", designation="Tendeur à vis"),
+    RegleDebit("RACLEUR-PU", "u", designation="Racleur"),
+    RegleDebit("MOTOREDUCTEUR-DOGA-24V", "u", designation="Motoréducteur du tapis"),
+    RegleDebit("CAPTEUR-HALL", "u", designation="Capteur de rotation"),
 ]
 
 _LARGEURS = (r"largeur(?: utile)? (\d+)", r"hauteur (\d+)", r"^\d+×(\d+)")
@@ -320,8 +331,13 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "SABOT-45x95", _places("SABOT-45x95")),
     Q("Plancher", "Vis des sabots (12 par sabot)",
       "VIS-CONNECTEUR-5x40", _fois(12, _places("SABOT-45x95"))),
-    Q("Plancher", "Boulons des lisses de rive et d’appui (tous les 60 cm)",
+    Q("Plancher", "Boulons des lisses de rive (tous les 60 cm)",
       "BOULON-M10x160", _places("BOULON-M10x160")),
+    Q("Lisses d’appui", "Boulons des lisses d’appui sur le châssis (tous les 60 cm)",
+      "BOULON-M10x160", _places("BOULON-M10x160")),
+    Q("Nettoyage", "Vis inox des paliers (2 par palier), des rives et du fond (tous les 30 cm)",
+      "VIS-INOX-5x60", _somme(_fois(2, _n("Palier")), _par(300, "Rive de bac", plus=1),
+                              _par(300, "Tasseau de bac", plus=1))),
     Q("Isolation et doublage", "Vis inox des lames PVC (2 tous les 60 cm)",
       "VIS-INOX-4x30", _fois(2, _par(600, "Lame PVC alvéolaire", plus=1))),
     Q("Isolation et doublage", "Mastic sanitaire des profils d’angle (1 cartouche par 5 m)",

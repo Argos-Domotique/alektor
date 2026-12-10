@@ -45,9 +45,9 @@ Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;755;2;m;1,51
 Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;640;1;m;0,64;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,71;m;3,20;2,27;2026-12-10;négoce bois
 Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;374;1;m;0,37;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,42;m;3,20;1,34;2026-12-10;négoce bois
 Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;240;2;m;0,48;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,53;m;3,20;1,70;2026-12-10;négoce bois
+Débit;Lisses d’appui;Lisse d’appui;45×195;Résineux traité autoclave classe 3;2810;1;m;2,81;BOIS-C3-45x195;Résineux traité classe 3, 45×195;3,10;m;7,20;22,32;2026-12-10;négoce bois
 Débit;Plancher;Lambourde;45×95;Résineux traité autoclave classe 3;2720;7;m;19,04;BOIS-C3-45x95;Résineux traité classe 3, 45×95;20,95;m;3,20;67,04;2026-12-10;négoce bois
 Débit;Plancher;Lisse de rive;45×95;Résineux traité autoclave classe 3;2810;2;m;5,62;BOIS-C3-45x95;Résineux traité classe 3, 45×95;6,19;m;3,20;19,81;2026-12-10;négoce bois
-Débit;Plancher;Lisse d’appui;45×195;Résineux traité autoclave classe 3;2810;1;m;2,81;BOIS-C3-45x195;Résineux traité classe 3, 45×195;3,10;m;7,20;22,32;2026-12-10;négoce bois
 Débit;Plancher;Panneau de caillebotis;40×290;Caillebotis plastique amovible pour volailles;500;5;m²;0,72;CAILLEBOTIS-PLASTIQUE;Caillebotis plastique pour volailles, panneaux amovibles;0,80;m²;45,00;36,00;2026-12-10;spécialiste avicole
 Débit;Plancher;Panneau de caillebotis;40×290;Caillebotis plastique amovible pour volailles;290;1;m²;0,08;CAILLEBOTIS-PLASTIQUE;Caillebotis plastique pour volailles, panneaux amovibles;0,10;m²;45,00;4,50;2026-12-10;spécialiste avicole
 Débit;Plancher;Panneau de caillebotis;40×500;Caillebotis plastique amovible pour volailles;500;25;m²;6,25;CAILLEBOTIS-PLASTIQUE;Caillebotis plastique pour volailles, panneaux amovibles;6,88;m²;45,00;309,60;2026-12-10;spécialiste avicole
@@ -208,15 +208,30 @@ Débit;Accès;Sommier de palier;75×200;Résineux traité autoclave classe 3;100
 Débit;Accès;Tasseau de rampe;20×20;Résineux traité autoclave classe 3;400;15;m;6;BOIS-C3-20x20;Liteau résineux traité classe 3, 20×20;6,60;m;0,60;3,96;2026-12-10;négoce bois
 Débit;Console du pignon technique;Bras de console;Tube carré 60×60×4;Acier S235 galvanisé à chaud;1100;3;m;3,30;ACIER-TC-60x60x4;Tube carré 60×60×4 galvanisé à chaud;3,63;m;16,00;58,08;2026-12-10;métallerie
 Débit;Console du pignon technique;Plateau de console;Caillebotis acier galvanisé 30 mm, maille 30×30, largeur 1000;Acier S235 galvanisé à chaud;3000;1;m²;3;CAILLEBOTIS-ACIER-30;Caillebotis acier galvanisé 30 mm, maille 30×30, sur mesure;3,30;m²;95,00;313,50;2026-12-10;métallerie
+Débit;Nettoyage;Bande du tapis;PP 1 mm, largeur 1244;Polypropylène blanc 1 mm, boucle soudée en usine;6591;2;m²;16,40;BANDE-PP-1;Bande à fientes polypropylène 1 mm, départ usine (soudure, port et douane à confirmer);18,04;m²;2,50;45,10;2026-12-11;sur devis
+Débit;Nettoyage;Capteur de rotation;Effet Hall, 24 V;Boîtier plastique étanche, aimant;28;1;u;1;CAPTEUR-HALL;Capteur de rotation à effet Hall et aimant, 24 V;1;pièce;15,00;15,00;2026-12-11;électronique
+Débit;Nettoyage;Fond de bac;CTBX 15 mm, largeur 1338;Contreplaqué extérieur CTBX 15 mm;3295;2;m²;8,82;CTBX-15;Contreplaqué extérieur CTBX 15 mm;9,70;m²;28,00;271,60;2026-12-11;négoce bois
+Débit;Nettoyage;Membrane de bac;EPDM 1,14 mm, largeur 1472;Membrane EPDM 1,14 mm;3429;2;m²;10,09;MEMBRANE-EPDM-114;Membrane EPDM 1,14 mm, au mètre (rouleau de 4,57 m de large);11,11;m²;10,50;116,66;2026-12-11;négoce de toiture
+Débit;Nettoyage;Motoréducteur du tapis;24 V, 25 N·m;Motoréducteur à vis sans fin, carter aluminium;200;1;u;1;MOTOREDUCTEUR-DOGA-24V;Motoréducteur à vis sans fin DOGA 24 V, 25 N·m (vitesse à confirmer);1;pièce;244,15;244,15;2026-12-11;sur devis
+Débit;Nettoyage;Palier;Palier à rotule, alésage 20 mm;Polymère sans graissage (palier igus);50;6;u;6;PALIER-POLYMERE-20;Palier polymère à rotule, alésage 20 mm, applique 2 trous (à confirmer);6;pièces;21,60;129,60;2026-12-11;sur devis
+Débit;Nettoyage;Racleur;Lame de 1284;Lame polyuréthane sur cornière galvanisée, deux ressorts;1284;2;u;2;RACLEUR-PU;Racleur : lame polyuréthane 1,3 m, cornière galvanisée articulée, 2 ressorts;2;pièces;80,00;160,00;2026-12-11;sur devis
+Débit;Nettoyage;Rive de bac;27×40;Résineux traité autoclave classe 3;3295;4;m;13,18;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;14,50;m;1,10;15,95;2026-12-10;négoce bois
+Débit;Nettoyage;Rive de bac;27×40;Résineux traité autoclave classe 3;1284;4;m;5,14;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;5,65;m;1,10;6,22;2026-12-10;négoce bois
+Débit;Nettoyage;Rouleau du fond;Tube Ø60,3×2,9, axes Ø20;Acier S235 galvanisé à chaud;1284;2;m;2,57;TUBE-GALVA-60;Tube acier galvanisé Ø60,3×2,9 (EN 10255), usinage des axes à confirmer;2,83;m;14,70;41,60;2026-12-11;négoce d’acier
+Débit;Nettoyage;Rouleau extérieur;Tube Ø60,3×2,9, axes Ø20;Acier S235 galvanisé à chaud;2666;1;m;2,67;TUBE-GALVA-60;Tube acier galvanisé Ø60,3×2,9 (EN 10255), usinage des axes à confirmer;2,94;m;14,70;43,22;2026-12-11;négoce d’acier
+Débit;Nettoyage;Tasseau de bac;45×95, taillé à 2 %;Résineux traité autoclave classe 3;3295;12;m;39,54;BOIS-C3-45x95;Résineux traité classe 3, 45×95;43,50;m;3,20;139,20;2026-12-10;négoce bois
+Débit;Nettoyage;Tendeur à vis;Tige M12 et patte de tension;Inox A2;39;4;u;4;TENDEUR-VIS-M12;Tendeur à vis inox M12, tige filetée et patte;4;pièces;15,00;60,00;2026-12-11;quincaillerie
+Débit;Nettoyage;Trop-plein;Tube PVC Ø40 et collerette;PVC gris d’évacuation;35;2;u;2;TROP-PLEIN-40;Bonde de trop-plein PVC Ø40 à collerette et tube;2;pièces;9,00;18,00;2026-12-11;GSB
 Quincaillerie;Châssis;Boulons poutres et traverses sur poteaux (2 par about);;;;36;u;36;BOULON-M12x140;Boulon HM12×140 galvanisé classe 8.8, écrou et 2 rondelles;36;pièces;1,60;57,60;2026-12-10;quincaillerie
 Quincaillerie;Châssis;Boulons des diagonales (1 par about);;;;16;u;16;BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;16;pièces;0,70;11,20;2026-12-10;quincaillerie
 Quincaillerie;Châssis;Retouche des coupes et perçages;;;;2;u;2;GALVA-FROID;Bombe de galvanisation à froid 400 ml;2;bombes;15,00;30,00;2026-12-10;quincaillerie
 Quincaillerie;Pieux;Boulons des platines de pieux (4 par pieu);;;;76;u;76;BOULON-M12x40;Boulon HM12×40 galvanisé classe 8.8, écrou et 2 rondelles;76;pièces;0,70;53,20;2026-12-10;quincaillerie
 Quincaillerie;Ossature;Boulons des lisses basses sur le châssis (tous les 60 cm);;;;15;u;15;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;15;pièces;1,40;21,00;2026-12-10;quincaillerie
 Quincaillerie;Ossature;Vis des montants, potelets, appuis et entretoises (4 par pièce), Vis des linteaux (8 par linteau), Vis des lisses hautes et rampantes (tous les 30 cm);;;;300;u;300;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;3;boîtes de 100;18,00;54,00;2026-12-10;quincaillerie
+Quincaillerie;Lisses d’appui;Boulons des lisses d’appui sur le châssis (tous les 60 cm);;;;5;u;5;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;5;pièces;1,40;7,00;2026-12-10;quincaillerie
 Quincaillerie;Plancher;Sabots des lambourdes (2 par lambourde);;;;14;u;14;SABOT-45x95;Sabot de charpente pour 45×95, galvanisé;14;pièces;1,20;16,80;2026-12-10;quincaillerie
 Quincaillerie;Plancher;Vis des sabots (12 par sabot);;;;168;u;168;VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;1;boîte de 250;16,00;16,00;2026-12-10;quincaillerie
-Quincaillerie;Plancher;Boulons des lisses de rive et d’appui (tous les 60 cm);;;;15;u;15;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;15;pièces;1,40;21,00;2026-12-10;quincaillerie
+Quincaillerie;Plancher;Boulons des lisses de rive (tous les 60 cm);;;;10;u;10;BOULON-M10x160;Boulon HM10×160 galvanisé, écrou et 2 rondelles;10;pièces;1,40;14,00;2026-12-10;quincaillerie
 Quincaillerie;Isolation et doublage;Vis inox des lames PVC (2 tous les 60 cm);;;;514;u;514;VIS-INOX-4x30;Vis inox A2 4×30;3;boîtes de 200;12,00;36,00;2026-12-10;quincaillerie
 Quincaillerie;Isolation et doublage;Mastic sanitaire des profils d’angle (1 cartouche par 5 m);;;;2;u;2;MASTIC-SANITAIRE;Mastic silicone sanitaire, cartouche 300 ml;2;cartouches;8,00;16,00;2026-12-10;GSB
 Quincaillerie;Isolation et doublage;Mousse colle des joints d’isolant;;;;4;u;4;MOUSSE-PU;Mousse polyuréthane colle, cartouche 750 ml;4;cartouches;9,00;36,00;2026-12-10;GSB
@@ -254,6 +269,7 @@ Quincaillerie;Accès;Vis inox du platelage, du plateau et des tasseaux de la Ram
 Quincaillerie;Accès;Vis des marches, lisses et mains courantes (4 par pièce);;;;36;u;36;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;1;boîte de 100;13,00;13,00;2026-12-10;quincaillerie
 Quincaillerie;Console du pignon technique;Boulons des bras sur les poteaux (2 par bras);;;;6;u;6;BOULON-M12x100;Boulon HM12×100 galvanisé classe 8.8, écrou et 2 rondelles;6;pièces;1,20;7,20;2026-12-10;quincaillerie
 Quincaillerie;Console du pignon technique;Agrafes du caillebotis sur les bras (4 par bras);;;;12;u;12;AGRAFE-CAILLEBOTIS;Agrafe de fixation de caillebotis acier;12;pièces;2,50;30,00;2026-12-10;métallerie
+Quincaillerie;Nettoyage;Vis inox des paliers (2 par palier), des rives et du fond (tous les 30 cm);;;;228;u;228;VIS-INOX-5x60;Vis inox A2 5×60 pour terrasse;2;boîtes de 200;22,00;44,00;2026-12-10;quincaillerie
 Outils;Châssis;Couper les tubes et cornières;;;;1;u;1;MEULEUSE-125;Meuleuse d’angle 125 mm;1;pièce;60,00;60,00;2026-12-10;GSB
 Outils;Châssis;Disques à tronçonner l’acier;;;;1;u;1;DISQUES-METAL;Disques à tronçonner l’acier 125 mm;1;lot de 10;15,00;15,00;2026-12-10;GSB
 Outils;Châssis;Percer l’acier;;;;1;u;1;PERCEUSE-PERCUSSION;Perceuse à percussion filaire;1;pièce;90,00;90,00;2026-12-10;GSB
@@ -274,7 +290,7 @@ Outils;Toit;Travailler en hauteur;;;;1;u;1;LOCATION-ECHAFAUDAGE;Location d’un 
 Outils;Grillage et filet;Couper le grillage;;;;1;u;1;PINCE-COUPANTE;Pince coupante;1;pièce;20,00;20,00;2026-12-10;GSB
 Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de grillage;1;pièce;20,00;20,00;2026-12-10;GSB
 Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB
-Sous-total;;Débit;;;;;;;;;;;;9879,31;;
-Sous-total;;Quincaillerie;;;;;;;;;;;;1283,60;;
+Sous-total;;Débit;;;;;;;;;;;;11185,61;;
+Sous-total;;Quincaillerie;;;;;;;;;;;;1327,60;;
 Sous-total;;Outils;;;;;;;;;;;;1255,00;;
-Total;;Total;;;;;;;;;;;;12417,91;2026-12-10;
+Total;;Total;;;;;;;;;;;;13768,21;2026-12-10;

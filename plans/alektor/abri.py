@@ -10,8 +10,8 @@ Plancher : le caillebotis repose sur des lambourdes 45×95, portées par des
 lisses d’appui 45×195 posées sur le châssis entre les bandes du Tapis, et par
 des lisses de rive boulonnées dans l’ossature de façade et arrière (sabots). Le
 vide entre le châssis et le caillebotis est le plénum : en bas, le Bac de
-rétention et le Tapis (une bande entre deux lisses d’appui), qui sortent par le
-Pignon technique ; au-dessus, les lambourdes. Les entrées d’air basses y
+rétention et le Tapis (une bande entre deux lisses d’appui, dessinés par
+nettoyage.py), qui sortent par le Pignon technique ; au-dessus, les lambourdes. Les entrées d’air basses y
 débouchent ; l’air traverse ensuite le caillebotis. Le Sol de l’Abri est le
 dessus du caillebotis.
 
@@ -46,13 +46,14 @@ from parametres import ParametreHorsLimites, Parametres
 V = FreeCAD.Vector
 
 OSSATURE = "Ossature"
+LISSES_APPUI = "Lisses d’appui"
 PLANCHER = "Plancher"
 DOUBLAGE = "Isolation et doublage"
 BARDAGE = "Bardage"
 TOIT = "Toit"
 OUVERTURES = "Ouvertures"
 AMENAGEMENT = "Aménagement"
-GROUPES = (OSSATURE, PLANCHER, DOUBLAGE, BARDAGE, TOIT, OUVERTURES, AMENAGEMENT)
+GROUPES = (OSSATURE, LISSES_APPUI, PLANCHER, DOUBLAGE, BARDAGE, TOIT, OUVERTURES, AMENAGEMENT)
 
 BOIS = "Résineux traité autoclave classe 3"
 BOIS_BARDAGE = "Douglas ou mélèze, sans traitement"
@@ -690,11 +691,11 @@ def _plancher(imp: Implantation, pieces: Collecte) -> None:
     bandes = imp.bandes()
     for (_, fin), _ in zip(bandes, bandes[1:]):
         lisse = pieces.ajouter(
-            PLANCHER, "Lisse d’appui", BOIS, "45×195", imp.L - 2 * MUR,
+            LISSES_APPUI, "Lisse d’appui", BOIS, "45×195", imp.L - 2 * MUR,
             Part.makeBox(imp.L - 2 * MUR, LISSE_APPUI[0], LISSE_APPUI[1],
                          V(MUR, fin, imp.H)),
         )
-        _boulonner_sur_le_chassis(lisse, PLANCHER, pieces)
+        _boulonner_sur_le_chassis(lisse, LISSES_APPUI, pieces)
     z = imp.H + LISSE_APPUI[1]
     # Lisses de rive dans l’ossature de façade et arrière : les lambourdes y
     # sont pendues par des sabots. Elles sont boulonnées au travers du mur, la

@@ -28,11 +28,7 @@ ATTENDUES = (
     "Porte abri → préau",
     "Trappe préau → Parc A",
     "Trappe préau → Parc B",
-    "Tapis",
-    "Racleur",
-    "Moteur du tapis",
     "Buse de lavage",
-    "Bac de rétention",
     "Filtre",
     "Bac à fientes",
     "Coffret technique",
@@ -73,52 +69,6 @@ def test_chaque_reservation_de_la_spec_existe(jeu):
     assert designations <= set(reservations.COULEURS)
 
 
-def test_une_bande_de_tapis_et_un_racleur_par_bande(jeu):
-    p, modele = jeu
-    tapis = _de(modele, "Tapis")
-    assert len(tapis) == p.bandes_tapis
-    assert len(_de(modele, "Racleur")) == p.bandes_tapis
-    # Côte à côte, sous toute la largeur intérieure (au droit des lisses
-    # d’appui près).
-    imp = abri.Implantation(p)
-    largeur = sum(x.forme.BoundBox.YLength for x in tapis)
-    assert largeur >= imp.yi1 - imp.yi0 - 200
-    # Ils courent vers le Pignon technique et en sortent.
-    for bande in tapis:
-        assert bande.forme.BoundBox.XMin < -abri.EXT, bande.nom
-        assert bande.forme.BoundBox.ZMax <= imp.sol - abri.CAILLEBOTIS + TOL
-
-
-def test_bac_de_retention_sous_tout_le_tapis(jeu):
-    _, modele = jeu
-    bacs = _de(modele, "Bac de rétention")
-    for bande in _de(modele, "Tapis"):
-        t = bande.forme.BoundBox
-        sous = [b for b in bacs
-                if b.forme.BoundBox.YMin <= t.YMin + TOL
-                and t.YMax <= b.forme.BoundBox.YMax + TOL]
-        assert len(sous) == 1, bande.nom
-        b = sous[0].forme.BoundBox
-        assert b.XMin <= t.XMin + TOL and t.XMax <= b.XMax + TOL, bande.nom
-        assert b.ZMax <= t.ZMin + TOL, bande.nom
-
-
-def _fond(bac, x):
-    """Le dessous du bac au droit de x."""
-    lame = Part.makeBox(2, 2e5, 2e5, FreeCAD.Vector(x - 1, -1e5, -1e5))
-    return bac.forme.common(lame).BoundBox.ZMin
-
-
-def test_bac_de_retention_en_pente_de_2_pourcent_vers_le_pignon_technique(jeu):
-    _, modele = jeu
-    for bac in _de(modele, "Bac de rétention"):
-        b = bac.forme.BoundBox
-        x0, x1 = b.XMin + 50, b.XMax - 50
-        pente = (_fond(bac, x1) - _fond(bac, x0)) / (x1 - x0)
-        # Le Pignon technique est le mur gauche (x = 0) : le fond y descend.
-        assert pente == pytest.approx(0.02, abs=1e-4), bac.nom
-
-
 def _hors_de(enclos, piece):
     """L’empreinte au sol de la pièce ne recoupe pas l’enclos."""
     b = piece.forme.BoundBox
@@ -150,21 +100,22 @@ def test_console_du_pignon_technique_hors_de_l_enclos_au_dessus_de_la_phe(jeu):
 
 
 def test_l_eau_et_les_fientes_descendent_vers_la_console(jeu):
-    """Le racleur déverse dans le bac à fientes, le bac de rétention dans le
-    filtre : chacun est en dessous."""
+    """Le racleur déverse dans le bac à fientes, le trop-plein du Bac de
+    rétention dans le filtre : chacun est en dessous."""
     _, modele = jeu
     (bac_fientes,) = _de(modele, "Bac à fientes")
     (filtre,) = _de(modele, "Filtre")
     f = bac_fientes.forme.BoundBox
-    for racleur in _de(modele, "Racleur"):
+    nettoyage = modele.groupe("Nettoyage")
+    for racleur in [x for x in nettoyage if x.designation == "Racleur"]:
         r = racleur.forme.BoundBox
         assert f.XMin <= r.XMin and r.XMax <= f.XMax, racleur.nom
         assert f.ZMax <= r.ZMin + TOL, racleur.nom
     g = filtre.forme.BoundBox
-    for bac in _de(modele, "Bac de rétention"):
-        b = bac.forme.BoundBox
-        assert b.XMin == pytest.approx(g.XMin), bac.nom  # son point bas
-        assert g.ZMax <= b.ZMin + TOL, bac.nom
+    for trop_plein in [x for x in nettoyage if x.designation == "Trop-plein"]:
+        b = trop_plein.forme.BoundBox
+        assert g.XMin <= b.XMin and b.XMax <= g.XMax, trop_plein.nom
+        assert g.ZMax <= b.ZMin + TOL, trop_plein.nom
 
 
 def test_aucune_reservation_ne_chevauche_la_structure(jeu):

@@ -41,9 +41,18 @@ ETAPES = _etapes(
      "Fixer la console du pignon technique en prolongement du châssis : elle portera "
      "le coffret, le bac à fientes et le filtre.",
      ("Console du pignon technique",)),
-    ("Plancher et plénum",
-     "Poser les lisses d’appui, de rive et les lambourdes sur le châssis, puis le "
-     "caillebotis : le plénum loge le tapis à fientes et les bacs de rétention.",
+    ("Lisses d’appui",
+     "Boulonner les lisses d’appui sur le châssis : elles bordent les travées du "
+     "plénum où courent les bandes du tapis.",
+     ("Lisses d’appui",)),
+    ("Nettoyage du plénum",
+     "Poser dans chaque travée les tasseaux, le fond et la membrane du bac de "
+     "rétention, puis les rouleaux, les bandes, les racleurs, le moteur et le "
+     "capteur : le plénum est encore ouvert par-dessus.",
+     ("Nettoyage",)),
+    ("Lambourdes et caillebotis",
+     "Poser les lisses de rive et les lambourdes au-dessus du tapis, puis le "
+     "caillebotis.",
      ("Plancher",)),
     ("Ossature",
      "Monter et boulonner les murs à ossature bois sur le châssis, avec les linteaux "
