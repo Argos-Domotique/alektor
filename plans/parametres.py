@@ -20,6 +20,12 @@ PLANCHER_MIN = 0.80
 PLANCHER_MAX = 1.80
 
 
+# Le Préau : ses poteaux arrière se tiennent à côté de l’Abri.
+PREAU_DEBORD_MIN = 0.25
+PREAU_PROFONDEUR_MIN = 2.0
+PENTE_POLYCARBONATE_MIN = 5.0
+
+
 class ParametreHorsLimites(ValueError):
     """Un paramètre sort des limites admises (PPRi ou bon sens)."""
 
@@ -38,13 +44,16 @@ class Parametres:
     # Le plancher de l’Abri : dessus du châssis acier, au-dessus de PHE + 30 cm.
     hauteur_plancher: float = 0.80
 
-    # Les toits (Abri et Préau).
+    # Les toits : la pente de l’Abri, le débord des deux.
     pente_toit: float = 15.0  # degrés
     debord_toit: float = 0.30
 
-    # Le Préau.
+    # Le Préau. Il déborde l’Abri d’au moins PREAU_DEBORD_MIN de chaque côté.
     preau_largeur: float = 4.0
     preau_profondeur: float = 4.0
+    # Pente propre au toit du Préau (polycarbonate : 5° au moins). À 15° comme
+    # l’Abri, son point haut masquerait les sorties d’air hautes de la façade.
+    pente_toit_preau: float = 8.0
 
     # Le Tapis à fientes sous le caillebotis.
     bandes_tapis: int = 2
@@ -84,6 +93,25 @@ class Parametres:
         if not 0 < self.pente_toit < 45:
             raise ParametreHorsLimites(
                 f"Pente du toit {self.pente_toit}° refusée : entre 0 et 45°."
+            )
+        if not PENTE_POLYCARBONATE_MIN <= self.pente_toit_preau < 45:
+            raise ParametreHorsLimites(
+                f"Pente du toit du Préau {self.pente_toit_preau}° refusée : le "
+                f"polycarbonate demande au moins {PENTE_POLYCARBONATE_MIN:.0f}° "
+                f"(et moins de 45°)."
+            )
+        if self.preau_largeur < self.abri_largeur + 2 * PREAU_DEBORD_MIN:
+            raise ParametreHorsLimites(
+                f"Préau de {_m(self.preau_largeur)} de large refusé pour un Abri "
+                f"de {_m(self.abri_largeur)} : il doit déborder l’Abri d’au moins "
+                f"{_m(PREAU_DEBORD_MIN)} de chaque côté, pour que ses poteaux "
+                f"arrière se tiennent à côté de l’Abri et pas devant ses portes."
+            )
+        if self.preau_profondeur < PREAU_PROFONDEUR_MIN:
+            raise ParametreHorsLimites(
+                f"Préau de {_m(self.preau_profondeur)} de profondeur refusé : au "
+                f"moins {_m(PREAU_PROFONDEUR_MIN)} (palier de la porte de service, "
+                f"portes des Parcs)."
             )
         if self.debord_toit < 0:
             raise ParametreHorsLimites("Le débord du toit ne peut pas être négatif.")

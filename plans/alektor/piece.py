@@ -25,3 +25,39 @@ class Piece:
         forme = self.locale.copy()
         forme.translate(self.position)
         return forme
+
+
+def depuis_forme(nom, groupe, designation, materiau, section, longueur,
+                 forme: Part.Shape) -> Piece:
+    """Une pièce dont la forme est déjà à sa place : son repère est posé au coin
+    bas de sa boîte englobante (au millième de mm, pour un export stable)."""
+    boite = forme.BoundBox
+    position = FreeCAD.Vector(
+        round(boite.XMin, 3), round(boite.YMin, 3), round(boite.ZMin, 3)
+    )
+    locale = forme.copy()
+    locale.translate(-position)
+    return Piece(nom, groupe, designation, materiau, section, round(longueur),
+                 locale, position)
+
+
+class Collecte:
+    """Rassemble les pièces par groupe et leur donne un nom unique :
+    « <désignation> <lieu> <n> »."""
+
+    def __init__(self, groupes: tuple[str, ...]):
+        self.groupes = groupes
+        self.par_groupe: dict[str, list[Piece]] = {g: [] for g in groupes}
+        self.compte: dict[str, int] = {}
+
+    def ajouter(self, groupe, designation, materiau, section, longueur, forme,
+                lieu=""):
+        cle = f"{designation} {lieu}".strip()
+        self.compte[cle] = self.compte.get(cle, 0) + 1
+        nom = f"{cle} {self.compte[cle]}"
+        self.par_groupe[groupe].append(depuis_forme(
+            nom, groupe, designation, materiau, section, longueur, forme
+        ))
+
+    def liste(self) -> list[Piece]:
+        return [piece for g in self.groupes for piece in self.par_groupe[g]]

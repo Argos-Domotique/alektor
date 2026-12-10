@@ -10,6 +10,7 @@ def test_valeurs_par_defaut_de_la_spec():
     assert p.hauteur_plancher == pytest.approx(0.80)
     assert p.pente_toit == pytest.approx(15)
     assert p.debord_toit == pytest.approx(0.30)
+    assert p.pente_toit_preau == pytest.approx(8)
     assert (p.preau_largeur, p.preau_profondeur) == (4.0, 4.0)
     assert p.bandes_tapis == 2
     assert p.ventilation_par_10_poules == pytest.approx(0.10)
@@ -47,3 +48,22 @@ def test_taille_abri_depuis_poules_et_densite(poules, cote):
 def test_valeur_nulle_refusee(champ):
     with pytest.raises(ParametreHorsLimites):
         Parametres(**{champ: 0})
+
+
+@pytest.mark.parametrize("pente", [4.9, 0, 45])
+def test_pente_du_toit_du_preau_hors_limites_refusee(pente):
+    with pytest.raises(ParametreHorsLimites) as erreur:
+        Parametres(pente_toit_preau=pente)
+    assert "polycarbonate" in str(erreur.value)
+
+
+def test_preau_qui_ne_deborde_pas_l_abri_refuse():
+    with pytest.raises(ParametreHorsLimites) as erreur:
+        Parametres(preau_largeur=3.0)
+    assert "Préau" in str(erreur.value)
+
+
+def test_preau_trop_court_refuse():
+    with pytest.raises(ParametreHorsLimites) as erreur:
+        Parametres(preau_profondeur=1.5)
+    assert "Préau" in str(erreur.value)

@@ -31,8 +31,34 @@ COULEURS = {
     "Toit": (0.18, 0.20, 0.22),
     "Ouvertures": (0.25, 0.45, 0.35),
     "Aménagement": (0.80, 0.62, 0.35),
+    "Charpente du préau": (0.66, 0.50, 0.30),
+    "Couverture du préau": (0.92, 0.93, 0.90),
+    "Clôture du préau": (0.55, 0.40, 0.22),
+    "Grillage et filet": (0.45, 0.48, 0.50),
 }
 COULEUR_PAR_DEFAUT = (0.8, 0.8, 0.8)
+
+# Opacité des groupes à travers lesquels on voit (les autres sont opaques).
+OPACITES = {
+    "Couverture du préau": 0.55,
+    "Grillage et filet": 0.35,
+}
+
+
+def _materiau(groupe: str) -> dict:
+    opacite = OPACITES.get(groupe, 1.0)
+    materiau = {
+        "name": groupe,
+        "pbrMetallicRoughness": {
+            "baseColorFactor": [*COULEURS.get(groupe, COULEUR_PAR_DEFAUT), opacite],
+            "metallicFactor": 0.3,
+            "roughnessFactor": 0.7,
+        },
+    }
+    if opacite < 1:
+        materiau["alphaMode"] = "BLEND"
+        materiau["doubleSided"] = True
+    return materiau
 
 
 def _sommet(v) -> tuple[float, float, float]:
@@ -68,17 +94,7 @@ def gltf(modele: Modele) -> str:
     par_contenu: dict[tuple[bytes, int], int] = {}
     vues, accesseurs, maillages, noeuds, racines = [], [], [], [], []
     groupes = modele.groupes()
-    materiaux = [
-        {
-            "name": groupe,
-            "pbrMetallicRoughness": {
-                "baseColorFactor": [*COULEURS.get(groupe, COULEUR_PAR_DEFAUT), 1.0],
-                "metallicFactor": 0.3,
-                "roughnessFactor": 0.7,
-            },
-        }
-        for groupe in groupes
-    ]
+    materiaux = [_materiau(groupe) for groupe in groupes]
 
     def ajouter(valeurs: array, avec_bornes: bool) -> int:
         vues.append({

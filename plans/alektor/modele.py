@@ -9,6 +9,7 @@ import FreeCAD
 from alektor.abri import abri
 from alektor.chassis import chassis
 from alektor.piece import Piece
+from alektor.preau import preau
 from parametres import Parametres
 
 
@@ -37,4 +38,5 @@ def construire(parametres: Parametres) -> Modele:
         p.abri_largeur * 1000, p.abri_profondeur * 1000, p.hauteur_plancher * 1000
     )
     pieces += abri(p)
+    pieces += preau(p)
     return Modele(p, tuple(pieces))

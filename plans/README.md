@@ -4,12 +4,13 @@ Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCA
 
 | Fichier | Rôle |
 | --- | --- |
-| `parametres.py` | **Le seul fichier de paramètres** : nombre de poules, densité, hauteur du plancher (0,80–1,80 m, PPRi), toits, Préau, bandes du Tapis, ventilation par 10 poules, nombre de nids. |
+| `parametres.py` | **Le seul fichier de paramètres** : nombre de poules, densité, hauteur du plancher (0,80–1,80 m, PPRi), pente du toit de l’Abri et du Préau, débord, Préau, bandes du Tapis, ventilation par 10 poules, nombre de nids. |
 | `generer.py` | Script `freecadcmd` : régénère tous les livrables. |
 | `alektor/modele.py` | Construit le modèle (liste de pièces) depuis les paramètres. |
 | `alektor/chassis.py` | Châssis acier galvanisé et pieux vissés ; hypothèses de dimensionnement. |
+| `alektor/preau.py` | Le Préau : poteaux sur pieux, sablières, chevrons, toit en polycarbonate opale, grillage, filet, jupe anti-renard, portillon, portes des Parcs ; l’enclos et sa surface de confinement. |
 | `alektor/abri.py` | L’Abri : ossature bois, plancher en caillebotis, murs en couches, toit, fenêtres, portes, ventilation, perchoirs et nids. |
-| `alektor/piece.py` | Une pièce : forme FreeCAD et débit (désignation, section, longueur). |
+| `alektor/piece.py` | Une pièce : forme FreeCAD et débit (désignation, section, longueur) ; `Collecte` les range par groupe et les nomme. |
 | `alektor/export.py` | Vue 3D glTF et liste des pièces CSV, déterministes. |
 | `alektor/livrables.py` | Écrit les livrables dans un dossier. |
 

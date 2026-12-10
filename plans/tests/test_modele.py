@@ -62,8 +62,11 @@ def test_le_chassis_porte_le_plancher_sur_toute_l_emprise(jeu):
 
 
 def test_un_pieu_sous_chaque_poteau(jeu):
+    """Poteaux du châssis et poteaux du Préau."""
     _, modele = jeu
-    poteaux = [x for x in modele.groupe("Châssis") if x.designation == "Poteau"]
+    poteaux = [
+        x for x in modele.pieces if x.designation in ("Poteau", "Poteau du préau")
+    ]
     pieux = modele.groupe("Pieux")
     assert len(poteaux) == len(pieux)
     for poteau in poteaux:
@@ -73,10 +76,16 @@ def test_un_pieu_sous_chaque_poteau(jeu):
         ), poteau.nom
 
 
-def test_entraxe_des_pieux_au_plus_1_50_m(jeu):
+def test_entraxe_des_pieux_du_chassis_au_plus_1_50_m(jeu):
     _, modele = jeu
-    xs = sorted({round(p.forme.BoundBox.Center.x) for p in modele.groupe("Pieux")})
-    ys = sorted({round(p.forme.BoundBox.Center.y) for p in modele.groupe("Pieux")})
+    chassis = modele.boite("Châssis")
+    pieux = [
+        p.forme.BoundBox.Center for p in modele.groupe("Pieux")
+        if chassis.isInside(p.forme.BoundBox.Center.x, p.forme.BoundBox.Center.y,
+                            chassis.ZMin)
+    ]
+    xs = sorted({round(c.x) for c in pieux})
+    ys = sorted({round(c.y) for c in pieux})
     for coords in (xs, ys):
         assert len(coords) >= 2
         assert max(b - a for a, b in zip(coords, coords[1:])) <= 1500

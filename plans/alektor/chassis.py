@@ -53,7 +53,8 @@ def _boite(nom, groupe, designation, section, x, y, z, dx, dy, dz, longueur):
                  Part.makeBox(dx, dy, dz), FreeCAD.Vector(x, y, z))
 
 
-def _pieu(nom: str, x: float, y: float) -> Piece:
+def pieu(nom: str, x: float, y: float) -> Piece:
+    """Un pieu vissé dont l’axe est en (x, y), platine en tête."""
     bas = -PIEU_SOUS_SOL
     platine_cote, platine_ep = PIEU_PLATINE
     helice_d, helice_ep = PIEU_HELICE
@@ -154,7 +155,7 @@ def chassis(largeur: float, profondeur: float, plancher: float) -> list[Piece]:
                 a + POTEAU / 2, b - POTEAU / 2, plan, z_pied, z_tete, le_long_de_x,
             ))
     pieces += [
-        _pieu(f"Pieu x{i} y{j}", x, y)
+        pieu(f"Pieu x{i} y{j}", x, y)
         for j, y in enumerate(ys, 1)
         for i, x in enumerate(xs, 1)
     ]

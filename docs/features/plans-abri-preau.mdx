@@ -28,6 +28,12 @@ Glisser pour tourner, molette pour zoomer, clic droit pour déplacer. Les cases 
   - **Façade** (côté Préau) : porte des poules, fenêtres grillagées (au moins 1/10 du plancher), porte de service 0,80 × 1,90 m, sorties d’air hautes avec volet réglable sous le point haut du toit. Entrées d’air basses dans le mur arrière (et la façade s’il en faut plus), sous le caillebotis. Grillage soudé de 13 mm partout ; section ≈ 0,1 m² par 10 poules, réglable dans `parametres.py`.
   - **Intérieur** : un Couloir libre de 80 cm le long de la façade ; 6 nids roulants en 2 rangées contre le pignon gauche (le Pignon technique), juste derrière le Couloir ; 2 perchoirs étagés à 50 et 80 cm sur la moitié arrière, de la largeur intérieure (2,79 m pour un Abri de 3 m).
 
+- **Préau** 4 × 4 m, centré devant la façade de l’Abri sans la toucher (cases : charpente, couverture, clôture, grillage et filet) :
+  - **Charpente** : 6 poteaux 120×120 (classe 4) sur pieux vissés, aux coins et de part et d’autre du portillon ; sablières 75×200 ; chevrons 63×175 posés sur la sablière avant et pendus à la sablière arrière (étriers) ; jambes de force aux angles, une écharpe par côté.
+  - **Toit** séparé de celui de l’Abri, en polycarbonate alvéolaire opale 16 mm sur toute la surface (débord de 30 cm à l’avant et sur les côtés), profils aluminium à capot sur chaque chevron. Il descend vers les Parcs à **8°** (paramètre `pente_toit_preau`) : à 15° il masquait les sorties d’air hautes de l’Abri (ADR 0002). Au moins 2,10 m libres sous le point bas, et 2,00 m au-dessus du palier de la porte de service : 2,42 m sous la sablière avant par défaut.
+  - **Clôture** : grillage soudé de 1,80 m sur des lisses 45×95, filet anti-oiseaux du grillage jusqu’au toit, jupe anti-renard de 50 cm posée à plat tout autour (aucun affouillement). Le grillage ferme aussi le dessous de l’Abri, fixé au châssis : l’Enclos fait ≈ 25,8 m² de confinement par défaut.
+  - **Ouvertures** : portillon d’homme au milieu de l’avant, porte vers le Parc A dans le côté gauche et vers le Parc B dans le côté droit (400 × 500 clair, motorisation réservée).
+
 Dimensionnement selon les règles de l’art, sans note de calcul certifiée. Hypothèses : neige 45 daN/m², vent 60 daN/m², plancher 150 daN/m².
 
 La taille de l’Abri se déduit du nombre de poules et de la densité (3,3 poules/m²), arrondie au module des panneaux (0,50 m) : 30 poules donnent un Abri de 3 × 3 m.

@@ -3,7 +3,7 @@ Châssis;Diagonale de contreventement;Cornière 50×50×5;Acier S235 galvanisé 
 Châssis;Poteau;Tube carré 80×80×3;Acier S235 galvanisé à chaud;580;9
 Châssis;Poutre;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;3000;3
 Châssis;Traverse;Tube rectangulaire 120×60×4;Acier S235 galvanisé à chaud;1400;6
-Pieux;Pieu vissé;Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10;Acier S235 galvanisé à chaud;1600;9
+Pieux;Pieu vissé;Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10;Acier S235 galvanisé à chaud;1600;15
 Ossature;Appui;45×95;Résineux traité autoclave classe 3;1060;1
 Ossature;Appui;45×95;Résineux traité autoclave classe 3;890;1
 Ossature;Appui;45×95;Résineux traité autoclave classe 3;422;2
@@ -128,3 +128,28 @@ Ouvertures;Volet de ventilation réglable;320×290×15;Contreplaqué extérieur 
 Ouvertures;Volet de ventilation réglable;370×290×15;Contreplaqué extérieur 15 mm, charnière et crémaillère;370;2
 Aménagement;Nid roulant;330×500×400;Nid pondoir à œufs roulants, tôle galvanisée et tapis de ponte;330;6
 Aménagement;Perchoir;40×40, arêtes arrondies;Sapin raboté;2790;2
+Charpente du préau;Chevron;63×175;Résineux traité autoclave classe 3;4196;6
+Charpente du préau;Entretoise de chevrons;45×145;Résineux traité autoclave classe 3;857;3
+Charpente du préau;Entretoise de chevrons;45×145;Résineux traité autoclave classe 3;826;2
+Charpente du préau;Jambe de force;75×100;Résineux traité autoclave classe 3;949;4
+Charpente du préau;Poteau du préau;120×120;Résineux traité autoclave classe 4;3030;2
+Charpente du préau;Poteau du préau;120×120;Résineux traité autoclave classe 4;2323;4
+Charpente du préau;Sablière;75×200;Résineux traité autoclave classe 3;4600;2
+Charpente du préau;Écharpe de contreventement;45×145;Résineux traité autoclave classe 3;4163;2
+Couverture du préau;Plaque de polycarbonate;16 mm, largeur 920;Polycarbonate alvéolaire opale 16 mm, face anti-UV;4342;5
+Couverture du préau;Profil à capot;60 mm;Aluminium, profil de jonction à capot et joints;4342;6
+Clôture du préau;Cadre de porte de parc;45×95, 400×500 clair;Résineux traité autoclave classe 3;1580;2
+Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;3906;4
+Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;2908;2
+Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;1548;6
+Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;508;2
+Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;449;6
+Clôture du préau;Portillon;890×1780;Cadre bois et grillage soudé, gonds et loquet;890;1
+Grillage et filet;Filet;hauteur 1552;Filet anti-oiseaux polyéthylène, maille 25 mm;3998;2
+Grillage et filet;Filet;hauteur 1552;Filet anti-oiseaux polyéthylène, maille 25 mm;449;2
+Grillage et filet;Filet;hauteur 990;Filet anti-oiseaux polyéthylène, maille 25 mm;4000;1
+Grillage et filet;Grillage de clôture;hauteur 1800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;4000;1
+Grillage et filet;Grillage de clôture;hauteur 1800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;3998;2
+Grillage et filet;Grillage de clôture;hauteur 1800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;449;2
+Grillage et filet;Grillage de clôture;hauteur 800;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;3134;3
+Grillage et filet;Jupe anti-renard;largeur 500, posée à plat;Grillage soudé galvanisé, maille 50×25, fil 2,5 mm;22272;1

@@ -13,7 +13,7 @@ Un modèle FreeCAD écrit en Python, piloté par un seul fichier de paramètres,
 
 ### Paramètres
 
-Un seul fichier : nombre de poules (30), densité (3,3 poules/m²), hauteur du plancher (0,80 m, de 0,80 à 1,80 m), pente (15°) et débord (30 cm) des toits, dimensions du préau (4 × 4 m), nombre de bandes de tapis (2). La taille de l’abri se déduit du nombre de poules et de la densité, arrondie au module des panneaux (3 × 3 m par défaut). Une valeur hors des limites du PPRi (plancher hors 0,80–1,80 m) est refusée avec un message clair.
+Un seul fichier : nombre de poules (30), densité (3,3 poules/m²), hauteur du plancher (0,80 m, de 0,80 à 1,80 m), pente du toit de l’abri (15°) et du préau (8°), débord des toits (30 cm), dimensions du préau (4 × 4 m), nombre de bandes de tapis (2). La taille de l’abri se déduit du nombre de poules et de la densité, arrondie au module des panneaux (3 × 3 m par défaut). Une valeur hors des limites du PPRi (plancher hors 0,80–1,80 m) est refusée avec un message clair.
 
 ### Structure
 
@@ -34,7 +34,7 @@ Un seul fichier : nombre de poules (30), densité (3,3 poules/m²), hauteur du p
 
 ### Préau
 
-- Poteaux bois sur pieux vissés, 2,10 m libres sous le point bas, toit séparé de celui de l’abri en polycarbonate alvéolaire opale 16 mm sur toute la surface.
+- Poteaux bois sur pieux vissés, 2,10 m libres sous le point bas, toit séparé de celui de l’abri en polycarbonate alvéolaire opale 16 mm sur toute la surface. Sa pente est propre au préau (8° par défaut, paramètre) : à 15° il masquait les sorties d’air hautes de l’abri (voir l’ADR « Pente propre au toit du préau »).
 - Côtés en grillage soudé de 1,80 m, filet entre le grillage et le toit, jupe anti-renard posée à plat.
 - Deux trappes automatiques (réservées) vers le Parc A et le Parc B, un portillon d’homme.
 - Le grillage enveloppe aussi le dessous de l’abri : environ 25 m² de confinement.

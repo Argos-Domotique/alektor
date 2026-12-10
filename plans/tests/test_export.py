@@ -92,8 +92,21 @@ def test_csv_liste_des_pieces(modele):
         "section": "Tube Ø76,1×3,6, hélice Ø250, platine 200×200×10",
         "materiau": "Acier S235 galvanisé à chaud",
         "longueur_mm": "1600",
-        "quantite": "9",
+        "quantite": "15",  # 9 sous le châssis, 6 sous les poteaux du Préau
     }]
     poutres = [l for l in lignes if l["designation"] == "Poutre"]
     assert poutres[0]["longueur_mm"] == "3000"
     assert poutres[0]["quantite"] == "3"
+
+
+def test_couverture_du_preau_et_grillage_translucides(document):
+    """On voit à travers le polycarbonate opale et le grillage ; le reste est
+    opaque."""
+    materiaux = {m["name"]: m for m in document["materials"]}
+    for nom in ("Couverture du préau", "Grillage et filet"):
+        assert materiaux[nom]["alphaMode"] == "BLEND"
+        assert materiaux[nom]["doubleSided"] is True
+        assert materiaux[nom]["pbrMetallicRoughness"]["baseColorFactor"][3] < 1
+    for nom in ("Châssis", "Charpente du préau", "Clôture du préau"):
+        assert "alphaMode" not in materiaux[nom]
+        assert materiaux[nom]["pbrMetallicRoughness"]["baseColorFactor"][3] == 1

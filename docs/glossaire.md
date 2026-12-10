@@ -14,4 +14,7 @@
 - **Bac de rétention** — le bac étanche sous le Tapis qui recueille l’eau du Lavage et la mène au filtre.
 - **Pignon technique** — le pignon de l’Abri, hors de l’enclos et au-dessus de la PHE, qui regroupe le Coffret technique, le bac à fientes et le filtre.
 - **Couloir** — la bande libre de 80 cm le long de la façade intérieure de l’Abri, entre la porte de service et les nids : on y circule sans toucher aux perchoirs.
+- **Enclos** — le Préau et le dessous de l’Abri, fermés par le même grillage : ce que les poules ont en confinement.
+- **Portillon** — la porte d’homme du Préau, au milieu de son côté avant.
+- **Jupe anti-renard** — le grillage posé à plat sur le terrain tout autour de l’Enclos, vers l’extérieur : un renard qui creuse contre la clôture bute dessus. Aucun affouillement.
 - **Rampe** — le plan incliné à tasseaux par lequel les poules montent du Préau à la porte de l’Abri.

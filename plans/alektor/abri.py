@@ -31,7 +31,7 @@ from dataclasses import dataclass
 import FreeCAD
 import Part
 
-from alektor.piece import Piece
+from alektor.piece import Collecte, Piece
 from parametres import ParametreHorsLimites, Parametres
 
 V = FreeCAD.Vector
@@ -381,15 +381,6 @@ class Mur:
 # --- Pièces ------------------------------------------------------------------
 
 
-def _piece(nom, groupe, designation, materiau, section, longueur, forme) -> Piece:
-    boite = forme.BoundBox
-    position = V(round(boite.XMin, 3), round(boite.YMin, 3), round(boite.ZMin, 3))
-    locale = forme.copy()
-    locale.translate(V(-position.x, -position.y, -position.z))
-    return Piece(nom, groupe, designation, materiau, section, round(longueur),
-                 locale, position)
-
-
 def _morceaux(forme: Part.Shape) -> list[Part.Shape]:
     """Les solides d’une forme découpée, dans un ordre stable."""
     solides = [s for s in forme.Solids if s.Volume > 1]
@@ -402,25 +393,7 @@ def _cm(valeur: float) -> str:
     return f"{round(valeur)}"
 
 
-class _Pieces:
-    def __init__(self):
-        self.par_groupe: dict[str, list[Piece]] = {g: [] for g in GROUPES}
-        self.compte: dict[str, int] = {}
-
-    def ajouter(self, groupe, designation, materiau, section, longueur, forme,
-                lieu=""):
-        cle = f"{designation} {lieu}".strip()
-        self.compte[cle] = self.compte.get(cle, 0) + 1
-        nom = f"{cle} {self.compte[cle]}"
-        self.par_groupe[groupe].append(
-            _piece(nom, groupe, designation, materiau, section, longueur, forme)
-        )
-
-    def liste(self) -> list[Piece]:
-        return [piece for g in GROUPES for piece in self.par_groupe[g]]
-
-
-def _ossature(mur: Mur, pieces: _Pieces) -> list[Part.Shape]:
+def _ossature(mur: Mur, pieces: Collecte) -> list[Part.Shape]:
     imp, lieu = mur.imp, mur.nom
     formes = []
 
@@ -468,7 +441,7 @@ def _decoupes(mur: Mur) -> list[Part.Shape]:
     return [mur.boite(b.u0, b.u1, -EXT - 10, INT + 10, b.z0, b.z1) for b in mur.baies]
 
 
-def _couches(mur: Mur, ossature: list[Part.Shape], pieces: _Pieces) -> None:
+def _couches(mur: Mur, ossature: list[Part.Shape], pieces: Collecte) -> None:
     imp, lieu = mur.imp, mur.nom
     decoupes = _decoupes(mur)
 
@@ -529,7 +502,7 @@ def _couches(mur: Mur, ossature: list[Part.Shape], pieces: _Pieces) -> None:
 PVC_MATERIAU = "PVC alvéolaire lisse, lavable"
 
 
-def _ouvertures(mur: Mur, pieces: _Pieces) -> None:
+def _ouvertures(mur: Mur, pieces: Collecte) -> None:
     lieu = mur.nom
     for baie in mur.baies:
         c0, c1, cz0, cz1 = baie.clair
@@ -578,7 +551,7 @@ def _volet(mur: Mur, u0, u1, charniere, hauteur) -> Part.Shape:
     return volet
 
 
-def _plancher(imp: Implantation, pieces: _Pieces) -> None:
+def _plancher(imp: Implantation, pieces: Collecte) -> None:
     centres = [imp.xi0 + k * imp.module for k in range(int((imp.xi1 - imp.xi0) // imp.module) + 1)]
     centres.append(imp.xi1)
     positions = sorted({
@@ -609,7 +582,7 @@ def _plancher(imp: Implantation, pieces: _Pieces) -> None:
             )
 
 
-def _profils_d_angle(imp: Implantation, pieces: _Pieces) -> None:
+def _profils_d_angle(imp: Implantation, pieces: Collecte) -> None:
     c = 20
     for x, sx in ((imp.xi0, 1), (imp.xi1, -1)):
         for y, sy, haut_mur in ((imp.yi0, 1, imp.z_facade), (imp.yi1, -1, imp.z_arriere)):
@@ -623,7 +596,7 @@ def _profils_d_angle(imp: Implantation, pieces: _Pieces) -> None:
                            haut - imp.sol, a.fuse(b).removeSplitter())
 
 
-def _toit(imp: Implantation, pieces: _Pieces) -> None:
+def _toit(imp: Implantation, pieces: Collecte) -> None:
     largeur, hauteur = PANNE
     x0 = -EXT - imp.debord
     x1 = imp.L + EXT + imp.debord
@@ -656,7 +629,7 @@ def _toit(imp: Implantation, pieces: _Pieces) -> None:
         x += utile
 
 
-def _amenagement(imp: Implantation, pieces: _Pieces) -> None:
+def _amenagement(imp: Implantation, pieces: Collecte) -> None:
     # Nids roulants contre le Pignon technique, derrière le Couloir.
     par_rangee = math.ceil(imp.p.nombre_nids / len(NIDS_RANGEES))
     largeur, profondeur, hauteur = NID
@@ -688,7 +661,7 @@ def _amenagement(imp: Implantation, pieces: _Pieces) -> None:
 
 def abri(p: Parametres) -> list[Piece]:
     imp = Implantation(p)
-    pieces = _Pieces()
+    pieces = Collecte(GROUPES)
     for mur in imp.murs():
         ossature = _ossature(mur, pieces)
         _couches(mur, ossature, pieces)
