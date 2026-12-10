@@ -14,6 +14,9 @@ Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCA
 | `alektor/pignon.py` | La console du Pignon technique : bras sur les poteaux du châssis et plateau, hors de l’enclos, au-dessus de la PHE. |
 | `alektor/reservations.py` | Les Réservations : volumes nommés et colorés des automatismes futurs (portes, Tapis, Bac de rétention, console, gaines, RFID, gouttière…), et leurs couleurs. |
 | `alektor/piece.py` | Une pièce : forme FreeCAD et débit (désignation, section, longueur) ; `Collecte` les range par groupe et les nomme. |
+| `prix.csv` | **La table de prix**, tenue à la main : référence, article, mesure du besoin (u, m, m²), conditionnement, unité d’achat, prix unitaire TTC, date du relevé, type de fournisseur. Aucune récupération automatique. |
+| `alektor/prix.py` | Lit et valide `prix.csv` (colonnes, mesure, prix, date, référence en double). |
+| `alektor/chiffrage.py` | La liste des pièces chiffrée : débit relié aux références de la table, quincaillerie et outils par sous-ensemble, chutes, total daté du relevé le plus ancien ; une ligne sans prix est signalée, jamais comptée à zéro. |
 | `alektor/export.py` | Vue 3D glTF, liste des pièces CSV (sans les Réservations) et tableau des cotes des Réservations CSV, déterministes. |
 | `alektor/dessin.py` | Les vues des plans : projection TechDraw (lignes cachées retirées), coupe par un plan ; mise en page sur une planche A3 (échelle normalisée, cotes, niveaux, cartouche). |
 | `alektor/planches.py` | Les plans A3 : vue d’ensemble, élévations, châssis et pieux, détails ; plan de masse générique (DP2), coupe avec terrain, PHE et marge de 30 cm (DP3), façades et toitures (DP4). Rien qui localise le terrain. |
@@ -30,7 +33,7 @@ freecadcmd plans/generer.py
 
 Sous macOS : `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd plans/generer.py`.
 
-Les livrables vont dans `docs-site/static/plans/` (publiés avec la documentation) : **commite-les**. La CI (`.github/workflows/plans.yml`) relance le script et échoue s’ils ne correspondent plus au modèle.
+Les livrables vont dans `docs-site/static/plans/` (publiés avec la documentation) : **commite-les**. `pieces-chiffrees.csv` y prend ses prix dans `prix.csv` : après un relevé, régénère. La CI (`.github/workflows/plans.yml`) relance le script et échoue s’ils ne correspondent plus au modèle.
 
 ## Tests
 

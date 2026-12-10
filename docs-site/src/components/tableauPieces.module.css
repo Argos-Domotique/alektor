@@ -1,0 +1,12 @@
+.sansPrix {
+  background: var(--ifm-color-danger-contrast-background);
+}
+
+.nombre {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.total {
+  font-weight: bold;
+}

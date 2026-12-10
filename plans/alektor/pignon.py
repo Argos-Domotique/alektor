@@ -29,7 +29,7 @@ GROUPE = "Console du pignon technique"
 BRAS = (60, 60)  # largeur, hauteur (tube carré)
 BRAS_SECTION = "Tube carré 60×60×4"
 PLATEAU = 30
-PLATEAU_SECTION = "Caillebotis acier galvanisé 30 mm, maille 30×30"
+PLATEAU_SECTION = "Caillebotis acier galvanisé 30 mm, maille 30×30, largeur {}"
 MARGE = 20  # entre la PHE et le dessous des bras
 # Le plateau commence au-delà du grillage du dessous de l’Abri (65 mm au-delà
 # du châssis, voir preau.DEGAGEMENT_ABRI) et va jusqu’au coffret technique.
@@ -78,5 +78,6 @@ def console(p: Parametres) -> list[Piece]:
     plateau = Part.makeBox(c.x1 - c.x0, c.y1 - c.y0, PLATEAU,
                            V(c.x0, c.y0, c.dessus - PLATEAU))
     pieces.append(depuis_forme("Plateau de console", GROUPE, "Plateau de console",
-                               chassis.ACIER, PLATEAU_SECTION, c.y1 - c.y0, plateau))
+                               chassis.ACIER, PLATEAU_SECTION.format(round(c.x1 - c.x0)),
+                               c.y1 - c.y0, plateau))
     return pieces

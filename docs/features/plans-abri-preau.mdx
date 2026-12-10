@@ -5,6 +5,7 @@ title: Plans de l’abri et du préau
 
 import Vue3D from '@site/src/components/Vue3D';
 import TableauReservations from '@site/src/components/TableauReservations';
+import TableauPieces from '@site/src/components/TableauPieces';
 
 # Plans de l’abri et du préau
 
@@ -69,7 +70,21 @@ Coin bas de chaque volume et ses dimensions, en millimètres, pour les paramètr
 
 ## Liste des pièces
 
-[Télécharger la liste des pièces (CSV)](pathname:///plans/pieces.csv) : débit brut, une ligne par pièce identique, sans prix.
+Pour acheter et découper, pour les paramètres par défaut. [Télécharger la liste chiffrée (CSV)](pathname:///plans/pieces-chiffrees.csv) ou le [débit brut sans prix (CSV)](pathname:///plans/pieces.csv).
+
+- **Débit** : chaque pièce du modèle avec sa section et sa longueur de découpe, une ligne par pièce identique. Le bois, l’acier et les profils s’achètent au mètre, les panneaux, grillages et filets à la surface (10 % de plus pour les chutes), le reste à la pièce.
+- **Quincaillerie**, par sous-ensemble : boulons, vis, sabots, étriers, pieds de poteau, mastic… comptés depuis les pièces du modèle selon les règles de l’art (deux sabots par lambourde, quatre boulons par pieu, une vis de bardage à chaque tasseau…), arrondis à la boîte. Les règles sont écrites dans `plans/alektor/chiffrage.py`.
+- **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois. Le sous-total à part permet de retirer ceux qu’on a déjà.
+
+Les prix viennent de **`plans/prix.csv`**, une table tenue à la main et versionnée : référence, article, unité d’achat, prix unitaire TTC, date du relevé et type de fournisseur. Rien n’est récupéré automatiquement : on relève un prix, on corrige la ligne et sa date, on régénère. Le total affiche la date du relevé le plus ancien. Une pièce sans prix (référence absente de la table) reste dans la liste, surlignée, marquée « sans prix » : elle n’est jamais comptée à zéro, et le total se dit partiel.
+
+:::caution Prix estimés
+
+Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main, pas des devis : à remplacer par les prix des fournisseurs avant d’acheter. Le nombre et la longueur des pieux sont à confirmer par le fournisseur selon le sol.
+
+:::
+
+<TableauPieces src="/plans/pieces-chiffrees.csv" />
 
 ## Régénérer
 
@@ -77,4 +92,4 @@ Coin bas de chaque volume et ses dimensions, en millimètres, pour les paramètr
 freecadcmd plans/generer.py
 ```
 
-Le script écrit `docs-site/static/plans/abri-preau.gltf`, `docs-site/static/plans/pieces.csv`, `docs-site/static/plans/reservations.csv` et les [plans PDF](plans-a3), à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
+Le script écrit `docs-site/static/plans/abri-preau.gltf`, `docs-site/static/plans/pieces.csv`, `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`), `docs-site/static/plans/reservations.csv` et les [plans PDF](plans-a3), à commiter. La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
