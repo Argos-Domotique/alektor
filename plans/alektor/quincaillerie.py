@@ -7,8 +7,13 @@ il est la quincaillerie et les pièces qu’il assemble. Pour une référence
 dessinée, le chiffrage compte les objets placés (une seule source) ; les vis ne
 sont pas dessinées et gardent leurs règles de calcul (chiffrage.py).
 
-Le placement revient au module qui dessine les pièces fixées (châssis, abri) :
-lui seul connaît leurs cotes. Ce module donne les formes et les sortes.
+Le placement revient au module qui dessine les pièces fixées (châssis, abri,
+préau, accès) : lui seul connaît leurs cotes. Ce module donne les formes et les
+sortes.
+
+Une ferrure vendue avec la pièce qu’elle équipe (gonds du portillon, crochets
+des limons) est dessinée sous une Sorte sans référence : elle n’est jamais
+chiffrée à part.
 """
 
 from __future__ import annotations
@@ -49,10 +54,33 @@ SABOT_45x95 = Sorte("SABOT-45x95", "Sabot 45×95",
                     "Tôle 2 mm, ailes intérieures", 85)
 EQUERRE_90 = Sorte("EQUERRE-90", "Équerre 90",
                    "Équerre renforcée, tôle 3 mm", 90)
+BOULON_M10x120 = Sorte("BOULON-M10x120", "Boulon M10×120",
+                       "Tête hexagonale, écrou et 2 rondelles", 120, 10)
+BOULON_M12x160 = Sorte("BOULON-M12x160", "Boulon M12×160",
+                       "Tête hexagonale, écrou et 2 rondelles", 160, 12)
+BOULON_M12x200 = Sorte("BOULON-M12x200", "Boulon M12×200",
+                       "Tête hexagonale, écrou et 2 rondelles", 200, 12)
+SABOT_45x145 = Sorte("SABOT-45x145", "Sabot 45×145",
+                     "Tôle 2 mm, joues et ailes sur l’appui", 100)
+ETRIER_63x175 = Sorte("ETRIER-63x175", "Étrier 63×175",
+                      "Tôle 2 mm, à ailes extérieures", 140)
+PIED_POTEAU_U120 = Sorte("PIED-POTEAU-U120", "Pied de poteau U120",
+                         "Platine et deux joues, tôle 4 mm", 200)
+PIED_POTEAU_U90 = Sorte("PIED-POTEAU-U90", "Pied de poteau U90",
+                        "Platine et deux joues, tôle 4 mm", 150)
+GONDS_LOQUET = Sorte("GONDS-LOQUET", "Gonds et loquet",
+                     "Paire de gonds et loquet", 60)
+# Vendus avec la pièce qu’ils équipent : sans référence, jamais chiffrés à part.
+GONDS_LOQUET_FOURNIS = Sorte("", "Gonds et loquet",
+                             "Fournis avec la porte", 60)
+CROCHET_LIMON = Sorte("", "Crochet d’accrochage",
+                      "Fourni avec le limon, démontable", 90)
 
 TOLE_SABOT = 2
 PROFONDEUR_SABOT = 60
 TOLE_EQUERRE = 3
+TOLE_PIED = 4
+TOLE_FERRURE = 6  # gonds, loquet, crochet : ce qui dépasse de la pièce
 EQUERRE = (40, 90, 30)  # largeur, aile contre la pièce, aile sur l’appui
 
 
@@ -71,7 +99,7 @@ def ajouter(pieces: Collecte, sorte: Sorte, forme: Part.Shape,
     )
 
 
-def _boite(x0, x1, y0, y1, z0, z1) -> Part.Shape:
+def boite(x0, x1, y0, y1, z0, z1) -> Part.Shape:
     x0, x1 = sorted((x0, x1))
     y0, y1 = sorted((y0, y1))
     z0, z1 = sorted((z0, z1))
@@ -108,14 +136,14 @@ def sabot(largeur: float, hauteur: float, sens: int,
     t, p = TOLE_SABOT, sens * PROFONDEUR_SABOT
     x0 = -t if joues[0] else 0
     x1 = largeur + t if joues[1] else largeur
-    morceaux = [_boite(0, largeur, 0, sens * t, 0, hauteur)]
+    morceaux = [boite(0, largeur, 0, sens * t, 0, hauteur)]
     if joues[0]:
-        morceaux.append(_boite(-t, 0, 0, p, 0, hauteur))
+        morceaux.append(boite(-t, 0, 0, p, 0, hauteur))
     if joues[1]:
-        morceaux.append(_boite(largeur, largeur + t, 0, p, 0, hauteur))
+        morceaux.append(boite(largeur, largeur + t, 0, p, 0, hauteur))
     # Dessiné sans rien sous la solive (le Tapis court dessous) : le fond est
     # logé dans ses 2 derniers millimètres.
-    return _boite(x0, x1, 0, p, 0, t).fuse(morceaux).removeSplitter()
+    return boite(x0, x1, 0, p, 0, t).fuse(morceaux).removeSplitter()
 
 
 def equerre(sens: int) -> Part.Shape:
@@ -124,7 +152,42 @@ def equerre(sens: int) -> Part.Shape:
     pièce, l’autre repose sur l’appui, vers y·sens ; largeur le long de x."""
     largeur, aile_piece, aile_appui = EQUERRE
     t = TOLE_EQUERRE
-    return _boite(0, largeur, 0, sens * t, 0, aile_piece).fuse(
-        _boite(0, largeur, 0, sens * aile_appui, 0, t)
+    return boite(0, largeur, 0, sens * t, 0, aile_piece).fuse(
+        boite(0, largeur, 0, sens * aile_appui, 0, t)
     ).removeSplitter()
 
+
+
+def plaques(*boites: Part.Shape) -> Part.Shape:
+    """Une ferrure faite de plaques (gonds et loquet, crochet) : un seul objet."""
+    return boites[0].fuse(list(boites[1:])).removeSplitter() if len(boites) > 1 \
+        else boites[0]
+
+
+def pied_de_poteau(x0, x1, y0, y1, z0, hauteur) -> Part.Shape:
+    """Les deux joues d’un pied de poteau en U, contre les faces x0 et x1 d’un
+    poteau qui pose en z0 ; sa platine, sous le poteau, n’est pas dessinée."""
+    t = TOLE_PIED
+    return plaques(boite(x0 - t, x0, y0, y1, z0, z0 + hauteur),
+                   boite(x1, x1 + t, y0, y1, z0, z0 + hauteur))
+
+
+AILE_SABOT = 30  # aile d’un sabot posée sur l’appui, à côté de la solive
+
+
+def sabot_sur_appui(largeur, hauteur, profondeur,
+                    joues: tuple[bool, bool] = (True, True)) -> Part.Shape:
+    """Un sabot qui tient une solive posée sur son appui, repère : solive de
+    x = 0 à `largeur`, appui de y = 0 à `profondeur`, dessus de l’appui en
+    z = 0. Une joue contre chaque côté de la solive, son aile sur l’appui ;
+    pas de joue du côté d’une pièce voisine (`joues` : côté x = 0, côté
+    x = largeur)."""
+    t, a = TOLE_SABOT, AILE_SABOT
+    morceaux = []
+    if joues[0]:
+        morceaux += [boite(-t, 0, 0, profondeur, 0, hauteur),
+                     boite(-t - a, -t, 0, profondeur, 0, t)]
+    if joues[1]:
+        morceaux += [boite(largeur, largeur + t, 0, profondeur, 0, hauteur),
+                     boite(largeur + t, largeur + t + a, 0, profondeur, 0, t)]
+    return plaques(*morceaux)

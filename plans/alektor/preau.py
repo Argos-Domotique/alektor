@@ -30,6 +30,14 @@ le toit au-dessus du palier de la porte de service (1 m devant la façade, au
 niveau du Sol de l’Abri) : avec un plancher haut, le toit du Préau monte. Pour
 rester sous les sorties d’air hautes de l’Abri, les chevrons sont pendus à la
 sablière arrière (étriers) au lieu de reposer dessus.
+
+Quincaillerie (quincaillerie.py) : un pied de poteau en U sur chaque pieu, ses
+joues sur les faces des poteaux qui ne portent pas de lisse (les lisses d’angle
+sont entaillées à leur passage) ; les sablières boulonnées d’aplomb sur les
+poteaux ; les jambes de force et les écharpes boulonnées à leurs abouts ; un
+étrier au bout arrière de chaque chevron, deux équerres sur la sablière avant ;
+gonds et loquet sur chaque porte de Parc (côté Parc) et sur le portillon
+(fournis avec lui).
 """
 
 from __future__ import annotations
@@ -40,6 +48,7 @@ import FreeCAD
 import Part
 
 from alektor import abri, acces, pignon
+from alektor import quincaillerie as q
 from alektor.chassis import PIEU_HORS_SOL, PIEU_PLATINE, pieu
 from alektor.piece import Collecte, Piece
 from parametres import Parametres
@@ -232,13 +241,20 @@ class Implantation:
 # --- Pièces ------------------------------------------------------------------
 
 
-def _charpente(imp: Implantation, pieces: Collecte) -> list[Part.Shape]:
+def _charpente(imp: Implantation, pieces: Collecte,
+               pieux: dict[str, Piece]) -> tuple[list[Part.Shape], list[Part.Shape]]:
+    """Les pièces de la charpente et leur quincaillerie ; rend les formes de la
+    charpente (le filet s’y découpe) et celles des pieds de poteau (les lisses
+    s’y entaillent)."""
     formes = []
+    par_lieu: dict[str, dict[str, Piece]] = {}
 
     def ajouter(designation, materiau, section, longueur, forme, lieu=""):
         formes.append(forme)
-        pieces.ajouter(CHARPENTE, designation, materiau, section, longueur, forme,
-                       lieu)
+        piece = pieces.ajouter(CHARPENTE, designation, materiau, section,
+                               longueur, forme, lieu)
+        par_lieu.setdefault(designation, {})[lieu] = piece
+        return piece
 
     for lieu, x, y in imp.poteaux():
         avant = y == imp.y_poteaux_avant
@@ -257,10 +273,12 @@ def _charpente(imp: Implantation, pieces: Collecte) -> list[Part.Shape]:
 
     # Chevrons sous chaque joint et chaque rive des plaques de polycarbonate.
     chevrons = _chevrons(imp)
+    pieces_chevrons = []
     for c0, c1 in chevrons:
-        ajouter("Chevron", BOIS, "63×175",
-                imp.longueur_rampant(imp.y_sabliere_arriere),
-                imp.incline(c0, c1, 0, CHEVRON[1], imp.y_sabliere_arriere))
+        pieces_chevrons.append(ajouter(
+            "Chevron", BOIS, "63×175",
+            imp.longueur_rampant(imp.y_sabliere_arriere),
+            imp.incline(c0, c1, 0, CHEVRON[1], imp.y_sabliere_arriere)))
     # Une file d’entretoises à mi-portée, dessus au ras des chevrons.
     milieu = (imp.y_sabliere_avant + imp.y_sabliere_arriere + SABLIERE[0]) / 2
     for (_, a), (b, _) in zip(chevrons, chevrons[1:]):
@@ -272,7 +290,140 @@ def _charpente(imp: Implantation, pieces: Collecte) -> list[Part.Shape]:
 
     _jambes(imp, ajouter)
     _echarpes(imp, ajouter)
+
+    poteaux, sablieres = par_lieu["Poteau du préau"], par_lieu["Sablière"]
+    pieds = _pieds_de_poteau(imp, pieces, poteaux, pieux)
+    _boulons_sablieres(imp, pieces, poteaux, sablieres)
+    _boulons_jambes(imp, pieces, poteaux, sablieres, par_lieu["Jambe de force"])
+    _boulons_echarpes(imp, pieces, poteaux, par_lieu["Écharpe de contreventement"])
+    _connecteurs_chevrons(imp, pieces, chevrons, pieces_chevrons, sablieres)
+    return formes, pieds
+
+
+# --- Quincaillerie de la charpente --------------------------------------------
+
+BOULONS_PIED_Z = (130, 180)  # au-dessus du dessous du poteau
+ENTRAXE_BOULONS_SABLIERE = 50
+BOULON_DANS_LA_PIECE = 40  # où la tête d’un boulon est noyée, depuis l’about
+BOULONS_ECHARPE_HAUT = (-40, 40)  # autour de l’axe, contre le poteau avant
+
+
+def _pieds_de_poteau(imp, pieces: Collecte, poteaux, pieux) -> list[Part.Shape]:
+    """Un pied en U sous chaque poteau, joues sur ses faces gauche et droite,
+    et deux boulons au travers."""
+    formes = []
+    for lieu, _, _ in imp.poteaux():
+        poteau = poteaux[lieu]
+        b = poteau.forme.BoundBox
+        forme = q.pied_de_poteau(b.XMin, b.XMax, b.YMin, b.YMax, PIEU_HORS_SOL,
+                                 q.PIED_POTEAU_U120.longueur_mm)
+        formes.append(forme)
+        pied = q.ajouter(pieces, q.PIED_POTEAU_U120, forme, CHARPENTE, poteau,
+                         pieux[lieu])
+        t = q.TOLE_PIED
+        for dz in BOULONS_PIED_Z:
+            z = PIEU_HORS_SOL + dz
+            q.ajouter(pieces, q.BOULON_M12x160,
+                      q.boulon(12, V(b.XMin - t, b.Center.y, z),
+                               V(b.XMax + t, b.Center.y, z)),
+                      CHARPENTE, poteau, pied)
     return formes
+
+
+def _boulons_sablieres(imp, pieces: Collecte, poteaux, sablieres) -> None:
+    """Deux boulons d’aplomb par poteau, tête noyée dans le dessus de la
+    sablière, écrou dans une mortaise en tête du poteau."""
+    for lieu, x, y in imp.poteaux():
+        sabliere = sablieres["avant" if y == imp.y_poteaux_avant else "arrière"]
+        b = sabliere.forme.BoundBox
+        for dx in (-ENTRAXE_BOULONS_SABLIERE / 2, ENTRAXE_BOULONS_SABLIERE / 2):
+            xc = x + POTEAU / 2 + dx
+            q.ajouter(pieces, q.BOULON_M12x200,
+                      q.boulon(12, V(xc, b.Center.y, b.ZMax),
+                               V(xc, b.Center.y, b.ZMin), tete="noyee"),
+                      CHARPENTE, sabliere, poteaux[lieu])
+
+
+def _boulons_jambes(imp, pieces: Collecte, poteaux, sablieres, jambes) -> None:
+    """Un boulon à chaque about d’une jambe de force : au travers du poteau,
+    tête noyée dans la jambe ; d’aplomb dans la sablière, écrou dans une
+    mortaise. Le boulon du poteau évite les lisses de clôture."""
+    for lieu, x, y in imp.poteaux():
+        if lieu not in jambes:
+            continue
+        jambe, poteau = jambes[lieu], poteaux[lieu]
+        avant = lieu.startswith("avant")
+        sabliere = sablieres["avant" if avant else "arrière"]
+        haut = sabliere.forme.BoundBox.ZMin
+        gauche = lieu.endswith("gauche")
+        face = x + POTEAU if gauche else x
+        sens = 1 if gauche else -1
+        yc = y + POTEAU / 2
+        bas = haut - JAMBE_PORTEE  # l’axe de la jambe sur la face du poteau
+        rayon = 0.85 * 12
+        dz = next(d for d in (0, -45, 45) if not any(
+            z - rayon < bas + d < z + LISSE[1] + rayon for z in LISSES_Z))
+        q.ajouter(pieces, q.BOULON_M12x160,
+                  q.boulon(12, V(face + sens * (dz + 30), yc, bas + dz),
+                           V(face - sens * POTEAU, yc, bas + dz), tete="noyee"),
+                  CHARPENTE, jambe, poteau)
+        xh = face + sens * JAMBE_PORTEE
+        q.ajouter(pieces, q.BOULON_M12x160,
+                  q.boulon(12, V(xh, yc, haut - BOULON_DANS_LA_PIECE),
+                           V(xh, yc, haut + 150), tete="noyee"),
+                  CHARPENTE, jambe, sabliere)
+
+
+def _boulons_echarpes(imp, pieces: Collecte, poteaux, echarpes) -> None:
+    """Trois boulons par écharpe, au travers des poteaux, tête noyée dans
+    l’écharpe : deux en haut contre le poteau avant, un en bas."""
+    ya = imp.y_poteaux_avant + POTEAU
+    yb = imp.y_poteaux_arriere
+    za, zb = imp.z_sabliere_avant - 150, 300  # comme _echarpes
+    d = BOULON_DANS_LA_PIECE
+    for cote, x in (("gauche", imp.X0 + RETRAIT), ("droite", imp.X1 - RETRAIT - POTEAU)):
+        echarpe = echarpes[cote]
+        xc = x + POTEAU / 2
+        for dz in BOULONS_ECHARPE_HAUT:
+            q.ajouter(pieces, q.BOULON_M12x160,
+                      q.boulon(12, V(xc, ya + d, za + dz),
+                               V(xc, imp.y_poteaux_avant, za + dz), tete="noyee"),
+                      CHARPENTE, echarpe, poteaux[f"avant {cote}"])
+        q.ajouter(pieces, q.BOULON_M12x160,
+                  q.boulon(12, V(xc, yb - d, zb), V(xc, yb + POTEAU, zb),
+                           tete="noyee"),
+                  CHARPENTE, echarpe, poteaux[f"arrière {cote}"])
+
+
+def _connecteurs_chevrons(imp, pieces: Collecte, chevrons, pieces_chevrons,
+                          sablieres) -> None:
+    """Un étrier au bout arrière de chaque chevron, pendu à la sablière
+    arrière ; deux équerres sur la sablière avant, une de chaque côté du
+    chevron, ou les deux côte à côte à l’intérieur pour un chevron de rive."""
+    avant, arriere = sablieres["avant"], sablieres["arrière"]
+    y_bout = imp.y_sabliere_arriere
+    z_bout = imp.dessous_chevrons(y_bout)
+    yc = imp.y_sabliere_avant + SABLIERE[0] / 2
+    largeur_equerre = q.EQUERRE[0]
+    x_rive = (chevrons[0][0], chevrons[-1][1])
+    for (c0, c1), chevron in zip(chevrons, pieces_chevrons):
+        etrier = q.sabot(c1 - c0, q.ETRIER_63x175.longueur_mm, -1)
+        etrier.rotate(V(0, 0, 0), V(1, 0, 0), imp.p.pente_toit_preau)
+        etrier.translate(V(c0, y_bout, z_bout))
+        q.ajouter(pieces, q.ETRIER_63x175, etrier, CHARPENTE, chevron, arriere)
+
+        if c0 == x_rive[0]:
+            poses = [(c1, 1, -largeur_equerre), (c1, 1, 0)]
+        elif c1 == x_rive[1]:
+            poses = [(c0, -1, -largeur_equerre), (c0, -1, 0)]
+        else:
+            poses = [(c0, -1, -largeur_equerre / 2), (c1, 1, -largeur_equerre / 2)]
+        for face, cote, dy in poses:
+            # equerre(sens) tournée d’un quart de tour : ses ailes vers x·cote.
+            equerre = q.equerre(-cote)
+            equerre.rotate(V(0, 0, 0), V(0, 0, 1), 90)
+            equerre.translate(V(face, yc + dy, imp.z0))
+            q.ajouter(pieces, q.EQUERRE_90, equerre, CHARPENTE, chevron, avant)
 
 
 def _tranche(imp: Implantation, forme: Part.Shape, y: float, epaisseur: float):
@@ -409,22 +560,28 @@ def _cadres(imp: Implantation) -> list[tuple[str, Part.Shape]]:
     return cadres
 
 
-def _cloture(imp: Implantation, pieces: Collecte, charpente: list[Part.Shape]) -> None:
+def _cloture(imp: Implantation, pieces: Collecte, charpente: list[Part.Shape],
+             pieds: list[Part.Shape]) -> None:
     ouvertures = _ouvertures(imp)
     cadres = _cadres(imp)
     p0, p1 = imp.portillon()
 
     for parc, cadre in cadres:
-        pieces.ajouter(CLOTURE, "Cadre de porte de parc", BOIS,
-                       f"45×95, {PORTE_PARC[0]}×{PORTE_PARC[1]} clair",
-                       PORTE_PARC[1] * 2 + PORTE_PARC[0] + 4 * CADRE, cadre,
-                       f"vers le {parc}")
+        piece = pieces.ajouter(CLOTURE, "Cadre de porte de parc", BOIS,
+                               f"45×95, {PORTE_PARC[0]}×{PORTE_PARC[1]} clair",
+                               PORTE_PARC[1] * 2 + PORTE_PARC[0] + 4 * CADRE, cadre,
+                               f"vers le {parc}")
+        q.ajouter(pieces, q.GONDS_LOQUET, _gonds_porte_de_parc(imp, parc),
+                  CLOTURE, piece)
     jeu, garde = PORTILLON_JEU
-    pieces.ajouter(CLOTURE, "Portillon", "Cadre bois et grillage soudé, gonds et loquet",
-                   f"{round(p1 - p0 - 2 * jeu)}×{GRILLAGE_HAUTEUR - garde}",
-                   p1 - p0 - 2 * jeu,
-                   _boite(p0 + jeu, p1 - jeu, imp.Y0 + MAILLE, imp.Y0 + RETRAIT,
-                          garde, GRILLAGE_HAUTEUR))
+    portillon = pieces.ajouter(
+        CLOTURE, "Portillon", "Cadre bois et grillage soudé, gonds et loquet",
+        f"{round(p1 - p0 - 2 * jeu)}×{GRILLAGE_HAUTEUR - garde}",
+        p1 - p0 - 2 * jeu,
+        _boite(p0 + jeu, p1 - jeu, imp.Y0 + MAILLE, imp.Y0 + RETRAIT,
+               garde, GRILLAGE_HAUTEUR))
+    q.ajouter(pieces, q.GONDS_LOQUET_FOURNIS,
+              _gonds_portillon(imp, p0 + jeu, p1 - jeu), CLOTURE, portillon)
 
     # Lisses à trois hauteurs, interrompues aux ouvertures et aux cadres.
     obstacles = [_englobe(o) for o in ouvertures + [c for _, c in cadres]]
@@ -434,6 +591,7 @@ def _cloture(imp: Implantation, pieces: Collecte, charpente: list[Part.Shape]) -
         for z in LISSES_Z:
             lisse = _boite(x0, x1, y0, y1, z, z + LISSE[1])
             lisse = lisse.cut(obstacles)
+            lisse = lisse.cut(pieds)  # entaille au passage d’un pied de poteau
             for morceau in _morceaux(lisse):
                 b = morceau.BoundBox
                 pieces.ajouter(CLOTURE, "Lisse de clôture", BOIS, "45×95",
@@ -478,6 +636,41 @@ def _cloture(imp: Implantation, pieces: Collecte, charpente: list[Part.Shape]) -
                    f"largeur {JUPE}, posée à plat", enclos.Wires[0].Length, jupe)
 
 
+GOND = (35, 40)  # largeur (le long du montant), hauteur
+LOQUET = (35, 60)
+
+
+def _gonds_porte_de_parc(imp: Implantation, parc: str) -> Part.Shape:
+    """Deux gonds sur le montant arrière du cadre et un loquet sur le montant
+    avant, côté Parc, par-dessus le grillage : côté Préau, la trappe motorisée
+    est réservée (reservations.py)."""
+    b = imp.porte_de_parc(parc).BoundBox
+    t = q.TOLE_FERRURE
+    if parc == "Parc A":
+        x0, x1 = imp.X0 - t, imp.X0
+    else:
+        x0, x1 = imp.X1, imp.X1 + t
+    largeur, hauteur = GOND
+    marge = (CADRE - largeur) / 2
+    gonds = [q.boite(x0, x1, b.YMax + marge, b.YMax + CADRE - marge, z, z + hauteur)
+             for z in (b.ZMin + 60, b.ZMax - 60 - hauteur)]
+    zl = (b.ZMin + b.ZMax - LOQUET[1]) / 2
+    loquet = q.boite(x0, x1, b.YMin - CADRE + marge, b.YMin - marge, zl, zl + LOQUET[1])
+    return q.plaques(*gonds, loquet)
+
+
+def _gonds_portillon(imp: Implantation, x0: float, x1: float) -> Part.Shape:
+    """Deux gonds du côté gauche, un loquet du côté droit, sur la face
+    extérieure du portillon."""
+    t = q.TOLE_FERRURE
+    y0, y1 = imp.Y0 + MAILLE - t, imp.Y0 + MAILLE
+    largeur, hauteur = GOND
+    gonds = [q.boite(x0, x0 + largeur, y0, y1, z, z + hauteur) for z in (300, 1450)]
+    zl = 1000
+    loquet = q.boite(x1 - LOQUET[0], x1, y0, y1, zl, zl + LOQUET[1])
+    return q.plaques(*gonds, loquet)
+
+
 def _englobe(forme: Part.Shape) -> Part.Shape:
     b = forme.BoundBox
     return _boite(b.XMin, b.XMax, b.YMin, b.YMax, b.ZMin, b.ZMax)
@@ -490,22 +683,23 @@ def _morceaux(forme: Part.Shape) -> list[Part.Shape]:
     ))
 
 
-def _pieux(imp: Implantation) -> list[Piece]:
+def _pieux(imp: Implantation) -> dict[str, Piece]:
     """Un pieu sous chaque poteau. Sous les poteaux du portillon, le pieu est
     décalé vers l’extérieur : sa platine affleure le passage sans y dépasser."""
-    pieux = []
+    pieux = {}
     for lieu, x, y in imp.poteaux():
         decalage = {"portillon gauche": -1, "portillon droite": 1}.get(lieu, 0)
         decalage *= (PIEU_PLATINE[0] - POTEAU) / 2
-        pieux.append(pieu(f"Pieu du préau {lieu}",
-                          x + POTEAU / 2 + decalage, y + POTEAU / 2))
+        pieux[lieu] = pieu(f"Pieu du préau {lieu}",
+                           x + POTEAU / 2 + decalage, y + POTEAU / 2)
     return pieux
 
 
 def preau(p: Parametres) -> list[Piece]:
     imp = Implantation(p)
-    pieces = Collecte(GROUPES)
-    charpente = _charpente(imp, pieces)
+    pieces = Collecte(GROUPES + (q.GROUPE,))
+    pieux = _pieux(imp)
+    charpente, pieds = _charpente(imp, pieces, pieux)
     _couverture(imp, pieces)
-    _cloture(imp, pieces, charpente)
-    return _pieux(imp) + pieces.liste()
+    _cloture(imp, pieces, charpente, pieds)
+    return list(pieux.values()) + pieces.liste()

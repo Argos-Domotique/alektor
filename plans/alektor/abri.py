@@ -643,9 +643,17 @@ def _ouvertures(mur: Mur, pieces: Collecte) -> None:
             bati = brut.cut(mur.boite(c0, c1, -EXT - 10, INT + 10, cz0 - 10, cz1))
             pieces.ajouter(OUVERTURES, "Bâti de porte de service", BOIS,
                            f"{clair} clair", cz1 - cz0 + BATI, bati, lieu)
-            pieces.ajouter(OUVERTURES, "Porte de service",
-                           "Porte pleine bois isolée, serrure", f"{clair}×40",
-                           cz1 - cz0, mur.boite(c0, c1, 30, 70, cz0, cz1), lieu)
+            porte = pieces.ajouter(OUVERTURES, "Porte de service",
+                                   "Porte pleine bois isolée, serrure", f"{clair}×40",
+                                   cz1 - cz0, mur.boite(c0, c1, 30, 70, cz0, cz1), lieu)
+            # Gonds et serrure vendus avec la porte, sur sa face extérieure.
+            t = q.TOLE_FERRURE
+            ferrures = [mur.boite(c0, c0 + 35, 30 - t, 30, z, z + 40)
+                        for z in (cz0 + 200, cz1 - 240)]
+            ferrures.append(mur.boite(c1 - 35, c1, 30 - t, 30,
+                                      cz0 + 1000, cz0 + 1060))
+            q.ajouter(pieces, q.GONDS_LOQUET_FOURNIS, q.plaques(*ferrures),
+                      OUVERTURES, porte)
         elif baie.genre == "porte_poules":
             cadre = brut.cut(mur.boite(c0, c1, -EXT - 10, INT + 10, cz0 - 10, cz1))
             pieces.ajouter(OUVERTURES, "Cadre de porte des poules", BOIS,

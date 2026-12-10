@@ -18,6 +18,12 @@ meunier s’y accroche et descend vers l’avant du Préau : on le décroche et 
 l’emporte (démontable). Ses contremarches sont égales, d’au plus 20 cm, le
 palier faisant la dernière marche.
 
+Quincaillerie (quincaillerie.py) : un pied de poteau en U sur chaque pieu des
+paliers, boulonné au poteau ; les sommiers boulonnés d’aplomb sur les poteaux ;
+un sabot à chaque croisement d’une solive et d’un sommier ; deux boulons par
+montant de garde-corps, au travers de la solive de rive ; un crochet en haut de
+chaque limon de l’escalier, fourni avec lui.
+
 La Rampe est la plus longue des deux : le Préau s’allonge pour qu’elle y tienne
 avec DEGAGEMENT libre devant son pied (voir preau.Implantation).
 """
@@ -31,6 +37,7 @@ import FreeCAD
 import Part
 
 from alektor import abri
+from alektor import quincaillerie as q
 from alektor.chassis import PIEU_HORS_SOL, PIEU_PLATINE, pieu
 from alektor.chassis import POTEAU as POTEAU_CHASSIS
 from alektor.piece import Collecte, Piece
@@ -228,25 +235,47 @@ def _palier_rampe(t: Troncon, axe, x0, x1, numero, pieces: Collecte) -> list[Pie
             pieces.ajouter(GROUPE, "Garde-corps de rampe", GRILLAGE_GC,
                            f"hauteur {hg}", b - a, _boite(a, b, b0, b1, z, z + hg),
                            f"{lieu} {bout} {cote_lieu}")
-    return _poteaux(f"palier de rampe {numero}", lx0, lx1, y0, y1, y0 + POTEAU_RAMPE / 2,
-                    y1 - POTEAU_RAMPE / 2, POTEAU_RAMPE, z0, "70×70", pieces)
+    pieux, _ = _poteaux(f"palier de rampe {numero}", lx0, lx1, y0 + POTEAU_RAMPE / 2,
+                        y1 - POTEAU_RAMPE / 2, POTEAU_RAMPE, z0, "70×70", pieces)
+    return pieux
 
 
-def _poteaux(lieu, x0, x1, y0, y1, yc_avant, yc_arriere, cote, haut, section,
-             pieces: Collecte) -> list[Piece]:
+BOULONS_PIED_Z = (90, 125)  # au-dessus du dessous du poteau
+
+
+def _poteaux(lieu, x0, x1, yc_avant, yc_arriere, cote, haut, section,
+             pieces: Collecte) -> tuple[list[Piece], dict[str, list[Piece]]]:
     """Quatre poteaux (aux coins en x, centrés en yc_avant et yc_arriere) sur
-    pieux vissés, du dessus des platines à `haut`."""
-    pieux = []
+    pieux vissés, du dessus des platines à `haut`, chacun dans un pied en U
+    boulonné. Rend les pieux, et les poteaux de chaque ligne (avant, arrière)."""
+    pieux, poteaux = [], {}
     for ligne, yc in (("avant", yc_avant), ("arrière", yc_arriere)):
         for cote_lieu, xa in (("gauche", x0), ("droite", x1 - cote)):
-            pieces.ajouter(GROUPE, "Poteau de palier", BOIS_POTEAU,
-                           section, haut - PIEU_HORS_SOL,
-                           _boite(xa, xa + cote, yc - cote / 2, yc + cote / 2,
-                                  PIEU_HORS_SOL, haut),
-                           f"{lieu} {ligne} {cote_lieu}")
-            pieux.append(pieu(f"Pieu du {lieu} {ligne} {cote_lieu}",
-                              xa + cote / 2, yc))
-    return pieux
+            poteau = pieces.ajouter(GROUPE, "Poteau de palier", BOIS_POTEAU,
+                                    section, haut - PIEU_HORS_SOL,
+                                    _boite(xa, xa + cote, yc - cote / 2, yc + cote / 2,
+                                           PIEU_HORS_SOL, haut),
+                                    f"{lieu} {ligne} {cote_lieu}")
+            sous = pieu(f"Pieu du {lieu} {ligne} {cote_lieu}", xa + cote / 2, yc)
+            pieux.append(sous)
+            poteaux.setdefault(ligne, []).append(poteau)
+            _pied_de_poteau(poteau, sous, pieces)
+    return pieux, poteaux
+
+
+def _pied_de_poteau(poteau: Piece, sous: Piece, pieces: Collecte) -> None:
+    b = poteau.forme.BoundBox
+    pied = q.ajouter(pieces, q.PIED_POTEAU_U90,
+                     q.pied_de_poteau(b.XMin, b.XMax, b.YMin, b.YMax, PIEU_HORS_SOL,
+                                      q.PIED_POTEAU_U90.longueur_mm),
+                     GROUPE, poteau, sous)
+    t = q.TOLE_PIED
+    for dz in BOULONS_PIED_Z:
+        z = PIEU_HORS_SOL + dz
+        q.ajouter(pieces, q.BOULON_M10x120,
+                  q.boulon(10, V(b.XMin - t, b.Center.y, z),
+                           V(b.XMax + t, b.Center.y, z)),
+                  GROUPE, poteau, pied)
 
 
 # --- Palier et escalier de service --------------------------------------------
@@ -266,37 +295,46 @@ def _escalier(imp: abri.Implantation, pieces: Collecte) -> list[Piece]:
     k, y = 0, y1
     while y > y0 + 1:
         bas = max(y0, y - LAME[1])
-        pieces.ajouter(GROUPE, "Lame de platelage", BOIS, "27×145", PALIER_SERVICE,
-                       _boite(px0, px1, bas, y, z_lames, sol), lieu)
+        lame_avant = pieces.ajouter(GROUPE, "Lame de platelage", BOIS, "27×145",
+                                    PALIER_SERVICE,
+                                    _boite(px0, px1, bas, y, z_lames, sol), lieu)
         y -= LAME[1] + JEU_LAMES
     z_solives = z_lames - SOLIVE[1]
     n = max(1, math.ceil((PALIER_SERVICE - SOLIVE[0]) / ENTRAXE_SOLIVES - 1e-9))
+    solives = []
     for i in range(n + 1):
         x = px0 + i * (PALIER_SERVICE - SOLIVE[0]) / n
-        pieces.ajouter(GROUPE, "Solive de palier", BOIS, "45×145", PALIER_SERVICE,
-                       _boite(x, x + SOLIVE[0], y0, y1, z_solives, z_lames), lieu)
+        solives.append(pieces.ajouter(
+            GROUPE, "Solive de palier", BOIS, "45×145", PALIER_SERVICE,
+            _boite(x, x + SOLIVE[0], y0, y1, z_solives, z_lames), lieu))
     # Les poteaux arrière en retrait : leur platine reste hors de celles du
     # châssis.
     platine = PIEU_PLATINE[0] / 2
     yc_arriere = POTEAU_CHASSIS / 2 - platine - 10 - platine
     yc_avant = y0 + POTEAU_SERVICE / 2
     z_sommiers = z_solives - SOMMIER[1]
+    sommiers = {}
     for ligne, yc in (("avant", yc_avant), ("arrière", yc_arriere)):
-        pieces.ajouter(GROUPE, "Sommier de palier", BOIS, "75×200", PALIER_SERVICE,
-                       _boite(px0, px1, yc - SOMMIER[0] / 2, yc + SOMMIER[0] / 2,
-                              z_sommiers, z_solives), f"{lieu} {ligne}")
-    pieux = _poteaux(lieu, px0, px1, y0, y1, yc_avant, yc_arriere, POTEAU_SERVICE,
-                     z_sommiers, "90×90", pieces)
+        sommiers[ligne] = pieces.ajouter(
+            GROUPE, "Sommier de palier", BOIS, "75×200", PALIER_SERVICE,
+            _boite(px0, px1, yc - SOMMIER[0] / 2, yc + SOMMIER[0] / 2,
+                   z_sommiers, z_solives), f"{lieu} {ligne}")
+    pieux, poteaux = _poteaux(lieu, px0, px1, yc_avant, yc_arriere, POTEAU_SERVICE,
+                              z_sommiers, "90×90", pieces)
+    _boulons_sommiers(sommiers, poteaux, pieces)
+    _sabots_solives(solives, sommiers, pieces)
 
     # Garde-corps sur les deux côtés : montants, lisse, main courante.
     e, h = LISSE_GC
     haut = sol + MAIN_COURANTE
     for cote, (a, b) in (("gauche", (px0 - e, px0)), ("droite", (px1, px1 + e))):
+        rive = solives[0] if cote == "gauche" else solives[-1]
         for bout, (b0, b1) in (("avant", (y0, y0 + h)), ("arrière", (y1 - h, y1))):
-            pieces.ajouter(GROUPE, "Montant de garde-corps", BOIS, "45×95",
-                           haut - h - z_solives,
-                           _boite(a, b, b0, b1, z_solives, haut - h),
-                           f"{lieu} {cote} {bout}")
+            montant = pieces.ajouter(GROUPE, "Montant de garde-corps", BOIS, "45×95",
+                                     haut - h - z_solives,
+                                     _boite(a, b, b0, b1, z_solives, haut - h),
+                                     f"{lieu} {cote} {bout}")
+            _boulons_montant(montant, rive, pieces)
         pieces.ajouter(GROUPE, "Lisse de garde-corps", BOIS, "45×95",
                        PALIER_SERVICE - 2 * h,
                        _boite(a, b, y0 + h, y1 - h, sol + 450, sol + 450 + h),
@@ -330,16 +368,81 @@ def _escalier(imp: abri.Implantation, pieces: Collecte) -> list[Piece]:
         limon = _profil(a, b, [(debut, 0), (y0, ligne(y0)),
                                (y0, ligne(y0) - retombee),
                                (debut, ligne(debut) - retombee)])
-        pieces.ajouter(GROUPE, "Limon d’escalier de meunier",
-                       f"{BOIS}, crochets d’accrochage au palier (démontable)",
-                       "45×195", max(arete.Length for arete in limon.Edges),
-                       limon, cote)
+        piece = pieces.ajouter(GROUPE, "Limon d’escalier de meunier",
+                               f"{BOIS}, crochets d’accrochage au palier (démontable)",
+                               "45×195", max(arete.Length for arete in limon.Edges),
+                               limon, cote)
+        exterieur = a if cote == "gauche" else b
+        _crochet(piece, lame_avant, exterieur, -1 if cote == "gauche" else 1,
+                 y0, sol, pieces)
     return pieux
+
+
+# --- Quincaillerie du palier et de l’escalier -----------------------------------
+
+ENTRAXE_BOULONS_SOMMIER = 40
+BOULONS_MONTANT_Z = (45, 100)  # au-dessus du dessous de la solive
+
+
+def _boulons_sommiers(sommiers, poteaux, pieces: Collecte) -> None:
+    """Deux boulons d’aplomb par poteau, tête noyée dans le dessus du sommier,
+    écrou dans une mortaise en tête du poteau."""
+    for ligne, sommier in sommiers.items():
+        b = sommier.forme.BoundBox
+        for poteau in poteaux[ligne]:
+            xc = poteau.forme.BoundBox.Center.x
+            for dx in (-ENTRAXE_BOULONS_SOMMIER / 2, ENTRAXE_BOULONS_SOMMIER / 2):
+                q.ajouter(pieces, q.BOULON_M10x120,
+                          q.boulon(10, V(xc + dx, b.Center.y, b.ZMax),
+                                   V(xc + dx, b.Center.y, b.ZMin), tete="noyee"),
+                          GROUPE, sommier, poteau)
+
+
+def _sabots_solives(solives, sommiers, pieces: Collecte) -> None:
+    """Un sabot à chaque croisement d’une solive et d’un sommier ; les solives
+    de rive n’ont pas de joue côté garde-corps (ses montants les longent)."""
+    for i, solive in enumerate(solives):
+        joues = (i > 0, i < len(solives) - 1)
+        bs = solive.forme.BoundBox
+        for sommier in sommiers.values():
+            b = sommier.forme.BoundBox
+            forme = q.sabot_sur_appui(bs.XLength, q.SABOT_45x145.longueur_mm,
+                                      b.YLength, joues)
+            forme.translate(V(bs.XMin, b.YMin, b.ZMax))
+            q.ajouter(pieces, q.SABOT_45x145, forme, GROUPE, solive, sommier)
+
+
+def _boulons_montant(montant: Piece, rive: Piece, pieces: Collecte) -> None:
+    """Deux boulons au travers du montant et de la solive de rive."""
+    bm, br = montant.forme.BoundBox, rive.forme.BoundBox
+    dehors, dedans = ((bm.XMin, br.XMax) if bm.XMin < br.XMin
+                      else (bm.XMax, br.XMin))
+    for dz in BOULONS_MONTANT_Z:
+        z = br.ZMin + dz
+        q.ajouter(pieces, q.BOULON_M10x120,
+                  q.boulon(10, V(dehors, bm.Center.y, z), V(dedans, bm.Center.y, z)),
+                  GROUPE, montant, rive)
+
+
+CROCHET = (40, 50)  # contre le limon, sur le platelage (le long de y)
+
+
+def _crochet(limon: Piece, lame: Piece, face: float, sens: int, y0: float,
+             sol: float, pieces: Collecte) -> None:
+    """Le crochet d’accrochage en haut d’un limon : une patte contre sa face
+    extérieure (en x = face, vers x·sens), retournée sur la lame avant du
+    palier."""
+    t = q.TOLE_FERRURE
+    x0, x1 = sorted((face, face + sens * t))
+    contre, dessus = CROCHET
+    forme = q.plaques(q.boite(x0, x1, y0 - contre, y0, sol - 40, sol + t),
+                      q.boite(x0, x1, y0, y0 + dessus, sol, sol + t))
+    q.ajouter(pieces, q.CROCHET_LIMON, forme, GROUPE, limon, lame)
 
 
 def acces(p: Parametres) -> list[Piece]:
     imp = abri.Implantation(p)
-    pieces = Collecte((GROUPE,))
+    pieces = Collecte((GROUPE, q.GROUPE))
     pieux = _rampe(imp, pieces)
     pieux += _escalier(imp, pieces)
     return pieux + pieces.liste()

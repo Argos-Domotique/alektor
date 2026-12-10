@@ -273,6 +273,8 @@ def test_aucune_piece_du_preau_ne_chevauche_une_autre():
         for b, fb in pieces[i + 1:]:
             if a.groupe not in preau.GROUPES and b.groupe not in preau.GROUPES:
                 continue
+            if a.fixation or b.fixation:
+                continue  # un boulon traverse ce qu’il fixe : test_quincaillerie
             bb = fb.BoundBox
             if (
                 ba.XMax - 0.5 < bb.XMin or bb.XMax - 0.5 < ba.XMin
