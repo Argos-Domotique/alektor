@@ -1,7 +1,7 @@
 """Les guides de montage des blocs du nettoyage, à la manière d’une notice de
 meuble en kit. Le format est posé par le guide du Tapis et des bacs de
-rétention (ticket #45) et repris par celui des Bacs à fientes et du filtre
-(ticket #46) : des sous-étapes numérotées, chacune avec ses pièces, sa
+rétention (ticket #45) et repris par ceux des Bacs à fientes et du filtre
+(ticket #46) et du Lavage (ticket #48) : des sous-étapes numérotées, chacune avec ses pièces, sa
 quincaillerie, ses outils, son réglage et une vue zoomée sur son assemblage,
 dont les repères numérotés renvoient à la liste des pièces du bloc."""
 
@@ -25,6 +25,7 @@ STATIQUE = DEPOT / "docs-site" / "static"
 PAGES = {
     guides.TAPIS: ("guide-tapis-et-bacs-de-retention", "Nettoyage du plénum"),
     guides.BACS: ("guide-bacs-a-fientes-et-filtre", "Nettoyage sur la console"),
+    guides.LAVAGE: ("guide-lavage", "Lavage"),
 }
 
 JEUX = {
@@ -64,7 +65,7 @@ def _premieres(donnees) -> dict[str, int]:
 
 def test_chaque_bloc_du_nettoyage_monte_en_atelier_a_son_guide():
     assert set(PAGES) == set(guides.GUIDES)
-    assert {g.bloc for g in guides.GUIDES} == {nettoyage.GROUPE_TAPIS, nettoyage.GROUPE_BACS}
+    assert {g.bloc for g in guides.GUIDES} == set(nettoyage.GROUPES)
 
 
 @pytest.mark.parametrize("parametres", JEUX.values(), ids=JEUX.keys())
@@ -139,6 +140,37 @@ def test_les_bacs_a_fientes_et_le_filtre_se_montent_dans_l_ordre(modele):
     assert [premiere[d] for d in eau] == sorted(premiere[d] for d in eau)
     assert premiere["Chaussette filtrante"] < premiere["Grille filtrante"]
     assert premiere["Collecteur d’eau filtrée"] < premiere["Grille filtrante"]
+
+
+def test_le_lavage_se_monte_dans_le_sens_de_l_eau(modele):
+    """Le coffret d’abord, puis les organes de la nourrice de bas en haut, dans
+    le sens de l’eau ; le réducteur se règle et la nourrice s’éprouve avant
+    les lignes ; chaque ligne part de sa vanne, porte ses tés avant son bouchon,
+    l’adaptateur précède sa buse, et l’essai vient en dernier."""
+    donnees = guides.donnees(modele, guides.LAVAGE)
+    premiere = _premieres(donnees)
+    ordre = ["Coffret de la nourrice", "Arrivée de la nourrice", "Réducteur de pression",
+             "Nourrice", "Vanne à bille motorisée", "Raccord de la vanne", "Ligne de lavage",
+             "Té de la buse", "Bouchon de la ligne", "Adaptateur PA-8S", "Buse 8 VAN"]
+    assert [premiere[d] for d in ordre] == sorted(premiere[d] for d in ordre)
+    assert premiere["Nourrice"] < premiere["Manomètre"] < premiere["Raccord de la vanne"]
+    assert premiere["Nourrice"] < premiere["Robinet de purge"] < premiere["Raccord de la vanne"]
+    assert premiere["Coude de la ligne"] == premiere["Ligne de lavage"]
+    reglages = [s["numero"] for s in donnees["sous_etapes"] if not s["pose"]]
+    assert reglages[0] < premiere["Ligne de lavage"]
+    assert reglages[-1] == len(donnees["sous_etapes"])
+
+
+def test_le_guide_du_lavage_regle_le_reducteur_a_la_valeur_du_modele(modele):
+    """Le réglage lu au manomètre est celui que `hydraulique` calcule depuis la
+    place de la nourrice ; l’essai d’étanchéité et la purge avant le gel sont
+    dits."""
+    donnees = guides.donnees(modele, guides.LAVAGE)
+    reglage = f"{nettoyage.hydraulique(modele.parametres).reglage:.1f}".replace(".", ",")
+    textes = [" ".join(s["consignes"] + [s["reglage"]]) for s in donnees["sous_etapes"]]
+    assert any(f"{reglage} bar" in t and "manomètre" in t for t in textes)
+    assert any("étanch" in t for t in textes)
+    assert any("gel" in t and "purge" in t for t in textes)
 
 
 def test_la_quincaillerie_du_guide_est_celle_de_la_liste_chiffree(modele, guide, donnees):

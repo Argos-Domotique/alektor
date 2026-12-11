@@ -18,9 +18,10 @@ sous-étape dit :
   la sous-étape pose en trait fort, ce qui est déjà posé en trait léger, et un
   repère numéroté relié à chaque pièce posée.
 
-Ce format est celui des trois blocs du nettoyage ; le premier est le Tapis et
-les bacs de rétention (TAPIS), le deuxième les Bacs à fientes et le filtre de
-la console (BACS, ticket #46). Les guides s’écrivent en JSON (lu par la page
+Ce format est celui des trois blocs du nettoyage : le Tapis et les bacs de
+rétention (TAPIS), les Bacs à fientes et le filtre de la console (BACS, ticket
+#46) et le Lavage (LAVAGE, ticket #48 : la nourrice dans son coffret, les
+lignes et les buses). Les guides s’écrivent en JSON (lu par la page
 du site) et en SVG, déterministes, régénérés avec les autres livrables et
 comparés par la CI : ils se fusionneront dans le guide complet de la
 construction (`guide-montage`).
@@ -37,7 +38,7 @@ from typing import Callable
 import FreeCAD
 import Part
 
-from alektor import etapes, nettoyage, pignon
+from alektor import abri, etapes, nettoyage, pignon
 from alektor.chiffrage import _n, _par
 from alektor.dessin import projeter
 from alektor.illustrations import _n as _nombre
@@ -826,7 +827,499 @@ BACS = Guide(
     cotes=_cotes_bacs,
 )
 
-GUIDES = (TAPIS, BACS)
+# --- Le Lavage -----------------------------------------------------------------
+
+# Le coffret ouvre vers l’arrière de l’Abri : les vues de la nourrice regardent
+# par sa porte, depuis l’arrière, à gauche et au-dessus.
+DERRIERE = (-1.0, 1.4, 1.0)
+_COFFRET = ("Coffret de la nourrice ",)
+_ARRIVEE = ("Arrivée de la nourrice ",)
+_REDUCTEUR = ("Réducteur de pression ",)
+_NOURRICE = ("Nourrice ",)
+_MANOMETRE = ("Manomètre ",)
+_PURGE = ("Robinet de purge ",)
+_VANNES = ("Vanne à bille motorisée ",)
+_RACCORDS = ("Raccord de la vanne ",)
+_ARR = "zone arrière "
+_FAC = "zone façade "
+_LIGNE_ARR = ("Ligne de lavage " + _ARR, "Coude de la ligne " + _ARR)
+_LIGNE_FAC = ("Ligne de lavage " + _FAC, "Coude de la ligne " + _FAC)
+_TE_1 = ("Té de la buse " + _ARR + "1",)
+_ADAPTATEUR_1 = ("Adaptateur PA-8S " + _ARR + "1",)
+_BUSE_1 = ("Buse 8 VAN " + _ARR + "1",)
+_MUR_ARR = ("Ligne de lavage " + _ARR + "6",)
+COLLIER_PAS = 500  # mm : un collier de fixation du tube PE
+
+
+def _colliers(debut: str) -> Compte:
+    """Un collier tous les COLLIER_PAS le long de chaque tronçon nommé ainsi."""
+    return lambda pieces: sum(math.ceil(p.longueur_mm / COLLIER_PAS)
+                              for p in pieces if p.nom.startswith(debut))
+
+
+def _cm(mm: float) -> str:
+    return _nombre(round(mm / 10)).replace(".", ",")
+
+
+def _m(mm: float) -> str:
+    return f"{mm / 1000:.2f}".replace(".", ",")
+
+
+def _cotes_lavage(modele: Modele) -> dict[str, object]:
+    """Les cotes que les consignes du Lavage citent, lues sur les pièces du
+    modèle et sur le calcul du réglage du réducteur."""
+    p = modele.parametres
+    imp = abri.Implantation(p)
+    phe = p.phe * 1000
+    coffret = pieces(modele, _COFFRET)[0].forme.BoundBox
+    z0 = coffret.ZMin
+    rive = max(x.forme.BoundBox.YMax for x in pieces(modele, ("Rive de bac ",)))
+    vannes = sorted(pieces(modele, _VANNES), key=lambda x: x.forme.BoundBox.XMin)
+    montee = pieces(modele, ("Ligne de lavage " + _ARR + "1",))[0]
+    passage = pieces(modele, ("Ligne de lavage " + _ARR + "3",))[0].forme.BoundBox.Center.y
+    longueurs = {mur: sum(x.longueur_mm for x in pieces(modele, ("Ligne de lavage " + mur,)))
+                 + nettoyage.RACCORD[1] for mur in (_ARR, _FAC)}
+    tes = sorted(x.forme.BoundBox.Center.x for x in pieces(modele, ("Té de la buse " + _ARR,)))
+    bouchon = pieces(modele, ("Bouchon de la ligne " + _ARR,))[0].forme.BoundBox
+    h = nettoyage.hydraulique(p)
+    larg, prof, haut = nettoyage.COFFRET_NOURRICE
+    return {
+        "coffret": f"{haut} × {larg} × {prof}",
+        "coffret_mur": nettoyage.COFFRET_MUR,
+        "coffret_jeu": round(coffret.YMin - rive),
+        "coffret_phe": _cm(z0 - phe),
+        "coffret_sol": _m(z0),
+        "reducteur_z": nettoyage.REDUCTEUR_Z[0],
+        "manometre_z": nettoyage.MANOMETRE_Z,
+        "manometre_sol": _m(z0 + nettoyage.MANOMETRE_Z),
+        "purge_z": nettoyage.PURGE_Z,
+        "purge_sol": _m(z0 + nettoyage.PURGE_Z),
+        "barre_z": nettoyage.NOURRICE_BARRE,
+        "barre_sol": _m(z0 + nettoyage.NOURRICE_BARRE),
+        "nourrice_axe": nettoyage.NOURRICE_AXE,
+        "vannes_ecart": round(vannes[1].forme.BoundBox.Center.x - vannes[0].forme.BoundBox.Center.x),
+        "arrivee_sous": nettoyage.ARRIVEE_SOUS,
+        "arrivee_long": _m(pieces(modele, _ARRIVEE)[0].longueur_mm),
+        "reglage": f"{h.reglage:.1f}".replace(".", ","),
+        "pression_buses": f"{nettoyage.PRESSION_BUSES:.1f}".replace(".", ","),
+        "montee_bar": f"{h.montee:.2f}".replace(".", ","),
+        "tuyau_bar": f"{h.tuyau:.2f}".replace(".", ","),
+        "denivele": _m(h.denivele * 1000),
+        "montee_long": _m(montee.longueur_mm),
+        "passage": _cm(imp.yi1 - passage),
+        "ligne_arr": _m(longueurs[_ARR]),
+        "ligne_fac": _m(longueurs[_FAC]),
+        "ligne_recul": nettoyage.LIGNE_RECUL,
+        "couloir": _cm(abri.COULOIR),
+        "collier": COLLIER_PAS // 10,
+        "buses": len(pieces(modele, ("Buse 8 VAN ",))),
+        "buses_mur": nettoyage.BUSES_PAR_MUR,
+        "buse_1": round(tes[0] - imp.xi0),
+        "buse_pas": round(tes[1] - tes[0]),
+        "bouchon_depasse": round(bouchon.XMin - tes[-1]),
+        "buse_fac": _m(nettoyage.BUSES_DESSOUS["façade"]),
+        "buse_arr": _m(nettoyage.BUSES_DESSOUS["arrière"]),
+        "te_sous": nettoyage.TE_BUSE[3],
+    }
+
+
+_PAS_CHIFFRE_LAVAGE = "pas encore dans la liste chiffrée"
+_COMPRESSION = (
+    "Couper le tube d’équerre au coupe-tube, ébavurer l’intérieur, marquer au feutre "
+    "la profondeur d’emboîtement du raccord, puis enfoncer le tube à travers l’écrou "
+    "jusqu’au trait et serrer l’écrou à la main, puis d’un quart de tour à la clé."
+)
+
+
+def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
+    return (
+        SousEtape(
+            titre="Fixer le coffret de la nourrice",
+            consignes=(
+                "Le coffret étanche ({coffret} mm, hauteur × largeur × profondeur) se fixe "
+                "debout sur le mur du pignon technique, dans son angle arrière, derrière "
+                "l’abri et hors de l’enclos : on l’ouvre debout depuis le sol, sans console "
+                "devant soi.",
+                "Visser deux équerres sur le bardage, dans l’ossature du pignon, l’une en "
+                "haut, l’autre en bas, et y visser le flanc du coffret, à {coffret_mur} mm du "
+                "bardage, sa porte tournée vers l’arrière de l’abri.",
+                "Son dessous est à {coffret_phe} cm au-dessus de la PHE ({coffret_sol} m du "
+                "sol), son fond à {coffret_jeu} mm au-delà de la rive arrière du dernier bac "
+                "de rétention : il ne touche ni la console ni le tapis.",
+            ),
+            pieces=_COFFRET,
+            quincaillerie=(
+                Quincaillerie("Équerre galvanisée et ses vis inox, deux pour le coffret "
+                              f"({_PAS_CHIFFRE_LAVAGE})", None,
+                              _fois(2, _n("Coffret de la nourrice"))),
+            ),
+            outils=("Visseuse", "Niveau à bulle", "Mètre ruban et crayon"),
+            reglage=(
+                "Le coffret est d’aplomb (la bulle au milieu sur son flanc) et ne bouge pas "
+                "quand on tire sa porte ; la porte s’ouvre en grand sans toucher le "
+                "bardage, et le coffret ne dépasse pas de la face du préau."
+            ),
+            vue=Vue(montrees=_COFFRET, cadre=_COFFRET, marge=150, direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Amener l’arrivée d’eau",
+            consignes=(
+                "L’arrivée est un tube PE 25 de {arrivee_long} m qui part du dos du coffret "
+                "technique, où sont la vanne générale et le compteur. La vanne générale "
+                "reste fermée jusqu’au réglage du réducteur.",
+                "Le faire passer au-dessus du plateau et des bras, {arrivee_sous} mm sous le "
+                "coffret de la nourrice, puis le faire entrer par le presse-étoupe du fond "
+                "du coffret, droit jusqu’au réducteur.",
+                _COMPRESSION,
+                "Le fixer tous les {collier} cm avec un collier.",
+            ),
+            pieces=_ARRIVEE,
+            quincaillerie=(
+                Quincaillerie("Presse-étoupe du fond (fourni avec le coffret)", None,
+                              _n("Arrivée de la nourrice")),
+                Quincaillerie("Raccord à compression PE 25 × ¾″ mâle, un à chaque bout "
+                              f"({_PAS_CHIFFRE_LAVAGE})", None,
+                              _fois(2, _n("Arrivée de la nourrice"))),
+                Quincaillerie(f"Collier de fixation PE 25, tous les 50 cm ({_PAS_CHIFFRE_LAVAGE})",
+                              None, _colliers("Arrivée de la nourrice ")),
+            ),
+            outils=("Coupe-tube PE", "Clé à molette", "Feutre", "Visseuse"),
+            reglage=(
+                "Le tube ne fait aucun pli ni point haut entre les deux coffrets, et le "
+                "presse-étoupe serré tient le tube : il ne glisse pas quand on le tire."
+            ),
+            vue=Vue(montrees=_ARRIVEE, contexte=_COFFRET, cadre=_ARRIVEE, marge=100,
+                    direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Monter le réducteur de pression",
+            consignes=(
+                "Le réducteur abaisse la pression du réseau à celle que demandent les buses. "
+                "Il se monte debout au bout de l’arrivée, son corps à partir de "
+                "{reducteur_z} mm au-dessus du fond intérieur du coffret.",
+                "Garnir ses filetages de ruban PTFE (cinq tours dans le sens du vissage), "
+                "le visser sur le raccord de l’arrivée, la flèche de son corps vers le "
+                "haut, dans le sens de l’eau, et sa vis de réglage tournée vers la porte.",
+            ),
+            pieces=_REDUCTEUR,
+            outils=("Ruban PTFE", "Deux clés à molette"),
+            reglage=(
+                "La flèche monte, dans le sens de l’eau, et la vis de réglage se tourne à "
+                "la main depuis la porte ouverte."
+            ),
+            vue=Vue(montrees=_REDUCTEUR, contexte=_ARRIVEE, cadre=_REDUCTEUR, marge=120,
+                    direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Monter la nourrice",
+            consignes=(
+                "La nourrice est un collecteur en laiton 1″ debout sur le réducteur, "
+                "terminé par une barre à deux départs : un par zone de lavage.",
+                "La visser sur la sortie du réducteur (ruban PTFE), son axe à "
+                "{nourrice_axe} mm de la plaque de montage, et la tenir sur la plaque par "
+                "deux colliers.",
+                "La barre est à {barre_z} mm au-dessus du fond intérieur du coffret "
+                "({barre_sol} m du sol), ses deux départs vers le haut.",
+            ),
+            pieces=_NOURRICE,
+            quincaillerie=(
+                Quincaillerie("Collier de fixation sur la plaque de montage, deux "
+                              f"({_PAS_CHIFFRE_LAVAGE})", None, _fois(2, _n("Nourrice"))),
+            ),
+            outils=("Ruban PTFE", "Deux clés à molette", "Visseuse", "Niveau à bulle"),
+            reglage=(
+                "La nourrice est d’aplomb et sa barre de niveau (la bulle au milieu), les "
+                "deux départs verticaux ; elle ne bouge pas dans ses colliers."
+            ),
+            vue=Vue(montrees=_NOURRICE, contexte=_REDUCTEUR + _ARRIVEE, cadre=_NOURRICE,
+                    marge=100, direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Visser le manomètre",
+            consignes=(
+                "Le manomètre (0 à 6 bar, cadran Ø 63) montre la pression réglée par le "
+                "réducteur : on le lit porte ouverte.",
+                "Le visser sur le té de la nourrice, à {manometre_z} mm au-dessus du fond "
+                "intérieur du coffret ({manometre_sol} m du sol), cadran tourné vers la "
+                "porte, en serrant par son six-pans, jamais par le boîtier.",
+            ),
+            pieces=_MANOMETRE,
+            quincaillerie=(
+                Quincaillerie("Té et réduction ¼″ du manomètre (fournis avec la nourrice)",
+                              None, _n("Manomètre")),
+            ),
+            outils=("Ruban PTFE", "Clé plate de 14"),
+            reglage=(
+                "Sans eau, l’aiguille est sur 0 ; le cadran se lit droit, debout devant la "
+                "porte ouverte."
+            ),
+            vue=Vue(montrees=_MANOMETRE, contexte=_NOURRICE + _REDUCTEUR, cadre=_MANOMETRE,
+                    marge=100, direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Visser le robinet de purge",
+            consignes=(
+                "Le robinet de purge, au point bas de la nourrice, la vide avant le gel.",
+                "Le visser sur son té, à {purge_z} mm au-dessus du fond intérieur du "
+                "coffret ({purge_sol} m du sol), levier tourné vers la porte, et le fermer.",
+            ),
+            pieces=_PURGE,
+            quincaillerie=(
+                Quincaillerie("Té ½″ de la purge (fourni avec la nourrice)", None,
+                              _n("Robinet de purge")),
+            ),
+            outils=("Ruban PTFE", "Clé à molette"),
+            reglage=(
+                "Fermé, le levier est en travers du robinet ; ouvert, dans son axe. Il se "
+                "manœuvre d’une main, porte ouverte, et un récipient tient dessous."
+            ),
+            vue=Vue(montrees=_PURGE, contexte=_NOURRICE + _MANOMETRE + _REDUCTEUR,
+                    cadre=_PURGE, marge=100, direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Monter les deux vannes motorisées",
+            consignes=(
+                "Une vanne à bille motorisée 24 V par zone : elle ouvre ou ferme la ligne de "
+                "sa zone, et ses contacts de position disent au boîtier si elle est ouverte.",
+                "Visser chaque vanne debout sur son départ de la barre, moteur en haut : "
+                "celle de la façade sur le départ le plus proche du pignon, celle de "
+                "l’arrière sur l’autre, {vannes_ecart} mm plus loin.",
+                "Elles se branchent en 24 V au coffret technique, jamais sur le secteur.",
+            ),
+            pieces=_VANNES,
+            quincaillerie=(
+                Quincaillerie(f"Mamelon laiton ¾″ sous chaque vanne ({_PAS_CHIFFRE_LAVAGE})",
+                              None, _n("Vanne à bille motorisée")),
+            ),
+            outils=("Ruban PTFE", "Deux clés à molette", "Tournevis d’électricien"),
+            reglage=(
+                "Au repos, les deux vannes sont fermées. Commandée depuis le coffret "
+                "technique, chacune s’ouvre puis se referme, et le boîtier lit sa position."
+            ),
+            vue=Vue(montrees=_VANNES, contexte=_NOURRICE + _MANOMETRE + _PURGE,
+                    cadre=_VANNES, marge=100, direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Régler le réducteur et éprouver la nourrice",
+            consignes=(
+                "Vannes de zone et purge fermées, ouvrir la vanne générale au coffret "
+                "technique : la nourrice se remplit.",
+                "Desserrer le contre-écrou du réducteur, s’il en a un, et tourner sa vis (vers la droite "
+                "pour monter, vers la gauche pour baisser) jusqu’à lire {reglage} bar au "
+                "manomètre, puis resserrer le contre-écrou.",
+                "Ce réglage donne {pression_buses} bar aux buses : il compense la montée de "
+                "{denivele} m jusqu’aux buses de la façade ({montee_bar} bar) et les pertes "
+                "du tube et de ses coudes ({tuyau_bar} bar).",
+                "Essai d’étanchéité : refermer la vanne générale et attendre quinze minutes.",
+            ),
+            pieces=_REDUCTEUR + _MANOMETRE + _VANNES,
+            pose=False,
+            outils=("Clé à molette", "Chiffon sec", "Montre"),
+            reglage=(
+                "Le manomètre affiche {reglage} bar, et quinze minutes plus tard l’aiguille "
+                "n’a pas bougé : aucun raccord ne fuit (un chiffon sec passé sur chacun "
+                "reste sec)."
+            ),
+            vue=Vue(montrees=_REDUCTEUR + _MANOMETRE + _VANNES,
+                    contexte=_NOURRICE + _PURGE + _ARRIVEE,
+                    cadre=_NOURRICE, marge=150, direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Visser les raccords des lignes sur les vannes",
+            consignes=(
+                "Chaque ligne commence par un raccord à compression PE 25 × ¾″ mâle, vissé "
+                "sur la sortie de sa vanne, qui traverse le dessus du coffret par un "
+                "presse-étoupe.",
+                "Visser chaque raccord sur sa vanne (ruban PTFE), puis serrer le "
+                "presse-étoupe autour de lui.",
+            ),
+            pieces=_RACCORDS,
+            quincaillerie=(
+                Quincaillerie("Presse-étoupe du dessus, un par ligne (fourni avec le coffret)",
+                              None, _n("Raccord de la vanne")),
+            ),
+            outils=("Ruban PTFE", "Clé à molette"),
+            reglage=(
+                "Les deux raccords sortent droit du dessus du coffret, celui de la façade "
+                "côté pignon ; la pluie ne passe pas autour d’eux (presse-étoupes serrés)."
+            ),
+            vue=Vue(montrees=_RACCORDS, contexte=_COFFRET, cadre=_RACCORDS, marge=150,
+                    direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Monter la ligne de l’arrière",
+            consignes=(
+                "Les lignes sont en tube polyéthylène PE 25 ; chaque changement de direction "
+                "est un coude à compression. " + _COMPRESSION,
+                "Depuis son raccord, monter droit contre le pignon sur {montee_long} m, "
+                "filer vers la façade jusqu’au passage de la ligne, à {passage} cm de la face "
+                "intérieure du mur arrière, et entrer dans l’abri par lui.",
+                "Dedans, monter jusqu’à la hauteur des buses de l’arrière, revenir contre le "
+                "mur arrière, à {ligne_recul} mm de sa face intérieure, et le longer jusqu’au "
+                "pignon opposé : {ligne_arr} m de tube en tout.",
+                "Fixer le tube tous les {collier} cm avec un collier ; le long du mur, "
+                "marquer la place de chaque té (ils se posent "
+                "après les deux lignes).",
+            ),
+            pieces=_LIGNE_ARR,
+            quincaillerie=(
+                Quincaillerie(f"Collier de fixation PE 25, tous les 50 cm ({_PAS_CHIFFRE_LAVAGE})",
+                              None, _colliers("Ligne de lavage " + _ARR)),
+            ),
+            outils=("Coupe-tube PE", "Clé à molette", "Visseuse", "Feutre",
+                    "Niveau à bulle", "Mètre ruban", "Escabeau"),
+            reglage=(
+                "Chaque tronçon couché est de niveau ou descend à peine vers la vanne, "
+                "jamais vers le bouchon : à la purge, toute l’eau redescend vers la nourrice. "
+                "Aucun tube ne passe sous la hauteur de circulation."
+            ),
+            vue=Vue(montrees=_LIGNE_ARR, contexte=_COFFRET + ("Raccord de la vanne " + _ARR,),
+                    direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Monter la ligne de la façade",
+            consignes=(
+                "Même tube, mêmes raccords. Depuis son raccord, monter droit contre le "
+                "pignon, filer vers la façade, entrer par le même passage que la ligne de "
+                "l’arrière, puis filer contre le pignon, au-dessus des gaines, jusqu’au "
+                "Couloir.",
+                "Juste avant le Couloir ({couloir} cm depuis la façade), monter jusqu’à la "
+                "hauteur des buses de la façade, rejoindre le mur de façade à {ligne_recul} "
+                "mm de sa face intérieure et le longer jusqu’au pignon opposé : {ligne_fac} "
+                "m de tube en tout.",
+                "Fixer le tube tous les {collier} cm avec un collier ; le long du mur, "
+                "marquer la place de chaque té.",
+            ),
+            pieces=_LIGNE_FAC,
+            quincaillerie=(
+                Quincaillerie(f"Collier de fixation PE 25, tous les 50 cm ({_PAS_CHIFFRE_LAVAGE})",
+                              None, _colliers("Ligne de lavage " + _FAC)),
+            ),
+            outils=("Coupe-tube PE", "Clé à molette", "Visseuse", "Feutre",
+                    "Niveau à bulle", "Mètre ruban", "Escabeau"),
+            reglage=(
+                "Comme la ligne de l’arrière : chaque tronçon couché descend à peine vers "
+                "la vanne, et le Couloir garde sa hauteur libre, la ligne au-dessus."
+            ),
+            vue=Vue(montrees=_LIGNE_FAC, contexte=_COFFRET + ("Raccord de la vanne " + _FAC,)),
+        ),
+        SousEtape(
+            titre="Poser les tés des buses",
+            consignes=(
+                "{buses_mur} tés par mur, {buses} en tout : la première buse à {buse_1} mm "
+                "de la face intérieure du pignon technique, puis une tous les {buse_pas} mm.",
+                "À chaque marque, couper le tube au coupe-tube et serrer les deux bouts dans "
+                "le té, comme un raccord à compression, sa dérivation ½″ mâle tournée vers "
+                "le bas.",
+            ),
+            pieces=("Té de la buse ",),
+            outils=("Coupe-tube PE", "Clé à molette", "Mètre ruban", "Escabeau"),
+            reglage=(
+                "Chaque dérivation est verticale, vers le sol (un niveau posé contre elle) : "
+                "la buse arrosera droit vers le bas, devant le mur."
+            ),
+            vue=Vue(montrees=_TE_1, contexte=_MUR_ARR, cadre=_TE_1, marge=150,
+                    direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Fermer les lignes par leur bouchon",
+            consignes=(
+                "Serrer un bouchon à compression au bout de chaque ligne, {bouchon_depasse} "
+                "mm au-delà de sa dernière buse.",
+            ),
+            pieces=("Bouchon de la ligne ",),
+            outils=("Coupe-tube PE", "Clé à molette"),
+            reglage=(
+                "Le bouchon est serré jusqu’en butée, le tube enfoncé jusqu’au trait de "
+                "feutre."
+            ),
+            vue=Vue(montrees=("Bouchon de la ligne " + _ARR + "1",), contexte=_MUR_ARR,
+                    cadre=("Bouchon de la ligne " + _ARR + "1",), marge=200,
+                    direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Visser les adaptateurs PA-8S",
+            consignes=(
+                "L’adaptateur PA-8S fait la liaison entre la dérivation ½″ du té et la "
+                "buse, et la descend {te_sous} mm sous l’axe de la ligne.",
+                "Le visser à la main sur la dérivation (ruban PTFE sur le filetage du té), "
+                "sans outil.",
+            ),
+            pieces=("Adaptateur PA-8S ",),
+            outils=("Ruban PTFE", "Escabeau"),
+            reglage="L’adaptateur est vertical et serré à la main : il ne tourne plus sur le té.",
+            vue=Vue(montrees=_ADAPTATEUR_1, contexte=_TE_1 + _MUR_ARR, cadre=_ADAPTATEUR_1,
+                    marge=120, direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Visser et orienter les buses",
+            consignes=(
+                "Une buse Rain Bird 8 VAN par adaptateur, vissée à la main, sans ruban : le "
+                "dessous des buses à {buse_fac} m du sol de l’abri côté façade, {buse_arr} m côté "
+                "arrière.",
+                "Régler chaque buse en demi-cercle : tourner sa couronne jusqu’à ce que le "
+                "secteur ouvert fasse un demi-tour, puis tourner la buse pour que ce "
+                "demi-cercle soit devant le mur, ses deux bords le long du mur.",
+            ),
+            pieces=("Buse 8 VAN ",),
+            outils=("Escabeau", "Petit tournevis plat"),
+            reglage=(
+                "Zone ouverte, chaque buse arrose en demi-cercle devant son mur, ses deux "
+                "bords le long du mur : le mur au-dessus reste sec, et les jets de deux "
+                "buses voisines se rejoignent. La vis du dessus raccourcit la portée si un "
+                "jet mouille au-delà de ce qu’il doit laver."
+            ),
+            vue=Vue(montrees=_BUSE_1, contexte=_ADAPTATEUR_1 + _TE_1, cadre=_BUSE_1,
+                    marge=100, direction=DERRIERE),
+        ),
+        SousEtape(
+            titre="Essayer le lavage et le purger avant le gel",
+            consignes=(
+                "Rouvrir la vanne générale, puis ouvrir la vanne de la zone façade depuis le "
+                "coffret technique : ses {buses_mur} buses arrosent. La refermer, puis "
+                "faire de même avec la zone arrière.",
+                "Avant le gel : fermer la vanne générale, ouvrir les deux vannes de zone, "
+                "puis le robinet de purge, un seau dessous, et le laisser ouvert jusqu’à "
+                "la dernière goutte ; les lignes se vident vers la nourrice. Le réducteur, "
+                "sous la purge, garde son eau : desserrer le raccord de l’arrivée sous lui "
+                "pour le vider.",
+            ),
+            pieces=_MANOMETRE + _PURGE + _VANNES + ("Buse 8 VAN ",),
+            pose=False,
+            outils=("Seau", "Chiffon sec", "Clé à molette"),
+            reglage=(
+                "Zone ouverte, l’aiguille du manomètre reste près de {reglage} bar, chaque "
+                "buse arrose son demi-cercle et aucun raccord ne goutte, de la nourrice au "
+                "bouchon. Après la purge, plus rien ne coule ni de la purge ni des buses."
+            ),
+            vue=Vue(montrees=_MANOMETRE + _PURGE + _VANNES,
+                    contexte=_NOURRICE + _REDUCTEUR + _RACCORDS,
+                    cadre=_NOURRICE + _RACCORDS, marge=120, direction=DERRIERE),
+        ),
+    )
+
+
+LAVAGE = Guide(
+    bloc=nettoyage.GROUPE_LAVAGE,
+    fichier="guide-lavage.json",
+    prefixe="guide-lavage",
+    titre="Lavage",
+    introduction=(
+        "Ce bloc se monte à l’étape « {etape} », une fois le préau clos et l’intérieur "
+        "doublé. On monte d’abord la nourrice, dans le sens de l’eau : son coffret sur le "
+        "pignon technique, l’arrivée depuis le coffret technique, le réducteur, la "
+        "nourrice, le manomètre, la purge et les deux vannes ; on règle le réducteur et "
+        "on éprouve la nourrice avant de lui raccorder quoi que ce soit. Puis les deux "
+        "lignes, une par zone (façade, arrière), leurs tés, leurs bouchons, et enfin les "
+        "{buses} buses. Les vues de la nourrice la montrent coffret ouvert, depuis sa "
+        "porte ; celles des tés, des adaptateurs et des buses, la première buse de "
+        "l’arrière."
+    ),
+    sous_etapes=_sous_etapes_lavage(),
+    cotes=_cotes_lavage,
+)
+
+GUIDES = (TAPIS, BACS, LAVAGE)
 
 
 # --- Données -----------------------------------------------------------------

@@ -12,6 +12,7 @@ const sidebars: SidebarsConfig = {
     'features/materiel-nettoyage',
     'features/guide-tapis-et-bacs-de-retention',
     'features/guide-bacs-a-fientes-et-filtre',
+    'features/guide-lavage',
   ],
   changelogSidebar: [
     {

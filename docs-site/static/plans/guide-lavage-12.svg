@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 317" width="640" height="317" role="img">
+<title>Lavage, sous-étape 12 : Poser les tés des buses, vue tirée du modèle</title>
+<path class="deja" d="M49 83.2L45.3 79.3L44 70.7L46.9 58.2L51 50.7L56 45.6M56 45.6L63.1 44M239.8 151.6L49 83.2M253.8 112.5L63.1 44M576.9 272.6L361.6 195.3M576.9 272.6L573.2 268.8L571.9 260.2L574.8 247.6L578.9 240.2L583.9 235.1M583.9 235.1L591 233.5M591 233.5L375.7 156.2M591 233.5L594.7 237.3L596 245.9L593.1 258.5L586.1 269.3L576.9 272.6" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M247.8 167.7L242.8 163.4L240 154.3L240.8 140.2L246.4 123.8L259.1 107.7M259.1 107.7L265 104.9L270.3 105.1M293.4 230.2L293.4 184.1M293.4 230.2L295.7 235.8L303.4 240.7L316.7 243.5L332.2 242.1L342.9 237L345.7 233.7L346.6 230.2M293.9 184.3L247.8 167.7M293.9 184.3L294.9 184.5L299.4 185.1L301.1 185.4L304.5 186.5L308.4 188.1L310.7 189.1L317 192.2L323.6 195M346.6 230.2L346.6 203.2M369.7 211.5L323.6 195M369.7 211.5L364.6 207.2L361.8 198.1L362.6 183.9L368.2 167.5L380.9 151.4M380.9 151.4L386.8 148.6L392.2 148.9M386.2 204.2L377 211.1L369.7 211.5M392.2 148.9L270.3 105.1M392.2 148.9L397.2 153.2L400.2 165" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="279.5" y1="291.5" x2="310.7" y2="189.1" stroke="#b5532a" stroke-width="1"/>
+<circle cx="310.7" cy="189.1" r="2" fill="#b5532a"/>
+<circle cx="276.3" cy="302" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="276.3" y="302" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">11</text>
+</svg>

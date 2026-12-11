@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img">
+<title>Lavage, sous-étape 2 : Amener l’arrivée d’eau, vue tirée du modèle</title>
+<path class="deja" d="M44 101.5L44 66.9M44 101.5L90.8 118.3M44 66.9L76.6 44M44.8 100.9L44.8 67.2M44.8 100.9L90 117.2M44.8 67.2L44 66.9M44.8 67.2L74 46.6M69.6 90.1L71.5 92.6L77.6 93.7L81.9 92.5L83.6 90.1M70.9 88.9L69.6 90.6M70.9 88.1L69.6 90.1M74 80.3L44.8 100.9M74 80.3L74 46.6M83.6 90.6L81 88.2L74.5 87.6L72.5 88.1L70.9 88.9M83.6 90.1L81.7 87.7L75.6 86.6L72.9 87.1L70.9 88.1M90 117.2L90 83.5M90 86.1L74 80.3M90 83.5L119.3 62.9M90.8 118.3L90.8 83.7M90.8 83.7L90 83.5M90.8 83.7L123.4 60.8M119.3 62.9L74 46.6M123.4 95.3L90.8 118.3M123.4 95.3L123.4 60.8M123.4 60.8L76.6 44" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M83.7 94.4L85.6 96.2L90 96.5M84.3 95.5L84.3 88.3M84.3 94L83.7 94.8M84.3 93.2L83.7 94.4M84.3 88.3L86.2 90L90 90.1M85.1 87.1L84.3 88.3M90 86.5L85.1 87.1M381 215.5L97.3 113.7M381 215.5L380.1 213.2L382.4 208.3M381 215.5L384.7 215.1M381.9 207.4L105.3 108.1M382.4 208.3L382.4 208.2L382.3 208.1L382.3 208L382.2 207.9L382.2 207.8L382.1 207.7L382.1 207.6L382.1 207.6L382 207.5L382 207.5L382 207.4L381.9 207.4L381.9 207.4L381.9 207.4M384.7 215.1L385.6 212.1L382.4 208.3M590.5 60.5L381.8 207.3M592.8 60.3L590.5 60.5M595.1 67L384.7 215.1M595.1 67L596 64.1L592.8 60.3" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="405" y1="236.4" x2="381.8" y2="207.3" stroke="#b5532a" stroke-width="1"/>
+<circle cx="381.8" cy="207.3" r="2" fill="#b5532a"/>
+<circle cx="411.9" cy="245" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="411.9" y="245" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">2</text>
+</svg>
