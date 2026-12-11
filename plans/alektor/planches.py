@@ -3,7 +3,8 @@ alektor.dessin).
 
 Pour construire : vue d’ensemble, élévations (ossature de l’Abri, charpente du
 Préau), plan du châssis et des pieux, détails (Rampe, palier et escalier de
-service, console du Pignon technique). Pour la déclaration préalable : plan de
+service, console du Pignon technique), détail du plénum et de la console (le
+Nettoyage, avec sa nomenclature repérée sur les vues). Pour la déclaration préalable : plan de
 masse générique (DP2), coupe cotée avec le terrain naturel, la PHE et la marge
 de 30 cm (DP3), façades et toitures (DP4).
 
@@ -18,16 +19,20 @@ ont leur tableau des cotes.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import FreeCAD
 import Part
 
-from alektor import pignon, quincaillerie, reservations
-from alektor.abri import LISSES_APPUI, OSSATURE, PLANCHER, TOIT
+from alektor import nettoyage, pignon, quincaillerie, reservations
+from alektor.abri import (
+    BARDAGE, DOUBLAGE, LISSES_APPUI, OSSATURE, PLANCHER, PLENUM, TOIT,
+)
 from alektor.acces import GROUPE as GROUPE_ACCES
 from alektor.chassis import GROUPE_CHASSIS, GROUPE_PIEUX
 from alektor.dessin import (
-    Case, Planche, Repere, axes, couper, echelle_pour, formes, metres,
-    niveau, projeter,
+    TRAIT_COTE, Case, Planche, Repere, Vue, axes, couper, echelle_pour, formes,
+    metres, niveau, projeter,
 )
 from alektor.modele import Modele
 from alektor.piece import Piece
@@ -360,6 +365,259 @@ def _details(c: Contexte) -> Planche:
     return planche
 
 
+# --- 05 Détail du plénum et de la console ------------------------------------
+
+# Les pièces que la planche montre : le Nettoyage du plénum et de la console. Le
+# Lavage dans l’Abri (lignes, tés, buses) monte jusque sous le toit : il reste à
+# la vue 3D.
+STRUCTURE_DU_PLENUM = (GROUPE_CHASSIS, LISSES_APPUI, PLANCHER, pignon.GROUPE)
+MURS = (OSSATURE, DOUBLAGE, BARDAGE)
+SOUS_LA_PHE = 350  # ce que les vues gardent sous la PHE (les drains)
+AU_DESSUS_DU_SOL = 150  # ce que les vues gardent au-dessus du Sol de l’Abri
+
+
+def _nettoyage_du_detail(c: Contexte) -> list[Piece]:
+    return [x for x in c.modele.groupe(nettoyage.GROUPE)
+            if x.designation not in nettoyage.LAVAGE]
+
+
+def _garder(pieces, plans) -> list[tuple[Piece, Part.Shape]]:
+    """Chaque pièce rognée par les demi-espaces {p · normale ≤ distance} ; une
+    pièce entièrement dehors disparaît."""
+    sortie = []
+    for piece in pieces:
+        forme = piece.forme
+        for normale, distance in plans:
+            gardees, _ = couper([forme], normale, distance)
+            if not gardees:
+                break
+            forme = gardees[0]
+        else:
+            sortie.append((piece, forme))
+    return sortie
+
+
+def _boite(xmin=None, xmax=None, ymin=None, ymax=None, zmin=None, zmax=None):
+    """Les demi-espaces d’une boîte (bornes absentes : pas de limite)."""
+    plans = []
+    for valeur, normale, signe in ((xmin, (-1, 0, 0), -1), (xmax, (1, 0, 0), 1),
+                                   (ymin, (0, -1, 0), -1), (ymax, (0, 1, 0), 1),
+                                   (zmin, (0, 0, -1), -1), (zmax, (0, 0, 1), 1)):
+        if valeur is not None:
+            plans.append((normale, signe * valeur))
+    return plans
+
+
+@dataclass
+class _VueDetail:
+    """Une vue de la planche : pièces gardées (rognées, coupées), direction,
+    et les désignations dont elle porte le repère."""
+
+    gardees: list[tuple[Piece, Part.Shape]]
+    sections: list
+    direction: tuple
+    reperes: tuple[tuple[str, float], ...]  # désignation, place le long de la pièce
+
+    def vue(self) -> Vue:
+        return projeter([f for _, f in self.gardees], self.direction, self.sections)
+
+    def cibles(self) -> list[tuple[str, tuple[float, float]]]:
+        """Pour chaque désignation à repérer, un point (u, v) sur la pièce la
+        plus proche de l’observateur (voir _point_sur)."""
+        _, _, w = axes(self.direction)
+        sortie = []
+        for designation, fraction in self.reperes:
+            candidates = [(f, x.nom) for x, f in self.gardees if x.designation == designation]
+            forme, _ = max(candidates,
+                           key=lambda c: (round(c[0].BoundBox.Center.dot(w), 1), c[1]))
+            sortie.append((designation, _point_sur(forme, self.direction, fraction)))
+        return sortie
+
+
+def _point_sur(forme: Part.Shape, direction, fraction: float) -> tuple[float, float]:
+    """Un point (u, v) de l’écran sur la forme : à `fraction` de sa largeur
+    vue, sur sa face la plus proche de l’observateur (la section, si elle est
+    coupée), au milieu du plus long morceau de la verticale qui la traverse."""
+    u, v, w = axes(direction)
+    b = forme.BoundBox
+    coins = [V(x, y, z) for x in (b.XMin, b.XMax) for y in (b.YMin, b.YMax)
+             for z in (b.ZMin, b.ZMax)]
+    us, vs, ws = ([c.dot(a) for c in coins] for a in (u, v, w))
+    uc = min(us) + fraction * (max(us) - min(us))
+    depart = u * uc + w * (max(ws) - 1)
+    verticale = Part.LineSegment(depart + v * (min(vs) - 1),
+                                 depart + v * (max(vs) + 1)).toShape()
+    morceaux = sorted(forme.common(verticale).Edges, key=lambda e: (-round(e.Length, 1),
+                                                                    round(e.CenterOfMass.z, 1)))
+    centre = morceaux[0].CenterOfMass if morceaux else b.Center
+    return centre.dot(u), centre.dot(v)
+
+
+def _couper_gardees(gardees, normale, distance):
+    """Coupe les pièces gardées par un plan (voir dessin.couper) : les pièces
+    rognées et le contour des sections."""
+    sortie, sections = [], []
+    for piece, forme in gardees:
+        gardee, traces = couper([forme], normale, distance)
+        if gardee:
+            sortie.append((piece, gardee[0]))
+            sections += traces
+    return sortie, sections
+
+
+def _coupe_y(gardees, y: float):
+    """La coupe par le plan y = `y`, vue depuis la façade : garde ce qui est
+    derrière lui."""
+    return _couper_gardees(gardees, (0, -1, 0), -y)
+
+
+def _poser_reperes(planche: Planche, r: Repere, vue: _VueDetail, premier: int,
+                   decalage: float = 8.0) -> list[tuple[int, str]]:
+    """Les repères d’une vue : une ligne de rappel d’un point de la pièce à son
+    numéro ; les numéros, au-dessus de la vue dans l’ordre des pièces, de
+    gauche à droite, au plus près de leur pièce sans se toucher."""
+    points = sorted((r.p(*q), d) for d, q in vue.cibles())
+    pas = 6.0
+    xs: list[float] = []
+    for (x, _), _ in points:
+        xs.append(max(x, xs[-1] + pas) if xs else x)
+    # Le groupe recentré sur ses pièces, sans sortir de la vue.
+    decale = sum(q[0] for q, _ in points) / len(points) - sum(xs) / len(xs)
+    decale = min(max(decale, r.gauche - xs[0]), r.droite - xs[-1])
+    xs = [x + decale for x in xs]
+    y = r.haut + decalage
+    sortie = []
+    for numero, (((x0, y0), designation), x) in enumerate(zip(points, xs), premier):
+        planche.page.trait([(x0, y0), (x, y - 1.2)], epaisseur=TRAIT_COTE)
+        planche.page.plein([(x0 - 0.45, y0 - 0.45), (x0 + 0.45, y0 - 0.45),
+                            (x0 + 0.45, y0 + 0.45), (x0 - 0.45, y0 + 0.45)])
+        planche.page.texte(x, y, str(numero), taille=2.4, ancre="centre", gras=True)
+        sortie.append((numero, designation))
+    return sortie
+
+
+def _pente(r: Repere, x0: float, x1: float, z: float) -> None:
+    """La pente du fond : une flèche vers le point bas (x0), et son texte."""
+    (xa, ya), (xb, yb) = r.p(x0, z), r.p(x1, z)
+    r.page.trait([(xa, ya), (xb, yb)], epaisseur=TRAIT_COTE)
+    r.page.plein([(xa, ya), (xa + 2.2, ya + 0.7), (xa + 2.2, ya - 0.7)])
+    r.page.texte((xa + xb) / 2, ya + 0.8, f"pente {nettoyage.PENTE * 100:.0f} %",
+                 taille=2.2, ancre="centre")
+
+
+def _detail_nettoyage(c: Contexte) -> Planche:
+    planche = c.planche("05-plenum-et-console.pdf")
+    pl = nettoyage.Plenum.depuis(c.p)
+    co = nettoyage.Console.depuis(c.p, pl)
+    console = pignon.Console.depuis(c.p)
+    ne = _nettoyage_du_detail(c)
+    structure = c.groupes(*STRUCTURE_DU_PLENUM)
+    zmin, zmax = c.phe - SOUS_LA_PHE, c.sol + AU_DESSUS_DU_SOL
+    y0, y1 = pl.bandes[0]
+    # Le plan des coupes : l’axe du trop-plein de la bande 1, qui coupe aussi
+    # sa grille, sa chaussette, le collecteur et un bac à fientes.
+    yc = co.trop_pleins[0]
+    plateau = console.dessus
+    rouleau = nettoyage.ROULEAU
+    diametre = f"Ø{rouleau:.1f}".replace(".", ",")
+
+    zone = planche.zone()
+    haut = Case(zone.x0, zone.y1 - 100, zone.x1, zone.y1)
+    bas = Case(zone.x0, zone.y0, zone.x1, haut.y0)
+    case_a, case_d = haut.grille(1, 2, poids=[3, 1])[0]
+    case_b, case_c = bas.grille(1, 2)[0]
+    reperes: list[tuple[int, str]] = []
+
+    # A : la coupe le long de la bande 1, du bout de la console au mur du fond.
+    gardees = _garder(ne + structure + c.groupes(*MURS),
+                      _boite(ymax=y1 + 50, zmin=c.phe - 100, zmax=c.sol + 60))
+    a = _VueDetail(*_coupe_y(gardees, yc), FACE, (
+        ("Tasseau de bac", 0.15), ("Fond de bac", 0.3), ("Membrane de bac", 0.45),
+        ("Bande du tapis", 0.6), ("Rouleau du fond", 0.5), ("Rive de bac", 0.5)))
+    r = planche.placer(a.vue(), case_a, marges=(8, 24, 44, 14))
+    reperes += _poser_reperes(planche, r, a, len(reperes) + 1)
+    r.horizontale(c.phe)
+    r.niveau(c.phe, f"{niveau(c.phe)} PHE supposée")
+    r.niveau(c.plancher, f"{niveau(c.plancher)} Plancher (dessus du châssis)")
+    r.niveau(c.sol, f"{niveau(c.sol)} Sol de l’Abri")
+    r.cote((r.u1, c.plancher), (r.u1, c.plancher + PLENUM), 4, f"{PLENUM:.0f} : plénum")
+    _pente(r, 0, pl.x_haut * 0.6, c.plancher - 150)
+    r.titre("Coupe du plénum le long de la bande 1",
+            f"1:{r.echelle} ; plan vertical dans l’axe du trop-plein, vu depuis la façade")
+
+    # B : la sortie du tapis sur la console, même coupe que A.
+    gardees = _garder(ne + structure, _boite(xmin=co.x_plateau - 20, xmax=-150,
+                                            zmin=c.phe - 50, zmax=c.sol))
+    b = _VueDetail(*_coupe_y(gardees, yc), FACE, tuple((d, 0.5) for d in (
+        "Rouleau extérieur", "Palier", "Racleur", "Trop-plein", "Grille filtrante",
+        "Chaussette filtrante", "Collecteur d’eau filtrée", "Bac à fientes",
+        "Capot des bacs à fientes", "Traverse de berceau", "Platine de la nourrice")))
+    r = planche.placer(b.vue(), case_b, marges=(24, 24, 44, 14))
+    reperes += _poser_reperes(planche, r, b, len(reperes) + 1)
+    r.horizontale(c.phe)
+    r.niveau(c.phe, f"{niveau(c.phe)} PHE supposée")
+    r.niveau(plateau, f"{niveau(plateau)} Plateau (PHE + {plateau - c.phe:.0f})",
+             allonge=10)
+    r.niveau(c.plancher, f"{niveau(c.plancher)} Plancher")
+    r.cote((r.u0, c.phe), (r.u0, plateau), -8)
+    xe = pl.x_exterieur
+    r.cote((xe - rouleau / 2, pl.axe + rouleau / 2), (xe + rouleau / 2, pl.axe + rouleau / 2),
+           5, diametre)
+    r.titre("Sortie du tapis sur la console", f"1:{r.echelle} ; même coupe que le plénum ; "
+            f"dessous des bras à PHE + {console.z_bras - c.phe:.0f}")
+
+    # C : la console vue depuis le pignon, coupée juste derrière la platine de
+    # la nourrice, qui cacherait la nourrice.
+    xp = co.x_plateau + nettoyage.PLATINE_CORPS[0] + 1
+    gardees = _garder(ne + c.groupes(pignon.GROUPE), _boite(xmax=0, zmin=zmin, zmax=zmax))
+    cc = _VueDetail(*_couper_gardees(gardees, (-1, 0, 0), -xp), GAUCHE, tuple(
+        (d, 0.5) for d in (
+            "Motoréducteur du tapis", "Vanne 3 voies motorisée", "Drain d’épandage",
+            "Arrivée de la nourrice", "Réducteur de pression", "Manomètre", "Nourrice",
+            "Vanne à bille motorisée", "Robinet de purge")))
+    r = planche.placer(cc.vue(), case_c, marges=(16, 24, 44, 14))
+    reperes += _poser_reperes(planche, r, cc, len(reperes) + 1)
+    r.horizontale(c.phe)
+    r.niveau(c.phe, f"{niveau(c.phe)} PHE supposée")
+    r.niveau(plateau, f"{niveau(plateau)} Plateau")
+    r.cote((r.u0, c.phe), (r.u0, plateau), -8)
+    _largeur_hors_tout(r)
+    r.titre("Console vue depuis le pignon",
+            f"1:{r.echelle} ; coupe derrière la platine de la nourrice")
+
+    # D : le rouleau du fond, coupé au bord de la bande (palier, tendeur,
+    # capteur de rotation).
+    gardees = _garder(ne + structure, _boite(xmin=pl.x_fond - 100, xmax=pl.x_haut + 20,
+                                            ymax=y0 + 400, zmin=c.plancher + 40,
+                                            zmax=c.plancher + PLENUM + 10))
+    d = _VueDetail(*_coupe_y(gardees, y0 + nettoyage.RIVE[0] / 2), FACE, (
+        ("Capteur de rotation", 0.5), ("Palier", 0.5), ("Tendeur à vis", 0.5)))
+    r = planche.placer(d.vue(), case_d, marges=(8, 24, 8, 14))
+    reperes += _poser_reperes(planche, r, d, len(reperes) + 1)
+    xr = pl.x_fond
+    r.cote((xr - rouleau / 2, pl.axe - rouleau / 2), (xr + rouleau / 2, pl.axe - rouleau / 2),
+           -6, diametre)
+    r.titre("Rouleau du fond", f"1:{r.echelle} ; coupe au bord de la bande 1")
+
+    _nomenclature(planche, reperes)
+    return planche
+
+
+def _nomenclature(planche: Planche, reperes: list[tuple[int, str]]) -> None:
+    """Les repères et leur désignation, en colonnes dans le bandeau ; une
+    désignation repérée sur deux vues y est une fois par repère."""
+    bandeau = planche.bandeau()
+    planche.page.texte(bandeau.x0, bandeau.y1 - 3, "Nomenclature du nettoyage",
+                       taille=2.6, gras=True)
+    par_colonne = -(-len(reperes) // 4)
+    largeurs = (7, 44)
+    for k in range(4):
+        lignes = [(str(n), d) for n, d in reperes[k * par_colonne:(k + 1) * par_colonne]]
+        if lignes:
+            planche.tableau(bandeau.x0 + k * (sum(largeurs) + 1), bandeau.y1 - 5,
+                            ("Rep.", "Désignation"), lignes, largeurs, taille=1.8)
+
+
 # --- DP2 Plan de masse -------------------------------------------------------
 
 
@@ -524,6 +782,7 @@ PLANCHES = {
     "02-elevations.pdf": ("Élévations", "02"),
     "03-chassis-et-pieux.pdf": ("Châssis et pieux", "03"),
     "04-details.pdf": ("Détails", "04"),
+    "05-plenum-et-console.pdf": ("Détail du plénum et de la console", "05"),
     "dp2-plan-de-masse.pdf": ("Plan de masse générique", "DP2"),
     "dp3-coupe.pdf": ("Coupe A–A", "DP3"),
     "dp4-facades.pdf": ("Façades et toitures", "DP4"),
@@ -534,6 +793,7 @@ _CONSTRUCTEURS = {
     "02-elevations.pdf": _elevations,
     "03-chassis-et-pieux.pdf": _chassis_et_pieux,
     "04-details.pdf": _details,
+    "05-plenum-et-console.pdf": _detail_nettoyage,
     "dp2-plan-de-masse.pdf": _plan_de_masse,
     "dp3-coupe.pdf": _coupe,
     "dp4-facades.pdf": _facades,

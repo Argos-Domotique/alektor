@@ -2,6 +2,7 @@ import re
 
 import pytest
 
+from alektor import nettoyage
 from alektor.modele import construire
 from alektor.planches import PLANCHES, planches
 from lecture_pdf import formats, textes, verifier_structure
@@ -12,6 +13,7 @@ NOMS = [
     "02-elevations.pdf",
     "03-chassis-et-pieux.pdf",
     "04-details.pdf",
+    "05-plenum-et-console.pdf",
     "dp2-plan-de-masse.pdf",
     "dp3-coupe.pdf",
     "dp4-facades.pdf",
@@ -34,7 +36,7 @@ def coupe_haute():
     return planches(construire(Parametres(hauteur_plancher=1.80)), ["dp3-coupe.pdf"])
 
 
-def test_sept_planches_a3_paysage(pdf):
+def test_huit_planches_a3_paysage(pdf):
     assert list(pdf) == NOMS == list(PLANCHES)
     for octets in pdf.values():
         verifier_structure(octets)
@@ -98,6 +100,41 @@ def test_vue_d_ensemble_et_details(pdf):
     for titre in ("Rampe des poules", "Palier et escalier de service",
                   "Console du pignon technique"):
         assert any(ligne.startswith(titre) for ligne in t)
+
+
+DETAIL = "05-plenum-et-console.pdf"
+
+
+def test_le_detail_nomme_chaque_piece_du_nettoyage_du_plenum_et_de_la_console(modele, pdf):
+    """La nomenclature de la planche donne chaque pièce du plénum et de la
+    console (le Lavage dans l’Abri reste à la vue 3D), et chaque repère est
+    posé sur une vue : son numéro figure dans la nomenclature et sur la vue."""
+    t = textes(pdf[DETAIL])
+    attendues = {x.designation for x in modele.groupe(nettoyage.GROUPE)} - nettoyage.LAVAGE
+    assert len(attendues) == 28
+    for designation in attendues:
+        assert designation in t, designation
+    for designation in nettoyage.LAVAGE:
+        assert designation not in t, designation
+    for n in range(1, len(attendues) + 1):
+        assert t.count(str(n)) >= 2, n
+
+
+def test_le_detail_cote_plenum_pente_rouleaux_et_console_au_dessus_de_la_phe(pdf):
+    t = textes(pdf[DETAIL])
+    assert "Détail du plénum et de la console" in t  # le cartouche
+    assert "290 : plénum" in t
+    assert "pente 2 %" in t
+    assert t.count("Ø60,3") >= 2  # rouleau extérieur et rouleau du fond
+    assert "+0,61 m Plateau (PHE + 110)" in t  # la console au-dessus de la PHE
+    assert t.count("110") >= 2  # et sa cote, sur la sortie du tapis et sur la console
+    assert "+0,50 m PHE supposée" in t
+
+
+def test_le_detail_suit_la_phe(modele):
+    t = textes(planches(construire(Parametres(hauteur_plancher=1.80)), [DETAIL])[DETAIL])
+    assert "+1,50 m PHE supposée" in t
+    assert "+1,61 m Plateau (PHE + 110)" in t
 
 
 # Rien qui localise le terrain : pas de coordonnées, de référence cadastrale,

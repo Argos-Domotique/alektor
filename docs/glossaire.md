@@ -23,7 +23,7 @@
 - **Quincaillerie dessinée** — boulons, sabots, étriers, équerres, pieds de poteau, gonds et loquets dessinés simplifiés à leur place dans la vue 3D (groupe « Quincaillerie », masquable) ; le chiffrage compte ces objets pour leur référence. Les vis ne sont pas dessinées. Une ferrure vendue avec sa pièce (gonds du portillon, crochets des limons) est dessinée sans référence et jamais chiffrée à part.
 - **Catalogue de quincaillerie** — chaque référence de quincaillerie de la liste chiffrée, vis comprises, montrée à part en 3D détaillée avec sa fiche (quantité, conditionnement, prix, sous-ensembles), ouverte par « Voir en 3D ».
 - **Étape de montage** — un pas du chantier dans l’ordre (pieux, châssis, plancher, ossature…) : le curseur de la vue 3D ajoute les pièces étape par étape, avec une phrase et la liste des pièces.
-- **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.
+- **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails, détail du plénum et de la console ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.
 - **Racleur** — la lame plaquée par des ressorts contre le bout de chaque bande du Tapis, sur la console : elle fait tomber les fientes dans le bac à fientes.
 - **Nourrice** — la rampe de distribution de l’eau de Lavage sur la console, à côté du Coffret technique : réducteur de pression, manomètre, une vanne motorisée par zone de lavage et robinet de purge.
 - **Ligne de lavage** — le tube en polyéthylène 25 mm d’une zone de Lavage, de sa vanne sur la Nourrice à ses 4 buses, le long de la gaine eau puis de son mur.
