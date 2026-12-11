@@ -5,14 +5,15 @@ gardé libre : aucune pièce de la structure n’y entre.
 Repère : celui de l’Abri (voir abri.py) ; le Pignon technique est le mur
 gauche (x = 0), sa console est décrite dans pignon.py.
 
-Le Tapis, ses racleurs et son moteur, les Bacs de rétention sous lui, et sur
-la console les bacs à fientes, le filtre et le départ d’épandage ne sont plus
-réservés : ils sont dessinés (nettoyage.py, groupe « Nettoyage »).
+Le Tapis, ses racleurs et son moteur, les Bacs de rétention sous lui, sur
+la console les bacs à fientes, le filtre et le départ d’épandage, et dans
+l’Abri les buses de lavage ne sont plus réservés : ils sont dessinés
+(nettoyage.py, groupe « Nettoyage »).
 
 La console porte aussi le coffret technique, d’où montent les gaines (eau,
 230 V, signaux) : elles entrent dans l’Abri par le Pignon technique, au-dessus
-des nids, et filent le long du mur arrière. Les buses de lavage et l’éclairage
-d’hiver sont au-dessus de la hauteur de circulation, hors du Couloir. La
+des nids, et filent le long du mur arrière. L’éclairage d’hiver est
+au-dessus de la hauteur de circulation, hors du Couloir. La
 gouttière des œufs longe le devant de chaque rangée de nids, descend au bout
 des nids et sort par le Pignon technique vers le point de comptage.
 
@@ -44,7 +45,6 @@ COULEURS = {
     "Porte abri → préau": (0.90, 0.10, 0.10),
     "Trappe préau → Parc A": (0.95, 0.45, 0.05),
     "Trappe préau → Parc B": (0.95, 0.70, 0.05),
-    "Buse de lavage": (0.00, 0.80, 0.80),
     "Coffret technique": (0.95, 0.10, 0.60),
     "Gaine eau": (0.15, 0.35, 1.00),
     "Gaine 230 V": (1.00, 0.85, 0.00),
@@ -60,9 +60,6 @@ COULEURS = {
 COFFRET = (250, 600, 800)  # profondeur, largeur, hauteur
 
 # Dans l’Abri.
-BUSE = 80
-BUSES_PAR_MUR = 4  # façade et arrière : 8 buses, lavées 3 ou 4 à la fois
-BUSES_Z = {"arrière": 1850, "façade": 2050}  # dessous, au-dessus du Sol
 LAMPE = (300, 60, 60)
 LAMPES = 2
 LAMPES_Z = 2150
@@ -140,14 +137,6 @@ def _console(imp: abri.Implantation, c: pignon.Console, pieces: Collecte) -> Non
 
 
 def _abri(imp: abri.Implantation, pieces: Collecte) -> None:
-    pas = (imp.xi1 - imp.xi0) / BUSES_PAR_MUR
-    for lieu, (y0, y1) in (("façade", (imp.yi0, imp.yi0 + BUSE)),
-                           ("arrière", (imp.yi1 - BUSE, imp.yi1))):
-        z = imp.sol + BUSES_Z[lieu]
-        for k in range(BUSES_PAR_MUR):
-            xc = imp.xi0 + (k + 0.5) * pas
-            _volume(pieces, "Buse de lavage",
-                    _boite(xc - BUSE / 2, xc + BUSE / 2, y0, y1, z, z + BUSE), lieu)
     lx, ly, lz = LAMPE
     pas = (imp.xi1 - imp.xi0) / LAMPES
     z = imp.sol + LAMPES_Z

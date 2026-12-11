@@ -28,7 +28,6 @@ ATTENDUES = (
     "Porte abri → préau",
     "Trappe préau → Parc A",
     "Trappe préau → Parc B",
-    "Buse de lavage",
     "Coffret technique",
     "Gaine eau",
     "Gaine 230 V",

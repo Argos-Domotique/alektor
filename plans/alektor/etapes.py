@@ -3,7 +3,8 @@
 Chaque étape pose un ou plusieurs groupes de pièces, après ce qui les porte.
 Un groupe peut se poser en deux étapes : l’une ne prend que certaines de ses
 désignations (`seulement`), l’autre les lui laisse (`sauf`) ; ainsi le
-Nettoyage, posé dans le plénum puis sur la console. Les Réservations n’ont pas d’étape : on ne les pose pas, on les prévoit (la vue
+Nettoyage, posé sur la console, dans le plénum, puis le Lavage dans l’Abri
+doublé. Les Réservations n’ont pas d’étape : on ne les pose pas, on les prévoit (la vue
 3D les montre ou les masque avec leur seule case).
 """
 
@@ -64,7 +65,7 @@ ETAPES = _etapes(
      "Poser dans chaque travée les tasseaux, le fond et la membrane du bac de "
      "rétention, puis les rouleaux, les bandes, les racleurs, le moteur et le "
      "capteur : le plénum est encore ouvert par-dessus.",
-     (nettoyage.GROUPE,), frozenset(), nettoyage.SUR_LA_CONSOLE),
+     (nettoyage.GROUPE,), frozenset(), nettoyage.SUR_LA_CONSOLE | nettoyage.LAVAGE),
     ("Lambourdes et caillebotis",
      "Poser les lisses de rive et les lambourdes au-dessus du tapis, puis le "
      "caillebotis.",
@@ -77,6 +78,12 @@ ETAPES = _etapes(
      "Glisser l’isolant XPS entre les montants et doubler l’intérieur de lames de PVC "
      "alvéolaire, lisses et lavables.",
      ("Isolation et doublage",)),
+    ("Lavage",
+     "Monter les deux lignes de lavage depuis leur vanne sur la nourrice, le long de "
+     "la gaine eau et par le passage des gaines, puis contre le doublage au-dessus "
+     "de la hauteur de circulation ; y visser les tés, les adaptateurs et les "
+     "buses tournées vers le bas, régler chaque buse en demi-cercle.",
+     (nettoyage.GROUPE,), nettoyage.LAVAGE),
     ("Bardage",
      "Clouer les tasseaux sur l’ossature puis les lames de bardage : la lame d’air "
      "derrière le bardage ventile les murs.",

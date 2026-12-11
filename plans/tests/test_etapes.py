@@ -14,10 +14,13 @@ def modele():
     return construire(Parametres())
 
 
-# Le Nettoyage se pose en deux étapes : on les désigne à part.
+# Le Nettoyage se pose en trois étapes : on les désigne à part.
 _PARTIES = {
     "Nettoyage du plénum": lambda p: (p.groupe == nettoyage.GROUPE
-                                      and p.designation not in nettoyage.SUR_LA_CONSOLE),
+                                      and p.designation not in nettoyage.SUR_LA_CONSOLE
+                                      and p.designation not in nettoyage.LAVAGE),
+    "Lavage": lambda p: (p.groupe == nettoyage.GROUPE
+                         and p.designation in nettoyage.LAVAGE),
     "Nettoyage sur la console": lambda p: (p.groupe == nettoyage.GROUPE
                                            and p.designation in nettoyage.SUR_LA_CONSOLE),
 }
@@ -76,6 +79,8 @@ def test_les_pieux_sont_la_premiere_etape(modele):
     ("Nettoyage du plénum", "Plancher"),
     ("Châssis", "Ossature"),
     ("Ossature", "Isolation et doublage"),
+    ("Isolation et doublage", "Lavage"),
+    ("Nettoyage sur la console", "Lavage"),
     ("Ossature", "Bardage"),
     ("Ossature", "Toit"),
     ("Ossature", "Ouvertures"),

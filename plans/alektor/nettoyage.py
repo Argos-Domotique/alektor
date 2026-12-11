@@ -46,6 +46,17 @@ Sur la console (ticket #28), tout au-dessus de la PHE :
   réducteur de pression, manomètre, une vanne à bille motorisée 24 V par zone
   (façade, arrière), robinet de purge.
 
+Le Lavage (ticket #29) : de chaque vanne part une **ligne de lavage** en
+polyéthylène 25 mm, une par zone. Elle monte le long de la gaine eau, entre
+avec elle par le passage des gaines du Pignon technique (abri.py, au-dessus de
+la hauteur de circulation), monte encore contre le Pignon technique et longe
+son mur, façade ou arrière, où un **té** porte chacune de ses 4 buses ; un
+**bouchon** la ferme. Chaque **buse Rain Bird 8 VAN**, réglée en demi-cercle,
+est vissée sur un **adaptateur PA-8S**, lui-même vissé sous le té : elle arrose
+vers le bas, devant le mur. Les buses de la façade sont au-dessus du Couloir,
+celles de l’arrière sous le point bas du toit, toutes au-dessus de la hauteur
+de circulation.
+
 Les hauteurs commandent : l’eau sort du trop-plein à 8 mm sous le châssis, soit
 29 cm au-dessus de la PHE. Un bac de 22 cm posé sur le plateau aurait son bord
 au-dessus de cette sortie : la grille n’y verserait rien. Les bacs pendent
@@ -94,6 +105,9 @@ PE = "Polyéthylène noir PE 25"
 MANOMETRE = "Manomètre : boîtier inox, cadran Ø63"
 VANNE = "Vanne motorisée : corps laiton, servomoteur 24 V"
 DRAIN = "Drain agricole PVC annelé perforé"
+BUSE_MATIERE = "Buse Rain Bird : plastique, vis de réglage inox"
+ADAPTATEUR = "Plastique noir, adaptateur Rain Bird"
+RACCORD_PE = "Polypropylène noir, raccord à compression"
 
 # Le Bac de rétention.
 PENTE = 0.02  # vers le Pignon technique
@@ -157,6 +171,25 @@ PLATINE_CORPS = (15, 600, 600)  # épaisseur, largeur, hauteur
 PLATINE_JEU = 20  # du coffret
 NOURRICE_AXE = (45, 350)  # de la face de la platine, au-dessus du plateau
 NOURRICE_TUBE = 33  # diamètre du corps en laiton 1"
+# Les vannes de zone sur la nourrice : y depuis le bord de la platine.
+VANNES_Y = {"façade": 290, "arrière": 410}
+VANNE_SORTIE = 200  # haut de la sortie de la vanne, au-dessus de l’axe
+
+# Le Lavage (ticket #29). Rain Bird : la fiche de la série PA (D42454) donne
+# 10,4 cm de haut et un taraudage ½″ ; la buse VAN (filetage 5/8″ UNC) fait
+# environ 23 mm de diamètre ; les raccords sont ceux du commerce.
+BUSE_8VAN = (23, 25)  # diamètre, hauteur sous l’adaptateur
+PA_8S = (28, 104)  # diamètre, hauteur
+TE_BUSE = (40, 90, 32, 50)  # corps : Ø, longueur ; dérivation ½″ mâle : Ø, sous l’axe
+BUSES_PAR_MUR = 4  # la zone façade, puis la zone arrière
+BUSES_DESSOUS = {"façade": 2050, "arrière": 1805}  # dessous des buses, au-dessus du Sol
+LIGNE = abri.LIGNE_LAVAGE  # diamètre du tube
+LIGNE_RECUL = 40  # de la face intérieure du mur longé à l’axe de la ligne
+LIGNE_PIGNON = {"arrière": 40, "façade": 90}  # de la face du Pignon technique à la montée
+RACCORD = (40, 45)  # sur la sortie de la vanne : Ø, hauteur
+COUDE = (40, 30)  # Ø, longueur de chaque bras depuis le coin
+BOUCHON = (40, 40)  # Ø, longueur
+BOUCHON_DEPASSE = 100  # de l’axe de la dernière buse au bouchon
 
 
 @dataclass(frozen=True)
@@ -382,6 +415,11 @@ SUR_LA_CONSOLE = frozenset({
     "Vanne 3 voies motorisée", "Drain d’épandage", "Platine de la nourrice",
     "Arrivée de la nourrice", "Réducteur de pression", "Manomètre", "Nourrice",
     "Vanne à bille motorisée", "Robinet de purge",
+})
+# Les désignations posées à l’étape « Lavage » (etapes.py).
+LAVAGE = frozenset({
+    "Raccord de la vanne", "Ligne de lavage", "Coude de la ligne", "Té de la buse",
+    "Adaptateur PA-8S", "Buse 8 VAN", "Bouchon de la ligne",
 })
 
 
@@ -612,15 +650,88 @@ def _nourrice(co: Console, pieces: Collecte) -> None:
     cadran = Part.makeCylinder(63 / 2, 30, V(x - 15, y0 + 190, z + 70 + 63 / 2), V(1, 0, 0))
     pieces.ajouter(GROUPE, "Manomètre", MANOMETRE, "0–6 bar, Ø63", 63,
                    tige.fuse(cadran).removeSplitter())
-    for zone, y in (("zone façade", y0 + 290), ("zone arrière", y0 + 410)):
+    for mur, dy in VANNES_Y.items():
+        zone, y = f"zone {mur}", y0 + dy
         corps = debout(45, z + NOURRICE_TUBE / 2, z + 90, y)
         moteur = Part.makeBox(70, 70, 65, V(x - 35, y - 35, z + 90))
-        sortie = debout(25, z + 155, z + 200, y)
+        sortie = debout(25, z + 155, z + VANNE_SORTIE, y)
         pieces.ajouter(GROUPE, "Vanne à bille motorisée", VANNE, "DN20, 24 V, 5 fils", 200 - 16,
                        corps.fuse([moteur, sortie]).removeSplitter(), zone)
     purge = le_long(30, y0 + 520, y0 + 570).fuse(
         Part.makeBox(10, 10, 60, V(x - 5, y0 + 540, z + 15))).removeSplitter()
     pieces.ajouter(GROUPE, "Robinet de purge", LAITON, "1/2″, à boisseau sphérique", 50, purge)
+
+
+def vannes(co: Console) -> dict[str, tuple[float, float, float]]:
+    """Par mur (façade, arrière), le haut de la sortie de la vanne de sa zone."""
+    cx0, _, _, cy1 = co.coffret
+    x = cx0 + PLATINE_CORPS[0] + NOURRICE_AXE[0]
+    z = co.dessus + NOURRICE_AXE[1] + VANNE_SORTIE
+    return {mur: (x, cy1 + PLATINE_JEU + dy, z) for mur, dy in VANNES_Y.items()}
+
+
+def _cylindre(a, b, diametre) -> Part.Shape:
+    va, vb = V(*a), V(*b)
+    return Part.makeCylinder(diametre / 2, (vb - va).Length, va, vb - va)
+
+
+def _vers(a, b, longueur):
+    """Le point à `longueur` de a, vers b."""
+    d = V(*b) - V(*a)
+    d.normalize()
+    p = V(*a) + d * longueur
+    return p.x, p.y, p.z
+
+
+def _ligne(imp: abri.Implantation, mur: str, vanne, pieces: Collecte) -> None:
+    zone = f"zone {mur}"
+    x_v, y_v, z_v = vanne
+    ((_, y_p, z_p),) = [l for l in imp.lignes_lavage() if l[0] == mur]
+    x_m = imp.xi0 + LIGNE_PIGNON[mur]
+    corps, longueur, branche, sous_axe = TE_BUSE
+    z_mur = imp.sol + BUSES_DESSOUS[mur] + BUSE_8VAN[1] + PA_8S[1] + sous_axe
+    y_mur = imp.yi0 + LIGNE_RECUL if mur == "façade" else imp.yi1 - LIGNE_RECUL
+    pas = (imp.xi1 - imp.xi0) / BUSES_PAR_MUR
+    xs = [imp.xi0 + (k + 0.5) * pas for k in range(BUSES_PAR_MUR)]
+    x_fin = xs[-1] + BOUCHON_DEPASSE
+
+    pieces.ajouter(GROUPE, "Raccord de la vanne", RACCORD_PE,
+                   "Raccord à compression PE 25 × ¾″ mâle", RACCORD[1],
+                   Part.makeCylinder(RACCORD[0] / 2, RACCORD[1], V(x_v, y_v, z_v)), zone)
+    # Le long de la gaine eau, par le passage des gaines, contre le Pignon
+    # technique, puis le long du mur.
+    chemin = [(x_v, y_v, z_v + RACCORD[1]), (x_v, y_v, z_p), (x_v, y_p, z_p), (x_m, y_p, z_p),
+              (x_m, y_p, z_mur), (x_m, y_mur, z_mur), (x_fin, y_mur, z_mur)]
+    for a, b in zip(chemin, chemin[1:]):
+        pieces.ajouter(GROUPE, "Ligne de lavage", PE, "Tube PE 25", (V(*b) - V(*a)).Length,
+                       _cylindre(a, b, LIGNE), zone)
+    diametre, bras = COUDE
+    for avant, coin, apres in zip(chemin, chemin[1:], chemin[2:]):
+        coude = Part.makeSphere(diametre / 2, V(*coin)).fuse(
+            [_cylindre(coin, _vers(coin, avant, bras), diametre),
+             _cylindre(coin, _vers(coin, apres, bras), diametre)]).removeSplitter()
+        pieces.ajouter(GROUPE, "Coude de la ligne", RACCORD_PE, "Coude à compression PE 25",
+                       2 * bras, coude, zone)
+    pieces.ajouter(GROUPE, "Bouchon de la ligne", RACCORD_PE, "Bouchon à compression PE 25",
+                   BOUCHON[1], _cylindre((x_fin, y_mur, z_mur),
+                                         (x_fin + BOUCHON[1], y_mur, z_mur), BOUCHON[0]), zone)
+
+    # Sous chaque té, l’adaptateur puis la buse, tournée vers le bas.
+    for x in xs:
+        te = _cylindre((x - longueur / 2, y_mur, z_mur), (x + longueur / 2, y_mur, z_mur),
+                       corps).fuse(Part.makeCylinder(branche / 2, sous_axe,
+                                                     V(x, y_mur, z_mur - sous_axe)))
+        pieces.ajouter(GROUPE, "Té de la buse", RACCORD_PE,
+                       "Té à compression PE 25 × ½″ mâle", longueur, te.removeSplitter(), zone)
+        z = z_mur - sous_axe - PA_8S[1]
+        pieces.ajouter(GROUPE, "Adaptateur PA-8S", ADAPTATEUR, "Rain Bird PA-8S, ½″ femelle",
+                       PA_8S[1], Part.makeCylinder(PA_8S[0] / 2, PA_8S[1], V(x, y_mur, z)),
+                       zone)
+        z -= BUSE_8VAN[1]
+        pieces.ajouter(GROUPE, "Buse 8 VAN", BUSE_MATIERE, "Rain Bird 8 VAN, demi-cercle",
+                       BUSE_8VAN[1],
+                       Part.makeCylinder(BUSE_8VAN[0] / 2, BUSE_8VAN[1], V(x, y_mur, z)),
+                       zone)
 
 
 def nettoyage(p: Parametres) -> list[Piece]:
@@ -635,4 +746,7 @@ def nettoyage(p: Parametres) -> list[Piece]:
     _bacs_a_fientes(co, pieces)
     _filtre(co, pieces)
     _nourrice(co, pieces)
+    imp = abri.Implantation(p)
+    for mur, vanne in vannes(co).items():
+        _ligne(imp, mur, vanne, pieces)
     return pieces.liste()

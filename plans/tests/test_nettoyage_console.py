@@ -295,6 +295,8 @@ def test_l_etape_nettoyage_sur_la_console_suit_la_console():
     assert noms.index("Nettoyage sur la console") == noms.index("Console") + 1
     modele = construire(Parametres())
     for piece in modele.groupe(nettoyage.GROUPE):
+        if piece.designation in nettoyage.LAVAGE:
+            continue  # test_lavage.py
         attendue = ("Nettoyage sur la console" if piece.designation in nettoyage.SUR_LA_CONSOLE
                     else "Nettoyage du plénum")
         assert etape(piece).nom == attendue, piece.nom

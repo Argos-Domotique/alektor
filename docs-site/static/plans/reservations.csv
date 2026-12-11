@@ -20,14 +20,6 @@ Gaine signaux;Gaine signaux 1;-1195;1530;1390;40;40;1550
 Gaine signaux;Gaine signaux 2;-1195;1530;2900;1465;40;40
 Gaine signaux;Gaine signaux 3;230;1530;2900;40;1240;40
 Gaine signaux;Gaine signaux 4;230;2730;2900;2640;40;40
-Buse de lavage;Buse de lavage façade 1;414;105;3180;80;80;80
-Buse de lavage;Buse de lavage façade 2;1111;105;3180;80;80;80
-Buse de lavage;Buse de lavage façade 3;1809;105;3180;80;80;80
-Buse de lavage;Buse de lavage façade 4;2506;105;3180;80;80;80
-Buse de lavage;Buse de lavage arrière 1;414;2815;2980;80;80;80
-Buse de lavage;Buse de lavage arrière 2;1111;2815;2980;80;80;80
-Buse de lavage;Buse de lavage arrière 3;1809;2815;2980;80;80;80
-Buse de lavage;Buse de lavage arrière 4;2506;2815;2980;80;80;80
 Éclairage d’hiver;Éclairage d’hiver 1;652;105;3280;300;60;60
 Éclairage d’hiver;Éclairage d’hiver 2;2048;105;3280;300;60;60
 Lecteur RFID;Lecteur RFID nid 1 1;105;905;1610;500;330;20

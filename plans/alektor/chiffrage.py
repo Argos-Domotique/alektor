@@ -192,6 +192,13 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("NOURRICE-LAITON-2", "u", designation="Nourrice"),
     RegleDebit("VANNE-BILLE-MOTORISEE-24V", "u", designation="Vanne à bille motorisée"),
     RegleDebit("ROBINET-PURGE-15", "u", designation="Robinet de purge"),
+    RegleDebit("BUSE-RAINBIRD-8VAN", "u", designation="Buse 8 VAN"),
+    RegleDebit("ADAPTATEUR-RAINBIRD-PA8S", "u", designation="Adaptateur PA-8S"),
+    RegleDebit("TE-PE-25-M12", "u", designation="Té de la buse"),
+    RegleDebit("TUBE-PE-25", "m", designation="Ligne de lavage"),
+    RegleDebit("COUDE-PE-25", "u", designation="Coude de la ligne"),
+    RegleDebit("RACCORD-PE-25-M34", "u", designation="Raccord de la vanne"),
+    RegleDebit("BOUCHON-PE-25", "u", designation="Bouchon de la ligne"),
 ]
 
 _LARGEURS = (r"largeur(?: utile)? (\d+)", r"hauteur (\d+)", r"^\d+×(\d+)")

@@ -113,6 +113,10 @@ MATERIAUX = {
     "Manomètre : boîtier inox, cadran Ø63": Rendu((0.85, 0.86, 0.87), 0.9, 0.20),
     "Vanne motorisée : corps laiton, servomoteur 24 V": Rendu((0.20, 0.22, 0.25), 0.2, 0.50),
     "Drain agricole PVC annelé perforé": Rendu((0.90, 0.72, 0.10), 0.0, 0.60),
+    # Le Lavage.
+    "Buse Rain Bird : plastique, vis de réglage inox": Rendu((0.20, 0.55, 0.85), 0.0, 0.45),
+    "Plastique noir, adaptateur Rain Bird": Rendu((0.10, 0.10, 0.11), 0.0, 0.50),
+    "Polypropylène noir, raccord à compression": Rendu((0.14, 0.14, 0.16), 0.0, 0.55),
 }
 COULEUR_RESERVATION_PAR_DEFAUT = (0.8, 0.8, 0.8)
 PREFIXE_RESERVATION = "Réservation : "

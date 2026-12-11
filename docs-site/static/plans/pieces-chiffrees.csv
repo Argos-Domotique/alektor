@@ -43,7 +43,7 @@ Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;1870;1;m;1,8
 Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;1110;2;m;2,22;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,45;m;3,20;7,84;2026-12-10;négoce bois
 Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;755;2;m;1,51;BOIS-C3-45x95;Résineux traité classe 3, 45×95;1,67;m;3,20;5,34;2026-12-10;négoce bois
 Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;640;1;m;0,64;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,71;m;3,20;2,27;2026-12-10;négoce bois
-Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;374;1;m;0,37;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,42;m;3,20;1,34;2026-12-10;négoce bois
+Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;297;1;m;0,30;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,33;m;3,20;1,06;2026-12-10;négoce bois
 Débit;Ossature;Potelet;45×95;Résineux traité autoclave classe 3;240;2;m;0,48;BOIS-C3-45x95;Résineux traité classe 3, 45×95;0,53;m;3,20;1,70;2026-12-10;négoce bois
 Débit;Lisses d’appui;Lisse d’appui;45×195;Résineux traité autoclave classe 3;2810;1;m;2,81;BOIS-C3-45x195;Résineux traité classe 3, 45×195;3,10;m;7,20;22,32;2026-12-10;négoce bois
 Débit;Plancher;Lambourde;45×95;Résineux traité autoclave classe 3;2720;7;m;19,04;BOIS-C3-45x95;Résineux traité classe 3, 45×95;20,95;m;3,20;67,04;2026-12-10;négoce bois
@@ -81,8 +81,8 @@ Débit;Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS
 Débit;Isolation et doublage;Isolant XPS 30 mm;30×508;Polystyrène extrudé XPS;2400;1;m²;1,22;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;1,35;m²;9,00;12,15;2026-12-10;GSB
 Débit;Isolation et doublage;Isolant XPS 30 mm;30×546;Polystyrène extrudé XPS;2045;5;m²;5,58;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;6,15;m²;9,00;55,35;2026-12-10;GSB
 Débit;Isolation et doublage;Isolant XPS 30 mm;30×68;Polystyrène extrudé XPS;1575;2;m²;0,21;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,24;m²;9,00;2,16;2026-12-10;GSB
-Débit;Isolation et doublage;Isolant XPS 30 mm;30×68;Polystyrène extrudé XPS;392;1;m²;0,03;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,03;m²;9,00;0,27;2026-12-10;GSB
-Débit;Isolation et doublage;Isolant XPS 30 mm;30×68;Polystyrène extrudé XPS;362;1;m²;0,02;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,03;m²;9,00;0,27;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×68;Polystyrène extrudé XPS;315;1;m²;0,02;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,03;m²;9,00;0,27;2026-12-10;GSB
+Débit;Isolation et doublage;Isolant XPS 30 mm;30×68;Polystyrène extrudé XPS;285;1;m²;0,02;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,03;m²;9,00;0,27;2026-12-10;GSB
 Débit;Isolation et doublage;Isolant XPS 30 mm;30×73;Polystyrène extrudé XPS;150;10;m²;0,11;XPS-30;Panneau de polystyrène extrudé XPS 30 mm;0,13;m²;9,00;1,17;2026-12-10;GSB
 Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2775;5;m²;3,47;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;3,82;m²;22,00;84,04;2026-12-10;GSB
 Débit;Isolation et doublage;Lame PVC alvéolaire;10×250;PVC alvéolaire lisse, lavable;2764;2;m²;1,38;PVC-ALVEOLAIRE-10;Lame PVC alvéolaire lisse 10 mm;1,53;m²;22,00;33,66;2026-12-10;GSB
@@ -106,12 +106,13 @@ Débit;Isolation et doublage;Lame PVC alvéolaire;10×40;PVC alvéolaire lisse, 
 Débit;Isolation et doublage;Profil d’angle PVC;Angle rentrant 20×20;PVC, joint mastic sanitaire;2758;2;m;5,52;PROFIL-ANGLE-PVC;Profil d’angle rentrant PVC 20×20;6,07;m;3,50;21,25;2026-12-10;GSB
 Débit;Isolation et doublage;Profil d’angle PVC;Angle rentrant 20×20;PVC, joint mastic sanitaire;2000;2;m;4;PROFIL-ANGLE-PVC;Profil d’angle rentrant PVC 20×20;4,40;m;3,50;15,40;2026-12-10;GSB
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;3098;27;m;83,65;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;92,02;m;4,20;386,48;2026-12-10;négoce bois
-Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;3054;35;m;106,89;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;117,58;m;4,20;493,84;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;3054;34;m;103,84;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;114,22;m;4,20;479,72;2026-12-10;négoce bois
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;2944;2;m;5,89;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;6,48;m;4,20;27,22;2026-12-10;négoce bois
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;2459;2;m;4,92;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;5,41;m;4,20;22,72;2026-12-10;négoce bois
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1974;2;m;3,95;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;4,35;m;4,20;18,27;2026-12-10;négoce bois
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1949;5;m;9,74;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;10,72;m;4,20;45,02;2026-12-10;négoce bois
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1489;2;m;2,98;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;3,28;m;4,20;13,78;2026-12-10;négoce bois
+Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1437;2;m;2,87;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;3,17;m;4,20;13,31;2026-12-10;négoce bois
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1215;3;m;3,65;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;4,01;m;4,20;16,84;2026-12-10;négoce bois
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;1004;2;m;2,01;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;2,21;m;4,20;9,28;2026-12-10;négoce bois
 Débit;Bardage;Lame de bardage;22×145 (utile 130);Douglas ou mélèze, sans traitement;823;1;m;0,82;BARDAGE-DOUGLAS-22x145;Lame de bardage douglas 22×145, sans traitement;0,91;m;4,20;3,82;2026-12-10;négoce bois
@@ -149,7 +150,7 @@ Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;1960;1;m;1,96
 Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;1200;2;m;2,40;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,64;m;1,10;2,90;2026-12-10;négoce bois
 Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;945;2;m;1,89;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;2,08;m;1,10;2,29;2026-12-10;négoce bois
 Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;830;1;m;0,83;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;0,92;m;1,10;1,01;2026-12-10;négoce bois
-Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;565;1;m;0,56;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;0,63;m;1,10;0,69;2026-12-10;négoce bois
+Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;488;1;m;0,49;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;0,54;m;1,10;0,59;2026-12-10;négoce bois
 Débit;Bardage;Tasseau;27×40;Résineux traité autoclave classe 3;330;2;m;0,66;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;0,73;m;1,10;0,80;2026-12-10;négoce bois
 Débit;Toit;Closoir de pignon;45×175;Résineux traité autoclave classe 3;1435;4;m;5,74;BOIS-C3-45x175;Résineux traité classe 3, 45×175;6,32;m;6,40;40,45;2026-12-10;négoce bois
 Débit;Toit;Panne;63×175;Résineux traité autoclave classe 3;3698;3;m;11,09;BOIS-C3-63x175;Résineux traité classe 3, 63×175;12,21;m;9,50;116,00;2026-12-10;négoce bois
@@ -208,22 +209,39 @@ Débit;Accès;Sommier de palier;75×200;Résineux traité autoclave classe 3;100
 Débit;Accès;Tasseau de rampe;20×20;Résineux traité autoclave classe 3;400;15;m;6;BOIS-C3-20x20;Liteau résineux traité classe 3, 20×20;6,60;m;0,60;3,96;2026-12-10;négoce bois
 Débit;Console du pignon technique;Bras de console;Tube carré 60×60×4;Acier S235 galvanisé à chaud;1300;3;m;3,90;ACIER-TC-60x60x4;Tube carré 60×60×4 galvanisé à chaud;4,29;m;16,00;68,64;2026-12-10;métallerie
 Débit;Console du pignon technique;Plateau de console;Caillebotis acier galvanisé 30 mm, maille 30×30, largeur 290;Acier S235 galvanisé à chaud;3000;1;m²;0,87;CAILLEBOTIS-ACIER-30;Caillebotis acier galvanisé 30 mm, maille 30×30, sur mesure;0,96;m²;95,00;91,20;2026-12-10;métallerie
+Débit;Nettoyage;Adaptateur PA-8S;Rain Bird PA-8S, ½″ femelle;Plastique noir, adaptateur Rain Bird;104;8;u;8;ADAPTATEUR-RAINBIRD-PA8S;Adaptateur Rain Bird PA-8S, ½″ femelle;8;pièces;5,00;40,00;2026-12-11;vente en ligne
 Débit;Nettoyage;Arrivée de la nourrice;Tube PE 25 et raccord;Polyéthylène noir PE 25;80;1;u;1;ARRIVEE-PE-25;Tube PE 25 et raccord à compression;1;pièce;6,00;6,00;2026-12-11;GSB
 Débit;Nettoyage;Bac à fientes;Norme Europe 600×400×220;Polypropylène gris, bac norme Europe;600;4;u;4;BAC-EUROPE-600x400x220;Bac plastique norme Europe 600×400×220, polypropylène;4;pièces;28,62;114,48;2026-12-11;fournisseur de manutention
 Débit;Nettoyage;Bande du tapis;PP 1 mm, largeur 1244;Polypropylène blanc 1 mm, boucle soudée en usine;6591;2;m²;16,40;BANDE-PP-1;Bande à fientes polypropylène 1 mm, départ usine (soudure, port et douane à confirmer);18,04;m²;2,50;45,10;2026-12-11;sur devis
+Débit;Nettoyage;Bouchon de la ligne;Bouchon à compression PE 25;Polypropylène noir, raccord à compression;40;2;u;2;BOUCHON-PE-25;Bouchon à compression PE 25 (estimation, à relever);2;pièces;2,50;5,00;2026-12-11;GSB
+Débit;Nettoyage;Buse 8 VAN;Rain Bird 8 VAN, demi-cercle;Buse Rain Bird : plastique, vis de réglage inox;25;8;u;8;BUSE-RAINBIRD-8VAN;Buse Rain Bird 8 VAN, secteur réglable, réglée en demi-cercle (lot de 5 à 14,00 €);8;pièces;2,80;22,40;2026-12-11;vente en ligne
 Débit;Nettoyage;Capot des bacs à fientes;Tôle galvanisée pliée, fente de 50;Tôle d’acier galvanisé 1,5 mm;843;2;u;2;CAPOT-BACS-FIENTES;Capot en tôle galvanisée 1,5 mm pliée, fente sous le racleur, fabriqué sur mesure;2;pièces;60,00;120,00;2026-12-11;sur devis
 Débit;Nettoyage;Capteur de rotation;Effet Hall, 24 V;Boîtier plastique étanche, aimant;28;1;u;1;CAPTEUR-HALL;Capteur de rotation à effet Hall et aimant, 24 V;1;pièce;15,00;15,00;2026-12-11;électronique
 Débit;Nettoyage;Chaussette filtrante;Ø80, 200 µm;Nylon filtrant 200 µm;140;2;u;2;CHAUSSETTE-NYLON-200;Chaussette filtrante nylon 200 µm, Ø 80;2;pièces;9,00;18,00;2026-12-11;fournitures de bassin
 Débit;Nettoyage;Collecteur d’eau filtrée;Auge PEHD 100×182;PEHD noir soudé;1232;1;u;1;COLLECTEUR-PEHD;Auge collectrice en PEHD soudé, sortie Ø40, fabriquée sur mesure;1;pièce;70,00;70,00;2026-12-11;sur devis
+Débit;Nettoyage;Coude de la ligne;Coude à compression PE 25;Polypropylène noir, raccord à compression;60;10;u;10;COUDE-PE-25;Coude à compression PE 25 (estimation, à relever);10;pièces;3,50;35,00;2026-12-11;GSB
 Débit;Nettoyage;Drain d’épandage;Drain annelé perforé Ø80;Drain agricole PVC annelé perforé;25000;2;m;50;DRAIN-ANNELE-80;Drain agricole PVC annelé perforé Ø 80, au mètre (couronne de 25 m à 53,90 €);55;m;2,16;118,80;2026-12-11;GSB
 Débit;Nettoyage;Fond de bac;CTBX 15 mm, largeur 1338;Contreplaqué extérieur CTBX 15 mm;3295;2;m²;8,82;CTBX-15;Contreplaqué extérieur CTBX 15 mm;9,70;m²;28,00;271,60;2026-12-11;négoce bois
 Débit;Nettoyage;Grille filtrante;Inox perforé, largeur 250;Inox perforé 1,5 mm, trous Ø1 mm;144;2;u;2;GRILLE-INOX-PERFOREE;Grille inox perforée 1,5 mm, trous Ø1 mm, 250×150 découpée;2;pièces;35,00;70,00;2026-12-11;sur devis
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;2501;1;m;2,50;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);2,76;m;1,68;4,64;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;2451;1;m;2,45;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);2,70;m;1,68;4,54;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1800;1;m;1,80;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,98;m;1,68;3,33;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1750;1;m;1,75;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,93;m;1,68;3,24;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1435;1;m;1,44;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,58;m;1,68;2,65;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1405;1;m;1,41;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,55;m;1,68;2,60;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1385;1;m;1,39;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,53;m;1,68;2,57;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1305;1;m;1,30;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,44;m;1,68;2,42;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;780;1;m;0,78;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,86;m;1,68;1,44;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;660;1;m;0,66;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,73;m;1,68;1,23;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;404;1;m;0,40;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,45;m;1,68;0,76;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;109;1;m;0,11;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,12;m;1,68;0,20;2026-12-11;GSB
 Débit;Nettoyage;Manomètre;0–6 bar, Ø63;Manomètre : boîtier inox, cadran Ø63;63;1;u;1;MANOMETRE-63;Manomètre 0–6 bar, Ø 63, raccord 1/4″ (estimation, à relever);1;pièce;9,00;9,00;2026-12-11;plomberie
 Débit;Nettoyage;Membrane de bac;EPDM 1,14 mm, largeur 1472;Membrane EPDM 1,14 mm;3429;2;m²;10,09;MEMBRANE-EPDM-114;Membrane EPDM 1,14 mm, au mètre (rouleau de 4,57 m de large);11,11;m²;10,50;116,66;2026-12-11;négoce de toiture
 Débit;Nettoyage;Motoréducteur du tapis;24 V, 25 N·m;Motoréducteur à vis sans fin, carter aluminium;200;1;u;1;MOTOREDUCTEUR-DOGA-24V;Motoréducteur à vis sans fin DOGA 24 V, 25 N·m (vitesse à confirmer);1;pièce;244,15;244,15;2026-12-11;sur devis
 Débit;Nettoyage;Nourrice;Collecteur laiton 1″, 2 départs;Laiton;370;1;u;1;NOURRICE-LAITON-2;Collecteur laiton 1″, 2 départs 3/4″, tés compris (estimation, à relever);1;pièce;25,00;25,00;2026-12-11;plomberie
 Débit;Nettoyage;Palier;Palier à rotule, alésage 20 mm;Polymère sans graissage (palier igus);50;6;u;6;PALIER-POLYMERE-20;Palier polymère à rotule, alésage 20 mm, applique 2 trous (à confirmer);6;pièces;21,60;129,60;2026-12-11;sur devis
 Débit;Nettoyage;Platine de la nourrice;PEHD 15 mm 600×600;PEHD blanc 15 mm;600;1;u;1;PLATINE-PEHD-15;Plaque PEHD 15 mm 600×600;1;pièce;35,00;35,00;2026-12-11;plasturgie
+Débit;Nettoyage;Raccord de la vanne;Raccord à compression PE 25 × ¾″ mâle;Polypropylène noir, raccord à compression;45;2;u;2;RACCORD-PE-25-M34;Raccord à compression PE 25 × ¾″ mâle (estimation, à relever);2;pièces;3,00;6,00;2026-12-11;GSB
 Débit;Nettoyage;Racleur;Lame de 1284;Lame polyuréthane sur cornière galvanisée, deux ressorts;1284;2;u;2;RACLEUR-PU;Racleur : lame polyuréthane 1,3 m, cornière galvanisée articulée, 2 ressorts;2;pièces;80,00;160,00;2026-12-11;sur devis
 Débit;Nettoyage;Rive de bac;27×40;Résineux traité autoclave classe 3;3295;4;m;13,18;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;14,50;m;1,10;15,95;2026-12-10;négoce bois
 Débit;Nettoyage;Rive de bac;27×40;Résineux traité autoclave classe 3;1284;4;m;5,14;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;5,65;m;1,10;6,22;2026-12-10;négoce bois
@@ -235,6 +253,7 @@ Débit;Nettoyage;Tasseau de bac;45×95, taillé à 2 %;Résineux traité autocla
 Débit;Nettoyage;Tendeur à vis;Tige M12 et patte de tension;Inox A2;39;4;u;4;TENDEUR-VIS-M12;Tendeur à vis inox M12, tige filetée et patte;4;pièces;15,00;60,00;2026-12-11;quincaillerie
 Débit;Nettoyage;Traverse de berceau;Tube carré 30×30×2;Acier S235 galvanisé à chaud;1400;4;m;5,60;ACIER-TC-30x30x2;Tube carré 30×30×2 galvanisé à chaud;6,16;m;6,50;40,04;2026-12-11;métallerie
 Débit;Nettoyage;Trop-plein;Tube PVC Ø40 et collerette;PVC gris d’évacuation;35;2;u;2;TROP-PLEIN-40;Bonde de trop-plein PVC Ø40 à collerette et tube;2;pièces;9,00;18,00;2026-12-11;GSB
+Débit;Nettoyage;Té de la buse;Té à compression PE 25 × ½″ mâle;Polypropylène noir, raccord à compression;90;8;u;8;TE-PE-25-M12;Té à compression PE 25 × ½″ mâle × 25, PN16;8;pièces;4,00;32,00;2026-12-11;vente en ligne
 Débit;Nettoyage;Vanne 3 voies motorisée;DN32, 24 V, 3 voies en L;Vanne motorisée : corps laiton, servomoteur 24 V;120;1;u;1;VANNE-3V-MOTORISEE-DN32;Vanne à bille 3 voies motorisée DN32 en L, laiton, 24 V;1;pièce;65,99;65,99;2026-12-11;vente en ligne
 Débit;Nettoyage;Vanne à bille motorisée;DN20, 24 V, 5 fils;Vanne motorisée : corps laiton, servomoteur 24 V;184;2;u;2;VANNE-BILLE-MOTORISEE-24V;Vanne à bille motorisée DN20, 24 V, 5 fils (contacts de position), prix d’une 3 fils;2;pièces;64,00;128,00;2026-12-11;sur devis
 Quincaillerie;Châssis;Boulons poutres et traverses sur poteaux (2 par about);;;;36;u;36;BOULON-M12x140;Boulon HM12×140 galvanisé classe 8.8, écrou et 2 rondelles;36;pièces;1,60;57,60;2026-12-10;quincaillerie
@@ -250,7 +269,7 @@ Quincaillerie;Plancher;Boulons des lisses de rive (tous les 60 cm);;;;10;u;10;BO
 Quincaillerie;Isolation et doublage;Vis inox des lames PVC (2 tous les 60 cm);;;;514;u;514;VIS-INOX-4x30;Vis inox A2 4×30;3;boîtes de 200;12,00;36,00;2026-12-10;quincaillerie
 Quincaillerie;Isolation et doublage;Mastic sanitaire des profils d’angle (1 cartouche par 5 m);;;;2;u;2;MASTIC-SANITAIRE;Mastic silicone sanitaire, cartouche 300 ml;2;cartouches;8,00;16,00;2026-12-10;GSB
 Quincaillerie;Isolation et doublage;Mousse colle des joints d’isolant;;;;4;u;4;MOUSSE-PU;Mousse polyuréthane colle, cartouche 750 ml;4;cartouches;9,00;36,00;2026-12-10;GSB
-Quincaillerie;Bardage;Vis inox des lames (2 à chaque tasseau, tous les 60 cm);;;;1204;u;1204;VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;3;boîtes de 500;35,00;105,00;2026-12-10;quincaillerie
+Quincaillerie;Bardage;Vis inox des lames (2 à chaque tasseau, tous les 60 cm);;;;1206;u;1206;VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;3;boîtes de 500;35,00;105,00;2026-12-10;quincaillerie
 Quincaillerie;Bardage;Vis des tasseaux (tous les 60 cm);;;;215;u;215;VIS-6x80;Vis bois tête fraisée 6×80 zinguée;3;boîtes de 100;13,00;39,00;2026-12-10;quincaillerie
 Quincaillerie;Toit;Vis autoforeuses à cavalier (3 par panneau et par panne);;;;36;u;36;VIS-SANDWICH-6x120;Vis autoforeuse 6,3×120 avec cavalier et rondelle étanche;1;boîte de 100;45,00;45,00;2026-12-10;couverture
 Quincaillerie;Toit;Équerres des pannes (2 par about);;;;12;u;12;EQUERRE-90;Équerre renforcée 90 mm, galvanisée;12;pièces;1,30;15,60;2026-12-10;quincaillerie
@@ -305,7 +324,7 @@ Outils;Toit;Travailler en hauteur;;;;1;u;1;LOCATION-ECHAFAUDAGE;Location d’un 
 Outils;Grillage et filet;Couper le grillage;;;;1;u;1;PINCE-COUPANTE;Pince coupante;1;pièce;20,00;20,00;2026-12-10;GSB
 Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de grillage;1;pièce;20,00;20,00;2026-12-10;GSB
 Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB
-Sous-total;;Débit;;;;;;;;;;;;11865,22;;
+Sous-total;;Débit;;;;;;;;;;;;12034,05;;
 Sous-total;;Quincaillerie;;;;;;;;;;;;1327,60;;
 Sous-total;;Outils;;;;;;;;;;;;1255,00;;
-Total;;Total;;;;;;;;;;;;14447,82;2026-12-10;
+Total;;Total;;;;;;;;;;;;14616,65;2026-12-10;
