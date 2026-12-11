@@ -19,7 +19,8 @@ sous-étape dit :
   repère numéroté relié à chaque pièce posée.
 
 Ce format est celui des trois blocs du nettoyage ; le premier est le Tapis et
-les bacs de rétention (TAPIS). Les guides s’écrivent en JSON (lu par la page
+les bacs de rétention (TAPIS), le deuxième les Bacs à fientes et le filtre de
+la console (BACS, ticket #46). Les guides s’écrivent en JSON (lu par la page
 du site) et en SVG, déterministes, régénérés avec les autres livrables et
 comparés par la CI : ils se fusionneront dans le guide complet de la
 construction (`guide-montage`).
@@ -36,7 +37,7 @@ from typing import Callable
 import FreeCAD
 import Part
 
-from alektor import etapes, nettoyage
+from alektor import etapes, nettoyage, pignon
 from alektor.chiffrage import _n, _par
 from alektor.dessin import projeter
 from alektor.illustrations import _n as _nombre
@@ -82,7 +83,8 @@ class Vue:
 @dataclass(frozen=True)
 class Quincaillerie:
     """`reference` : la référence de prix.csv, comptée par la liste chiffrée ;
-    None pour ce qui est fourni avec une pièce."""
+    None pour ce qui est fourni avec une pièce, ou que la liste chiffrée ne
+    compte pas encore (l’article le dit)."""
 
     article: str
     reference: str | None
@@ -107,8 +109,9 @@ class Guide:
     fichier: str  # le JSON, sous docs-site/static/plans/
     prefixe: str  # des vues : <prefixe>-<nn>.svg
     titre: str
-    introduction: str
+    introduction: str  # gabarit, comme les consignes ; {etape} est le nom de l’étape
     sous_etapes: tuple[SousEtape, ...]
+    cotes: Callable[[Modele], dict[str, object]]  # les cotes que citent les gabarits
 
 
 def pieces(modele: Modele, noms: tuple[str, ...]) -> list[Piece]:
@@ -138,6 +141,47 @@ def _fois(k: float, compte: Compte) -> Compte:
 _B1 = "bande 1 "
 _VIS = "VIS-INOX-5x60"
 _RIVES_B1 = ("Rive de bac bande 1 ",)
+
+
+def _section_largeur(section: str) -> int:
+    return int(section.rsplit("largeur ", 1)[1])
+
+
+def _cotes_tapis(modele: Modele) -> dict[str, object]:
+    """Les cotes que les consignes du tapis citent, lues sur les pièces du
+    modèle."""
+    tasseau = pieces(modele, ("Tasseau de bac " + _B1,))[0]
+    fond = pieces(modele, ("Fond de bac " + _B1,))[0]
+    membrane = pieces(modele, ("Membrane de bac " + _B1,))[0]
+    evacuation = pieces(modele, ("Évacuation de bac " + _B1,))[0]
+    bande = pieces(modele, ("Bande du tapis " + _B1,))[0]
+    rouleau = pieces(modele, ("Rouleau du fond " + _B1,))[0]
+    rives = sorted(p.longueur_mm for p in pieces(modele, _RIVES_B1))
+    bt, bf, be = tasseau.forme.BoundBox, fond.forme.BoundBox, evacuation.forme.BoundBox
+    chute = round(nettoyage.PENTE * tasseau.longueur_mm)
+    return {
+        "bandes": len(pieces(modele, ("Bande du tapis ",))),
+        "tasseaux": len(pieces(modele, ("Tasseau de bac " + _B1,))),
+        "tasseau_long": tasseau.longueur_mm,
+        "tasseau_bas": nettoyage.TASSEAU_BAS,
+        "tasseau_haut": nettoyage.TASSEAU_BAS + chute,
+        "chute": chute,
+        "pas": nettoyage.TASSEAU_PAS // 10,
+        "porte_a_faux": round(-bt.XMin / 10),
+        "fond_largeur": _section_largeur(fond.section),
+        "fond_long": fond.longueur_mm,
+        "evacuation": nettoyage.EVACUATION,
+        "ev_bout": round(be.Center.x - bf.XMin),
+        "ev_bord": round(be.Center.y - bf.YMin),
+        "membrane_largeur": _section_largeur(membrane.section),
+        "membrane_long": membrane.longueur_mm,
+        "rive_long": rives[-1],
+        "rive_court": rives[0],
+        "bande_long": _nombre(bande.longueur_mm / 1000).replace(".", ","),
+        "bande_largeur": _section_largeur(bande.section),
+        "bande_retrait": round((rouleau.longueur_mm - _section_largeur(bande.section)) / 2),
+    }
+
 
 TAPIS = Guide(
     bloc=nettoyage.GROUPE_TAPIS,
@@ -449,52 +493,343 @@ TAPIS = Guide(
                     cadre=("Capteur de rotation 1", "Palier bande 1 1"), marge=110),
         ),
     ),
+    cotes=_cotes_tapis,
 )
 
-GUIDES = (TAPIS,)
+
+# --- Les Bacs à fientes et le filtre ------------------------------------------
+
+_TRAVERSES = ("Traverse de berceau 1", "Traverse de berceau 2")
+_GLISSIERES_BAC1 = ("Glissière de bac à fientes bande 1 1", "Glissière de bac à fientes bande 1 2")
+_BACS_B1 = ("Bac à fientes " + _B1,)
+_CAPOT_B1 = ("Capot des bacs à fientes " + _B1,)
+_GRILLE_B1 = ("Grille filtrante " + _B1,)
+_CHAUSSETTE_B1 = ("Chaussette filtrante " + _B1,)
+_COLLECTEUR = ("Collecteur d’eau filtrée ",)
+_VANNE = ("Vanne 3 voies motorisée ",)
+_PAS_CHIFFRE = "pas encore dans la liste chiffrée"
+
+
+def _cotes_bacs(modele: Modele) -> dict[str, object]:
+    """Les cotes que les consignes des bacs à fientes et du filtre citent, lues
+    sur les pièces du modèle."""
+    traverses = pieces(modele, ("Traverse de berceau ",))
+    glissiere = pieces(modele, (_GLISSIERES_BAC1[0],))[0]
+    bacs = pieces(modele, ("Bac à fientes ",))
+    collecteur = pieces(modele, _COLLECTEUR)[0]
+    grille = pieces(modele, _GRILLE_B1)[0]
+    chaussette = pieces(modele, _CHAUSSETTE_B1)[0]
+    drain = pieces(modele, ("Drain d’épandage ",))[0]
+    bout = pieces(modele, ("Bras de console 1",))[0].forme.BoundBox.XMin
+    bt = sorted(p.forme.BoundBox.XMin for p in pieces(modele, _TRAVERSES))
+    bb, bc = bacs[0].forme.BoundBox, collecteur.forme.BoundBox
+    bg, bch = grille.forme.BoundBox, chaussette.forme.BoundBox
+    longueur, largeur, hauteur = nettoyage.BAC_FIENTES
+    fond_collecteur = bc.ZMin + nettoyage.COLLECTEUR_PAROI
+    return {
+        "bandes": len(pieces(modele, ("Grille filtrante ",))),
+        "traverses": len(traverses),
+        "traverse_long": traverses[0].longueur_mm,
+        "traverse_phe": nettoyage.BAC_DESSOUS,
+        "traverse_bras": nettoyage.BAC_DESSOUS - pignon.MARGE,
+        "traverse_1": round(bt[0] - bout),
+        "traverse_2": round(bt[1] - bout),
+        "glissiere_long": glissiere.longueur_mm,
+        "retrait": nettoyage.TRAVERSE_RETRAIT,
+        "bacs": len(bacs),
+        "bac_long": longueur,
+        "bac_largeur": largeur,
+        "bac_haut": hauteur,
+        "bac_phe": round((bb.ZMax - bb.ZMin + nettoyage.BAC_DESSOUS + nettoyage.GLISSIERE[2]) / 10),
+        "capot_jeu": nettoyage.CAPOT_JEU[0],
+        "fente": nettoyage.FENTE[1] - nettoyage.FENTE[0],
+        "collecteur_long": round(collecteur.longueur_mm),
+        "collecteur_recul": round(bc.XMin - bb.XMax),
+        "collecteur_jeu": nettoyage.COLLECTEUR_JEU,
+        "drain": nettoyage.DRAIN_DIAMETRE,
+        "drain_long": _nombre(drain.longueur_mm / 1000).replace(".", ","),
+        "chaussette": nettoyage.CHAUSSETTE[0],
+        "chaussette_long": nettoyage.CHAUSSETTE[1],
+        "chaussette_bout": round(bg.XMax - bch.Center.x),
+        "chaussette_bord": round(bch.Center.y - bg.YMin),
+        "chaussette_jeu": round(bch.ZMin - fond_collecteur),
+        "grille_largeur": _section_largeur(grille.section),
+        "grille_pente": _nombre(nettoyage.PENTE_GRILLE).replace(".", ","),
+        "grille_descente": round(100 * math.tan(math.radians(nettoyage.PENTE_GRILLE))),
+        "grille_chassis": nettoyage.EVACUATION_DESSOUS + nettoyage.GRILLE_JEU,
+        "grille_jeu": nettoyage.GRILLE_JEU,
+    }
+
+
+BACS = Guide(
+    bloc=nettoyage.GROUPE_BACS,
+    fichier="guide-bacs-a-fientes-et-filtre.json",
+    prefixe="guide-bacs",
+    titre="Bacs à fientes et filtre",
+    introduction=(
+        "Ce bloc se monte à l’étape « {etape} », juste après la console : les bras sont "
+        "posés et le plateau rehaussé ; le plénum, lui, n’est pas encore monté. Sur la "
+        "console, sous la sortie future du tapis, on monte d’abord le berceau des bacs à "
+        "fientes (traverses, glissières, bacs, capot), puis le chemin de l’eau filtrée "
+        "(collecteur, vanne 3 voies, drains), enfin les chaussettes et les grilles. Les "
+        "consignes valent pour chacune des {bandes} bandes ; les vues montrent la bande 1, "
+        "côté façade."
+    ),
+    sous_etapes=(
+        SousEtape(
+            titre="Fixer les traverses du berceau",
+            consignes=(
+                "Les bacs à fientes pendent entre les bras de la console, sur un berceau : "
+                "deux traverses en tube carré 30×30 dans chaque intervalle entre deux bras "
+                "qui porte un bac, {traverses} en tout, chacune de {traverse_long} mm, d’un "
+                "bras à l’autre.",
+                "Tracer leur place sur les bras, en mesurant depuis le bout des bras : le "
+                "bord de la première à {traverse_1} mm, celui de la seconde à {traverse_2} mm.",
+                "Boulonner une équerre sur le flanc de chaque bras, à chaque bout de "
+                "traverse, et y boulonner la traverse : son dessus à {traverse_phe} mm "
+                "au-dessus de la PHE, soit {traverse_bras} mm au-dessus du dessous des bras.",
+            ),
+            pieces=("Traverse de berceau ",),
+            quincaillerie=(
+                Quincaillerie("Équerre galvanisée et deux boulons M8 à chaque bout de "
+                              f"traverse ({_PAS_CHIFFRE})", None,
+                              _fois(2, _n("Traverse de berceau"))),
+            ),
+            outils=("Perceuse et foret métal Ø 9", "Clés plates de 13", "Niveau à bulle",
+                    "Mètre ruban et crayon"),
+            reglage=(
+                "Les traverses sont de niveau (la bulle au milieu, le niveau posé dessus), "
+                "parallèles (même écart aux deux bouts, à 2 mm près) et toutes à la même "
+                "hauteur : une règle posée en travers de deux traverses touche les deux."
+            ),
+            vue=Vue(montrees=_TRAVERSES,
+                    contexte=("Bras de console 1", "Bras de console 2"),
+                    cadre=_TRAVERSES, marge=120),
+        ),
+        SousEtape(
+            titre="Visser les glissières",
+            consignes=(
+                "Chaque bac glisse sur deux glissières en cornière d’aluminium 30×30×3 de "
+                "{glissiere_long} mm, posées en travers des deux traverses : l’aile à plat "
+                "dessous, sur les traverses, l’aile montante à l’extérieur du bac.",
+                "Poser les deux glissières d’un bac à {bac_largeur} mm l’une de l’autre, "
+                "entre les faces intérieures des ailes montantes, chaque bout dépassant de "
+                "{retrait} mm au-delà de sa traverse.",
+                "Fraiser l’aile à plat à chaque croisement avec une traverse et y visser une "
+                "vis autoforeuse à tête fraisée : le bac glissera sur l’aile.",
+            ),
+            pieces=("Glissière de bac à fientes ",),
+            quincaillerie=(
+                Quincaillerie("Vis autoforeuse tête fraisée 4,8×19, une à chaque croisement "
+                              f"d’une glissière et d’une traverse ({_PAS_CHIFFRE})", None,
+                              _fois(2, _n("Glissière de bac à fientes"))),
+            ),
+            outils=("Visseuse", "Fraise à métaux", "Mètre ruban", "Équerre"),
+            reglage=(
+                "Les deux glissières d’un bac sont parallèles : {bac_largeur} mm entre leurs "
+                "ailes montantes aux deux bouts, à 1 mm près. Aucune tête de vis ne dépasse "
+                "de l’aile à plat : un doigt passé dessus n’accroche rien."
+            ),
+            vue=Vue(montrees=_GLISSIERES_BAC1, contexte=_TRAVERSES,
+                    cadre=_GLISSIERES_BAC1, marge=150),
+        ),
+        SousEtape(
+            titre="Glisser les bacs à fientes",
+            consignes=(
+                "Deux bacs norme Europe {bac_long} × {bac_largeur} × {bac_haut} mm par bande, "
+                "{bacs} en tout, le grand côté le long des bras.",
+                "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser "
+                "jusqu’au bout des glissières, côté Abri.",
+            ),
+            pieces=("Bac à fientes ",),
+            outils=("Mètre ruban",),
+            reglage=(
+                "Glissement : le bac se tire jusqu’au-delà du bout des bras sans toucher le "
+                "plateau ni ses rehausses, et revient en butée sans forcer ni se mettre de "
+                "travers. Son bord est à {bac_phe} cm au-dessus de la PHE."
+            ),
+            vue=Vue(montrees=_BACS_B1, contexte=("Glissière de bac à fientes " + _B1,) + _TRAVERSES,
+                    cadre=_BACS_B1, marge=120),
+        ),
+        SousEtape(
+            titre="Poser le capot",
+            consignes=(
+                "Le capot couvre les deux bacs d’une bande : un dessus en tôle galvanisée "
+                "fendu sur {fente} mm, sous le bout bas de la future grille, et une jupe de "
+                "chaque côté. Il est ouvert côté Abri, contre le collecteur, et vers le bout "
+                "des bras, d’où les bacs se sortent.",
+                "Le poser au-dessus des deux bacs de la bande, la fente côté Abri, et visser "
+                "ses pattes sur les ailes montantes des deux glissières extérieures.",
+            ),
+            pieces=("Capot des bacs à fientes ",),
+            quincaillerie=(
+                Quincaillerie("Pattes et vis du capot (fournies avec lui, fabriqué sur devis)",
+                              None, _n("Capot des bacs à fientes")),
+            ),
+            outils=("Visseuse", "Mètre ruban"),
+            reglage=(
+                "{capot_jeu} mm entre le bord des bacs et le dessous du capot : chaque bac se "
+                "tire jusqu’au bout et revient sans toucher le capot. Le capot ne bouge pas "
+                "quand on tire un bac."
+            ),
+            vue=Vue(montrees=_CAPOT_B1,
+                    contexte=_BACS_B1 + ("Glissière de bac à fientes " + _B1,),
+                    cadre=_CAPOT_B1, marge=100),
+        ),
+        SousEtape(
+            titre="Poser le collecteur d’eau filtrée",
+            consignes=(
+                "Le collecteur est une auge en PEHD de {collecteur_long} mm, commune aux "
+                "bandes : il recueille l’eau qui traverse les grilles et la chaussette.",
+                "Le poser à plat sur les bras qu’il croise, entre les bacs et le pignon "
+                "technique, sa sortie Ø 40 vers le bas, entre deux bras.",
+                "À chaque bout, visser sa patte sur le bras voisin : il ne doit ni glisser ni "
+                "basculer, et se dévisse pour être lavé.",
+            ),
+            pieces=_COLLECTEUR,
+            quincaillerie=(
+                Quincaillerie("Pattes et vis du collecteur, une à chaque bout (fournies avec "
+                              "lui, fabriqué sur devis)", None,
+                              _fois(2, _n("Collecteur d’eau filtrée"))),
+            ),
+            outils=("Visseuse", "Niveau à bulle", "Mètre ruban"),
+            reglage=(
+                "Le collecteur est de niveau et son bord côté bacs est à {collecteur_recul} mm "
+                "du bout des bacs, sans les toucher : un bac se tire sans accrocher."
+            ),
+            vue=Vue(montrees=_COLLECTEUR,
+                    contexte=("Bras de console ", "Capot des bacs à fientes "),
+                    cadre=_COLLECTEUR, marge=150),
+        ),
+        SousEtape(
+            titre="Monter la vanne 3 voies sous le collecteur",
+            consignes=(
+                "La vanne 3 voies motorisée aiguille l’eau filtrée vers le drain du parc au "
+                "repos. Elle se monte sous le collecteur, son entrée vers le haut, entre deux "
+                "bras.",
+                "Engager son entrée dans la sortie Ø 40 du collecteur, avec le raccord et le "
+                "joint fournis avec lui, et serrer le raccord à la main puis d’un quart de "
+                "tour.",
+                "Elle se branche en 24 V au coffret technique, jamais sur le secteur.",
+            ),
+            pieces=_VANNE,
+            quincaillerie=(
+                Quincaillerie("Raccord de la sortie Ø 40 et son joint (fournis avec le "
+                              "collecteur)", None, _n("Vanne 3 voies motorisée")),
+            ),
+            outils=("Pince multiprise",),
+            reglage=(
+                "Aucune fuite au raccord : un seau versé dans le collecteur sort tout par la "
+                "vanne. Sens : en semaine paire, le Parc A est ouvert et la vanne envoie "
+                "l’eau au drain du Parc B ; en semaine impaire, au drain du Parc A."
+            ),
+            vue=Vue(montrees=_VANNE, contexte=_COLLECTEUR + ("Bras de console 2",),
+                    cadre=_VANNE, marge=200),
+        ),
+        SousEtape(
+            titre="Raccorder les drains d’épandage",
+            consignes=(
+                "Un drain annelé perforé Ø {drain} par parc, de {drain_long} m : il épand "
+                "l’eau filtrée dans le parc au repos.",
+                "Emmancher chaque drain sur sa sortie de la vanne, Parc A d’un côté, Parc B "
+                "de l’autre, avec un manchon, puis le dérouler jusque dans son parc.",
+            ),
+            pieces=("Drain d’épandage ",),
+            quincaillerie=(
+                Quincaillerie(f"Manchon Ø 80, un par drain ({_PAS_CHIFFRE})", None,
+                              _n("Drain d’épandage")),
+            ),
+            outils=("Cutter", "Mètre ruban", "Niveau à bulle et règle de 1 m"),
+            reglage=(
+                "Chaque drain descend depuis la vanne sur toute sa longueur, sans point haut "
+                "ni contre-pente : de l’eau versée dans le collecteur, la vanne tournée vers "
+                "ce parc, sort par ses perforations, et rien ne revient vers la vanne."
+            ),
+            vue=Vue(montrees=("Drain d’épandage ",), contexte=_VANNE + _COLLECTEUR,
+                    cadre=("Drain d’épandage ",), marge=150),
+        ),
+        SousEtape(
+            titre="Fixer les chaussettes sous les grilles",
+            consignes=(
+                "La chaussette filtrante, en nylon 200 µm (Ø {chaussette}, {chaussette_long} "
+                "mm de long), retient ce que la grille laisse passer. Elle pend sous la "
+                "grille, dans le collecteur, sous la chute du racleur.",
+                "Avant de poser la grille, la retourner sur l’établi et y fixer la chaussette "
+                "avec son collier : son centre à {chaussette_bout} mm du bout haut de la "
+                "grille et à {chaussette_bord} mm de son bord côté façade.",
+            ),
+            pieces=("Chaussette filtrante ",),
+            quincaillerie=(
+                Quincaillerie("Collier de la chaussette (fourni avec elle)", None,
+                              _n("Chaussette filtrante")),
+            ),
+            outils=("Tournevis", "Mètre ruban", "Feutre"),
+            reglage=(
+                "Le collier serre la chaussette tout autour, sans pli où l’eau passerait à "
+                "côté. Une fois la grille posée, son fond reste à {chaussette_jeu} mm "
+                "au-dessus du fond du collecteur."
+            ),
+            vue=Vue(montrees=_CHAUSSETTE_B1, contexte=_COLLECTEUR,
+                    cadre=_CHAUSSETTE_B1, marge=200),
+        ),
+        SousEtape(
+            titre="Poser les grilles filtrantes",
+            consignes=(
+                "Une grille en inox perforé par bande, de la largeur du racleur "
+                "({grille_largeur} mm) : l’eau la traverse, les solides glissent jusqu’à son "
+                "bout bas et tombent par la fente du capot dans les bacs.",
+                "La poser, chaussette dessous, le bout haut côté pignon technique au-dessus du "
+                "collecteur, le bout bas au-dessus de la fente du capot ; visser ses pattes "
+                "sur le bord du collecteur et sur le capot.",
+            ),
+            pieces=("Grille filtrante ",),
+            quincaillerie=(
+                Quincaillerie("Pattes de la grille et leurs vis (fournies avec elle, "
+                              "fabriquée sur devis)", None, _n("Grille filtrante")),
+            ),
+            outils=("Visseuse", "Rapporteur d’angle ou niveau numérique", "Mètre ruban"),
+            reglage=(
+                "Pente de {grille_pente}° (de 30 à 35°, à confirmer au banc d’essai) : sur "
+                "10 cm mesurés à l’horizontale, la grille descend de {grille_descente} mm. "
+                "Son bout haut est à {grille_chassis} mm sous le dessus du châssis (le "
+                "niveau posé sur une règle qui part du châssis) : "
+                "l’évacuation du bac de rétention, posée avec le plénum, passera "
+                "{grille_jeu} mm au-dessus. Elle reste à {collecteur_jeu} mm au-dessus du "
+                "collecteur, sans le toucher."
+            ),
+            vue=Vue(montrees=_GRILLE_B1,
+                    contexte=_CHAUSSETTE_B1 + _COLLECTEUR + _CAPOT_B1,
+                    cadre=_GRILLE_B1, marge=150),
+        ),
+        SousEtape(
+            titre="Essayer le filtre",
+            consignes=(
+                "Verser un seau d’eau mêlée d’une poignée de sciure humide sur le haut de "
+                "chaque grille.",
+                "Regarder où tout va : la sciure dans les bacs, l’eau dans le drain.",
+            ),
+            pieces=("Grille filtrante ", "Chaussette filtrante ") + _COLLECTEUR + _VANNE,
+            pose=False,
+            outils=("Seau d’eau", "Sciure"),
+            reglage=(
+                "La sciure glisse jusqu’au bout bas de la grille et tombe par la fente dans "
+                "un bac à fientes. L’eau traverse la grille, la chaussette et le collecteur, "
+                "et sort toute par le drain du parc au repos : rien ne déborde du collecteur, "
+                "rien ne coule à côté des bacs."
+            ),
+            # La chaussette, cachée sous la grille, n’y est pas repérée.
+            vue=Vue(montrees=_GRILLE_B1 + _COLLECTEUR + _VANNE,
+                    contexte=_CAPOT_B1 + _BACS_B1,
+                    cadre=_GRILLE_B1 + _VANNE, marge=150),
+        ),
+    ),
+    cotes=_cotes_bacs,
+)
+
+GUIDES = (TAPIS, BACS)
 
 
 # --- Données -----------------------------------------------------------------
-
-
-def _section_largeur(section: str) -> int:
-    return int(section.rsplit("largeur ", 1)[1])
-
-
-def cotes(modele: Modele) -> dict[str, object]:
-    """Les cotes que les consignes citent, lues sur les pièces du modèle."""
-    tasseau = pieces(modele, ("Tasseau de bac " + _B1,))[0]
-    fond = pieces(modele, ("Fond de bac " + _B1,))[0]
-    membrane = pieces(modele, ("Membrane de bac " + _B1,))[0]
-    evacuation = pieces(modele, ("Évacuation de bac " + _B1,))[0]
-    bande = pieces(modele, ("Bande du tapis " + _B1,))[0]
-    rouleau = pieces(modele, ("Rouleau du fond " + _B1,))[0]
-    rives = sorted(p.longueur_mm for p in pieces(modele, _RIVES_B1))
-    bt, bf, be = tasseau.forme.BoundBox, fond.forme.BoundBox, evacuation.forme.BoundBox
-    chute = round(nettoyage.PENTE * tasseau.longueur_mm)
-    return {
-        "etape": etape(TAPIS).nom,
-        "bandes": len(pieces(modele, ("Bande du tapis ",))),
-        "tasseaux": len(pieces(modele, ("Tasseau de bac " + _B1,))),
-        "tasseau_long": tasseau.longueur_mm,
-        "tasseau_bas": nettoyage.TASSEAU_BAS,
-        "tasseau_haut": nettoyage.TASSEAU_BAS + chute,
-        "chute": chute,
-        "pas": nettoyage.TASSEAU_PAS // 10,
-        "porte_a_faux": round(-bt.XMin / 10),
-        "fond_largeur": _section_largeur(fond.section),
-        "fond_long": fond.longueur_mm,
-        "evacuation": nettoyage.EVACUATION,
-        "ev_bout": round(be.Center.x - bf.XMin),
-        "ev_bord": round(be.Center.y - bf.YMin),
-        "membrane_largeur": _section_largeur(membrane.section),
-        "membrane_long": membrane.longueur_mm,
-        "rive_long": rives[-1],
-        "rive_court": rives[0],
-        "bande_long": _nombre(bande.longueur_mm / 1000).replace(".", ","),
-        "bande_largeur": _section_largeur(bande.section),
-        "bande_retrait": round((rouleau.longueur_mm - _section_largeur(bande.section)) / 2),
-    }
 
 
 def etape(guide: Guide) -> etapes.Etape:
@@ -518,7 +853,7 @@ def vue_svg(guide: Guide, numero: int) -> str:
 def donnees(modele: Modele, guide: Guide) -> dict:
     """Le guide tel que la page du site le lit."""
     numeros = reperes(modele, guide)
-    valeurs = cotes(modele)
+    valeurs = {"etape": etape(guide).nom, **guide.cotes(modele)}
     bloc = modele.groupe(guide.bloc)
     liste = []
     for designation, numero in numeros.items():

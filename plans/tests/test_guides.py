@@ -1,6 +1,7 @@
-"""Ticket #45 : le guide de montage du bloc « Tapis et bacs de rétention », à la
-manière d’une notice de meuble en kit. Il pose le format des guides du
-nettoyage : des sous-étapes numérotées, chacune avec ses pièces, sa
+"""Les guides de montage des blocs du nettoyage, à la manière d’une notice de
+meuble en kit. Le format est posé par le guide du Tapis et des bacs de
+rétention (ticket #45) et repris par celui des Bacs à fientes et du filtre
+(ticket #46) : des sous-étapes numérotées, chacune avec ses pièces, sa
 quincaillerie, ses outils, son réglage et une vue zoomée sur son assemblage,
 dont les repères numérotés renvoient à la liste des pièces du bloc."""
 
@@ -19,8 +20,12 @@ from parametres import Parametres
 
 DEPOT = Path(__file__).resolve().parents[2]
 STATIQUE = DEPOT / "docs-site" / "static"
-PAGE = DEPOT / "docs" / "features" / "guide-tapis-et-bacs-de-retention.mdx"
-GUIDE = guides.TAPIS
+
+# Le guide, sa page sur le site et l’étape du chantier où il se monte.
+PAGES = {
+    guides.TAPIS: ("guide-tapis-et-bacs-de-retention", "Nettoyage du plénum"),
+    guides.BACS: ("guide-bacs-a-fientes-et-filtre", "Nettoyage sur la console"),
+}
 
 JEUX = {
     "par défaut": Parametres(),
@@ -33,37 +38,57 @@ def modele():
     return construire(Parametres())
 
 
-@pytest.fixture(scope="module")
-def donnees(modele):
-    return guides.donnees(modele, GUIDE)
+@pytest.fixture(scope="module", params=list(PAGES), ids=lambda g: g.prefixe)
+def guide(request):
+    return request.param
 
 
 @pytest.fixture(scope="module")
-def vues(modele):
-    return guides.svgs(modele, GUIDE)
+def donnees(modele, guide):
+    return guides.donnees(modele, guide)
+
+
+@pytest.fixture(scope="module")
+def vues(modele, guide):
+    return guides.svgs(modele, guide)
+
+
+def _premieres(donnees) -> dict[str, int]:
+    """La sous-étape où chaque désignation apparaît d’abord."""
+    premiere = {}
+    for s in donnees["sous_etapes"]:
+        for p in s["pieces"]:
+            premiere.setdefault(p["designation"], s["numero"])
+    return premiere
+
+
+def test_chaque_bloc_du_nettoyage_monte_en_atelier_a_son_guide():
+    assert set(PAGES) == set(guides.GUIDES)
+    assert {g.bloc for g in guides.GUIDES} == {nettoyage.GROUPE_TAPIS, nettoyage.GROUPE_BACS}
 
 
 @pytest.mark.parametrize("parametres", JEUX.values(), ids=JEUX.keys())
-def test_chaque_piece_du_bloc_est_posee_par_une_seule_sous_etape(parametres):
+@pytest.mark.parametrize("le_guide", list(PAGES), ids=lambda g: g.prefixe)
+def test_chaque_piece_du_bloc_est_posee_par_une_seule_sous_etape(le_guide, parametres):
     modele = construire(parametres)
     posees = Counter()
-    for sous_etape in GUIDE.sous_etapes:
+    for sous_etape in le_guide.sous_etapes:
         if sous_etape.pose:
             posees.update(p.nom for p in guides.pieces(modele, sous_etape.pieces))
-    attendues = {p.nom for p in modele.groupe(nettoyage.GROUPE_TAPIS)}
+    attendues = {p.nom for p in modele.groupe(le_guide.bloc)}
     assert set(posees) == attendues
     assert all(n == 1 for n in posees.values()), [n for n, k in posees.items() if k > 1]
 
 
-def test_le_guide_est_celui_de_l_etape_du_bloc(donnees):
-    assert donnees["bloc"] == nettoyage.GROUPE_TAPIS
-    assert donnees["etape"]["nom"] == "Nettoyage du plénum"
+def test_le_guide_est_celui_de_l_etape_du_bloc(guide, donnees):
+    assert donnees["bloc"] == guide.bloc
+    assert donnees["etape"]["nom"] == PAGES[guide][1]
 
 
-def test_la_liste_des_pieces_numerote_chaque_designation_du_bloc(modele, donnees):
+def test_la_liste_des_pieces_numerote_chaque_designation_du_bloc(modele, guide, donnees):
     liste = donnees["pieces"]
     assert [p["repere"] for p in liste] == list(range(1, len(liste) + 1))
-    comptes = Counter(p.designation for p in modele.groupe(nettoyage.GROUPE_TAPIS))
+    comptes = Counter(p.designation for p in modele.groupe(guide.bloc))
     assert {p["designation"]: p["quantite"] for p in liste} == dict(comptes)
     for p in liste:
         assert p["dimensions"], p["designation"]
@@ -85,15 +110,15 @@ def test_chaque_sous_etape_dit_ses_pieces_sa_quincaillerie_ses_outils_et_son_reg
             assert q["article"] and q["quantite"] >= 1
         assert s["outils"], s["numero"]
         assert len(s["reglage"]) > 20, s["numero"]
+        # Aucun gabarit de cote oublié dans le texte.
+        for texte in s["consignes"] + [s["reglage"]]:
+            assert "{" not in texte and "}" not in texte, texte
 
 
-def test_les_pieces_se_posent_dans_l_ordre_du_montage(donnees):
+def test_le_tapis_se_monte_dans_l_ordre(modele):
     """Rien ne se pose sur ce qui n’est pas encore là : le bac avant le tapis,
     le tapis avant le racleur et le moteur."""
-    premiere = {}
-    for s in donnees["sous_etapes"]:
-        for p in s["pieces"]:
-            premiere.setdefault(p["designation"], s["numero"])
+    premiere = _premieres(guides.donnees(modele, guides.TAPIS))
     ordre = ["Tasseau de bac", "Fond de bac", "Membrane de bac", "Rive de bac",
              "Bande du tapis", "Tendeur à vis", "Rouleau extérieur", "Racleur"]
     assert [premiere[d] for d in ordre] == sorted(premiere[d] for d in ordre)
@@ -101,7 +126,22 @@ def test_les_pieces_se_posent_dans_l_ordre_du_montage(donnees):
     assert premiere["Motoréducteur du tapis"] > premiere["Rouleau extérieur"]
 
 
-def test_la_quincaillerie_du_guide_est_celle_de_la_liste_chiffree(modele, donnees):
+def test_les_bacs_a_fientes_et_le_filtre_se_montent_dans_l_ordre(modele):
+    """Le berceau porte les glissières, qui portent les bacs, que couvre le
+    capot ; le collecteur précède la vanne qu’il alimente par-dessous, la vanne
+    les drains qu’elle aiguille, et la grille, accrochée en dernier au-dessus
+    du collecteur, emporte sa chaussette."""
+    premiere = _premieres(guides.donnees(modele, guides.BACS))
+    ordre = ["Traverse de berceau", "Glissière de bac à fientes", "Bac à fientes",
+             "Capot des bacs à fientes"]
+    assert [premiere[d] for d in ordre] == sorted(premiere[d] for d in ordre)
+    eau = ["Collecteur d’eau filtrée", "Vanne 3 voies motorisée", "Drain d’épandage"]
+    assert [premiere[d] for d in eau] == sorted(premiere[d] for d in eau)
+    assert premiere["Chaussette filtrante"] < premiere["Grille filtrante"]
+    assert premiere["Collecteur d’eau filtrée"] < premiere["Grille filtrante"]
+
+
+def test_la_quincaillerie_du_guide_est_celle_de_la_liste_chiffree(modele, guide, donnees):
     prix = table_versionnee()
     du_guide = Counter()
     for s in donnees["sous_etapes"]:
@@ -111,7 +151,7 @@ def test_la_quincaillerie_du_guide_est_celle_de_la_liste_chiffree(modele, donnee
                 du_guide[q["reference"]] += q["quantite"]
     chiffree = Counter()
     for ligne in chiffrer(modele, prix).lignes:
-        if ligne.groupe == nettoyage.GROUPE_TAPIS and ligne.categorie == "Quincaillerie":
+        if ligne.groupe == guide.bloc and ligne.categorie == "Quincaillerie":
             chiffree[ligne.reference] += ligne.quantite
     assert du_guide == chiffree
 
@@ -137,8 +177,15 @@ def test_chaque_piece_du_bloc_a_un_repere_dans_au_moins_une_vue(donnees):
     assert vus == {p["repere"] for p in donnees["pieces"]}
 
 
-def test_les_vues_sont_deterministes(modele, vues):
-    assert guides.svgs(modele, GUIDE) == vues
+def test_les_vues_sont_deterministes(modele, guide, vues):
+    assert guides.svgs(modele, guide) == vues
+
+
+def test_les_guides_ont_des_vues_distinctes():
+    prefixes = [g.prefixe for g in guides.GUIDES]
+    fichiers = [g.fichier for g in guides.GUIDES]
+    assert len(set(prefixes)) == len(prefixes)
+    assert len(set(fichiers)) == len(fichiers)
 
 
 def test_une_vue_refuse_une_piece_absente_du_modele(modele):
@@ -146,16 +193,17 @@ def test_une_vue_refuse_une_piece_absente_du_modele(modele):
         guides.pieces(modele, ("Pièce qui n’existe pas",))
 
 
-def test_les_livrables_du_guide_sont_commites(modele, donnees, vues):
-    commite = json.loads((STATIQUE / "plans" / GUIDE.fichier).read_text("utf-8"))
+def test_les_livrables_du_guide_sont_commites(guide, donnees, vues):
+    commite = json.loads((STATIQUE / "plans" / guide.fichier).read_text("utf-8"))
     assert commite == donnees
     for nom in vues:
         assert (STATIQUE / "plans" / nom).is_file(), nom
 
 
-def test_la_page_du_guide_lit_le_guide_du_modele():
-    texte = PAGE.read_text("utf-8")
-    assert f"import guide from '@site/static/plans/{GUIDE.fichier}';" in texte
+def test_la_page_du_guide_lit_le_guide_du_modele(guide):
+    page = PAGES[guide][0]
+    texte = (DEPOT / "docs" / "features" / f"{page}.mdx").read_text("utf-8")
+    assert f"import guide from '@site/static/plans/{guide.fichier}';" in texte
     assert "<GuideMontage guide={guide} />" in texte
     barre = (DEPOT / "docs-site" / "sidebars.ts").read_text("utf-8")
-    assert "'features/guide-tapis-et-bacs-de-retention'" in barre
+    assert f"'features/{page}'" in barre

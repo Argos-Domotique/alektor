@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 487 400" width="487" height="400" role="img">
+<title>Bacs à fientes et filtre, sous-étape 9 : Poser les grilles filtrantes, vue tirée du modèle</title>
+<path class="deja" d="M44 111L44 69.8M45 69.4L44 69.8M70.8 167.7L70.8 189.3M70.8 167.7L127 147.5M71.2 189.5L70.8 189.3M71.2 189.5L91 182.4M71.2 168.5L71.2 189.5M79.2 94.6L44 69.8M79.9 93.9L45 69.4M93.2 80.3L93.2 52.1M94.2 51.8L93.2 52.1M106.5 154.9L44 111M109.5 63.6L93.2 52.1M110.2 63L94.2 51.8M128.6 168.9L133 167.3M129.8 149.5L110.8 156.3M130.3 149.8L111.3 156.7M133 167.3L133 151.7M273.9 311.1L71.2 168.5M273.9 311.1L273.9 332.1M274.3 332.4L273.9 332.1M274.3 332.4L274.3 310.8M274.3 332.4L336.1 310.2M274.3 310.8L70.8 167.7M274.3 310.8L330.5 290.7M308.6 295.5L110.8 156.3M327.7 288.7L308.6 295.5M336.1 310.2L336.1 294.6M392.3 356L330.2 312.3M392.3 356L392.3 314.8M392.3 356L442.5 338M392.3 314.8L389.3 312.7M392.3 314.8L442.5 296.8M392.6 313.9L389.9 312.1M403.1 310.2L396.3 305.5M440.8 296.6L392.6 313.9M440.8 296.6L419.5 281.7M442.5 338L442.5 296.8M442.5 296.8L420.2 281.1" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M68.4 105.7L68.4 106.3M128.7 44L68.4 105.7M378.1 324.1L68.4 106.3M378.1 324.1L438.4 262.4M378.1 323.6L68.4 105.7M378.1 323.6L378.1 324.1M438.4 262.4L438.4 261.9M438.4 261.9L128.7 44M438.4 261.9L378.1 323.6" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="436.8" y1="377.6" x2="378.1" y2="323.6" stroke="#b5532a" stroke-width="1"/>
+<circle cx="378.1" cy="323.6" r="2" fill="#b5532a"/>
+<circle cx="444.9" cy="385" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="444.9" y="385" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">9</text>
+</svg>

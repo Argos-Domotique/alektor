@@ -11,6 +11,7 @@ const sidebars: SidebarsConfig = {
     'features/plans-a3',
     'features/materiel-nettoyage',
     'features/guide-tapis-et-bacs-de-retention',
+    'features/guide-bacs-a-fientes-et-filtre',
   ],
   changelogSidebar: [
     {
