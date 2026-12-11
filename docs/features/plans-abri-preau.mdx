@@ -18,6 +18,7 @@ Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plan
 - **Cliquer une pièce** : son panneau s’ouvre ; un clic dans le vide ou sur la croix le ferme.
 - **Étapes de montage** : le curseur sous la vue montre le chantier pas à pas, des pieux aux accès.
 - **Cases** : elles affichent ou masquent chaque groupe de pièces.
+- **Animer le nettoyage** : le bouton joue le cycle du nettoyage, du tapis au drain.
 
 <Vue3D src="/plans/abri-preau.glb" />
 
@@ -47,6 +48,20 @@ Le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux acc�
 - **Terrain** : le terrain herbeux, translucide, est le terrain naturel ; seuls les pieux passent dessous. La case le masque avec les ombres portées.
 - **Réservations** : la case affiche la place des automatismes futurs, chacun de sa couleur, à toutes les étapes de montage. Les Réservations sont masquées par défaut ; elles n’ont pas d’étape et ne suivent que leur case.
 - **Capture d’écran** : télécharge l’image de la vue courante en PNG.
+
+#### L’animation du nettoyage
+
+Le bouton **Animer le nettoyage** joue le cycle, phase par phase. Le temps est compressé : une minute réelle dure environ une seconde, le cycle entier ≈ 45 s.
+
+- Chaque jour : avance du tapis et chute des fientes.
+- Chaque semaine : lavage de la zone façade puis de la zone arrière, écoulement des bacs de rétention jusqu’à la grille, solides vers le bac à fientes, eau filtrée vers le drain du parc au repos.
+
+- Les pièces actives de la phase s’allument ; les fientes (brunes) et l’eau (bleue) suivent leurs trajets.
+- Pendant l’animation, la caméra se place sur le pignon technique ; murs, bardage, toit et caillebotis deviennent transparents, les Réservations sont masquées et toutes les pièces sont posées.
+- **Lecture / pause**, le **curseur des phases**, la **semaine** et la **vitesse** se règlent sous la vue. Semaine paire, le Parc A est ouvert et l’eau va au drain du Parc B ; semaine impaire, au drain du Parc A.
+- **Arrêter** rend la vue d’avant : caméra, cases, étape de montage.
+
+La page [Matériel du nettoyage](materiel-nettoyage#le-cycle-en-animation) ouvre la même vue directement sur l’animation.
 
 #### Télécharger les modèles
 

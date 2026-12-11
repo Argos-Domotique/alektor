@@ -2,6 +2,16 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+import {preparerAnimation, type AnimationNettoyage} from './animationNettoyage';
+import {
+  debutDePhase,
+  instant,
+  scenarioDeLaScene,
+  SEMAINES,
+  VITESSES,
+  type Scenario,
+  type Semaine,
+} from './cycleNettoyage';
 import {etapesDeLaScene, posee, type Etape} from './etapesMontage';
 import {ancreFiche} from './ficheCatalogue';
 import {visibleAOuverture} from './groupes';
@@ -21,7 +31,12 @@ import styles from './vue3D.module.css';
 type Props = {
   /** Chemin du glTF binaire sous static/, ex. « /plans/abri-preau.glb ». */
   src: string;
+  /** Ouvre la vue directement sur l’animation du nettoyage. */
+  animer?: boolean;
 };
+
+/** L’animation du nettoyage en cours : ses commandes et la phase affichée. */
+type Animation = {lecture: boolean; semaine: Semaine; vitesse: number; indice: number};
 
 // nom : celui du nœud three.js, unique ; libelle : celui du glTF, avec ses
 // espaces (le chargeur les remplace par « _ » dans le nom du nœud).
@@ -45,8 +60,14 @@ type Groupe = {nom: string; libelle: string; visible: boolean};
  *
  * Sous la vue, une légende repliable donne la couleur de chaque Réservation et
  * de chaque matériau des pièces, lue dans les matériaux du modèle chargé.
+ *
+ * Quand le modèle porte le scénario du nettoyage, « Animer le nettoyage » le
+ * joue (cycleNettoyage, animationNettoyage) : lecture et pause, curseur par
+ * phase, semaine paire ou impaire, vitesse. Pendant l’animation, les cases des
+ * groupes, la sélection et les étapes de montage sont retirées ; « Arrêter »
+ * rend la vue d’avant.
  */
-function Visionneuse({src}: Props): ReactNode {
+function Visionneuse({src, animer = false}: Props): ReactNode {
   const canevas = useRef<HTMLCanvasElement>(null);
   const racines = useRef(new Map<string, {visible: boolean}>());
   // Les nœuds des pièces qui ont une étape de montage.
@@ -64,6 +85,12 @@ function Visionneuse({src}: Props): ReactNode {
   const [legende, setLegende] = useState<Legende | null>(null);
   const [curseur, setCurseur] = useState(0);
   const [etat, setEtat] = useState<string | null>('Chargement de la vue 3D…');
+  const [scenario, setScenario] = useState<Scenario | null>(null);
+  const [animation, setAnimation] = useState<Animation | null>(null);
+  const animateur = useRef<AnimationNettoyage | null>(null);
+  // Le temps joué depuis le début du cycle, avancé à chaque image.
+  const temps = useRef(0);
+  const enAnimation = useRef(false);
 
   useEffect(() => {
     const element = canevas.current;
@@ -187,6 +214,7 @@ function Visionneuse({src}: Props): ReactNode {
       const relacher = (e: PointerEvent) => {
         const depart = appui;
         appui = null;
+        if (enAnimation.current) return;
         if (!depart || e.button !== 0 || !estUnClic(depart, {x: e.clientX, y: e.clientY})) return;
         const cadre = element.getBoundingClientRect();
         const ecran = new THREE.Vector2(
@@ -202,6 +230,8 @@ function Visionneuse({src}: Props): ReactNode {
       nettoyer = () => {
         element.removeEventListener('pointerdown', appuyer);
         element.removeEventListener('pointerup', relacher);
+        animateur.current?.liberer();
+        animateur.current = null;
         eteindre();
         texture.dispose();
         vue.nettoyer();
@@ -239,7 +269,7 @@ function Visionneuse({src}: Props): ReactNode {
           }),
         );
         const etapesLues = etapesDeLaScene(gltf.scene.userData);
-        const etapees: typeof piecesEtapees.current = [];
+        const etapees: InstanceType<typeof THREE.Object3D>[] = [];
         gltf.scene.traverse((n) => {
           if (typeof n.userData?.etape === 'number') etapees.push(n);
         });
@@ -247,6 +277,11 @@ function Visionneuse({src}: Props): ReactNode {
         setEtapes(etapesLues);
         // À la dernière étape, tout est posé.
         setCurseur(etapesLues.length > 0 ? etapesLues[etapesLues.length - 1].numero : 0);
+        const scenarioLu = scenarioDeLaScene(gltf.scene.userData);
+        if (scenarioLu) {
+          animateur.current = preparerAnimation(vue, gltf.scene, libelle, etapees);
+          setScenario(scenarioLu);
+        }
 
         const {centre, taille} = cadrer(vue, gltf.scene, [-1, 0.6, 1.2]);
         sol.position.x = ombres.position.x = centre.x;
@@ -263,6 +298,7 @@ function Visionneuse({src}: Props): ReactNode {
         ombre.updateProjectionMatrix();
         setEtat(null);
         ajuster();
+        if (scenarioLu && animer) setAnimation(departAnimation);
       } catch {
         if (!abandon) setEtat('La vue 3D n’a pas pu être chargée.');
       }
@@ -272,7 +308,69 @@ function Visionneuse({src}: Props): ReactNode {
       abandon = true;
       nettoyer();
     };
-  }, [src]);
+  }, [src, animer]);
+
+  // L’animation : à son début, la vue se prépare ; en lecture, le temps avance
+  // à chaque image (à la vitesse choisie) ; en pause, l’instant est redessiné
+  // quand la semaine ou la phase change. Son arrêt rend la vue d’avant.
+  const actif = animation !== null;
+  useEffect(() => {
+    const anim = animateur.current;
+    if (!actif || !anim) return undefined;
+    enAnimation.current = true;
+    deselectionner.current();
+    temps.current = 0;
+    anim.demarrer();
+    return () => {
+      enAnimation.current = false;
+      anim.arreter();
+      requestAnimationFrame(() => rendre.current());
+    };
+  }, [actif]);
+
+  const lecture = animation?.lecture ?? false;
+  const semaine = animation?.semaine ?? 'paire';
+  const vitesse = animation?.vitesse ?? 1;
+  const indice = animation?.indice ?? 0;
+  useEffect(() => {
+    const anim = animateur.current;
+    if (!actif || !anim || !scenario) return undefined;
+    const montrer = () => {
+      const i = instant(scenario, temps.current, semaine);
+      anim.afficher(i);
+      rendre.current();
+      setAnimation((avant) => (avant && avant.indice !== i.indice ? {...avant, indice: i.indice} : avant));
+    };
+    if (!lecture) {
+      montrer();
+      return undefined;
+    }
+    let image = 0;
+    let avant = performance.now();
+    const avancer = (maintenant: number) => {
+      // Un onglet en arrière-plan ne fait pas sauter des phases au retour.
+      temps.current += (Math.min(maintenant - avant, 250) / 1000) * vitesse;
+      avant = maintenant;
+      montrer();
+      image = requestAnimationFrame(avancer);
+    };
+    image = requestAnimationFrame(avancer);
+    return () => cancelAnimationFrame(image);
+  }, [actif, lecture, semaine, vitesse, scenario]);
+
+  const allerALaPhase = (i: number) => {
+    if (!scenario) return;
+    temps.current = debutDePhase(scenario, i);
+    // En lecture, l’image suivante part de là ; en pause, on la dessine ici.
+    setAnimation((avant) => avant && {...avant, indice: i});
+    const anim = animateur.current;
+    if (anim && !lecture) {
+      anim.afficher(instant(scenario, temps.current, semaine));
+      requestAnimationFrame(() => rendre.current());
+    }
+  };
+  const regler = (changement: Partial<Animation>) =>
+    setAnimation((avant) => avant && {...avant, ...changement});
 
   const basculer = (nom: string) => {
     const groupe = groupes.find((g) => g.nom === nom);
@@ -312,7 +410,7 @@ function Visionneuse({src}: Props): ReactNode {
     <div className={styles.vue}>
       <div className={styles.cadre}>
         <canvas ref={canevas} className={styles.canevas} />
-        {groupes.length > 0 && (
+        {groupes.length > 0 && !actif && (
           <fieldset className={styles.groupes}>
             {groupes.map((g) => (
               <label key={g.nom}>
@@ -327,9 +425,16 @@ function Visionneuse({src}: Props): ReactNode {
           </fieldset>
         )}
         {groupes.length > 0 && (
-          <button type="button" className={styles.capture} onClick={() => capturer.current()}>
-            Capture d’écran
-          </button>
+          <div className={styles.boutons}>
+            {scenario && !actif && (
+              <button type="button" onClick={() => setAnimation(departAnimation)}>
+                Animer le nettoyage
+              </button>
+            )}
+            <button type="button" onClick={() => capturer.current()}>
+              Capture d’écran
+            </button>
+          </div>
         )}
         {piece && (
           <section className={styles.panneau} aria-label="Pièce sélectionnée">
@@ -365,7 +470,16 @@ function Visionneuse({src}: Props): ReactNode {
         {etat && <div className={styles.etat}>{etat}</div>}
       </div>
       {legende && <LegendeCouleurs legende={legende} />}
-      {etape && (
+      {scenario && animation && (
+        <CommandesAnimation
+          scenario={scenario}
+          animation={animation}
+          allerALaPhase={allerALaPhase}
+          regler={regler}
+          arreter={() => setAnimation(null)}
+        />
+      )}
+      {etape && !actif && (
         <section className={styles.etapes} aria-label="Étapes de montage">
           <div className={styles.curseur}>
             <button
@@ -423,6 +537,90 @@ function Visionneuse({src}: Props): ReactNode {
   );
 }
 
+const departAnimation: Animation = {lecture: true, semaine: 'paire', vitesse: 1, indice: 0};
+
+/** Sous la vue, pendant l’animation : lecture et pause, curseur par phase,
+ *  semaine, vitesse, arrêt ; puis la phase en cours et sa phrase. */
+function CommandesAnimation({
+  scenario,
+  animation,
+  allerALaPhase,
+  regler,
+  arreter,
+}: {
+  scenario: Scenario;
+  animation: Animation;
+  allerALaPhase: (indice: number) => void;
+  regler: (changement: Partial<Animation>) => void;
+  arreter: () => void;
+}): ReactNode {
+  const phase = scenario.phases[animation.indice];
+  const total = scenario.phases.length;
+  const variante = phase.selonLaSemaine[animation.semaine];
+  return (
+    <section className={styles.etapes} aria-label="Animation du nettoyage">
+      <div className={styles.curseur}>
+        <button
+          type="button"
+          className={styles.lecture}
+          aria-label={animation.lecture ? 'Pause' : 'Lecture'}
+          onClick={() => regler({lecture: !animation.lecture})}>
+          {animation.lecture ? '❚❚' : '▶'}
+        </button>
+        <input
+          type="range"
+          min={0}
+          max={total - 1}
+          step={1}
+          value={animation.indice}
+          aria-label="Phases du nettoyage"
+          aria-valuetext={`Phase ${phase.numero} : ${phase.nom}`}
+          onChange={(e) => allerALaPhase(Number(e.target.value))}
+        />
+        <select
+          aria-label="Semaine"
+          value={animation.semaine}
+          onChange={(e) => regler({semaine: e.target.value as Semaine})}>
+          {SEMAINES.map((s) => (
+            <option key={s} value={s}>
+              Semaine {s}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Vitesse"
+          value={animation.vitesse}
+          onChange={(e) => regler({vitesse: Number(e.target.value)})}>
+          {VITESSES.map((v) => (
+            <option key={v} value={v}>
+              × {String(v).replace('.', ',')}
+            </option>
+          ))}
+        </select>
+        <button type="button" className={styles.arreter} onClick={arreter}>
+          Arrêter
+        </button>
+      </div>
+      <h3 className={styles.nomEtape}>
+        Phase {phase.numero} sur {total} : {phase.nom}
+      </h3>
+      <p className={styles.phrase}>
+        {phase.phrase}
+        {variante && ` Cette semaine (${animation.semaine}), l’eau va au drain du ${variante.parcAuRepos}.`}
+      </p>
+      <p className={styles.remarque}>
+        {phase.frequence.charAt(0).toUpperCase() + phase.frequence.slice(1)}, ≈ {dureeReelle(phase.dureeReelle)} en
+        vrai ; le temps est compressé. {scenario.avertissement}
+      </p>
+    </section>
+  );
+}
+
+/** 45 → « 45 s », 300 → « 5 min ». */
+function dureeReelle(secondes: number): string {
+  return secondes < 60 ? `${secondes} s` : `${Math.round(secondes / 60)} min`;
+}
+
 /** La légende repliable, sous la vue : Réservations puis Matériaux. */
 function LegendeCouleurs({legende}: {legende: Legende}): ReactNode {
   const liste = (teintes: Legende['materiaux']) => (
@@ -464,11 +662,11 @@ function nomCapture(src: string): string {
   return `${fichier}-vue-3d.png`;
 }
 
-export default function Vue3D({src}: Props): ReactNode {
+export default function Vue3D({src, animer}: Props): ReactNode {
   const url = useBaseUrl(src);
   return (
     <BrowserOnly fallback={<div className={styles.cadre} />}>
-      {() => <Visionneuse src={url} />}
+      {() => <Visionneuse src={url} animer={animer} />}
     </BrowserOnly>
   );
 }

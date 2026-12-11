@@ -3,11 +3,19 @@ sidebar_position: 4
 title: Matériel du nettoyage
 ---
 
+import Vue3D from '@site/src/components/Vue3D';
+
 # Matériel du nettoyage
 
 Ce qui se vend pour chaque élément du nettoyage de l’Abri, ce qui a été choisi et pourquoi. Les choix viennent du grilling de la version `choix-nettoyage` (11 décembre 2026) ; la décision complète est dans la spec (`docs/specs/choix-nettoyage.md`) et le principe du tapis dans l’[ADR 0004](../adr/0004-tapis-en-boucle-sans-fin-assemble.md).
 
 Aucun tapis à fientes ne se vend pour un élevage de 30 poules : les équipementiers vendent des batteries entières, sur devis. Le nettoyage est donc **assemblé à partir de pièces du commerce**, en un sous-ensemble autonome (son module dans le modèle, sa section dans la liste chiffrée). Il est alimenté en **24 V** (moteur et vannes) ; les portes Thyra sont en 12 V, le coffret fournira les deux.
+
+## Le cycle en animation
+
+La vue 3D de l’Abri s’ouvre ici sur l’animation du cycle : la bande avance et les fientes tombent dans les bacs, les buses de la zone façade puis de la zone arrière s’allument, l’eau descend les bacs de rétention jusqu’à la grille, les solides glissent dans un bac à fientes et l’eau filtrée part au drain du parc au repos. Les commandes sont décrites sur la page des [plans](plans-abri-preau#lanimation-du-nettoyage). Une illustration du principe, pas le programme du boîtier.
+
+<Vue3D src="/plans/abri-preau.glb" animer />
 
 ## Lire les prix
 
