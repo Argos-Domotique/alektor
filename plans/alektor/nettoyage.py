@@ -527,6 +527,15 @@ LAVAGE = frozenset({
     "Raccord de la vanne", "Ligne de lavage", "Coude de la ligne", "Té de la buse",
     "Adaptateur PA-8S", "Buse 8 VAN", "Bouchon de la ligne",
 })
+# Les éléments du Lavage (ticket #41) : chacun s’affiche seul sous la case
+# « Lavage » de la vue 3D (un nœud du .glb chacun, export.py). Le coffret est
+# seul dans le sien, pour que la vue l’ouvre et montre les organes de la nourrice.
+ELEMENTS_LAVAGE = {
+    "Coffret de la nourrice": frozenset({"Coffret de la nourrice"}),
+    "Nourrice": NOURRICE - {"Coffret de la nourrice"},
+    "Lignes": LAVAGE - {"Adaptateur PA-8S", "Buse 8 VAN"},
+    "Buses": frozenset({"Adaptateur PA-8S", "Buse 8 VAN"}),
+}
 
 
 @dataclass(frozen=True)

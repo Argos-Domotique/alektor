@@ -10,7 +10,7 @@
  */
 import type {Material, Mesh, Object3D} from 'three';
 
-import {GROUPE_RESERVATIONS} from './groupes';
+import {estUnElement, GROUPE_RESERVATIONS} from './groupes';
 import {GROUPES_TRANSPARENTS, type Instant} from './cycleNettoyage';
 import {cadrer, type Scene3D} from './scene3D';
 
@@ -52,10 +52,13 @@ export function preparerAnimation(
   const racines = new Map(modele.children.map((n) => [libelle(n), n]));
 
   // Les maillages de chaque pièce du Nettoyage (les enfants de ses trois
-  // groupes), par nom glTF.
+  // groupes, ou de leurs éléments pour le Lavage), par nom glTF.
   const blocs = GROUPES_NETTOYAGE.flatMap((nom) => racines.get(nom) ?? []);
+  const elements = [...racines.values()].flatMap((r) => r.children.filter(estUnElement));
   const pieces = new Map<string, Mesh[]>();
-  for (const n of blocs.flatMap((b) => b.children)) {
+  for (const n of blocs
+    .flatMap((b) => b.children)
+    .flatMap((n) => (estUnElement(n) ? n.children : [n]))) {
     const maillages: Mesh[] = [];
     n.traverse((m) => {
       if (m instanceof THREE.Mesh) maillages.push(m);
@@ -134,6 +137,7 @@ export function preparerAnimation(
     for (const [nom, racine] of racines) {
       changerVisible(racine, nom !== GROUPE_RESERVATIONS);
     }
+    for (const n of elements) changerVisible(n, true);
     for (const n of etapees) changerVisible(n, true);
     const voiler = (nom: string, cache: Map<Material, Material>, regler: (c: Material) => void) =>
       racines.get(nom)?.traverse((m) => {

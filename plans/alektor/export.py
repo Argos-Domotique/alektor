@@ -18,7 +18,7 @@ from array import array
 from collections import Counter
 from dataclasses import dataclass
 
-from alektor import reservations
+from alektor import nettoyage, reservations
 from alektor.chassis import ACIER
 from alektor.etapes import etape, par_etape
 from alektor.modele import Modele
@@ -275,9 +275,15 @@ def _chunk(type_: bytes, contenu: bytes, bourrage: bytes) -> bytes:
     return struct.pack("<I4s", len(contenu), type_) + contenu
 
 
+# Les groupes que la vue 3D montre aussi élément par élément (ticket #41) :
+# chaque élément et ses désignations, dans l’ordre de leurs cases.
+_ELEMENTS = {nettoyage.GROUPE_LAVAGE: nettoyage.ELEMENTS_LAVAGE}
+
+
 def glb(modele: Modele) -> bytes:
     """Le modèle en glTF 2.0 binaire (.glb) : un nœud par groupe, un nœud
-    enfant par pièce, nommés pour être affichés ou masqués, chaque pièce avec
+    enfant par pièce (ou, pour un groupe en éléments, par élément, ses pièces
+    dessous), nommés pour être affichés ou masqués, chaque pièce avec
     ses données dans ses extras, la scène les étapes de montage et le
     scénario du nettoyage dans les siennes. Les pièces identiques partagent un même
     maillage, placé par la translation du nœud. Un matériau 3D par matériau
@@ -316,6 +322,7 @@ def glb(modele: Modele) -> bytes:
 
     for groupe in groupes:
         enfants = []
+        par_element: dict[str, list[int]] = {}
         for piece in modele.groupe(groupe):
             positions, normales = _triangles(piece.locale)
             g = cles.index(_cle_materiau(piece))
@@ -340,6 +347,15 @@ def glb(modele: Modele) -> bytes:
                 "translation": list(_sommet(piece.position)),
                 "extras": _extras(piece, identiques),
             })
+            if groupe in _ELEMENTS:
+                (element,) = [e for e, ds in _ELEMENTS[groupe].items()
+                              if piece.designation in ds]
+                par_element.setdefault(element, []).append(len(noeuds) - 1)
+            else:
+                enfants.append(len(noeuds) - 1)
+        # Un groupe en éléments : un nœud par élément, ses pièces dessous.
+        for element in _ELEMENTS.get(groupe, {}):
+            noeuds.append({"name": element, "children": par_element[element]})
             enfants.append(len(noeuds) - 1)
         noeuds.append({"name": groupe, "children": enfants})
         racines.append(len(noeuds) - 1)

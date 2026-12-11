@@ -35,6 +35,20 @@
   cursor: pointer;
 }
 
+/* Les cases des éléments d’un groupe (le Lavage), en retrait sous la sienne. */
+.elements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  padding-left: 1.4rem;
+}
+
+.groupes .ouvrir {
+  margin-top: 0.25rem;
+  padding-left: 1.4rem;
+}
+
 .etat {
   position: absolute;
   inset: 0;
