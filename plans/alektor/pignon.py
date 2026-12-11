@@ -6,8 +6,10 @@ l’extérieur (x < 0), boulonné sur la face gauche des poteaux, son dessous au
 moins MARGE au-dessus de la PHE. Un plateau en caillebotis acier repose sur le
 bout des bras, rehaussé par un tube debout sur chacun (ticket #37) : les bacs à
 fientes, tirés sur leurs glissières vers le bout des bras, passent dessous. Le
-coffret technique (une Réservation, voir reservations.py) y est posé ; la nourrice du lavage n’y est plus, elle est dans son coffret sur le
-Préau (nettoyage.py). Entre le plateau et le grillage qui ferme
+coffret technique (une Réservation, voir reservations.py) y est posé ; la
+nourrice du lavage n’y est plus, elle est dans son coffret sur le Pignon
+technique, dans son angle arrière (nettoyage.py). Entre le plateau et le
+grillage qui ferme
 le dessous de l’Abri, les bras portent le Nettoyage de la console (bacs à
 fientes pendus plus bas que le plateau, grilles, collecteur, vanne 3 voies :
 voir nettoyage.py).

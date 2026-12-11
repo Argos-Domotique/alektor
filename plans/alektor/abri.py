@@ -16,8 +16,9 @@ débouchent ; l’air traverse ensuite le caillebotis. Le Sol de l’Abri est le
 dessus du caillebotis.
 
 Le Pignon technique a quatre sortes de passages : un par bande du Tapis (au
-ras du châssis, sous un linteau), celui des gaines (et des deux lignes du
-Lavage, au-dessus de la gaine eau) et celui de la gouttière des œufs.
+ras du châssis, sous un linteau), celui des gaines, celui des deux lignes du
+Lavage (près de l’angle arrière, au plus court depuis le coffret de la
+nourrice : ticket #47) et celui de la gouttière des œufs.
 
 Murs, de l’intérieur vers l’extérieur : lames PVC alvéolaire lisses et
 lavables (10 mm), profils d’angle étanches dans les coins ; ossature 45×95 avec
@@ -88,11 +89,16 @@ GAINES_PAS = (50, 60)  # entre deux gaines : en plan, en hauteur
 GOUTTIERE = (80, 60)  # largeur, hauteur
 GOUTTIERE_Z = 300  # dessous de la sortie, au-dessus du Sol
 JEU_PASSAGE = 20  # autour d’une gaine ou de la gouttière dans son passage
-# Les deux lignes du Lavage (polyéthylène 25 mm, nettoyage.py) entrent par le
-# passage des gaines, au-dessus de la gaine eau, déjà au-dessus de la hauteur de
-# circulation : axe de chacune au-dessus du Sol (façade, arrière).
+# Les deux lignes du Lavage (polyéthylène 25 mm, nettoyage.py) entrent par
+# leur propre passage, au plus court depuis le coffret de la nourrice, dans
+# l’angle arrière du Pignon technique (ticket #47 ; avant, par le passage des
+# gaines) : à LIGNES_LAVAGE_RECUL de la face intérieure du mur arrière, assez
+# loin de l’angle pour que le linteau passe sous le rampant ; au-dessus des
+# gaines et de la hauteur de circulation : axe de chacune au-dessus du Sol
+# (façade, arrière).
 LIGNE_LAVAGE = 25
 LIGNES_LAVAGE_Z = {"façade": 1825, "arrière": 1875}
+LIGNES_LAVAGE_RECUL = 400
 
 PANNE = (63, 175)
 ENTRAXE_PANNES = 1500
@@ -295,8 +301,9 @@ class Implantation:
 
     def lignes_lavage(self) -> list[tuple[str, float, float]]:
         """(mur, y, z) de l’axe de chaque ligne du Lavage où elle traverse le
-        Pignon technique : au droit de la gaine eau, au-dessus d’elle."""
-        _, y, _ = self.gaines()[0]
+        Pignon technique : près de son angle arrière, l’une au-dessus de
+        l’autre."""
+        y = self.yi1 - LIGNES_LAVAGE_RECUL
         return [(mur, y, self.sol + z) for mur, z in LIGNES_LAVAGE_Z.items()]
 
     def sortie_oeufs(self) -> tuple[float, float, float, float]:
@@ -314,10 +321,15 @@ class Implantation:
         gaines = self.gaines()
         j = JEU_PASSAGE + GAINE / 2
         u0, u1 = gaines[0][1] - j, gaines[-1][1] + j
-        z0 = gaines[0][2] - j
-        z1 = max(gaines[-1][2] + j,
-                 *(z + LIGNE_LAVAGE / 2 + JEU_PASSAGE for _, _, z in self.lignes_lavage()))
+        z0, z1 = gaines[0][2] - j, gaines[-1][2] + j
         baies.append(Baie("Passage des gaines", "passage", u0, u1, z0, z1,
+                          (u0, u1, z0, z1)))
+        lignes = self.lignes_lavage()
+        j = JEU_PASSAGE + LIGNE_LAVAGE / 2
+        u0, u1 = lignes[0][1] - j, lignes[0][1] + j
+        z0 = min(z for _, _, z in lignes) - j
+        z1 = max(z for _, _, z in lignes) + j
+        baies.append(Baie("Passage des lignes de lavage", "passage", u0, u1, z0, z1,
                           (u0, u1, z0, z1)))
         y0, y1, z0, z1 = self.sortie_oeufs()
         j = JEU_PASSAGE

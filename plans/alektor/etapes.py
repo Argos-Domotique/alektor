@@ -101,11 +101,12 @@ ETAPES = _etapes(
      "jupe anti-renard à plat : le préau est fermé aux prédateurs.",
      ("Grillage et filet",)),
     ("Lavage",
-     "Fixer le coffret de la nourrice sur la clôture du côté gauche du préau, près "
-     "de son angle arrière, y monter la nourrice et amener l’arrivée depuis le "
-     "coffret technique ; monter les deux lignes de lavage depuis leur vanne, le "
-     "long de l’angle de l’abri et par le passage des gaines, puis contre le "
-     "doublage au-dessus de la hauteur de circulation ; y visser les tés, les "
+     "Fixer le coffret de la nourrice debout sur le pignon technique, dans son "
+     "angle arrière, porte vers l’arrière, y monter la nourrice et amener "
+     "l’arrivée depuis le coffret technique ; monter les deux lignes de lavage "
+     "depuis leur vanne, droit contre le pignon, par leur passage près de "
+     "l’angle arrière, puis contre le doublage au-dessus de la hauteur de "
+     "circulation ; y visser les tés, les "
      "adaptateurs et les buses tournées vers le bas, régler chaque buse en "
      "demi-cercle, puis le réducteur au manomètre.",
      (nettoyage.GROUPE_LAVAGE,)),

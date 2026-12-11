@@ -1,10 +1,14 @@
-"""La nourrice du Lavage (ticket #35) : sortie de la console, dans un coffret
-étanche sur la face extérieure gauche du Préau, côté Pignon technique,
-au-dessus de la PHE ; ses deux lignes longent l’angle extérieur de l’Abri ;
-le réglage du réducteur est recalculé depuis cette place."""
+"""La nourrice du Lavage : sortie de la console (ticket #35), puis du Préau
+(ticket #47) pour un coffret étroit et debout sur le mur du Pignon technique,
+dans son angle arrière, au-dessus de la PHE. On l’ouvre debout derrière
+l’Abri, hors de l’enclos ; ses organes sont à hauteur de main ; ses deux
+lignes entrent dans l’Abri au plus court ; le réglage du réducteur est
+recalculé depuis cette place."""
 
 from collections import Counter
 
+import FreeCAD
+import Part
 import pytest
 
 from alektor import abri, nettoyage, pignon, preau
@@ -30,12 +34,28 @@ ORGANES = {
     "Vanne à bille motorisée": 2,
     "Robinet de purge": 1,
 }
+# Ce qu’on lit ou manœuvre : à hauteur de main, au-dessus du sol (mm).
+A_LA_MAIN = ("Manomètre", "Vanne à bille motorisée", "Robinet de purge")
+HAUTEUR_DE_MAIN = (900, 1600)
+# Où l’on se tient devant la porte : la largeur d’une personne, un pas de
+# profondeur, debout ; au-dessus de la jupe anti-renard posée à plat.
+DEBOUT = (600, 600, 1900)
+DEBOUT_DEPUIS_LA_PORTE = 30
+DEBOUT_AU_DESSUS_DU_SOL = 10
+# La longueur de chaque ligne, de sa vanne à son bouchon, quand le coffret
+# était sur le Préau (ticket #35), en mm.
+AVANT = {
+    "plancher 0,80 m": {"façade": 8547, "arrière": 8522},
+    "plancher 1,80 m": {"façade": 8547, "arrière": 8522},
+    "20 poules": {"façade": 7860, "arrière": 7835},
+    "40 poules": {"façade": 9235, "arrière": 9210},
+}
 
 
 @pytest.fixture(params=list(JEUX), scope="module")
 def jeu(request):
     p = JEUX[request.param]
-    return p, construire(p)
+    return request.param, p, construire(p)
 
 
 def _de(modele, designation, zone=None):
@@ -54,51 +74,94 @@ def _dans(b, c, tol=TOL) -> bool:
             and c.ZMin - tol <= b.ZMin and b.ZMax <= c.ZMax + tol)
 
 
-def test_la_nourrice_n_est_plus_sur_la_console(jeu):
-    p, modele = jeu
+def test_plus_rien_de_la_nourrice_sur_la_console(jeu):
+    _, p, modele = jeu
     c = pignon.Console.depuis(p)
     assert not nettoyage.NOURRICE & nettoyage.SUR_LA_CONSOLE
     assert not _de(modele, "Platine de la nourrice")
-    nourrice = [x for x in nettoyage.pieces(modele)
-                if x.designation in nettoyage.NOURRICE - {"Arrivée de la nourrice"}]
-    assert {x.designation for x in nourrice} == nettoyage.NOURRICE - {"Arrivée de la nourrice"}
-    for piece in nourrice:
+    console = [x for x in modele.pieces if x.groupe == pignon.GROUPE]
+    for piece in _de(modele, "Coffret de la nourrice") + [
+            x for x in nettoyage.pieces(modele) if x.designation in ORGANES]:
         b = piece.forme.BoundBox
-        # Rien au-dessus de l’emprise de la console (bras et plateau).
-        assert b.YMax < c.y0 or b.YMin > c.y1 or b.XMax < c.x0 or b.XMin > 0, piece.nom
+        # Rien sur le plateau, rien posé sur un bras : le coffret tient au mur.
+        assert b.XMin > c.x0 + pignon.PLATEAU_LARGEUR, piece.nom
+        for autre in console:
+            assert piece.forme.distToShape(autre.forme)[0] > 100, (piece.nom, autre.nom)
 
 
-def test_le_coffret_est_sur_la_face_gauche_exterieure_du_preau_au_dessus_de_la_phe(jeu):
-    p, modele = jeu
+def test_le_coffret_est_sur_le_pignon_technique_dans_son_angle_arriere(jeu):
+    _, p, modele = jeu
+    imp = abri.Implantation(p)
     pimp = preau.Implantation(p)
     c = _coffret(modele)
-    # Contre le grillage du côté gauche, dehors, près de l’angle arrière.
-    assert c.XMax == pytest.approx(pimp.X0)
-    assert pimp.Y0 < c.YMin and c.YMax <= pimp.Y1
-    porte = pimp.porte_de_parc("Parc A").BoundBox
-    assert c.YMin > porte.YMax, "le coffret laisse libre la porte du Parc A"
+    # Contre le bardage du Pignon technique, dehors.
+    assert -abri.EXT - 10 <= c.XMax < -abri.EXT
+    # Dans son angle arrière : la porte au droit du mur arrière, le reste
+    # contre le pignon.
+    assert c.YMin < imp.P + abri.EXT <= c.YMax
+    assert c.YMin > imp.P - 400
+    # Il ne dépasse pas de la face du Préau (son côté gauche).
+    assert c.XMin >= pimp.X0
     assert c.ZMin >= p.phe * 1000 - TOL
 
 
+def test_devant_la_porte_on_se_tient_debout_hors_de_l_enclos(jeu):
+    _, p, modele = jeu
+    imp = abri.Implantation(p)
+    c = _coffret(modele)
+    largeur, profondeur, hauteur = DEBOUT
+    y0 = c.YMax + DEBOUT_DEPUIS_LA_PORTE
+    debout = Part.makeBox(largeur, profondeur, hauteur - DEBOUT_AU_DESSUS_DU_SOL,
+                          FreeCAD.Vector(c.Center.x - largeur / 2, y0, DEBOUT_AU_DESSUS_DU_SOL))
+    # Hors de l’enclos : au-delà du grillage qui ferme le dessous de l’Abri.
+    assert y0 > imp.P + preau.DEGAGEMENT_ABRI + preau.MAILLE
+    d = debout.BoundBox
+    for piece in modele.pieces:
+        b = piece.forme.BoundBox
+        if (b.XMax < d.XMin or d.XMax < b.XMin or b.YMax < d.YMin or d.YMax < b.YMin
+                or b.ZMax < d.ZMin or d.ZMax < b.ZMin):
+            continue
+        assert piece.forme.common(debout).Volume < 1.0, piece.nom
+
+
+@pytest.mark.parametrize("nom", ["plancher 0,80 m", "20 poules", "40 poules"])
+def test_manometre_vannes_et_purge_a_hauteur_de_main(nom):
+    modele = construire(JEUX[nom])
+    bas, haut = HAUTEUR_DE_MAIN
+    for designation in A_LA_MAIN:
+        for piece in _de(modele, designation):
+            b = piece.forme.BoundBox
+            assert bas <= b.ZMin and b.ZMax <= haut, (piece.nom, b.ZMin, b.ZMax)
+
+
+def test_avec_une_phe_haute_le_coffret_reste_au_plus_bas_au_dessus_d_elle():
+    """Plancher à 1,80 m : la PHE passe d’abord ; le coffret est au plus bas
+    qu’elle permet, et un marchepied reste à prévoir (point ouvert)."""
+    p = JEUX["plancher 1,80 m"]
+    c = _coffret(construire(p))
+    assert c.ZMin == pytest.approx(p.phe * 1000 + nettoyage.COFFRET_DESSOUS)
+    assert c.ZMin > HAUTEUR_DE_MAIN[1]
+
+
 def test_les_organes_de_la_nourrice_sont_dans_son_coffret_dans_l_ordre(jeu):
-    _, modele = jeu
+    _, _, modele = jeu
     c = _coffret(modele)
     comptes = Counter(x.designation for x in nettoyage.pieces(modele))
     for designation, n in ORGANES.items():
         assert comptes[designation] == n, designation
-    centres = []
-    for designation in ("Réducteur de pression", "Manomètre", "Vanne à bille motorisée",
-                        "Robinet de purge"):
-        pieces = sorted(_de(modele, designation), key=lambda x: x.forme.BoundBox.Center.y)
-        centres += [x.forme.BoundBox.Center.y for x in pieces]
-        for piece in pieces:
+    for designation in ORGANES:
+        for piece in _de(modele, designation):
             assert _dans(piece.forme.BoundBox, c), piece.nom
-    assert centres == sorted(centres)
-    assert _dans(_de(modele, "Nourrice")[0].forme.BoundBox, c)
+    # De bas en haut, dans le sens de l’eau : le réducteur, le manomètre, la
+    # purge au point bas de la nourrice, puis les vannes.
+    centre = {d: min(x.forme.BoundBox.Center.z for x in _de(modele, d))
+              for d in ("Réducteur de pression", "Manomètre", "Robinet de purge",
+                        "Vanne à bille motorisée")}
+    assert list(centre) == sorted(centre, key=centre.get)
 
 
 def test_l_arrivee_va_du_coffret_technique_au_coffret_de_la_nourrice(jeu):
-    _, modele = jeu
+    _, _, modele = jeu
     (technique,) = [x for x in modele.pieces if x.designation == "Coffret technique"]
     (arrivee,) = _de(modele, "Arrivée de la nourrice")
     (coffret,) = _de(modele, "Coffret de la nourrice")
@@ -106,33 +169,11 @@ def test_l_arrivee_va_du_coffret_technique_au_coffret_de_la_nourrice(jeu):
     assert arrivee.forme.distToShape(technique.forme)[0] < 0.01
     assert arrivee.forme.distToShape(reducteur.forme)[0] < 0.01
     assert arrivee.forme.common(coffret.forme).Volume < 1.0  # il entre par un trou
-
-
-def test_les_lignes_longent_l_angle_exterieur_de_l_abri(jeu):
-    p, modele = jeu
-    coin = -abri.EXT  # l’angle de la façade et du Pignon technique, en x et en y
-    imp = abri.Implantation(p)
-    for zone in ZONES:
-        montees = [x.forme.BoundBox for x in _de(modele, "Ligne de lavage", zone)
-                   if x.forme.BoundBox.ZLength > 1000]
-        le_long = [b for b in montees if b.XMax < coin and coin - 150 < b.Center.x
-                   and abs(b.Center.y - coin) < 100]
-        assert len(le_long) == 1, zone
-        # Elle monte d’au-dessus du coffret jusqu’au passage des gaines.
-        (montee,) = le_long
-        assert montee.ZMin > _coffret(modele).ZMax, zone
-        assert montee.ZMax > imp.sol + abri.HAUTEUR_CIRCULATION, zone
-    # Aucune ligne ne passe par la console : dehors, elles restent contre le
-    # Préau, puis le long de l’angle et du Pignon technique.
-    c = pignon.Console.depuis(p)
-    for piece in _de(modele, "Ligne de lavage"):
-        b = piece.forme.BoundBox
-        if b.XMax < coin and b.ZMin < c.dessus + 1000:
-            assert b.YMax < c.y0, piece.nom
+    assert arrivee.forme.BoundBox.ZMax <= _coffret(modele).ZMin + nettoyage.COFFRET_PAROI + 50
 
 
 def test_les_lignes_partent_du_coffret_de_la_nourrice(jeu):
-    _, modele = jeu
+    _, _, modele = jeu
     c = _coffret(modele)
     for zone in ZONES:
         (raccord,) = _de(modele, "Raccord de la vanne", zone)
@@ -141,6 +182,26 @@ def test_les_lignes_partent_du_coffret_de_la_nourrice(jeu):
         r = raccord.forme.BoundBox
         assert c.XMin < r.Center.x < c.XMax and c.YMin < r.Center.y < c.YMax, zone
         assert r.ZMax > c.ZMax, zone  # il sort par le dessus
+
+
+def test_les_lignes_montent_du_coffret_et_entrent_au_plus_court(jeu):
+    nom, p, modele = jeu
+    imp = abri.Implantation(p)
+    c = _coffret(modele)
+    for zone, mur in zip(ZONES, ("façade", "arrière")):
+        dehors = [x.forme.BoundBox for x in _de(modele, "Ligne de lavage", zone)
+                  if x.forme.BoundBox.XMax < -abri.EXT]
+        assert dehors, zone
+        # Dehors, elles montent droit du coffret, contre le pignon : rien
+        # au-dessus de la console ni de son coffret technique.
+        for b in dehors:
+            assert b.ZMin >= c.ZMax - TOL, zone
+            assert b.XMin >= c.XMin - TOL, zone
+        # Plus court que depuis le Préau.
+        vanne = {m: v for m, v in nettoyage.Nourrice.depuis(
+            p, nettoyage.Console.depuis(p, nettoyage.Plenum.depuis(p))).vannes().items()}[mur]
+        ligne = nettoyage.Ligne.depuis(imp, mur, vanne)
+        assert nettoyage._longueur(ligne.chemin) < AVANT[nom][mur], zone
 
 
 def _chevauche(a, b) -> bool:
@@ -153,7 +214,7 @@ def _chevauche(a, b) -> bool:
 
 
 def test_la_nourrice_ne_chevauche_rien(jeu):
-    _, modele = jeu
+    _, _, modele = jeu
     nourrice = [x for x in nettoyage.pieces(modele)
                 if x.designation in nettoyage.NOURRICE]
     for piece in nourrice:
@@ -166,11 +227,13 @@ def test_la_nourrice_ne_chevauche_rien(jeu):
 
 
 def test_le_reglage_du_reducteur_est_recalcule_depuis_la_nouvelle_place(jeu):
-    p, modele = jeu
+    _, p, modele = jeu
     h = nettoyage.hydraulique(p)
     (nourrice,) = _de(modele, "Nourrice")
     buses = _de(modele, "Buse 8 VAN", f"zone {h.mur}")
-    denivele = buses[0].forme.BoundBox.ZMin - nourrice.forme.BoundBox.Center.z
+    # L’axe de la nourrice : sa barre du haut, qui porte les vannes.
+    axe = nourrice.forme.BoundBox.ZMax - nettoyage.NOURRICE_TUBE / 2
+    denivele = buses[0].forme.BoundBox.ZMin - axe
     assert h.denivele == pytest.approx(denivele / 1000, abs=0.005)
     assert h.montee == pytest.approx(h.denivele * 0.0981, abs=0.001)
     assert 0 < h.tuyau < 0.15
@@ -190,9 +253,8 @@ def test_le_coffret_et_la_nourrice_sont_chiffres(nom):
     assert [(l.designation, l.section) for l in lignes if l.montant is None] == []
 
 
-def test_le_coffret_et_la_nourrice_se_posent_a_l_etape_lavage_apres_le_preau():
+def test_le_coffret_et_la_nourrice_se_posent_a_l_etape_lavage():
     noms = [e.nom for e in ETAPES]
-    assert noms.index("Lavage") > noms.index("Grillage et filet")
     assert noms.index("Lavage") > noms.index("Isolation et doublage")
     modele = construire(Parametres())
     for piece in nettoyage.pieces(modele):

@@ -175,10 +175,15 @@ def test_buses_et_lignes_au_dessus_de_la_hauteur_de_circulation_hors_du_couloir(
                     piece.forme.Volume), piece.nom
 
 
-def test_les_lignes_entrent_par_le_passage_des_gaines(jeu):
+def test_les_lignes_entrent_par_leur_passage_pres_de_l_angle_arriere(jeu):
+    """Ticket #47 : au plus court depuis le coffret de la nourrice, dans l’angle
+    arrière du Pignon technique, plus par le passage des gaines."""
     p, modele = jeu
     imp = abri.Implantation(p)
-    (passage,) = [b for b in imp.baies_pignon_technique() if b.nom == "Passage des gaines"]
+    baies = {b.nom: b for b in imp.baies_pignon_technique()}
+    passage = baies["Passage des lignes de lavage"]
+    assert passage.u0 > baies["Passage des gaines"].u1
+    assert passage.u1 < imp.yi1
     for zone in ZONES:
         traversent = [x for x in _de(modele, "Ligne de lavage", zone)
                       if x.forme.BoundBox.XMin < 0 < x.forme.BoundBox.XMax]

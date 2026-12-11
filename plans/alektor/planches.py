@@ -571,8 +571,9 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     r.titre("Sortie du tapis sur la console", f"1:{r.echelle} ; même coupe que le plénum ; "
             f"dessous des bras à PHE + {console.z_bras - c.phe:.0f}")
 
-    # C : la console vue depuis le pignon (la nourrice n’y est plus : elle est
-    # dans son coffret, sur le préau). Les bacs à fientes se sortent de ce
+    # C : la console vue depuis le pignon (la nourrice n’y est plus : son
+    # coffret est sur le pignon, dans son angle arrière, hors de cette
+    # planche). Les bacs à fientes se sortent de ce
     # côté, sur leurs glissières (ticket #37).
     gardees = _garder(ne + c.groupes(pignon.GROUPE), _boite(xmax=0, zmin=zmin, zmax=zmax))
     cc = _VueDetail(gardees, [], GAUCHE, tuple(
