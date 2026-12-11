@@ -112,3 +112,16 @@ def test_deux_pieces_qui_partagent_ou_non_un_mesh_sont_equivalentes():
     partage["materials"].append({"name": "Douglas"})
     ecarts = comparer_glb(_glb(partage, binaire), _glb(separe, binaire))
     assert ecarts and "nodes" in ecarts[0]
+
+
+def _avec_scenario(trajet_z: float) -> tuple[dict, bytes]:
+    document, binaire = _document()
+    document["scenes"][0]["extras"] = {"etapes": [], "nettoyage": {"phases": [
+        {"nom": "Écoulement", "trajets": [{"nature": "eau", "points": [[0, 1, 0], [0, trajet_z, 0]]}]}]}}
+    return document, binaire
+
+
+def test_le_scenario_du_nettoyage_est_compare():
+    assert _ecarts(_avec_scenario(0.5), _avec_scenario(0.5)) == []
+    assert _ecarts(_avec_scenario(0.5), _avec_scenario(0.4)) == [
+        "scénario du nettoyage : différent"]

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 400" width="552" height="400" role="img">
+<title>Tapis et bacs de rétention, sous-étape 9 : Tendre et centrer les bandes, vue tirée du modèle</title>
+<path class="deja" d="M44 263.4L44 230.9M44 263.4L318.4 356M44 230.9L58.7 220.5M250.3 285.2L58.7 220.5M270.6 247.9L285.4 237.4M271.2 248.1L278.6 247.3L284.1 248.5M284.1 248.5L292.8 253.5L297 257.3M303.2 266.2L306.5 275.3M318.4 356L318.4 323.6M318.4 356L333.1 345.6M318.4 323.6L44 230.9M333.1 345.6L333.1 313.2M333.1 345.6L507.7 222.8M333.1 313.2L507.7 190.3M333.1 291.7L487.1 183.4M507.7 222.8L507.7 190.3M507.7 190.3L487.1 183.4" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M69.6 209.7L69.6 208.9M69.6 209.7L250.3 274.6M69.6 208.9L115.7 176.5M69.6 208.9L250.3 273.8M69.6 160L69.6 159.2M69.6 160L295 240.9M69.6 159.2L233.3 44M69.6 159.2L295 240.1M250.3 299.7L250.3 256.2M250.3 299.7L288.4 313.4M250.3 256.2L265 245.9M250.3 256.2L288.4 269.9M265 245.9L303.2 259.6M288.4 313.4L288.4 269.9M288.4 313.4L297.7 306.9M288.4 269.9L303.2 259.6M293.9 290.4L297.7 291.7M295 240.9L303.7 245.8L311.5 254.2L316.6 264.6L318 273M295 240.1L303.9 245.1L311.8 253.5L317.2 264.1L318.8 273.3M295 240.1L458.7 124.9M295.8 280.2L293.2 284L292.9 289.3L293.3 290L293.9 290.4M297.7 279.7L295.8 280.2M297.7 279.7L299.3 280.3M297.7 316.1L297.7 281.4M297.7 316.1L318.4 323.6M297.7 281.4L312.5 271M297.7 281.4L318.4 288.8M303.2 277.6L303.2 259.6M312.5 271L333.1 278.4M318.4 323.6L318.4 288.8M318.4 323.6L333.1 313.2M318.4 288.8L333.1 278.4M329.2 277L475.5 174.1M333.1 313.2L333.1 278.4M458.7 124.9L233.3 44M458.7 124.9L467.6 129.9L475.5 138.4L480.9 148.9L482.5 159.5L480.5 168.1L478.4 171.5L475.5 174.1" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="333.2" y1="374.4" x2="295" y2="240.1" stroke="#b5532a" stroke-width="1"/>
+<circle cx="295" cy="240.1" r="2" fill="#b5532a"/>
+<circle cx="336.2" cy="385" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="336.2" y="385" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">6</text>
+<line x1="306.4" y1="374.2" x2="288.4" y2="269.9" stroke="#b5532a" stroke-width="1"/>
+<circle cx="288.4" cy="269.9" r="2" fill="#b5532a"/>
+<circle cx="308.2" cy="385" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="308.2" y="385" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">8</text>
+<line x1="359.5" y1="375.1" x2="318.4" y2="288.8" stroke="#b5532a" stroke-width="1"/>
+<circle cx="318.4" cy="288.8" r="2" fill="#b5532a"/>
+<circle cx="364.2" cy="385" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="364.2" y="385" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">9</text>
+</svg>

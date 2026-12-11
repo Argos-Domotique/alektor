@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 233 400" width="233" height="400" role="img">
+<title>Lavage, sous-étape 1 : Fixer le coffret de la nourrice, vue tirée du modèle</title>
+<path class="deja" d="" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M44 327L44 89M95.9 65.4L97 68L100.6 70.2L106.9 71.5L114 70.7L118.7 68.3L119.8 66.9L120.1 65.4M98.1 63.3L96 66.1M98.1 61.9L96.5 63.6L95.9 65.4M103.6 71.1L103.6 61.2M108 44L44 89M120 66.1L118.3 63.6L114 61.5L107.2 60.8L102.1 61.5L98.1 63.3M120.1 65.4L119 62.9L115.4 60.6L109.1 59.4L102 60.1L98.1 61.9M124.6 356L44 327M124.6 356L124.6 118M124.6 118L44 89M136.2 79.9L137.3 82.5L140.9 84.7L147.2 86L154.3 85.2L159 82.8L160.1 81.4L160.4 79.9M138.5 77.8L136.3 80.6M138.5 76.4L136.8 78L136.2 79.9M160.4 80.6L158.6 78.1L154.3 76L147.5 75.2L142.4 76L138.5 77.8M160.4 79.9L159.3 77.3L155.7 75.1L149.5 73.8L142.3 74.6L138.5 76.4M188.7 311L124.6 356M188.7 311L188.7 73M188.7 73L108 44M188.7 73L124.6 118" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="133.8" y1="25.9" x2="124.6" y2="118" stroke="#b5532a" stroke-width="1"/>
+<circle cx="124.6" cy="118" r="2" fill="#b5532a"/>
+<circle cx="134.9" cy="15" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="134.9" y="15" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">1</text>
+</svg>

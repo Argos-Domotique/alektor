@@ -1,0 +1,786 @@
+{
+  "bloc": "Lavage",
+  "titre": "Lavage",
+  "etape": {
+    "numero": 18,
+    "nom": "Lavage"
+  },
+  "introduction": "Ce bloc se monte à l’étape « Lavage », une fois le préau clos et l’intérieur doublé. On monte d’abord la nourrice, dans le sens de l’eau : son coffret sur le pignon technique, l’arrivée depuis le coffret technique, le réducteur, la nourrice, le manomètre, la purge et les deux vannes ; on règle le réducteur et on éprouve la nourrice avant de lui raccorder quoi que ce soit. Puis les deux lignes, une par zone (façade, arrière), leurs tés, leurs bouchons, et enfin les 8 buses. Les vues de la nourrice la montrent coffret ouvert, depuis sa porte ; celles des tés, des adaptateurs et des buses, la première buse de l’arrière.",
+  "pieces": [
+    {
+      "repere": 1,
+      "designation": "Coffret de la nourrice",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "Polyester IP66 500×180×200, plaque de montage",
+          "longueur_mm": 500,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 2,
+      "designation": "Arrivée de la nourrice",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "Tube PE 25 et raccords",
+          "longueur_mm": 2329,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 3,
+      "designation": "Réducteur de pression",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "3/4″, réglé à 2,4 bar",
+          "longueur_mm": 90,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 4,
+      "designation": "Nourrice",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "Collecteur laiton 1″, 2 départs",
+          "longueur_mm": 305,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 5,
+      "designation": "Manomètre",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "0–6 bar, Ø63",
+          "longueur_mm": 63,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 6,
+      "designation": "Robinet de purge",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "1/2″, à boisseau sphérique",
+          "longueur_mm": 50,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 7,
+      "designation": "Vanne à bille motorisée",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "DN20, 24 V, 5 fils",
+          "longueur_mm": 184,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 8,
+      "designation": "Raccord de la vanne",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Raccord à compression PE 25 × ¾″ mâle",
+          "longueur_mm": 45,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 9,
+      "designation": "Ligne de lavage",
+      "quantite": 13,
+      "dimensions": [
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 2501,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 2451,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 1660,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 1610,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 1570,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 780,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 438,
+          "quantite": 2
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 404,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 360,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 334,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 294,
+          "quantite": 1
+        },
+        {
+          "section": "Tube PE 25",
+          "longueur_mm": 109,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 10,
+      "designation": "Coude de la ligne",
+      "quantite": 11,
+      "dimensions": [
+        {
+          "section": "Coude à compression PE 25",
+          "longueur_mm": 60,
+          "quantite": 11
+        }
+      ]
+    },
+    {
+      "repere": 11,
+      "designation": "Té de la buse",
+      "quantite": 8,
+      "dimensions": [
+        {
+          "section": "Té à compression PE 25 × ½″ mâle",
+          "longueur_mm": 90,
+          "quantite": 8
+        }
+      ]
+    },
+    {
+      "repere": 12,
+      "designation": "Bouchon de la ligne",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Bouchon à compression PE 25",
+          "longueur_mm": 40,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 13,
+      "designation": "Adaptateur PA-8S",
+      "quantite": 8,
+      "dimensions": [
+        {
+          "section": "Rain Bird PA-8S, ½″ femelle",
+          "longueur_mm": 104,
+          "quantite": 8
+        }
+      ]
+    },
+    {
+      "repere": 14,
+      "designation": "Buse 8 VAN",
+      "quantite": 8,
+      "dimensions": [
+        {
+          "section": "Rain Bird 8 VAN, demi-cercle",
+          "longueur_mm": 25,
+          "quantite": 8
+        }
+      ]
+    }
+  ],
+  "sous_etapes": [
+    {
+      "numero": 1,
+      "titre": "Fixer le coffret de la nourrice",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Coffret de la nourrice",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Équerre galvanisée et ses vis inox, deux pour le coffret (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Visseuse",
+        "Niveau à bulle",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Le coffret étanche (500 × 180 × 200 mm, hauteur × largeur × profondeur) se fixe debout sur le mur du pignon technique, dans son angle arrière, derrière l’abri et hors de l’enclos : on l’ouvre debout depuis le sol, sans console devant soi.",
+        "Visser deux équerres sur le bardage, dans l’ossature du pignon, l’une en haut, l’autre en bas, et y visser le flanc du coffret, à 5 mm du bardage, sa porte tournée vers l’arrière de l’abri.",
+        "Son dessous est à 32 cm au-dessus de la PHE (0,82 m du sol), son fond à 10 mm au-delà de la rive arrière du dernier bac de rétention : il ne touche ni la console ni le tapis."
+      ],
+      "reglage": "Le coffret est d’aplomb (la bulle au milieu sur son flanc) et ne bouge pas quand on tire sa porte ; la porte s’ouvre en grand sans toucher le bardage, et le coffret ne dépasse pas de la face du préau.",
+      "vue": "/plans/guide-lavage-01.svg",
+      "reperes": [
+        1
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Amener l’arrivée d’eau",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 2,
+          "designation": "Arrivée de la nourrice",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Presse-étoupe du fond (fourni avec le coffret)",
+          "reference": "",
+          "quantite": 1
+        },
+        {
+          "article": "Raccord à compression PE 25 × ¾″ mâle, un à chaque bout (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 2
+        },
+        {
+          "article": "Collier de fixation PE 25, tous les 50 cm (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 5
+        }
+      ],
+      "outils": [
+        "Coupe-tube PE",
+        "Clé à molette",
+        "Feutre",
+        "Visseuse"
+      ],
+      "consignes": [
+        "L’arrivée est un tube PE 25 de 2,33 m qui part du dos du coffret technique, où sont la vanne générale et le compteur. La vanne générale reste fermée jusqu’au réglage du réducteur.",
+        "Le faire passer au-dessus du plateau et des bras, 40 mm sous le coffret de la nourrice, puis le faire entrer par le presse-étoupe du fond du coffret, droit jusqu’au réducteur.",
+        "Couper le tube d’équerre au coupe-tube, ébavurer l’intérieur, marquer au feutre la profondeur d’emboîtement du raccord, puis enfoncer le tube à travers l’écrou jusqu’au trait et serrer l’écrou à la main, puis d’un quart de tour à la clé.",
+        "Le fixer tous les 50 cm avec un collier."
+      ],
+      "reglage": "Le tube ne fait aucun pli ni point haut entre les deux coffrets, et le presse-étoupe serré tient le tube : il ne glisse pas quand on le tire.",
+      "vue": "/plans/guide-lavage-02.svg",
+      "reperes": [
+        2
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Monter le réducteur de pression",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 3,
+          "designation": "Réducteur de pression",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Ruban PTFE",
+        "Deux clés à molette"
+      ],
+      "consignes": [
+        "Le réducteur abaisse la pression du réseau à celle que demandent les buses. Il se monte debout au bout de l’arrivée, son corps à partir de 25 mm au-dessus du fond intérieur du coffret.",
+        "Garnir ses filetages de ruban PTFE (cinq tours dans le sens du vissage), le visser sur le raccord de l’arrivée, la flèche de son corps vers le haut, dans le sens de l’eau, et sa vis de réglage tournée vers la porte."
+      ],
+      "reglage": "La flèche monte, dans le sens de l’eau, et la vis de réglage se tourne à la main depuis la porte ouverte.",
+      "vue": "/plans/guide-lavage-03.svg",
+      "reperes": [
+        3
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Monter la nourrice",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 4,
+          "designation": "Nourrice",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Collier de fixation sur la plaque de montage, deux (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Ruban PTFE",
+        "Deux clés à molette",
+        "Visseuse",
+        "Niveau à bulle"
+      ],
+      "consignes": [
+        "La nourrice est un collecteur en laiton 1″ debout sur le réducteur, terminé par une barre à deux départs : un par zone de lavage.",
+        "La visser sur la sortie du réducteur (ruban PTFE), son axe à 45 mm de la plaque de montage, et la tenir sur la plaque par deux colliers.",
+        "La barre est à 280 mm au-dessus du fond intérieur du coffret (1,10 m du sol), ses deux départs vers le haut."
+      ],
+      "reglage": "La nourrice est d’aplomb et sa barre de niveau (la bulle au milieu), les deux départs verticaux ; elle ne bouge pas dans ses colliers.",
+      "vue": "/plans/guide-lavage-04.svg",
+      "reperes": [
+        4
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Visser le manomètre",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 5,
+          "designation": "Manomètre",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Té et réduction ¼″ du manomètre (fournis avec la nourrice)",
+          "reference": "",
+          "quantite": 1
+        }
+      ],
+      "outils": [
+        "Ruban PTFE",
+        "Clé plate de 14"
+      ],
+      "consignes": [
+        "Le manomètre (0 à 6 bar, cadran Ø 63) montre la pression réglée par le réducteur : on le lit porte ouverte.",
+        "Le visser sur le té de la nourrice, à 150 mm au-dessus du fond intérieur du coffret (0,97 m du sol), cadran tourné vers la porte, en serrant par son six-pans, jamais par le boîtier."
+      ],
+      "reglage": "Sans eau, l’aiguille est sur 0 ; le cadran se lit droit, debout devant la porte ouverte.",
+      "vue": "/plans/guide-lavage-05.svg",
+      "reperes": [
+        5
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Visser le robinet de purge",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Robinet de purge",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Té ½″ de la purge (fourni avec la nourrice)",
+          "reference": "",
+          "quantite": 1
+        }
+      ],
+      "outils": [
+        "Ruban PTFE",
+        "Clé à molette"
+      ],
+      "consignes": [
+        "Le robinet de purge, au point bas de la nourrice, la vide avant le gel.",
+        "Le visser sur son té, à 200 mm au-dessus du fond intérieur du coffret (1,02 m du sol), levier tourné vers la porte, et le fermer."
+      ],
+      "reglage": "Fermé, le levier est en travers du robinet ; ouvert, dans son axe. Il se manœuvre d’une main, porte ouverte, et un récipient tient dessous.",
+      "vue": "/plans/guide-lavage-06.svg",
+      "reperes": [
+        6
+      ]
+    },
+    {
+      "numero": 7,
+      "titre": "Monter les deux vannes motorisées",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 7,
+          "designation": "Vanne à bille motorisée",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Mamelon laiton ¾″ sous chaque vanne (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Ruban PTFE",
+        "Deux clés à molette",
+        "Tournevis d’électricien"
+      ],
+      "consignes": [
+        "Une vanne à bille motorisée 24 V par zone : elle ouvre ou ferme la ligne de sa zone, et ses contacts de position disent au boîtier si elle est ouverte.",
+        "Visser chaque vanne debout sur son départ de la barre, moteur en haut : celle de la façade sur le départ le plus proche du pignon, celle de l’arrière sur l’autre, 90 mm plus loin.",
+        "Elles se branchent en 24 V au coffret technique, jamais sur le secteur."
+      ],
+      "reglage": "Au repos, les deux vannes sont fermées. Commandée depuis le coffret technique, chacune s’ouvre puis se referme, et le boîtier lit sa position.",
+      "vue": "/plans/guide-lavage-07.svg",
+      "reperes": [
+        7
+      ]
+    },
+    {
+      "numero": 8,
+      "titre": "Régler le réducteur et éprouver la nourrice",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 3,
+          "designation": "Réducteur de pression",
+          "quantite": 1
+        },
+        {
+          "repere": 5,
+          "designation": "Manomètre",
+          "quantite": 1
+        },
+        {
+          "repere": 7,
+          "designation": "Vanne à bille motorisée",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Clé à molette",
+        "Chiffon sec",
+        "Montre"
+      ],
+      "consignes": [
+        "Vannes de zone et purge fermées, ouvrir la vanne générale au coffret technique : la nourrice se remplit.",
+        "Desserrer le contre-écrou du réducteur, s’il en a un, et tourner sa vis (vers la droite pour monter, vers la gauche pour baisser) jusqu’à lire 2,4 bar au manomètre, puis resserrer le contre-écrou.",
+        "Ce réglage donne 2,1 bar aux buses : il compense la montée de 2,08 m jusqu’aux buses de la façade (0,20 bar) et les pertes du tube et de ses coudes (0,07 bar).",
+        "Essai d’étanchéité : refermer la vanne générale et attendre quinze minutes."
+      ],
+      "reglage": "Le manomètre affiche 2,4 bar, et quinze minutes plus tard l’aiguille n’a pas bougé : aucun raccord ne fuit (un chiffon sec passé sur chacun reste sec).",
+      "vue": "/plans/guide-lavage-08.svg",
+      "reperes": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "numero": 9,
+      "titre": "Visser les raccords des lignes sur les vannes",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 8,
+          "designation": "Raccord de la vanne",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Presse-étoupe du dessus, un par ligne (fourni avec le coffret)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Ruban PTFE",
+        "Clé à molette"
+      ],
+      "consignes": [
+        "Chaque ligne commence par un raccord à compression PE 25 × ¾″ mâle, vissé sur la sortie de sa vanne, qui traverse le dessus du coffret par un presse-étoupe.",
+        "Visser chaque raccord sur sa vanne (ruban PTFE), puis serrer le presse-étoupe autour de lui."
+      ],
+      "reglage": "Les deux raccords sortent droit du dessus du coffret, celui de la façade côté pignon ; la pluie ne passe pas autour d’eux (presse-étoupes serrés).",
+      "vue": "/plans/guide-lavage-09.svg",
+      "reperes": [
+        8
+      ]
+    },
+    {
+      "numero": 10,
+      "titre": "Monter la ligne de l’arrière",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 9,
+          "designation": "Ligne de lavage",
+          "quantite": 6
+        },
+        {
+          "repere": 10,
+          "designation": "Coude de la ligne",
+          "quantite": 5
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Collier de fixation PE 25, tous les 50 cm (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 14
+        }
+      ],
+      "outils": [
+        "Coupe-tube PE",
+        "Clé à molette",
+        "Visseuse",
+        "Feutre",
+        "Niveau à bulle",
+        "Mètre ruban",
+        "Escabeau"
+      ],
+      "consignes": [
+        "Les lignes sont en tube polyéthylène PE 25 ; chaque changement de direction est un coude à compression. Couper le tube d’équerre au coupe-tube, ébavurer l’intérieur, marquer au feutre la profondeur d’emboîtement du raccord, puis enfoncer le tube à travers l’écrou jusqu’au trait et serrer l’écrou à la main, puis d’un quart de tour à la clé.",
+        "Depuis son raccord, monter droit contre le pignon sur 1,66 m, filer vers la façade jusqu’au passage de la ligne, à 40 cm de la face intérieure du mur arrière, et entrer dans l’abri par lui.",
+        "Dedans, monter jusqu’à la hauteur des buses de l’arrière, revenir contre le mur arrière, à 40 mm de sa face intérieure, et le longer jusqu’au pignon opposé : 5,45 m de tube en tout.",
+        "Fixer le tube tous les 50 cm avec un collier ; le long du mur, marquer la place de chaque té (ils se posent après les deux lignes)."
+      ],
+      "reglage": "Chaque tronçon couché est de niveau ou descend à peine vers la vanne, jamais vers le bouchon : à la purge, toute l’eau redescend vers la nourrice. Aucun tube ne passe sous la hauteur de circulation.",
+      "vue": "/plans/guide-lavage-10.svg",
+      "reperes": [
+        9,
+        10
+      ]
+    },
+    {
+      "numero": 11,
+      "titre": "Monter la ligne de la façade",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 9,
+          "designation": "Ligne de lavage",
+          "quantite": 7
+        },
+        {
+          "repere": 10,
+          "designation": "Coude de la ligne",
+          "quantite": 6
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Collier de fixation PE 25, tous les 50 cm (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 18
+        }
+      ],
+      "outils": [
+        "Coupe-tube PE",
+        "Clé à molette",
+        "Visseuse",
+        "Feutre",
+        "Niveau à bulle",
+        "Mètre ruban",
+        "Escabeau"
+      ],
+      "consignes": [
+        "Même tube, mêmes raccords. Depuis son raccord, monter droit contre le pignon, filer vers la façade, entrer par le même passage que la ligne de l’arrière, puis filer contre le pignon, au-dessus des gaines, jusqu’au Couloir.",
+        "Juste avant le Couloir (80 cm depuis la façade), monter jusqu’à la hauteur des buses de la façade, rejoindre le mur de façade à 40 mm de sa face intérieure et le longer jusqu’au pignon opposé : 7,59 m de tube en tout.",
+        "Fixer le tube tous les 50 cm avec un collier ; le long du mur, marquer la place de chaque té."
+      ],
+      "reglage": "Comme la ligne de l’arrière : chaque tronçon couché descend à peine vers la vanne, et le Couloir garde sa hauteur libre, la ligne au-dessus.",
+      "vue": "/plans/guide-lavage-11.svg",
+      "reperes": [
+        9,
+        10
+      ]
+    },
+    {
+      "numero": 12,
+      "titre": "Poser les tés des buses",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 11,
+          "designation": "Té de la buse",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Coupe-tube PE",
+        "Clé à molette",
+        "Mètre ruban",
+        "Escabeau"
+      ],
+      "consignes": [
+        "4 tés par mur, 8 en tout : la première buse à 349 mm de la face intérieure du pignon technique, puis une tous les 698 mm.",
+        "À chaque marque, couper le tube au coupe-tube et serrer les deux bouts dans le té, comme un raccord à compression, sa dérivation ½″ mâle tournée vers le bas."
+      ],
+      "reglage": "Chaque dérivation est verticale, vers le sol (un niveau posé contre elle) : la buse arrosera droit vers le bas, devant le mur.",
+      "vue": "/plans/guide-lavage-12.svg",
+      "reperes": [
+        11
+      ]
+    },
+    {
+      "numero": 13,
+      "titre": "Fermer les lignes par leur bouchon",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 12,
+          "designation": "Bouchon de la ligne",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Coupe-tube PE",
+        "Clé à molette"
+      ],
+      "consignes": [
+        "Serrer un bouchon à compression au bout de chaque ligne, 100 mm au-delà de sa dernière buse."
+      ],
+      "reglage": "Le bouchon est serré jusqu’en butée, le tube enfoncé jusqu’au trait de feutre.",
+      "vue": "/plans/guide-lavage-13.svg",
+      "reperes": [
+        12
+      ]
+    },
+    {
+      "numero": 14,
+      "titre": "Visser les adaptateurs PA-8S",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 13,
+          "designation": "Adaptateur PA-8S",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Ruban PTFE",
+        "Escabeau"
+      ],
+      "consignes": [
+        "L’adaptateur PA-8S fait la liaison entre la dérivation ½″ du té et la buse, et la descend 50 mm sous l’axe de la ligne.",
+        "Le visser à la main sur la dérivation (ruban PTFE sur le filetage du té), sans outil."
+      ],
+      "reglage": "L’adaptateur est vertical et serré à la main : il ne tourne plus sur le té.",
+      "vue": "/plans/guide-lavage-14.svg",
+      "reperes": [
+        13
+      ]
+    },
+    {
+      "numero": 15,
+      "titre": "Visser et orienter les buses",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 14,
+          "designation": "Buse 8 VAN",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Escabeau",
+        "Petit tournevis plat"
+      ],
+      "consignes": [
+        "Une buse Rain Bird 8 VAN par adaptateur, vissée à la main, sans ruban : le dessous des buses à 2,05 m du sol de l’abri côté façade, 1,80 m côté arrière.",
+        "Régler chaque buse en demi-cercle : tourner sa couronne jusqu’à ce que le secteur ouvert fasse un demi-tour, puis tourner la buse pour que ce demi-cercle soit devant le mur, ses deux bords le long du mur."
+      ],
+      "reglage": "Zone ouverte, chaque buse arrose en demi-cercle devant son mur, ses deux bords le long du mur : le mur au-dessus reste sec, et les jets de deux buses voisines se rejoignent. La vis du dessus raccourcit la portée si un jet mouille au-delà de ce qu’il doit laver.",
+      "vue": "/plans/guide-lavage-15.svg",
+      "reperes": [
+        14
+      ]
+    },
+    {
+      "numero": 16,
+      "titre": "Essayer le lavage et le purger avant le gel",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 5,
+          "designation": "Manomètre",
+          "quantite": 1
+        },
+        {
+          "repere": 6,
+          "designation": "Robinet de purge",
+          "quantite": 1
+        },
+        {
+          "repere": 7,
+          "designation": "Vanne à bille motorisée",
+          "quantite": 2
+        },
+        {
+          "repere": 14,
+          "designation": "Buse 8 VAN",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Seau",
+        "Chiffon sec",
+        "Clé à molette"
+      ],
+      "consignes": [
+        "Rouvrir la vanne générale, puis ouvrir la vanne de la zone façade depuis le coffret technique : ses 4 buses arrosent. La refermer, puis faire de même avec la zone arrière.",
+        "Avant le gel : fermer la vanne générale, ouvrir les deux vannes de zone, puis le robinet de purge, un seau dessous, et le laisser ouvert jusqu’à la dernière goutte ; les lignes se vident vers la nourrice. Le réducteur, sous la purge, garde son eau : desserrer le raccord de l’arrivée sous lui pour le vider."
+      ],
+      "reglage": "Zone ouverte, l’aiguille du manomètre reste près de 2,4 bar, chaque buse arrose son demi-cercle et aucun raccord ne goutte, de la nourrice au bouchon. Après la purge, plus rien ne coule ni de la purge ni des buses.",
+      "vue": "/plans/guide-lavage-16.svg",
+      "reperes": [
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}

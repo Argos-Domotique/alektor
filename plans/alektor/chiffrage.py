@@ -14,6 +14,13 @@ sous-ensemble, au prix de la table tenue à la main (prix.py, plans/prix.csv).
 - **Outils** : ce qu’il faut pour monter chaque sous-ensemble ; un outil n’est
   compté qu’une fois, au premier sous-ensemble qui le demande.
 
+La liste se lit par **rubrique** : Débit, Quincaillerie, **Nettoyage**, Outils,
+chacune avec son sous-total. Le débit et la quincaillerie des sous-ensembles du
+nettoyage (nettoyage.GROUPES) forment la rubrique Nettoyage, et ne sont comptés
+qu’une fois, là ; une ligne garde sa catégorie (sa nature : débit ou
+quincaillerie). Une pièce dont le prix vient d’un devis (type de fournisseur
+« sur devis ») est signalée comme telle, son prix estimé compté.
+
 Une ligne dont la référence manque à la table (ou qu’aucune règle ne relie à
 une référence) reste dans la liste **sans prix** : elle n’est jamais comptée à
 zéro, et le total se dit partiel. Le total est daté du relevé le plus ancien
@@ -31,7 +38,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Callable, Iterable
 
-from alektor import reservations
+from alektor import nettoyage, reservations
 from alektor.chassis import ACIER
 from alektor.modele import Modele
 from alektor.piece import Piece
@@ -40,7 +47,10 @@ from alektor.prix import Article
 DEBIT = "Débit"
 QUINCAILLERIE = "Quincaillerie"
 OUTILS = "Outils"
-CATEGORIES = (DEBIT, QUINCAILLERIE, OUTILS)
+NETTOYAGE = "Nettoyage"
+CATEGORIES = (DEBIT, QUINCAILLERIE, OUTILS)  # la nature d’une ligne
+RUBRIQUES = (DEBIT, QUINCAILLERIE, NETTOYAGE, OUTILS)  # les sections de la liste
+SUR_DEVIS = "sur devis"  # type de fournisseur d’un prix venu d’un devis
 
 CHUTES = 0.10  # achat en plus, au mètre et à la surface, pour les chutes
 
@@ -66,6 +76,17 @@ class Ligne:
             return None
         return round(self.quantite_achat * self.article.prix_unitaire, 2)
 
+    @property
+    def rubrique(self) -> str:
+        """La section de la liste où la ligne est rangée et comptée."""
+        if self.categorie != OUTILS and self.groupe in nettoyage.GROUPES:
+            return NETTOYAGE
+        return self.categorie
+
+    @property
+    def sur_devis(self) -> bool:
+        return self.article is not None and self.article.type_fournisseur == SUR_DEVIS
+
 
 @dataclass(frozen=True)
 class Chiffrage:
@@ -77,9 +98,9 @@ class Chiffrage:
 
     @property
     def sous_totaux(self) -> dict[str, float]:
-        return {c: round(sum(l.montant for l in self.lignes
-                             if l.categorie == c and l.montant is not None), 2)
-                for c in CATEGORIES}
+        return {r: round(sum(l.montant for l in self.lignes
+                             if l.rubrique == r and l.montant is not None), 2)
+                for r in RUBRIQUES}
 
     @property
     def total(self) -> float:
@@ -166,6 +187,40 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("GRILLAGE-13", "m²", materiau="Grillage soudé galvanisé, maille 13 mm"),
     RegleDebit("GRILLAGE-50x25", "m²", materiau="Grillage soudé galvanisé, maille 50×25"),
     RegleDebit("FILET-25", "m²", designation="Filet"),
+    # Nettoyage
+    RegleDebit("CTBX-15", "m²", designation="Fond de bac"),
+    RegleDebit("MEMBRANE-EPDM-114", "m²", designation="Membrane de bac"),
+    RegleDebit("BONDE-EVACUATION-40", "u", designation="Évacuation de bac"),
+    RegleDebit("BANDE-PP-1", "m²", designation="Bande du tapis"),
+    RegleDebit("TUBE-GALVA-60", "m", section="Tube Ø60,3×2,9, axes Ø20"),
+    RegleDebit("PALIER-POLYMERE-20", "u", designation="Palier"),
+    RegleDebit("TENDEUR-VIS-M12", "u", designation="Tendeur à vis"),
+    RegleDebit("RACLEUR-PU", "u", designation="Racleur"),
+    RegleDebit("MOTOREDUCTEUR-DOGA-24V", "u", designation="Motoréducteur du tapis"),
+    RegleDebit("CAPTEUR-HALL", "u", designation="Capteur de rotation"),
+    RegleDebit("ACIER-TC-30x30x2", "m", materiau=ACIER, section="Tube carré 30×30×2"),
+    RegleDebit("ALU-CORNIERE-30x30x3", "m", designation="Glissière de bac à fientes"),
+    RegleDebit("BAC-EUROPE-600x400x120", "u", designation="Bac à fientes"),
+    RegleDebit("CAPOT-BACS-FIENTES", "u", designation="Capot des bacs à fientes"),
+    RegleDebit("GRILLE-INOX-PERFOREE", "u", designation="Grille filtrante"),
+    RegleDebit("CHAUSSETTE-NYLON-200", "u", designation="Chaussette filtrante"),
+    RegleDebit("COLLECTEUR-PEHD", "u", designation="Collecteur d’eau filtrée"),
+    RegleDebit("VANNE-3V-MOTORISEE-DN32", "u", designation="Vanne 3 voies motorisée"),
+    RegleDebit("DRAIN-ANNELE-80", "m", designation="Drain d’épandage"),
+    RegleDebit("COFFRET-NOURRICE-IP66", "u", designation="Coffret de la nourrice"),
+    RegleDebit("TUBE-PE-25", "m", designation="Arrivée de la nourrice"),
+    RegleDebit("REDUCTEUR-PRESSION-20", "u", designation="Réducteur de pression"),
+    RegleDebit("MANOMETRE-63", "u", designation="Manomètre"),
+    RegleDebit("NOURRICE-LAITON-2", "u", designation="Nourrice"),
+    RegleDebit("VANNE-BILLE-MOTORISEE-24V", "u", designation="Vanne à bille motorisée"),
+    RegleDebit("ROBINET-PURGE-15", "u", designation="Robinet de purge"),
+    RegleDebit("BUSE-RAINBIRD-8VAN", "u", designation="Buse 8 VAN"),
+    RegleDebit("ADAPTATEUR-RAINBIRD-PA8S", "u", designation="Adaptateur PA-8S"),
+    RegleDebit("TE-PE-25-M12", "u", designation="Té de la buse"),
+    RegleDebit("TUBE-PE-25", "m", designation="Ligne de lavage"),
+    RegleDebit("COUDE-PE-25", "u", designation="Coude de la ligne"),
+    RegleDebit("RACCORD-PE-25-M34", "u", designation="Raccord de la vanne"),
+    RegleDebit("BOUCHON-PE-25", "u", designation="Bouchon de la ligne"),
 ]
 
 _LARGEURS = (r"largeur(?: utile)? (\d+)", r"hauteur (\d+)", r"^\d+×(\d+)")
@@ -320,8 +375,13 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "SABOT-45x95", _places("SABOT-45x95")),
     Q("Plancher", "Vis des sabots (12 par sabot)",
       "VIS-CONNECTEUR-5x40", _fois(12, _places("SABOT-45x95"))),
-    Q("Plancher", "Boulons des lisses de rive et d’appui (tous les 60 cm)",
+    Q("Plancher", "Boulons des lisses de rive (tous les 60 cm)",
       "BOULON-M10x160", _places("BOULON-M10x160")),
+    Q("Lisses d’appui", "Boulons des lisses d’appui sur le châssis (tous les 60 cm)",
+      "BOULON-M10x160", _places("BOULON-M10x160")),
+    Q(nettoyage.GROUPE_TAPIS, "Vis inox des paliers (2 par palier), des rives et du fond (tous les 30 cm)",
+      "VIS-INOX-5x60", _somme(_fois(2, _n("Palier")), _par(300, "Rive de bac", plus=1),
+                              _par(300, "Tasseau de bac", plus=1))),
     Q("Isolation et doublage", "Vis inox des lames PVC (2 tous les 60 cm)",
       "VIS-INOX-4x30", _fois(2, _par(600, "Lame PVC alvéolaire", plus=1))),
     Q("Isolation et doublage", "Mastic sanitaire des profils d’angle (1 cartouche par 5 m)",
@@ -402,8 +462,10 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
                               "Main courante de palier"))),
     Q("Console du pignon technique", "Boulons des bras sur les poteaux (2 par bras)",
       "BOULON-M12x100", _fois(2, _n("Bras de console"))),
-    Q("Console du pignon technique", "Agrafes du caillebotis sur les bras (4 par bras)",
-      "AGRAFE-CAILLEBOTIS", _fois(4, _n("Bras de console"))),
+    Q("Console du pignon technique", "Boulons des rehausses du plateau sur les bras (2 par rehausse)",
+      "BOULON-M12x200", _fois(2, _n("Rehausse du plateau"))),
+    Q("Console du pignon technique", "Agrafes du caillebotis sur les rehausses (4 par rehausse)",
+      "AGRAFE-CAILLEBOTIS", _fois(4, _n("Rehausse du plateau"))),
 ]
 
 
@@ -481,11 +543,10 @@ def _outils(modele: Modele, prix: dict[str, Article]) -> list[Ligne]:
 def chiffrer(modele: Modele, prix: dict[str, Article],
              regles_debit: list[RegleDebit] | None = None) -> Chiffrage:
     """La liste des pièces chiffrée du modèle, au prix de la table."""
-    return Chiffrage(tuple(
-        _debit(modele, prix, REGLES_DEBIT if regles_debit is None else regles_debit)
-        + _quincaillerie(modele, prix, REGLES_QUINCAILLERIE)
-        + _outils(modele, prix)
-    ))
+    lignes = (_debit(modele, prix, REGLES_DEBIT if regles_debit is None else regles_debit)
+              + _quincaillerie(modele, prix, REGLES_QUINCAILLERIE)
+              + _outils(modele, prix))
+    return Chiffrage(tuple(sorted(lignes, key=lambda l: RUBRIQUES.index(l.rubrique))))
 
 
 # --- CSV -------------------------------------------------------------------
@@ -527,7 +588,9 @@ def unite_accordee(unite: str, quantite: float) -> str:
 
 def csv_chiffrage(chiffrage: Chiffrage) -> str:
     """La liste chiffrée, séparateur « ; », décimales à la virgule : une ligne
-    par débit, quincaillerie et outil, puis un sous-total par catégorie et le
+    par débit, quincaillerie et outil, rangée par rubrique (la colonne
+    « categorie » porte la rubrique : Débit, Quincaillerie, Nettoyage, Outils),
+    puis un sous-total par rubrique et le
     total, daté du relevé le plus ancien. Une ligne sans prix porte
     « sans prix » au lieu d’un montant ; le total se dit alors partiel."""
     sortie = io.StringIO()
@@ -536,7 +599,7 @@ def csv_chiffrage(chiffrage: Chiffrage) -> str:
     for l in chiffrage.lignes:
         a = l.article
         ecrivain.writerow([
-            l.categorie, l.groupe, l.designation, l.section, l.materiau,
+            l.rubrique, l.groupe, l.designation, l.section, l.materiau,
             "" if l.longueur_mm is None else l.longueur_mm, l.quantite, l.mesure,
             _nombre(l.besoin, 0 if l.mesure == "u" else 2), l.reference,
             a.article if a else "", _nombre(l.quantite_achat),
@@ -545,8 +608,8 @@ def csv_chiffrage(chiffrage: Chiffrage) -> str:
             a.date_releve.isoformat() if a else "", a.type_fournisseur if a else "",
         ])
     vide = [""] * (len(COLONNES) - 3)
-    for categorie, montant in chiffrage.sous_totaux.items():
-        ligne = ["Sous-total", "", categorie, *vide]
+    for rubrique, montant in chiffrage.sous_totaux.items():
+        ligne = ["Sous-total", "", rubrique, *vide]
         ligne[COLONNES.index("montant_eur")] = _euros(montant)
         ecrivain.writerow(ligne)
     manquants = len(chiffrage.sans_prix)

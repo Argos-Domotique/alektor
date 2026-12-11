@@ -18,6 +18,7 @@ Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plan
 - **Cliquer une pièce** : son panneau s’ouvre ; un clic dans le vide ou sur la croix le ferme.
 - **Étapes de montage** : le curseur sous la vue montre le chantier pas à pas, des pieux aux accès.
 - **Cases** : elles affichent ou masquent chaque groupe de pièces.
+- **Animer le nettoyage** : le bouton joue le cycle du nettoyage, du tapis au drain.
 
 <Vue3D src="/plans/abri-preau.glb" />
 
@@ -46,7 +47,22 @@ Le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux acc�
 
 - **Terrain** : le terrain herbeux, translucide, est le terrain naturel ; seuls les pieux passent dessous. La case le masque avec les ombres portées.
 - **Réservations** : la case affiche la place des automatismes futurs, chacun de sa couleur, à toutes les étapes de montage. Les Réservations sont masquées par défaut ; elles n’ont pas d’étape et ne suivent que leur case.
+- **Lavage** : sous sa case, une case par élément (coffret de la nourrice, nourrice, lignes, buses) l’affiche ou le masque seul. **Ouvrir**, sous le coffret de la nourrice, le rend transparent : on voit dedans le réducteur, le manomètre, la purge et les vannes.
 - **Capture d’écran** : télécharge l’image de la vue courante en PNG.
+
+#### L’animation du nettoyage
+
+Le bouton **Animer le nettoyage** joue le cycle, phase par phase. Le temps est compressé : une minute réelle dure environ une seconde, le cycle entier ≈ 45 s.
+
+- Chaque jour : avance du tapis et chute des fientes.
+- Chaque semaine : lavage de la zone façade puis de la zone arrière (la bande avance et porte l’eau jusqu’au racleur, qui la fait tomber sur la grille), évacuation des bacs de rétention en secours, par leur point bas, solides vers le bac à fientes, eau filtrée vers le drain du parc au repos.
+
+- Les pièces actives de la phase s’allument ; les fientes (brunes) et l’eau (bleue) suivent leurs trajets.
+- Pendant l’animation, la caméra se place sur le pignon technique ; murs, bardage, toit et caillebotis deviennent transparents, les Réservations sont masquées et toutes les pièces sont posées.
+- **Lecture / pause**, le **curseur des phases**, la **semaine** et la **vitesse** se règlent sous la vue. Semaine paire, le Parc A est ouvert et l’eau va au drain du Parc B ; semaine impaire, au drain du Parc A.
+- **Arrêter** rend la vue d’avant : caméra, cases, étape de montage.
+
+La page [Matériel du nettoyage](materiel-nettoyage#le-cycle-en-animation) ouvre la même vue directement sur l’animation.
 
 #### Télécharger les modèles
 
@@ -79,7 +95,7 @@ Chaque référence a sa fiche : référence, article, quantité totale, conditio
 
 #### Abri
 
-Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, plancher, isolation et doublage, bardage, toit, ouvertures et aménagement.
+Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses d’appui, plancher, isolation et doublage, bardage, toit, ouvertures et aménagement ; le nettoyage en a trois, une par bloc : « Tapis et bacs de rétention », « Bacs à fientes et filtre » et « Lavage ».
 
 - **Ossature** bois 45×95 boulonnée sur le châssis :
   - lisses, montants (entraxe au plus 60 cm), potelets ;
@@ -88,6 +104,18 @@ Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, planche
 - **Plancher** : caillebotis plastique en panneaux amovibles sur des lambourdes 45×95.
   - Les lambourdes sont portées par des lisses d’appui 45×195 posées sur le châssis entre les bandes du Tapis, et par des lisses de rive dans l’ossature (sabots).
   - Le plénum de 29 cm sous le caillebotis loge le Bac de rétention et le Tapis, et reçoit l’air des entrées basses.
+- **Tapis et bacs de rétention** (case du même nom) : dans chaque travée du plénum, le vrai Bac de rétention et le vrai Tapis ([choix du matériel](materiel-nettoyage)).
+  - Le bac : des tasseaux taillés à 2 % posés sur le châssis portent un fond en contreplaqué extérieur, couvert d’une membrane EPDM 1,14 mm relevée sur des rives ; c’est une sécurité (gouttes de la bande, fuite) : une évacuation au point bas, sans seuil (~~un trop-plein~~, ticket #40), le vide sur la grille, il ne garde pas d’eau.
+  - Le tapis : une bande en polypropylène 1 mm en boucle sans fin entre deux rouleaux galvanisés Ø 60,3 sur paliers polymère ; le rouleau du fond a deux tendeurs à vis et un capteur de rotation, le rouleau extérieur, commun aux bandes, porte le motoréducteur 24 V ; un racleur à ressorts au bout de chaque bande.
+- **Bacs à fientes et filtre** (case du même nom), sur la console, tout au-dessus de la PHE :
+  - sous le racleur et l’évacuation de chaque bande, une grille en inox perforé de la largeur du racleur, pentue à 32° (à confirmer au banc d’essai) : le racleur y fait tomber les fientes et l’eau du lavage ; l’eau la traverse, les solides glissent jusqu’à son bout bas ; une chaussette en nylon pend sous la chute du racleur dans le collecteur d’eau filtrée, posé sur les bras sous toute la grille hors des bacs ;
+  - au-delà du collecteur, deux bacs à fientes norme Europe 600 × 400 × 120 sous le bout bas de chaque grille, couverts d’un capot en tôle galvanisée fendu sous ce bout bas ; ils pendent entre les bras, chacun sur deux glissières en cornière d’aluminium 30 × 30 posées sur des traverses à 3 cm au-dessus de la PHE ; on les sort comme des tiroirs vers le bout des bras, sans démonter le capot, ouvert de ce côté, et ils passent sous le plateau rehaussé ;
+  - sous le collecteur, la vanne 3 voies motorisée envoie l’eau dans le drain du parc au repos ; les deux drains (un par parc, 25 m, paramètre `longueur_drain`) sont dessinés jusqu’à la console et chiffrés sur toute leur longueur.
+- **Lavage** (case « Lavage »), deux zones lavées l’une après l’autre :
+  - la nourrice est dans un coffret étanche, étroit et debout, sur le mur du Pignon technique dans son angle arrière (~~sur la face extérieure gauche du préau~~, ticket #47), au-dessus de la PHE, sans dépasser de la face du préau. Sa porte s’ouvre vers l’arrière : on l’ouvre debout derrière l’abri, hors de l’enclos. De bas en haut : arrivée depuis le coffret technique, réducteur de pression (réglé à ≈ 2,4 bar), manomètre, robinet de purge, une vanne à bille motorisée 24 V par zone ;
+  - de chaque vanne, une ligne en polyéthylène 25 mm sort par le dessus du coffret, monte droit contre le Pignon technique, entre par son passage près de l’angle arrière (~~par l’angle extérieur de l’abri et le passage des gaines~~) et longe son mur, façade ou arrière ;
+  - sur chaque ligne, 4 tés portent chacun un adaptateur Rain Bird PA-8S et une buse 8 VAN tournée vers le bas, réglée en demi-cercle ; un bouchon ferme la ligne ;
+  - tout est au-dessus de la hauteur de circulation (1,80 m au-dessus du sol de l’Abri) ; en façade, les buses sont aussi au-dessus du Couloir (2,05 m).
 - **Murs**, de l’intérieur vers l’extérieur :
   - lames PVC alvéolaire lisses et lavables, profils d’angle étanches ;
   - 30 mm de XPS entre les montants ;
@@ -157,11 +185,11 @@ Le pignon gauche, côté nids (case : console du pignon technique).
 
 - **Console**, hors de l’Enclos et au-dessus de la PHE (plancher − 30 cm) :
   - un bras en tube 60×60 prolonge chaque file de poteaux du châssis, boulonné sur leur face extérieure, à 2 cm au-dessus de la PHE ;
-  - un plateau en caillebotis acier y repose, au-delà du grillage du dessous de l’Abri (découpé au passage des bras) ;
-  - elle porte le coffret technique, le bac à fientes, le filtre et le départ d’épandage.
+  - à leur bout, un plateau en caillebotis acier porte le coffret technique ; il repose sur un tube 120×60 debout sur chaque bras, pour que les bacs à fientes passent dessous quand on les sort (dessus du plateau à 23 cm au-dessus de la PHE) ;
+  - entre le plateau et le grillage du dessous de l’Abri (découpé au passage des bras), les bras portent les bacs à fientes et le filtre (case « Bacs à fientes et filtre »).
 - **Passages dans le mur** :
   - un par bande du Tapis au ras du châssis (la lisse basse s’y interrompt, un linteau le couvre) ;
-  - un pour les gaines au-dessus des nids ;
+  - un pour les gaines au-dessus des nids, où entrent aussi les deux lignes du lavage ;
   - un pour la gouttière des œufs au bout des nids.
 
 #### Dimensionnement
@@ -187,14 +215,6 @@ Tout ce qui sera automatisé plus tard a sa place, sans mécanisme choisi (le ba
 - **Portes** :
   - la course et le moteur de la porte des poules, au-dessus d’elle sur le bardage côté Préau ;
   - ceux des trappes vers le Parc A et le Parc B, contre les lisses du Préau, à l’intérieur.
-- **Fientes** :
-  - le Tapis, une bande par travée du plénum (2 bandes de 1,34 m dans un Abri de 3 m, entre deux lisses d’appui), sort par le Pignon technique ;
-  - un racleur par bande le vide dans le bac à fientes ;
-  - le moteur entraîne l’arbre commun au bout de la dernière bande.
-- **Eau du Lavage** :
-  - sous chaque bande, un Bac de rétention dont le fond descend de **2 %** vers le Pignon technique, jusqu’au-dessus du filtre ;
-  - l’eau filtrée part par le départ d’épandage ;
-  - buses de lavage : 4 en façade et 4 au mur arrière, au-dessus de la hauteur de circulation.
 - **Coffret technique** sur la console, d’où montent les **gaines** eau, 230 V et signaux : elles entrent par le Pignon technique au-dessus des nids et longent le mur arrière.
 - **Lecteurs RFID** à côté de la porte des poules et de chaque trappe, sous chaque nid.
 - **Gouttière des œufs** devant chaque rangée de nids, descente au bout des nids, sortie par le Pignon technique vers le **point de comptage**.
@@ -206,7 +226,7 @@ Tout ce qui sera automatisé plus tard a sa place, sans mécanisme choisi (le ba
 Le chemin des fientes et de l’eau ne demande aucune pompe :
 
 - le Tapis et les Bacs de rétention sont dans le plénum, au-dessus du châssis ;
-- le bac à fientes et le filtre, posés sur la console, restent au-dessus de la PHE.
+- les bacs à fientes, les grilles et la vanne 3 voies, sur la console, et la nourrice dans son coffret sur le pignon technique restent au-dessus de la PHE.
 
 C’est ce qui fixe le plénum à 29 cm.
 
@@ -233,6 +253,8 @@ Pour acheter et découper, pour les paramètres par défaut. [Télécharger la l
 - **Quincaillerie**, par sous-ensemble : boulons, vis, sabots, étriers, pieds de poteau, mastic…
   - Comptée depuis les pièces du modèle selon les règles de l’art (deux sabots par lambourde, quatre boulons par pieu, une vis de bardage à chaque tasseau…), arrondie à la boîte.
   - Les règles sont écrites dans `plans/alektor/chiffrage.py`.
+- **Nettoyage** : tout le débit et la quincaillerie des trois blocs du nettoyage (tapis et bacs de rétention, bacs à fientes et filtre, lavage), avec son sous-total. Ces pièces ne sont comptées que là.
+  - Une pièce dont le prix est une estimation en attente de devis (bande, paliers, moteur, racleurs, capot, grilles, collecteur, vanne à bille motorisée…) porte la mention **sur devis** à côté de son montant. Son prix estimé est compté, jamais zéro.
 - **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois. Le sous-total à part permet de retirer ceux qu’on a déjà.
 
 #### D’où viennent les prix
@@ -251,7 +273,7 @@ Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main
 
 #### Voir une quincaillerie en 3D
 
-Dans le tableau **Quincaillerie**, le bouton **Voir en 3D** de chaque ligne ouvre la fiche de sa référence dans le catalogue de quincaillerie :
+Dans les tableaux **Quincaillerie** et **Nettoyage**, le bouton **Voir en 3D** de chaque ligne ouvre la fiche de sa référence dans le catalogue de quincaillerie :
 
 - une petite vue de son modèle détaillé, qui tourne seule jusqu’au premier geste, puis se tourne, se zoome et se déplace comme la vue d’ensemble ;
 - sa fiche : article, description, quantité totale de tous les sous-ensembles, achat, conditionnement, prix et sous-ensembles où elle sert.
@@ -278,7 +300,7 @@ Le script écrit, à commiter :
 - `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`) ;
 - `docs-site/static/plans/reservations.csv` ;
 - le catalogue de quincaillerie `docs-site/static/plans/catalogue.glb` et son résumé `docs-site/static/plans/catalogue.csv` ;
-- les [plans PDF](plans-a3).
+- les [plans PDF](plans-a3) et leur aperçu SVG.
 
 La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
 

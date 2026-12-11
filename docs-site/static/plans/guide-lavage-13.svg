@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 348" width="640" height="348" role="img">
+<title>Lavage, sous-étape 13 : Fermer les lignes par leur bouchon, vue tirée du modèle</title>
+<path class="deja" d="M147 153.5L142.1 149.4L139.4 140.7L140.1 127.1L145.4 111.2L157.9 95.4M157.9 95.4L163.6 92.7L168.8 92.9M566.6 304.2L147 153.5M566.6 304.2L561.8 300L559 291.3L559.7 277.7L565 261.8L577.5 246M577.5 246L583.2 243.3L588.4 243.5M588.4 243.5L168.8 92.9M588.4 243.5L593.3 247.7L596 256.4L595.3 270L590 285.8L581.2 298.5L572.6 304.2L566.6 304.2" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M56.6 141.6L50.1 136.9L45.7 127.6L44 113.2L46.6 94.4L53.9 74.2L64.6 57.3L74 48.5M74 48.5L84.2 44L91.4 44.6M140.5 171.8L56.6 141.6M140.5 171.8L134.1 167L129.6 157.8L127.9 143.3L130.5 124.5L137.8 104.3L148.6 87.4L157.9 78.6M157.9 78.6L168.2 74.1L175.3 74.7M166 160.4L154.7 169.8L145 172.6L142.7 172.3L140.5 171.8M175.3 74.7L91.4 44.6M175.3 74.7L181.7 79.4L186.2 88.7L187.3 93.9L187.8 99.7" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="25.6" y1="97.1" x2="130.5" y2="124.5" stroke="#b5532a" stroke-width="1"/>
+<circle cx="130.5" cy="124.5" r="2" fill="#b5532a"/>
+<circle cx="15" cy="94.3" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="15" y="94.3" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">12</text>
+</svg>

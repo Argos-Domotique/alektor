@@ -75,7 +75,12 @@ function pluriel(n, mot) {
   return `${n} ${mot}${n > 1 ? 's' : ''}`;
 }
 
-export function genererSvg({livrees, restantes, total, pourcentage, prochaine}) {
+/** Le nom du projet : le titre `# <Nom>` en tête du README (null sans titre). */
+export function nomDuProjet(readme) {
+  return readme.match(/^# (.+)$/m)?.[1].trim() ?? null;
+}
+
+export function genererSvg({livrees, restantes, total, pourcentage, prochaine, projet = null}) {
   const largeur = 760;
   const hauteur = 168;
   const marge = 32;
@@ -112,7 +117,7 @@ export function genererSvg({livrees, restantes, total, pourcentage, prochaine}) 
   </defs>
   <rect width="${largeur}" height="${hauteur}" rx="16" fill="url(#fond)"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="${marge}" y="44" fill="#ffffff" fill-opacity="0.65" font-size="13" font-weight="600" letter-spacing="2">FEUILLE DE ROUTE · BBASS AGENTS IA</text>
+    <text x="${marge}" y="44" fill="#ffffff" fill-opacity="0.65" font-size="13" font-weight="600" letter-spacing="2">${echapper(projet ? `FEUILLE DE ROUTE · ${projet.toUpperCase()}` : 'FEUILLE DE ROUTE')}</text>
     <text x="${marge}" y="74" fill="#ffffff" font-size="22" font-weight="700">${pluriel(livrees, 'version')} ${livrees > 1 ? 'livrées' : 'livrée'} sur ${total}</text>
     <text x="${largeur - marge}" y="74" text-anchor="end" fill="url(#rempli)" font-size="48" font-weight="800">${pourcentage} %</text>
     ${segments.join('\n    ')}
@@ -197,7 +202,7 @@ function main() {
   const attendus = [
     [FEUILLE, feuille, recalcul.markdown],
     [README, readme, readmeAttendu(readme, blocReadme(avancement, recalcul.versions))],
-    [IMAGE, lireSiPresent(IMAGE), genererSvg(avancement)],
+    [IMAGE, lireSiPresent(IMAGE), genererSvg({...avancement, projet: nomDuProjet(readme)})],
   ];
   const perimes = attendus.filter(([, actuel, attendu]) => actuel !== attendu);
 

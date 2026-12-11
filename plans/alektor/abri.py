@@ -10,14 +10,15 @@ Plancher : le caillebotis repose sur des lambourdes 45×95, portées par des
 lisses d’appui 45×195 posées sur le châssis entre les bandes du Tapis, et par
 des lisses de rive boulonnées dans l’ossature de façade et arrière (sabots). Le
 vide entre le châssis et le caillebotis est le plénum : en bas, le Bac de
-rétention et le Tapis (une bande entre deux lisses d’appui), qui sortent par le
-Pignon technique ; au-dessus, les lambourdes. Les entrées d’air basses y
+rétention et le Tapis (une bande entre deux lisses d’appui, dessinés par
+nettoyage.py), qui sortent par le Pignon technique ; au-dessus, les lambourdes. Les entrées d’air basses y
 débouchent ; l’air traverse ensuite le caillebotis. Le Sol de l’Abri est le
 dessus du caillebotis.
 
 Le Pignon technique a quatre sortes de passages : un par bande du Tapis (au
-ras du châssis, sous un linteau), celui des gaines et celui de la gouttière des
-œufs.
+ras du châssis, sous un linteau), celui des gaines, celui des deux lignes du
+Lavage (près de l’angle arrière, au plus court depuis le coffret de la
+nourrice : ticket #47) et celui de la gouttière des œufs.
 
 Murs, de l’intérieur vers l’extérieur : lames PVC alvéolaire lisses et
 lavables (10 mm), profils d’angle étanches dans les coins ; ossature 45×95 avec
@@ -46,13 +47,14 @@ from parametres import ParametreHorsLimites, Parametres
 V = FreeCAD.Vector
 
 OSSATURE = "Ossature"
+LISSES_APPUI = "Lisses d’appui"
 PLANCHER = "Plancher"
 DOUBLAGE = "Isolation et doublage"
 BARDAGE = "Bardage"
 TOIT = "Toit"
 OUVERTURES = "Ouvertures"
 AMENAGEMENT = "Aménagement"
-GROUPES = (OSSATURE, PLANCHER, DOUBLAGE, BARDAGE, TOIT, OUVERTURES, AMENAGEMENT)
+GROUPES = (OSSATURE, LISSES_APPUI, PLANCHER, DOUBLAGE, BARDAGE, TOIT, OUVERTURES, AMENAGEMENT)
 
 BOIS = "Résineux traité autoclave classe 3"
 BOIS_BARDAGE = "Douglas ou mélèze, sans traitement"
@@ -87,6 +89,16 @@ GAINES_PAS = (50, 60)  # entre deux gaines : en plan, en hauteur
 GOUTTIERE = (80, 60)  # largeur, hauteur
 GOUTTIERE_Z = 300  # dessous de la sortie, au-dessus du Sol
 JEU_PASSAGE = 20  # autour d’une gaine ou de la gouttière dans son passage
+# Les deux lignes du Lavage (polyéthylène 25 mm, nettoyage.py) entrent par
+# leur propre passage, au plus court depuis le coffret de la nourrice, dans
+# l’angle arrière du Pignon technique (ticket #47 ; avant, par le passage des
+# gaines) : à LIGNES_LAVAGE_RECUL de la face intérieure du mur arrière, assez
+# loin de l’angle pour que le linteau passe sous le rampant ; au-dessus des
+# gaines et de la hauteur de circulation : axe de chacune au-dessus du Sol
+# (façade, arrière).
+LIGNE_LAVAGE = 25
+LIGNES_LAVAGE_Z = {"façade": 1825, "arrière": 1875}
+LIGNES_LAVAGE_RECUL = 400
 
 PANNE = (63, 175)
 ENTRAXE_PANNES = 1500
@@ -107,6 +119,9 @@ VENT_LARGEUR_MAX = 500
 VENT_LARGEUR_MIN = 100
 
 COULOIR = 800
+# On circule dessous dans tout l’Abri ; au-dessus du Couloir, on garde
+# HAUTEUR_LIBRE. Les buses du Lavage et leurs lignes restent au-dessus.
+HAUTEUR_CIRCULATION = 1800
 PERCHOIR = 40
 PERCHOIRS = ((500, 650), (800, 300))  # hauteur sur le Sol, recul de l’axe au mur arrière
 NID = (330, 500, 400)  # largeur le long du mur, profondeur, hauteur
@@ -284,6 +299,13 @@ class Implantation:
         z0 = self.sol + GAINES_Z + GAINE / 2
         return [(nom, y0 + k * pas_y, z0 + k * pas_z) for k, nom in enumerate(GAINES)]
 
+    def lignes_lavage(self) -> list[tuple[str, float, float]]:
+        """(mur, y, z) de l’axe de chaque ligne du Lavage où elle traverse le
+        Pignon technique : près de son angle arrière, l’une au-dessus de
+        l’autre."""
+        y = self.yi1 - LIGNES_LAVAGE_RECUL
+        return [(mur, y, self.sol + z) for mur, z in LIGNES_LAVAGE_Z.items()]
+
     def sortie_oeufs(self) -> tuple[float, float, float, float]:
         """(y0, y1, z0, z1) de la gouttière des œufs dans le Pignon technique."""
         y0 = self.fin_nids()
@@ -301,6 +323,13 @@ class Implantation:
         u0, u1 = gaines[0][1] - j, gaines[-1][1] + j
         z0, z1 = gaines[0][2] - j, gaines[-1][2] + j
         baies.append(Baie("Passage des gaines", "passage", u0, u1, z0, z1,
+                          (u0, u1, z0, z1)))
+        lignes = self.lignes_lavage()
+        j = JEU_PASSAGE + LIGNE_LAVAGE / 2
+        u0, u1 = lignes[0][1] - j, lignes[0][1] + j
+        z0 = min(z for _, _, z in lignes) - j
+        z1 = max(z for _, _, z in lignes) + j
+        baies.append(Baie("Passage des lignes de lavage", "passage", u0, u1, z0, z1,
                           (u0, u1, z0, z1)))
         y0, y1, z0, z1 = self.sortie_oeufs()
         j = JEU_PASSAGE
@@ -690,11 +719,11 @@ def _plancher(imp: Implantation, pieces: Collecte) -> None:
     bandes = imp.bandes()
     for (_, fin), _ in zip(bandes, bandes[1:]):
         lisse = pieces.ajouter(
-            PLANCHER, "Lisse d’appui", BOIS, "45×195", imp.L - 2 * MUR,
+            LISSES_APPUI, "Lisse d’appui", BOIS, "45×195", imp.L - 2 * MUR,
             Part.makeBox(imp.L - 2 * MUR, LISSE_APPUI[0], LISSE_APPUI[1],
                          V(MUR, fin, imp.H)),
         )
-        _boulonner_sur_le_chassis(lisse, PLANCHER, pieces)
+        _boulonner_sur_le_chassis(lisse, LISSES_APPUI, pieces)
     z = imp.H + LISSE_APPUI[1]
     # Lisses de rive dans l’ossature de façade et arrière : les lambourdes y
     # sont pendues par des sabots. Elles sont boulonnées au travers du mur, la

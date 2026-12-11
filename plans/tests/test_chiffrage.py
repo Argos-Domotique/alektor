@@ -7,8 +7,10 @@ from collections import Counter
 import pytest
 
 from alektor.chiffrage import (
-    CHUTES, DEBIT, OUTILS, QUINCAILLERIE, chiffrer, csv_chiffrage,
+    CHUTES, DEBIT, NETTOYAGE, OUTILS, QUINCAILLERIE, RUBRIQUES, SUR_DEVIS, chiffrer,
+    csv_chiffrage,
 )
+from alektor import nettoyage
 from alektor.export import csv_pieces
 from alektor.modele import construire
 from alektor.prix import table_versionnee
@@ -79,7 +81,11 @@ def test_quincaillerie_et_outils_par_sous_ensemble(modele, chiffrage):
     groupes = set(modele.groupes()) - {"Réservations", "Quincaillerie"}
     quincaillerie = _lignes(chiffrage, QUINCAILLERIE)
     outils = _lignes(chiffrage, OUTILS)
-    assert {l.groupe for l in quincaillerie} == groupes
+    # La fixation des bacs à fientes, du filtre et du Lavage n’est pas encore
+    # chiffrée : le montage détaillé de chaque bloc du nettoyage est à
+    # `guide-montage` (ticket #37).
+    sans_quincaillerie = {nettoyage.GROUPE_BACS, nettoyage.GROUPE_LAVAGE}
+    assert {l.groupe for l in quincaillerie} == groupes - sans_quincaillerie
     assert {l.groupe for l in outils} <= groupes
     assert {"Pieux", "Châssis", "Ossature", "Toit"} <= {l.groupe for l in outils}
     assert all(l.besoin > 0 for l in quincaillerie + outils)
@@ -165,10 +171,10 @@ def test_csv_chiffre(chiffrage):
         "quantite_achat", "unite_achat", "prix_unitaire_eur", "montant_eur",
         "date_releve", "type_fournisseur",
     ]
-    detail = [l for l in lignes if l["categorie"] in (DEBIT, QUINCAILLERIE, OUTILS)]
+    detail = [l for l in lignes if l["categorie"] in RUBRIQUES]
     assert len(detail) == len(chiffrage.lignes)
     sous_totaux = [l for l in lignes if l["categorie"] == "Sous-total"]
-    assert [l["designation"] for l in sous_totaux] == [DEBIT, QUINCAILLERIE, OUTILS]
+    assert [l["designation"] for l in sous_totaux] == [DEBIT, QUINCAILLERIE, NETTOYAGE, OUTILS]
     total = lignes[-1]
     assert total["categorie"] == "Total"
     assert float(total["montant_eur"].replace(",", ".")) == pytest.approx(chiffrage.total, abs=0.005)
@@ -202,7 +208,7 @@ def test_aucune_ligne_sans_prix_pour_un_parametre_admis(prix, plancher, poules):
 def _unites(chiffrage):
     lignes = list(csv.DictReader(io.StringIO(csv_chiffrage(chiffrage)), delimiter=";"))
     return {(l["reference"], l["quantite_achat"]): l["unite_achat"]
-            for l in lignes if l["categorie"] in (DEBIT, QUINCAILLERIE, OUTILS)}
+            for l in lignes if l["categorie"] in RUBRIQUES}
 
 
 def test_l_unite_d_achat_s_accorde_au_pluriel(chiffrage):
@@ -225,3 +231,59 @@ def test_pluriel_d_une_unite_d_achat(unite, pluriel):
     assert unite_accordee(unite, 1) == unite
     assert unite_accordee(unite, 2) == pluriel
     assert unite_accordee(unite, 1.5) == pluriel
+
+
+# --- La section Nettoyage ----------------------------------------------------
+
+DEVIS = {"BANDE-PP-1", "PALIER-POLYMERE-20", "MOTOREDUCTEUR-DOGA-24V", "RACLEUR-PU",
+         "CAPOT-BACS-FIENTES", "GRILLE-INOX-PERFOREE", "COLLECTEUR-PEHD",
+         "VANNE-BILLE-MOTORISEE-24V"}
+
+
+def test_chaque_piece_du_nettoyage_est_dans_sa_section_avec_un_prix(modele, chiffrage):
+    """Toutes les pièces des sous-ensembles du nettoyage, débit et
+    quincaillerie, sont dans la section Nettoyage, chacune avec un prix non
+    nul ; aucune autre section n’en compte."""
+    du_nettoyage = [l for l in chiffrage.lignes
+                    if l.groupe in nettoyage.GROUPES and l.categorie != OUTILS]
+    assert {l.categorie for l in du_nettoyage} == {DEBIT, QUINCAILLERIE}
+    assert all(l.rubrique == NETTOYAGE for l in du_nettoyage)
+    assert all(l.montant is not None and l.montant > 0 for l in du_nettoyage)
+    assert [l for l in chiffrage.lignes if l.rubrique == NETTOYAGE] == du_nettoyage
+    pieces = {p.designation for p in modele.pieces if p.groupe in nettoyage.GROUPES
+              and p.fixation is None}
+    assert pieces <= {l.designation for l in du_nettoyage if l.categorie == DEBIT}
+
+
+def test_le_total_est_la_somme_des_sous_totaux_avec_le_nettoyage(chiffrage):
+    st = chiffrage.sous_totaux
+    assert list(st) == list(RUBRIQUES) == [DEBIT, QUINCAILLERIE, NETTOYAGE, OUTILS]
+    assert st[NETTOYAGE] > 0
+    assert chiffrage.total == pytest.approx(sum(st.values()))
+    assert st[NETTOYAGE] == pytest.approx(sum(
+        l.montant for l in chiffrage.lignes if l.groupe in nettoyage.GROUPES
+        and l.categorie != OUTILS))
+
+
+def test_les_pieces_sur_devis_du_nettoyage_sont_signalees(chiffrage):
+    nettoyage_ = [l for l in chiffrage.lignes if l.rubrique == NETTOYAGE]
+    sur_devis = {l.reference for l in nettoyage_ if l.sur_devis}
+    assert DEVIS <= sur_devis
+    assert all(l.article.type_fournisseur == SUR_DEVIS for l in nettoyage_ if l.sur_devis)
+    assert all(l.montant > 0 for l in nettoyage_ if l.sur_devis)
+
+
+def test_le_csv_porte_la_section_nettoyage_et_son_sous_total(chiffrage):
+    lignes = list(csv.DictReader(io.StringIO(csv_chiffrage(chiffrage)), delimiter=";"))
+    section = [l for l in lignes if l["categorie"] == NETTOYAGE]
+    assert len(section) == sum(1 for l in chiffrage.lignes if l.rubrique == NETTOYAGE)
+    assert all(l["groupe"] in nettoyage.GROUPES for l in section)
+    assert not [l for l in lignes if l["categorie"] in (DEBIT, QUINCAILLERIE)
+                and l["groupe"] in nettoyage.GROUPES]
+    assert DEVIS <= {l["reference"] for l in section if l["type_fournisseur"] == SUR_DEVIS}
+    sous_total = next(l for l in lignes if l["categorie"] == "Sous-total"
+                      and l["designation"] == NETTOYAGE)
+    assert float(sous_total["montant_eur"].replace(",", ".")) == pytest.approx(
+        chiffrage.sous_totaux[NETTOYAGE], abs=0.005)
+    assert sum(float(l["montant_eur"].replace(",", ".")) for l in section) == pytest.approx(
+        chiffrage.sous_totaux[NETTOYAGE], abs=0.05)

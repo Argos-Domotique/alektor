@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 400" width="456" height="400" role="img">
+<title>Bacs à fientes et filtre, sous-étape 8 : Fixer les chaussettes sous les grilles, vue tirée du modèle</title>
+<path class="deja" d="M44 175.3L44 84M46.3 83.2L44 84M153.1 133.8L130 142.1M153.1 133.8L153.1 44.8M155.4 44L153.1 44.8M173.9 148.4L153.1 133.8M300.9 356L44 175.3M300.9 356L300.9 264.7M300.9 264.7L44 84M303.1 352.8L303.1 263.9M303.1 263.9L46.3 83.2M303.1 263.9L300.9 264.7M410 314.4L243 197M410 314.4L303.1 352.8M410 314.4L410 225.5M410 225.5L153.1 44.8M412.2 316L300.9 356M412.2 316L412.2 224.7M412.2 224.7L155.4 44M412.2 224.7L410 225.5" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M169.3 169.7L169.3 157.3M169.3 157.3L171 162.9L176.4 168.3L186.2 172.9L200 175.6L215.7 175.2L229.6 171.6L238.6 166.1L242.6 160.1L242.9 158.7L243 157.3M236.1 146.6L226.5 141.9L212.8 139.1L197.1 139.4L183.1 142.9L173.9 148.4L170.5 152.7L169.3 157.3M243 221.5L243 157.3M243 157.3L241.2 151.8L236.1 146.6" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="24.4" y1="22.2" x2="200" y2="175.6" stroke="#b5532a" stroke-width="1"/>
+<circle cx="200" cy="175.6" r="2" fill="#b5532a"/>
+<circle cx="16.1" cy="15" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="16.1" y="15" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">8</text>
+</svg>

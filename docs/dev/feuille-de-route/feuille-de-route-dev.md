@@ -1,14 +1,14 @@
 # Feuille de route de dev
 
-Rien n’est construit physiquement avant que les portes et le nettoyage automatiques soient développés et validés sur le banc d’essai. Objectif : les poules emménagent au printemps 2027. Contexte et décisions : [`docs/contexte.md`](../../contexte.md).
+Rien n’est construit physiquement avant que les portes et le nettoyage automatiques soient développés et validés : les portes dans leur propre dépôt, [Thyra](https://github.com/Argos-Domotique/thyra), le nettoyage sur le banc d’essai. Objectif : les poules emménagent au printemps 2027. Contexte et décisions : [`docs/contexte.md`](../../contexte.md).
 
 ## Déjà livré
 
 - **plans-abri-preau** — Plans de l’abri et du préau ([#1](https://github.com/Argos-Domotique/alektor/issues/1), [spec](../../specs/plans-abri-preau.md)) : un modèle FreeCAD piloté par un seul fichier de paramètres régénère la vue 3D (`.glb` téléchargeable, sélection d’une pièce, matériaux réels, quincaillerie dessinée, étapes de montage, légende des couleurs, Réservations masquables), les plans A3 cotés (dont DP2, DP3 et DP4 de la déclaration préalable) et la liste des pièces chiffrée avec son catalogue de quincaillerie ; tous les automatismes futurs y sont réservés, et la CI vérifie les livrables publiés sur la documentation. Premier relevé : ≈ 12 400 € TTC, au-dessus de la cible. Sans Release.
 
-## Prochaine : Choisir les portes et les dessiner dans les plans
+## Ensuite : Intégrer la porte Thyra dans les plans
 
-**État.** Ouvrable.
+**État.** Bloquée : il reste **thyra/conception-porte** (1 sur 2).
 
 **Nom.** `choix-portes`
 
@@ -16,19 +16,21 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Le propriétaire choisit ses portes en connaissance de cause : un comparatif des portes et trappes automatiques pour poulailler qui existent déjà (guillotine ou battante, dimensions, alimentation, fins de course, sécurité anti-écrasement, prix, où les acheter) mène à un choix. La porte abri → préau et les trappes vers le Parc A et le Parc B sont ensuite dessinées pour de vrai dans la vue 3D et les plans, à la place de leurs Réservations, et entrent dans la liste des pièces chiffrée.
+**Objectif.** Le propriétaire voit ses vraies portes dans les plans et dans le prix : la porte automatique Thyra, conçue comme un produit à part entière dans son propre dépôt (mécanique, électronique, boîtier, matériaux, API), est dessinée pour de vrai à la place des Réservations de la porte abri → préau et des trappes vers le Parc A et le Parc B, et entre dans la liste des pièces chiffrée. La façade suit la porte (la fenêtre est remontée si la porte ouverte la masque) ; la place de deux antennes RFID, une de chaque côté de chaque passage, reste réservée.
 
 **Bloquée par.**
 
 - **plans-abri-preau** — les Réservations à remplacer sont dans les plans de l’abri et du préau.
+- **thyra/conception-porte** — la porte, ses cotes, ses pièces et son API sont conçues dans le dépôt Thyra.
 
 **Hors périmètre.**
 
-- Le programme qui ouvre et ferme les portes → `portes-automatiques`.
-- L’essai physique des portes choisies → `banc-essai`.
-- Le coffret et le câblage → `choix-coffret`.
+- La conception de la porte, son programme et son essai physique → dépôt Thyra.
+- Les règles du poulailler qui commandent les portes → `portes-automatiques`.
+- L’alimentation et le câblage des portes depuis le coffret → `choix-coffret`.
+- Le lecteur RFID et la logique d’entrée et de sortie des poules → *Suivi individuel par bague RFID* (Plus tard).
 
-## Ensuite : Choisir le tapis et le lavage et les dessiner dans les plans
+## Prochaine : Choisir le tapis et le lavage et les dessiner dans les plans
 
 **État.** Ouvrable.
 
@@ -52,7 +54,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Choisir le coffret technique et le câblage et les dessiner
 
-**État.** Bloquée : il reste **choix-portes** et **choix-nettoyage**.
+**État.** Bloquée : il reste **choix-nettoyage**.
 
 **Nom.** `choix-coffret`
 
@@ -60,20 +62,21 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Le propriétaire sait quel coffret technique, quelle alimentation et quels câbles commander : à partir des portes et du matériel de nettoyage choisis, un comparatif mène au choix du coffret, de son contenu (alimentation, protections, place du boîtier de commande) et des gaines eau, 230 V et signaux. Le coffret et les gaines sont dessinés pour de vrai dans la vue 3D et les plans, à la place de leurs Réservations, et entrent dans la liste des pièces chiffrée.
+**Objectif.** Le propriétaire sait quel coffret technique, quelle alimentation et quels câbles commander : à partir du matériel de nettoyage choisi et des besoins publiés par les portes Thyra (alimentation 12 V, liaison avec le boîtier), un comparatif mène au choix du coffret, de son contenu (alimentation, protections, place du boîtier de commande) et des gaines eau, 230 V et signaux. Le coffret et les gaines sont dessinés pour de vrai dans la vue 3D et les plans, à la place de leurs Réservations, et entrent dans la liste des pièces chiffrée.
 
 **Bloquée par.**
 
-- **choix-portes** — ce que le coffret alimente et commande dépend des portes choisies.
 - **choix-nettoyage** — ce que le coffret alimente et commande dépend du tapis et du lavage choisis.
+
+**À trancher au grilling.** Les besoins des portes Thyra (consommation, liaison filaire ou sans fil) s’ils ne sont pas encore publiés par son dépôt.
 
 **Hors périmètre.**
 
 - Le programme du boîtier → `portes-automatiques` et `nettoyage-automatique`.
 
-## Ensuite : Guide de montage de l’abri et du préau
+## Ensuite : Guide de montage par bloc
 
-**État.** Ouvrable.
+**État.** Bloquée : il reste **choix-nettoyage** (1 sur 2).
 
 **Nom.** `guide-montage`
 
@@ -81,20 +84,43 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Le propriétaire construit l’abri et le préau en suivant un guide pas à pas, à la manière d’une notice de meuble en kit : chaque étape du chantier se découpe en sous-étapes, chacune avec ses consignes techniques (quelles pièces, quelle quincaillerie, quel outil, dans quel ordre, quel réglage), des vues zoomées sur l’assemblage concerné et des repères numérotés qui renvoient à la liste des pièces.
+**Objectif.** Le propriétaire construit le poulailler bloc par bloc en suivant un guide détaillé, à la manière d’une notice de meuble en kit. Chaque bloc a son guide : pieux et châssis, lisses et plancher, ossature, isolation, bardage, toit, préau, accès, et les blocs du nettoyage (tapis et bacs de rétention, console et bacs à fientes, lavage). Chaque bloc se découpe en sous-étapes, chacune avec ses consignes techniques (quelles pièces, quelle quincaillerie, quel outil, dans quel ordre, quel réglage), une vue 3D zoomée sur l’assemblage concerné et des repères numérotés qui renvoient à la liste des pièces. Les guides de bloc se fusionnent dans le guide complet de montage ; l’ordre entre les blocs dit lequel attend lequel, donc quelles parties se montent en parallèle (par exemple la console et ses bacs à fientes pendant l’ossature).
 
 **Bloquée par.**
 
 - **plans-abri-preau** — le guide se construit sur le modèle détaillé, ses pièces et ses étapes de montage.
+- **choix-nettoyage** — les guides des blocs du nettoyage montent son matériel réel (tapis, bacs de rétention, console, bacs à fientes sur glissières, lavage).
 
 **Hors périmètre.**
 
-- Le montage des portes, du tapis et du coffret → leurs versions de choix, puis `mise-en-service`.
+- Les blocs des portes et du coffret → leurs versions de choix les ajoutent au guide, puis `mise-en-service`.
 - Le guide de la maternité et des parcs → `plans-maternite-parcs`.
+- Cocher ce qui est monté et suivre l’avancement → `suivi-chantier`.
 
-## Ensuite : Banc d’essai des portes et du nettoyage
+## Ensuite : Suivre l’avancement du chantier
 
-**État.** Bloquée : il reste **choix-portes**, **choix-nettoyage** et **choix-coffret**.
+**État.** Bloquée : il reste **guide-montage**.
+
+**Nom.** `suivi-chantier`
+
+**Type.** mineure
+
+**N° prévu.** **0.1.0**
+
+**Objectif.** Le propriétaire coche dans le guide complet chaque sous-étape montée ; le guide montre ce qui est fait, ce qui reste et ce qui peut démarrer maintenant, en parallèle de ce qui est en cours, et la vue 3D n’affiche que ce qui est déjà monté. L’avancement est gardé dans un fichier versionné du dépôt : partagé entre ceux qui construisent et relu plus tard.
+
+**Bloquée par.**
+
+- **guide-montage** — on coche les sous-étapes du guide complet et on lit son ordre entre les blocs.
+
+**Hors périmètre.**
+
+- Les dates, durées et le planning du chantier → Plus tard.
+- Cocher depuis un téléphone sans commit → Plus tard.
+
+## Ensuite : Banc d’essai du nettoyage
+
+**État.** Bloquée : il reste **choix-nettoyage** et **choix-coffret**.
 
 **Nom.** `banc-essai`
 
@@ -102,35 +128,36 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Avant de construire, une maquette à l’échelle 1 dans le hangar prouve que les produits choisis tiennent : une porte motorisée avec ses fins de course, une portion de tapis à fientes avec son moteur et son racleur, une électrovanne et une buse de trempage, branchées sur le coffret choisi. Le propriétaire commande en confiance, et les plans sont corrigés si la maquette le demande.
+**Objectif.** Avant de construire, une maquette à l’échelle 1 dans le hangar prouve que les produits choisis tiennent : une portion de tapis à fientes avec son moteur et son racleur, une électrovanne et une buse de trempage, branchées sur le coffret choisi. Le propriétaire commande en confiance, et les plans sont corrigés si la maquette le demande.
 
 **Bloquée par.**
 
-- **choix-portes** — la porte à essayer est choisie et dessinée dans les plans.
 - **choix-nettoyage** — le tapis, le racleur, l’électrovanne et la buse à essayer sont choisis et dessinés dans les plans.
 - **choix-coffret** — la maquette se branche sur le coffret et l’alimentation choisis.
 
 **Hors périmètre.**
 
-- Le choix des produits → `choix-portes`, `choix-nettoyage` et `choix-coffret`.
-- Le logiciel qui pilote les portes → `portes-automatiques`.
+- Le choix des produits → `choix-nettoyage` et `choix-coffret`.
+- L’essai des portes → dépôt Thyra.
 - Le programme de nettoyage → `nettoyage-automatique`.
 
 ## Ensuite : Portes automatiques
 
-**État.** Bloquée : il reste **banc-essai**.
+**État.** Bloquée : il reste **choix-portes**, **choix-coffret** et **thyra/firmware-porte**.
 
 **Nom.** `portes-automatiques`
 
 **Type.** mineure
 
-**N° prévu.** **0.1.0**
+**N° prévu.** **0.2.0**
 
-**Objectif.** Les trois portes (abri → préau, préau → parc A, préau → parc B) s’ouvrent et se ferment seules : l’abri se ferme à la tombée de la nuit et s’ouvre au lever du jour, les parcs s’ouvrent en alternance une semaine sur deux, et un mode confinement garde les poules dans l’abri et le préau. Les règles vivent dans le boîtier du poulailler et s’appliquent même sans ArgOS ; une porte bloquée est signalée.
+**Objectif.** Les trois portes (abri → préau, préau → parc A, préau → parc B) s’ouvrent et se ferment seules : l’abri se ferme à la tombée de la nuit et s’ouvre au lever du jour, les parcs s’ouvrent en alternance une semaine sur deux, et un mode confinement garde les poules dans l’abri et le préau. Les règles vivent dans le boîtier du poulailler, qui commande les portes Thyra par leur API, et s’appliquent même sans ArgOS ; une porte bloquée est signalée.
 
 **Bloquée par.**
 
-- **banc-essai** — le moteur et les capteurs de porte ne sont pas encore choisis ni validés.
+- **choix-portes** — les portes Thyra et leur API ne sont pas encore dans les plans du poulailler.
+- **choix-coffret** — le boîtier qui porte les règles et l’alimentation des portes ne sont pas encore choisis.
+- **thyra/firmware-porte** — la porte ne répond pas encore à son API.
 
 **Hors périmètre.**
 
@@ -144,7 +171,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **Type.** mineure
 
-**N° prévu.** **0.2.0**
+**N° prévu.** **0.3.0**
 
 **Objectif.** L’abri se nettoie sans intervention : chaque matin, le tapis avance et vide les fientes dans le bac extérieur ; chaque semaine, quand les poules sont dehors, un trempage puis un rinçage par zones décolle ce qui reste, et l’eau filtrée part vers le parc au repos. Un nettoyage qui échoue (tapis bloqué, pas d’eau) est signalé.
 
@@ -254,6 +281,10 @@ Compter chaque jour les œufs qui arrivent au point de ramassage, et suivre la p
 ### Suivi individuel par bague RFID
 
 Savoir quelle poule est dans quel parc ou dans l’abri, et quelle poule pond (lecteurs aux trappes et sous les nids), relié à l’inventaire. Commencera par choisir le produit réel parmi ce qui existe et le dessiner dans les plans à la place de sa Réservation, avant le programme.
+
+### Aération automatique
+
+Ouvrir et fermer le volet de la ventilation haute et le châssis des fenêtres selon la température, pour rafraîchir l’abri l’été et le garder sain l’hiver. Commencera par choisir le produit réel parmi ce qui existe et réserver sa place dans les plans, avant le programme.
 
 ### Mesure du grain
 

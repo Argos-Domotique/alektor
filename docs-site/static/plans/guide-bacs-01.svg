@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 618 400" width="618" height="400" role="img">
+<title>Bacs à fientes et filtre, sous-étape 1 : Fixer les traverses du berceau, vue tirée du modèle</title>
+<path class="deja" d="M44 125.9L44 143.6M44 125.9L272 44M55.9 151.9L44 143.6M55.9 151.9L89.3 140M55.9 134.2L44 125.9M55.9 134.2L55.9 151.9M55.9 134.2L283.9 52.4M100.4 136L242.2 85.1M253.3 81.1L283.9 70.1M283.9 52.4L272 44M283.9 52.4L283.9 70.1M334 329.9L334 347.6M334 329.9L562 248M345.9 356L334 347.6M345.9 356L573.9 274.1M345.9 338.3L334 329.9M345.9 338.3L345.9 356M345.9 338.3L573.9 256.4M573.9 256.4L562 248M573.9 256.4L573.9 274.1" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M89.3 145.9L89.3 137M89.3 137L97.6 134M242.2 91L242.2 82.1M242.2 82.1L250.6 79.1M345.1 325.9L89.3 145.9M353.5 322.9L89.3 137M361.8 319.9L97.6 134M498.1 271L242.2 91M506.4 268L242.2 82.1M514.8 265L250.6 79.1" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="372.2" y1="374.7" x2="353.5" y2="322.9" stroke="#b5532a" stroke-width="1"/>
+<circle cx="353.5" cy="322.9" r="2" fill="#b5532a"/>
+<circle cx="375.9" cy="385" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="375.9" y="385" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">1</text>
+</svg>

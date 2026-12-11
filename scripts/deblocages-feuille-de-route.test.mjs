@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 
-import {genererSvg, lireAvancement} from './avancement-feuille-de-route.mjs';
+import {genererSvg, lireAvancement, nomDuProjet} from './avancement-feuille-de-route.mjs';
 import {calculerDeblocages, lireFeuille, reecrireFeuille} from './deblocages-feuille-de-route.mjs';
 
 function feuille({livrees = [], versions}) {
@@ -268,4 +268,82 @@ test('le bandeau compte les puces livrées des deux formes et annonce la Prochai
   assert.equal(avancement.restantes, 1);
   assert.equal(avancement.prochaine.titre, 'Titre de https-postes-serveur');
   assert.match(genererSvg(avancement), /Prochaine : Titre de https-postes-serveur</);
+});
+
+const EXTERNE = (livreAilleurs = '') => `# Feuille de route de dev
+
+## Déjà livré
+
+- **plans-abri-preau** — Plans (…) : livrés. Sans Release.
+${livreAilleurs ? `\n## Livré ailleurs\n\n${livreAilleurs}\n` : ''}
+## Ensuite : Intégrer la porte
+
+**Nom.** \`integration-porte\`
+
+**Type.** documentation
+
+**Objectif.** Dessiner la porte.
+
+**Bloquée par.**
+
+- **plans-abri-preau** — les plans existent.
+- **thyra/conception-porte** — la porte est conçue dans son propre dépôt.
+
+**Hors périmètre.** Aucun.
+
+## Ensuite : Banc
+
+**Nom.** \`banc\`
+
+**Type.** analyse
+
+**Objectif.** Essayer.
+
+**Bloquée par.**
+
+- **integration-porte** — la porte est dessinée.
+
+**Hors périmètre.** Aucun.
+
+## Plus tard (pas encore planifié)
+`;
+
+test('un bloqueur d’un autre dépôt (`<dépôt>/<nom>`) bloque tant qu’il n’est pas dans « Livré ailleurs »', () => {
+  const [porte, banc] = calculerDeblocages(EXTERNE());
+  assert.deepEqual(porte.restants, ['thyra/conception-porte']);
+  assert.equal(porte.ouvrable, false);
+  assert.deepEqual(banc.restants, ['integration-porte']);
+  const {markdown} = reecrireFeuille(EXTERNE());
+  assert.match(markdown, /\*\*État\.\*\* Bloquée : il reste \*\*thyra\/conception-porte\*\* \(1 sur 2\)\./);
+});
+
+test('« Livré ailleurs » lève le bloqueur externe sans compter dans l’avancement du dépôt', () => {
+  const md = EXTERNE('- **thyra/conception-porte** — Conception de la porte ([Release](https://example.org)) : livrée.');
+  const [porte] = calculerDeblocages(md);
+  assert.equal(porte.ouvrable, true);
+  assert.equal(porte.prochaine, true);
+  const avancement = lireAvancement(reecrireFeuille(md).markdown);
+  assert.equal(avancement.livrees, 1);
+  assert.equal(avancement.total, 3);
+});
+
+test('refuse un bloqueur inconnu du dépôt, et une puce de « Livré ailleurs » sans dépôt', () => {
+  assert.throws(
+    () => calculerDeblocages(EXTERNE().replace('thyra/conception-porte', 'conception-porte')),
+    /bloquée par conception-porte, absente de la feuille de route/,
+  );
+  assert.throws(
+    () => calculerDeblocages(EXTERNE('- **conception-porte** — sans dépôt.')),
+    /Livré ailleurs.*<dépôt>\/<nom>/,
+  );
+});
+
+test('le bandeau porte le nom du projet, pas un nom en dur', () => {
+  const md = nommee({livrees: RELEASE_1_15, versions: [{nom: 'une-version', type: 'mineure'}]});
+  const avancement = lireAvancement(reecrireFeuille(md).markdown);
+  const svg = genererSvg({...avancement, projet: 'Thyra'});
+  assert.match(svg, /FEUILLE DE ROUTE · THYRA</);
+  assert.doesNotMatch(svg, /BBASS/);
+  assert.equal(nomDuProjet('# Alektor\n\n**Le poulailler.**\n'), 'Alektor');
+  assert.equal(nomDuProjet('Pas de titre'), null);
 });

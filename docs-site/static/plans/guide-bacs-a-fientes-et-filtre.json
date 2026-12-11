@@ -1,0 +1,456 @@
+{
+  "bloc": "Bacs à fientes et filtre",
+  "titre": "Bacs à fientes et filtre",
+  "etape": {
+    "numero": 4,
+    "nom": "Nettoyage sur la console"
+  },
+  "introduction": "Ce bloc se monte à l’étape « Nettoyage sur la console », juste après la console : les bras sont posés et le plateau rehaussé ; le plénum, lui, n’est pas encore monté. Sur la console, sous la sortie future du tapis, on monte d’abord le berceau des bacs à fientes (traverses, glissières, bacs, capot), puis le chemin de l’eau filtrée (collecteur, vanne 3 voies, drains), enfin les chaussettes et les grilles. Les consignes valent pour chacune des 2 bandes ; les vues montrent la bande 1, côté façade.",
+  "pieces": [
+    {
+      "repere": 1,
+      "designation": "Traverse de berceau",
+      "quantite": 4,
+      "dimensions": [
+        {
+          "section": "Tube carré 30×30×2",
+          "longueur_mm": 1400,
+          "quantite": 4
+        }
+      ]
+    },
+    {
+      "repere": 2,
+      "designation": "Glissière de bac à fientes",
+      "quantite": 8,
+      "dimensions": [
+        {
+          "section": "Cornière aluminium 30×30×3",
+          "longueur_mm": 600,
+          "quantite": 8
+        }
+      ]
+    },
+    {
+      "repere": 3,
+      "designation": "Bac à fientes",
+      "quantite": 4,
+      "dimensions": [
+        {
+          "section": "Norme Europe 600×400×120",
+          "longueur_mm": 600,
+          "quantite": 4
+        }
+      ]
+    },
+    {
+      "repere": 4,
+      "designation": "Capot des bacs à fientes",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Tôle galvanisée pliée, fente de 60",
+          "longueur_mm": 843,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 5,
+      "designation": "Collecteur d’eau filtrée",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "Auge PEHD 149×115, sortie Ø40",
+          "longueur_mm": 2686,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 6,
+      "designation": "Vanne 3 voies motorisée",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "DN32, 24 V, 3 voies en L",
+          "longueur_mm": 120,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 7,
+      "designation": "Drain d’épandage",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Drain annelé perforé Ø80",
+          "longueur_mm": 25000,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 8,
+      "designation": "Chaussette filtrante",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Ø80, 200 µm",
+          "longueur_mm": 100,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 9,
+      "designation": "Grille filtrante",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Inox perforé, largeur 1284",
+          "longueur_mm": 211,
+          "quantite": 2
+        }
+      ]
+    }
+  ],
+  "sous_etapes": [
+    {
+      "numero": 1,
+      "titre": "Fixer les traverses du berceau",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Traverse de berceau",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Équerre galvanisée et deux boulons M8 à chaque bout de traverse (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 8
+        }
+      ],
+      "outils": [
+        "Perceuse et foret métal Ø 9",
+        "Clés plates de 13",
+        "Niveau à bulle",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Les bacs à fientes pendent entre les bras de la console, sur un berceau : deux traverses en tube carré 30×30 dans chaque intervalle entre deux bras qui porte un bac, 4 en tout, chacune de 1400 mm, d’un bras à l’autre.",
+        "Tracer leur place sur les bras, en mesurant depuis le bout des bras : le bord de la première à 335 mm, celui de la seconde à 885 mm.",
+        "Boulonner une équerre sur le flanc de chaque bras, à chaque bout de traverse, et y boulonner la traverse : son dessus à 30 mm au-dessus de la PHE, soit 10 mm au-dessus du dessous des bras."
+      ],
+      "reglage": "Les traverses sont de niveau (la bulle au milieu, le niveau posé dessus), parallèles (même écart aux deux bouts, à 2 mm près) et toutes à la même hauteur : une règle posée en travers de deux traverses touche les deux.",
+      "vue": "/plans/guide-bacs-01.svg",
+      "reperes": [
+        1
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Visser les glissières",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 2,
+          "designation": "Glissière de bac à fientes",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Vis autoforeuse tête fraisée 4,8×19, une à chaque croisement d’une glissière et d’une traverse (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 16
+        }
+      ],
+      "outils": [
+        "Visseuse",
+        "Fraise à métaux",
+        "Mètre ruban",
+        "Équerre"
+      ],
+      "consignes": [
+        "Chaque bac glisse sur deux glissières en cornière d’aluminium 30×30×3 de 600 mm, posées en travers des deux traverses : l’aile à plat dessous, sur les traverses, l’aile montante à l’extérieur du bac.",
+        "Poser les deux glissières d’un bac à 400 mm l’une de l’autre, entre les faces intérieures des ailes montantes, chaque bout dépassant de 10 mm au-delà de sa traverse.",
+        "Fraiser l’aile à plat à chaque croisement avec une traverse et y visser une vis autoforeuse à tête fraisée : le bac glissera sur l’aile."
+      ],
+      "reglage": "Les deux glissières d’un bac sont parallèles : 400 mm entre leurs ailes montantes aux deux bouts, à 1 mm près. Aucune tête de vis ne dépasse de l’aile à plat : un doigt passé dessus n’accroche rien.",
+      "vue": "/plans/guide-bacs-02.svg",
+      "reperes": [
+        2
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Glisser les bacs à fientes",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 3,
+          "designation": "Bac à fientes",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Deux bacs norme Europe 600 × 400 × 120 mm par bande, 4 en tout, le grand côté le long des bras.",
+        "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser jusqu’au bout des glissières, côté Abri."
+      ],
+      "reglage": "Glissement : le bac se tire jusqu’au-delà du bout des bras sans toucher le plateau ni ses rehausses, et revient en butée sans forcer ni se mettre de travers. Son bord est à 15 cm au-dessus de la PHE.",
+      "vue": "/plans/guide-bacs-03.svg",
+      "reperes": [
+        3
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Poser le capot",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 4,
+          "designation": "Capot des bacs à fientes",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Pattes et vis du capot (fournies avec lui, fabriqué sur devis)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Visseuse",
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Le capot couvre les deux bacs d’une bande : un dessus en tôle galvanisée fendu sur 60 mm, sous le bout bas de la future grille, et une jupe de chaque côté. Il est ouvert côté Abri, contre le collecteur, et vers le bout des bras, d’où les bacs se sortent.",
+        "Le poser au-dessus des deux bacs de la bande, la fente côté Abri, et visser ses pattes sur les ailes montantes des deux glissières extérieures."
+      ],
+      "reglage": "5 mm entre le bord des bacs et le dessous du capot : chaque bac se tire jusqu’au bout et revient sans toucher le capot. Le capot ne bouge pas quand on tire un bac.",
+      "vue": "/plans/guide-bacs-04.svg",
+      "reperes": [
+        4
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Poser le collecteur d’eau filtrée",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 5,
+          "designation": "Collecteur d’eau filtrée",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Pattes et vis du collecteur, une à chaque bout (fournies avec lui, fabriqué sur devis)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Visseuse",
+        "Niveau à bulle",
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Le collecteur est une auge en PEHD de 2686 mm, commune aux bandes : il recueille l’eau qui traverse les grilles et la chaussette.",
+        "Le poser à plat sur les bras qu’il croise, entre les bacs et le pignon technique, sa sortie Ø 40 vers le bas, entre deux bras.",
+        "À chaque bout, visser sa patte sur le bras voisin : il ne doit ni glisser ni basculer, et se dévisse pour être lavé."
+      ],
+      "reglage": "Le collecteur est de niveau et son bord côté bacs est à 5 mm du bout des bacs, sans les toucher : un bac se tire sans accrocher.",
+      "vue": "/plans/guide-bacs-05.svg",
+      "reperes": [
+        5
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Monter la vanne 3 voies sous le collecteur",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Vanne 3 voies motorisée",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Raccord de la sortie Ø 40 et son joint (fournis avec le collecteur)",
+          "reference": "",
+          "quantite": 1
+        }
+      ],
+      "outils": [
+        "Pince multiprise"
+      ],
+      "consignes": [
+        "La vanne 3 voies motorisée aiguille l’eau filtrée vers le drain du parc au repos. Elle se monte sous le collecteur, son entrée vers le haut, entre deux bras.",
+        "Engager son entrée dans la sortie Ø 40 du collecteur, avec le raccord et le joint fournis avec lui, et serrer le raccord à la main puis d’un quart de tour.",
+        "Elle se branche en 24 V au coffret technique, jamais sur le secteur."
+      ],
+      "reglage": "Aucune fuite au raccord : un seau versé dans le collecteur sort tout par la vanne. Sens : en semaine paire, le Parc A est ouvert et la vanne envoie l’eau au drain du Parc B ; en semaine impaire, au drain du Parc A.",
+      "vue": "/plans/guide-bacs-06.svg",
+      "reperes": [
+        6
+      ]
+    },
+    {
+      "numero": 7,
+      "titre": "Raccorder les drains d’épandage",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 7,
+          "designation": "Drain d’épandage",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Manchon Ø 80, un par drain (pas encore dans la liste chiffrée)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Cutter",
+        "Mètre ruban",
+        "Niveau à bulle et règle de 1 m"
+      ],
+      "consignes": [
+        "Un drain annelé perforé Ø 80 par parc, de 25 m : il épand l’eau filtrée dans le parc au repos.",
+        "Emmancher chaque drain sur sa sortie de la vanne, Parc A d’un côté, Parc B de l’autre, avec un manchon, puis le dérouler jusque dans son parc."
+      ],
+      "reglage": "Chaque drain descend depuis la vanne sur toute sa longueur, sans point haut ni contre-pente : de l’eau versée dans le collecteur, la vanne tournée vers ce parc, sort par ses perforations, et rien ne revient vers la vanne.",
+      "vue": "/plans/guide-bacs-07.svg",
+      "reperes": [
+        7
+      ]
+    },
+    {
+      "numero": 8,
+      "titre": "Fixer les chaussettes sous les grilles",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 8,
+          "designation": "Chaussette filtrante",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Collier de la chaussette (fourni avec elle)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Tournevis",
+        "Mètre ruban",
+        "Feutre"
+      ],
+      "consignes": [
+        "La chaussette filtrante, en nylon 200 µm (Ø 80, 100 mm de long), retient ce que la grille laisse passer. Elle pend sous la grille, dans le collecteur, sous la chute du racleur.",
+        "Avant de poser la grille, la retourner sur l’établi et y fixer la chaussette avec son collier : son centre à 99 mm du bout haut de la grille et à 852 mm de son bord côté façade."
+      ],
+      "reglage": "Le collier serre la chaussette tout autour, sans pli où l’eau passerait à côté. Une fois la grille posée, son fond reste à 18 mm au-dessus du fond du collecteur.",
+      "vue": "/plans/guide-bacs-08.svg",
+      "reperes": [
+        8
+      ]
+    },
+    {
+      "numero": 9,
+      "titre": "Poser les grilles filtrantes",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 9,
+          "designation": "Grille filtrante",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Pattes de la grille et leurs vis (fournies avec elle, fabriquée sur devis)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Visseuse",
+        "Rapporteur d’angle ou niveau numérique",
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Une grille en inox perforé par bande, de la largeur du racleur (1284 mm) : l’eau la traverse, les solides glissent jusqu’à son bout bas et tombent par la fente du capot dans les bacs.",
+        "La poser, chaussette dessous, le bout haut côté pignon technique au-dessus du collecteur, le bout bas au-dessus de la fente du capot ; visser ses pattes sur le bord du collecteur et sur le capot."
+      ],
+      "reglage": "Pente de 32° (de 30 à 35°, à confirmer au banc d’essai) : sur 10 cm mesurés à l’horizontale, la grille descend de 62 mm. Son bout haut est à 11 mm sous le dessus du châssis (le niveau posé sur une règle qui part du châssis) : l’évacuation du bac de rétention, posée avec le plénum, passera 3 mm au-dessus. Elle reste à 3 mm au-dessus du collecteur, sans le toucher.",
+      "vue": "/plans/guide-bacs-09.svg",
+      "reperes": [
+        9
+      ]
+    },
+    {
+      "numero": 10,
+      "titre": "Essayer le filtre",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 5,
+          "designation": "Collecteur d’eau filtrée",
+          "quantite": 1
+        },
+        {
+          "repere": 6,
+          "designation": "Vanne 3 voies motorisée",
+          "quantite": 1
+        },
+        {
+          "repere": 8,
+          "designation": "Chaussette filtrante",
+          "quantite": 2
+        },
+        {
+          "repere": 9,
+          "designation": "Grille filtrante",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Seau d’eau",
+        "Sciure"
+      ],
+      "consignes": [
+        "Verser un seau d’eau mêlée d’une poignée de sciure humide sur le haut de chaque grille.",
+        "Regarder où tout va : la sciure dans les bacs, l’eau dans le drain."
+      ],
+      "reglage": "La sciure glisse jusqu’au bout bas de la grille et tombe par la fente dans un bac à fientes. L’eau traverse la grille, la chaussette et le collecteur, et sort toute par le drain du parc au repos : rien ne déborde du collecteur, rien ne coule à côté des bacs.",
+      "vue": "/plans/guide-bacs-10.svg",
+      "reperes": [
+        5,
+        6,
+        9
+      ]
+    }
+  ]
+}

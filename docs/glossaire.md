@@ -11,9 +11,10 @@
 - **Règles** — ce que le poulailler applique seul (horaires, programmes, seuils). ArgOS les modifie ; il ne les remplace pas.
 - **PHE** — cote des plus hautes eaux de la crue de référence ; le plancher de l’Abri est au-dessus de PHE + 30 cm.
 - **Réservation** — l’emplacement d’un automatisme futur (porte, tapis, buse, lecteur…) gardé libre et coté dans le modèle, sans mécanisme choisi.
-- **Bac de rétention** — le bac étanche sous le Tapis qui recueille l’eau du Lavage et la mène au filtre.
+- **Bac de rétention** — le bac étanche sous le Tapis, une sécurité : il recueille les gouttes de la bande et une fuite, et son évacuation au point bas, sans seuil (~~trop-plein~~, ticket #40), le vide sur la grille du filtre : il ne garde pas d’eau (l’eau du Lavage, elle, reste sur la bande).
 - **Pignon technique** — le pignon gauche de l’Abri, côté nids : une console du châssis, hors de l’enclos et au-dessus de la PHE, y porte le Coffret technique, le bac à fientes, le filtre et le départ d’épandage.
 - **Plénum** — le vide entre le châssis et le caillebotis de l’Abri : le Bac de rétention et le Tapis y courent, l’air des entrées basses y débouche.
+- **Hauteur de circulation** — 1,80 m au-dessus du sol de l’Abri : on circule dessous ; les buses et les lignes du Lavage restent au-dessus (et au-dessus du Couloir, qui garde 2,00 m libres).
 - **Couloir** — la bande libre de 80 cm le long de la façade intérieure de l’Abri, entre la porte de service et les nids : on y circule sans toucher aux perchoirs.
 - **Enclos** — le Préau et le dessous de l’Abri, fermés par le même grillage : ce que les poules ont en confinement.
 - **Portillon** — la porte d’homme du Préau, au milieu de son côté avant.
@@ -22,4 +23,8 @@
 - **Quincaillerie dessinée** — boulons, sabots, étriers, équerres, pieds de poteau, gonds et loquets dessinés simplifiés à leur place dans la vue 3D (groupe « Quincaillerie », masquable) ; le chiffrage compte ces objets pour leur référence. Les vis ne sont pas dessinées. Une ferrure vendue avec sa pièce (gonds du portillon, crochets des limons) est dessinée sans référence et jamais chiffrée à part.
 - **Catalogue de quincaillerie** — chaque référence de quincaillerie de la liste chiffrée, vis comprises, montrée à part en 3D détaillée avec sa fiche (quantité, conditionnement, prix, sous-ensembles), ouverte par « Voir en 3D ».
 - **Étape de montage** — un pas du chantier dans l’ordre (pieux, châssis, plancher, ossature…) : le curseur de la vue 3D ajoute les pièces étape par étape, avec une phrase et la liste des pièces.
-- **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.
+- **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails, détail du plénum et de la console ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.
+- **Racleur** — la lame plaquée par des ressorts contre le bout de chaque bande du Tapis, sur la console : elle fait tomber ce que porte la bande (fientes, eau et résidus du Lavage) sur la grille du filtre, qui verse les solides dans les bacs à fientes.
+- **Nourrice** — la rampe de distribution de l’eau de Lavage, dans un coffret étanche étroit et debout sur le mur du Pignon technique, dans son angle arrière, porte vers l’arrière (ni sur la console ni sur le Préau) : arrivée depuis le Coffret technique, réducteur de pression, manomètre, robinet de purge au point bas, une vanne motorisée par zone de lavage.
+- **Ligne de lavage** — le tube en polyéthylène 25 mm d’une zone de Lavage, de sa vanne sur la Nourrice à ses 4 buses : droit en haut contre le Pignon technique, par son passage près de l’angle arrière, puis le long de son mur.
+- **Scénario du nettoyage** — le déroulé du cycle écrit par le modèle dans la vue 3D (phases, pièces actives, trajets des fientes et de l’eau) et joué par l’animation du site.

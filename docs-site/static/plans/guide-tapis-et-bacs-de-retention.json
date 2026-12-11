@@ -1,0 +1,583 @@
+{
+  "bloc": "Tapis et bacs de rétention",
+  "titre": "Tapis et bacs de rétention",
+  "etape": {
+    "numero": 6,
+    "nom": "Nettoyage du plénum"
+  },
+  "introduction": "Ce bloc se monte à l’étape « Nettoyage du plénum », plénum encore ouvert par-dessus : les lisses d’appui sont posées, les lambourdes pas encore. Dans chaque travée du plénum, entre deux lisses d’appui, on monte d’abord le bac de rétention (une sécurité qui recueille les gouttes et se vide par son point bas), puis le tapis par-dessus : la bande en boucle et ses deux rouleaux, le moteur, le racleur et le capteur. Les consignes valent pour chacune des 2 bandes ; les vues montrent la bande 1, côté façade.",
+  "pieces": [
+    {
+      "repere": 1,
+      "designation": "Tasseau de bac",
+      "quantite": 12,
+      "dimensions": [
+        {
+          "section": "45×95, taillé à 2 %",
+          "longueur_mm": 3295,
+          "quantite": 12
+        }
+      ]
+    },
+    {
+      "repere": 2,
+      "designation": "Fond de bac",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "CTBX 15 mm, largeur 1338",
+          "longueur_mm": 3295,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 3,
+      "designation": "Évacuation de bac",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Bonde PVC Ø40 à collerette, sans seuil",
+          "longueur_mm": 35,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 4,
+      "designation": "Membrane de bac",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "EPDM 1,14 mm, largeur 1472",
+          "longueur_mm": 3429,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 5,
+      "designation": "Rive de bac",
+      "quantite": 8,
+      "dimensions": [
+        {
+          "section": "27×40",
+          "longueur_mm": 3295,
+          "quantite": 4
+        },
+        {
+          "section": "27×40",
+          "longueur_mm": 1284,
+          "quantite": 4
+        }
+      ]
+    },
+    {
+      "repere": 6,
+      "designation": "Bande du tapis",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "PP 1 mm, largeur 1244",
+          "longueur_mm": 6591,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 7,
+      "designation": "Rouleau du fond",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Tube Ø60,3×2,9, axes Ø20",
+          "longueur_mm": 1284,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 8,
+      "designation": "Palier",
+      "quantite": 6,
+      "dimensions": [
+        {
+          "section": "Palier à rotule, alésage 20 mm",
+          "longueur_mm": 50,
+          "quantite": 6
+        }
+      ]
+    },
+    {
+      "repere": 9,
+      "designation": "Tendeur à vis",
+      "quantite": 4,
+      "dimensions": [
+        {
+          "section": "Tige M12 et patte de tension",
+          "longueur_mm": 39,
+          "quantite": 4
+        }
+      ]
+    },
+    {
+      "repere": 10,
+      "designation": "Rouleau extérieur",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "Tube Ø60,3×2,9, axes Ø20",
+          "longueur_mm": 2666,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 11,
+      "designation": "Motoréducteur du tapis",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "24 V, 25 N·m",
+          "longueur_mm": 200,
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "repere": 12,
+      "designation": "Racleur",
+      "quantite": 2,
+      "dimensions": [
+        {
+          "section": "Lame de 1284",
+          "longueur_mm": 1284,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "repere": 13,
+      "designation": "Capteur de rotation",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "Effet Hall, 24 V",
+          "longueur_mm": 28,
+          "quantite": 1
+        }
+      ]
+    }
+  ],
+  "sous_etapes": [
+    {
+      "numero": 1,
+      "titre": "Tailler et poser les tasseaux",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Tasseau de bac",
+          "quantite": 12
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Scie circulaire",
+        "Serre-joints",
+        "Mètre ruban et crayon",
+        "Niveau à bulle et règle de 1 m"
+      ],
+      "consignes": [
+        "Tailler chaque tasseau dans un 45×95 de 3295 mm : tracer sur sa longueur une ligne qui va de 10 mm de haut à un bout à 76 mm à l’autre, et le scier le long de cette ligne.",
+        "Dans la travée de la bande, poser à plat sur le châssis les 6 tasseaux de la bande, dans le sens de la bande, le bout mince côté pignon technique, espacés régulièrement : 30 cm d’axe en axe au plus.",
+        "Ils sortent de l’abri par le passage du pignon et dépassent de 40 cm au-dessus de la console : c’est là que le bac se vide."
+      ],
+      "reglage": "Pente de 2 % vers le pignon technique : le niveau posé sur une règle de 1 m, sur les tasseaux, montre 2 cm de descente vers le pignon ; sur toute la longueur, le bout côté pignon est 66 mm plus bas que celui du fond. Une règle posée en travers touche tous les tasseaux de la bande.",
+      "vue": "/plans/guide-tapis-01.svg",
+      "reperes": [
+        1
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Percer et visser le fond",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 2,
+          "designation": "Fond de bac",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Vis inox A2 5×60, tous les 30 cm sur chaque tasseau",
+          "reference": "VIS-INOX-5x60",
+          "quantite": 144
+        }
+      ],
+      "outils": [
+        "Scie circulaire",
+        "Visseuse",
+        "Scie cloche Ø 40",
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Débiter le fond de la bande dans du contreplaqué CTBX 15 mm : 1338 × 3295 mm.",
+        "Percer le trou de l’évacuation à la scie cloche, Ø 40 mm, au point bas : son centre à 49 mm du bout côté pignon et à 879 mm du bord côté façade, entre deux tasseaux.",
+        "Poser le fond sur les tasseaux, le trou côté pignon technique, et le visser dans chaque tasseau tous les 30 cm."
+      ],
+      "reglage": "Le fond porte partout : appuyé à la main, il ne fléchit nulle part, aucun jour entre lui et un tasseau. Le trou de l’évacuation tombe entre deux tasseaux, au-dessus de la console.",
+      "vue": "/plans/guide-tapis-02.svg",
+      "reperes": [
+        2
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Poser la bonde de l’évacuation",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 3,
+          "designation": "Évacuation de bac",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Glisser la bonde dans le trou du fond par le dessus, sa collerette à plat sur le fond : son tube sort sous le fond, au-dessus de la console.",
+        "Garder sa bague de serrage pour la sous-étape suivante."
+      ],
+      "reglage": "La collerette porte à plat sur le fond, tout autour du trou : aucun jour dessous, aucun rebord qui dépasse du fond.",
+      "vue": "/plans/guide-tapis-03.svg",
+      "reperes": [
+        3
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Dérouler la membrane",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 4,
+          "designation": "Membrane de bac",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Bague de serrage de la bonde (fournie avec elle)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Cutter",
+        "Ciseaux"
+      ],
+      "consignes": [
+        "Dérouler la membrane EPDM (1472 × 3429 mm) sur le fond sans la tendre, en la laissant dépasser de chaque côté de quoi la relever contre les rives.",
+        "Au droit de la bonde, inciser la membrane en croix au cutter à l’intérieur du tube, puis la serrer sur la collerette avec la bague de serrage de la bonde."
+      ],
+      "reglage": "Aucun pli de la membrane au point bas, et l’entrée de la bonde au ras de la membrane, sans rebord : un doigt passé dessus n’accroche rien. L’eau ne pourra rester nulle part.",
+      "vue": "/plans/guide-tapis-04.svg",
+      "reperes": [
+        4
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Visser les rives et relever la membrane",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 5,
+          "designation": "Rive de bac",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Vis inox A2 5×60, tous les 30 cm sur chaque rive",
+          "reference": "VIS-INOX-5x60",
+          "quantite": 72
+        }
+      ],
+      "outils": [
+        "Scie circulaire",
+        "Visseuse",
+        "Seau d’eau"
+      ],
+      "consignes": [
+        "Poser les quatre rives du bac sur la membrane, au ras des bords du fond : deux le long de la bande (3295 mm), deux en bout (1284 mm), entre les deux premières.",
+        "Les visser à travers la membrane dans le fond, tous les 30 cm.",
+        "Relever la membrane contre la face intérieure des rives, sur toute leur hauteur, en pliant les angles en portefeuille sans la couper."
+      ],
+      "reglage": "Essai d’eau : verser un seau au bout haut du bac, côté fond de l’abri. L’eau descend jusqu’à la bonde et part toute par l’évacuation : aucune flaque ne reste, aucune goutte ne passe sous une rive.",
+      "vue": "/plans/guide-tapis-05.svg",
+      "reperes": [
+        5
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Passer la bande et son rouleau du fond",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Bande du tapis",
+          "quantite": 2
+        },
+        {
+          "repere": 7,
+          "designation": "Rouleau du fond",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Mètre ruban",
+        "Une deuxième personne"
+      ],
+      "consignes": [
+        "La bande est une boucle fermée, soudée en usine : elle ne s’ouvre pas. Les rouleaux se glissent donc à l’intérieur de la boucle.",
+        "À deux, étaler la boucle (6,6 m de développé, 1244 mm de large) à plat dans le bac, du fond de l’abri jusqu’au-dessus de la console.",
+        "Glisser le rouleau du fond dans la boucle, côté fond de l’abri, ses deux axes dépassant de part et d’autre de la bande."
+      ],
+      "reglage": "La bande est centrée sur le rouleau : 20 mm entre chaque bord de la bande et le bout du rouleau, des deux côtés.",
+      "vue": "/plans/guide-tapis-06.svg",
+      "reperes": [
+        6,
+        7
+      ]
+    },
+    {
+      "numero": 7,
+      "titre": "Monter les paliers et les tendeurs du rouleau du fond",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 8,
+          "designation": "Palier",
+          "quantite": 4
+        },
+        {
+          "repere": 9,
+          "designation": "Tendeur à vis",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Écrou et rondelle M12 de chaque tendeur (fournis avec lui)",
+          "reference": "",
+          "quantite": 4
+        }
+      ],
+      "outils": [
+        "Visseuse",
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Enfiler un palier sur chaque axe du rouleau du fond et poser les deux paliers sur les rives longues, près de la rive de bout. Ne pas les visser encore : ils doivent pouvoir reculer pour tendre la bande.",
+        "Visser la patte de chaque tendeur au bout de sa rive longue, au-dessus de la rive de bout.",
+        "Engager la tige filetée du tendeur dans le palier et dans la patte, puis visser son écrou à la main."
+      ],
+      "reglage": "Les deux paliers sont à la même distance de la rive de bout, à 1 mm près (mesurer des deux côtés) : le rouleau est d’équerre à la bande.",
+      "vue": "/plans/guide-tapis-07.svg",
+      "reperes": [
+        8,
+        9
+      ]
+    },
+    {
+      "numero": 8,
+      "titre": "Monter le rouleau extérieur et ses paliers",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 8,
+          "designation": "Palier",
+          "quantite": 2
+        },
+        {
+          "repere": 10,
+          "designation": "Rouleau extérieur",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Vis inox A2 5×60, deux par palier",
+          "reference": "VIS-INOX-5x60",
+          "quantite": 4
+        }
+      ],
+      "outils": [
+        "Visseuse",
+        "Niveau à bulle"
+      ],
+      "consignes": [
+        "Le rouleau extérieur est commun à toutes les bandes : toutes les boucles doivent être en place avant lui.",
+        "Le glisser dans les boucles, au bout côté pignon technique, au-dessus de la console.",
+        "Enfiler un palier sur chacun de ses axes, les poser sur les deux rives longues extérieures (côté façade de la bande 1, côté arrière de la dernière bande) et les visser, deux vis par palier."
+      ],
+      "reglage": "Le rouleau extérieur est de niveau (la bulle au milieu, le niveau posé dessus) et tourne à la main sans point dur.",
+      "vue": "/plans/guide-tapis-08.svg",
+      "reperes": [
+        8,
+        10
+      ]
+    },
+    {
+      "numero": 9,
+      "titre": "Tendre et centrer les bandes",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Bande du tapis",
+          "quantite": 2
+        },
+        {
+          "repere": 8,
+          "designation": "Palier",
+          "quantite": 4
+        },
+        {
+          "repere": 9,
+          "designation": "Tendeur à vis",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Vis inox A2 5×60, deux par palier du fond",
+          "reference": "VIS-INOX-5x60",
+          "quantite": 8
+        }
+      ],
+      "outils": [
+        "Clé plate de 19 (écrou M12)",
+        "Visseuse",
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Serrer l’écrou de chaque tendeur d’un tour à la fois, un côté puis l’autre : le palier recule vers le fond de l’abri et tend la bande.",
+        "Faire tourner le rouleau extérieur à la main sur quelques tours et regarder la bande : si elle dérive vers un côté, serrer d’un quart de tour le tendeur de ce côté, puis recommencer.",
+        "Quand la bande est tendue et reste centrée, visser chaque palier du fond sur sa rive, deux vis par palier."
+      ],
+      "reglage": "Tension : au milieu, entre les rouleaux, le brin du dessus s’enfonce de 1 à 2 cm sous une main posée à plat, et ne touche jamais la membrane. Centrage : après dix tours, la bande garde 20 mm de rouleau libre de chaque côté.",
+      "vue": "/plans/guide-tapis-09.svg",
+      "reperes": [
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "numero": 10,
+      "titre": "Monter le motoréducteur",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 11,
+          "designation": "Motoréducteur du tapis",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Fixation du moteur sur l’axe (fournie avec le motoréducteur)",
+          "reference": "",
+          "quantite": 1
+        }
+      ],
+      "outils": [
+        "Clés plates ou six-pans, selon la notice du moteur"
+      ],
+      "consignes": [
+        "Le motoréducteur entraîne le rouleau extérieur, donc toutes les bandes : il se monte au bout de son axe, côté arrière, après la dernière bande.",
+        "Emmancher son arbre sur l’axe Ø 20 du rouleau et le fixer selon sa notice (la fixation dépend du modèle livré : la vérifier à réception).",
+        "Il se branche en 24 V au coffret technique, jamais sur le secteur."
+      ],
+      "reglage": "Sens de marche : à la première mise sous tension, le dessus de la bande avance vers le pignon technique, vers le racleur. S’il part dans l’autre sens, inverser les deux fils du moteur.",
+      "vue": "/plans/guide-tapis-10.svg",
+      "reperes": [
+        11
+      ]
+    },
+    {
+      "numero": 11,
+      "titre": "Poser et plaquer les racleurs",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 12,
+          "designation": "Racleur",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Articulations et ressorts (fournis avec le racleur)",
+          "reference": "",
+          "quantite": 2
+        }
+      ],
+      "outils": [
+        "Clés plates",
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Un racleur par bande, dehors, devant le rouleau extérieur : sa lame appuie sur la bande là où elle s’enroule sur le rouleau, et fait tomber ce que porte la bande sur la grille filtrante de la console.",
+        "Fixer la cornière articulée du racleur entre les rives de la bande, la lame vers le rouleau, puis accrocher les deux ressorts qui la plaquent."
+      ],
+      "reglage": "Plaquage : la lame touche la bande sur toute sa largeur, sans la plisser ni la soulever du rouleau, et les deux ressorts sont tendus de la même longueur. Essai : une poignée de sciure humide posée sur la bande qui avance tombe toute au racleur, rien ne passe sous la lame.",
+      "vue": "/plans/guide-tapis-11.svg",
+      "reperes": [
+        12
+      ]
+    },
+    {
+      "numero": 12,
+      "titre": "Poser le capteur de rotation",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 13,
+          "designation": "Capteur de rotation",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Aimant et vis du capteur (fournis avec lui)",
+          "reference": "",
+          "quantite": 1
+        }
+      ],
+      "outils": [
+        "Visseuse",
+        "Colle bi-composant pour l’aimant"
+      ],
+      "consignes": [
+        "Le capteur dit au boîtier que le rouleau du fond tourne : s’il s’arrête alors que le moteur marche, la bande est bloquée ou patine.",
+        "Coller l’aimant sur le bout du rouleau du fond de la bande 1, côté façade, et visser le capteur sur la rive, juste devant le palier, face à l’aimant.",
+        "Son câble rejoint le coffret technique avec celui du moteur."
+      ],
+      "reglage": "L’aimant passe devant le capteur à chaque tour, à la distance de détection de sa notice (quelques millimètres) : en tournant le rouleau à la main, le capteur le voit passer une fois par tour.",
+      "vue": "/plans/guide-tapis-12.svg",
+      "reperes": [
+        13
+      ]
+    }
+  ]
+}

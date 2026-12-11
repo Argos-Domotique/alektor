@@ -10,7 +10,7 @@ import pytest
 from alektor.etapes import etape, par_etape
 from pathlib import Path
 
-from alektor import reservations
+from alektor import nettoyage, reservations
 from alektor.export import PREFIXE_RESERVATION, csv_pieces, glb
 from alektor.modele import construire
 from lecture_glb import lire
@@ -51,8 +51,15 @@ def test_gltf_2_0_avec_un_noeud_par_groupe_et_par_piece(modele, document):
     racines = [document["nodes"][i] for i in scene["nodes"]]
     assert [n["name"] for n in racines] == modele.groupes()
     for racine in racines:
-        enfants = [document["nodes"][i]["name"] for i in racine["children"]]
-        assert enfants == [p.nom for p in modele.groupe(racine["name"])]
+        # Un groupe en éléments (le Lavage, ticket #41) : ses pièces sous un
+        # nœud par élément, dans l’ordre des éléments.
+        pieces = [document["nodes"][j]["name"] for i in racine["children"]
+                  for j in (document["nodes"][i].get("children") or [i])]
+        attendu = [p.nom for p in modele.groupe(racine["name"])]
+        if racine["name"] == nettoyage.GROUPE_LAVAGE:
+            assert sorted(pieces) == sorted(attendu)
+        else:
+            assert pieces == attendu
 
 
 def test_glb_buffer_unique_dans_le_chunk_binaire(document, binaire):

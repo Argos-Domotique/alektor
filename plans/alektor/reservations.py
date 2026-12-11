@@ -5,20 +5,15 @@ gardé libre : aucune pièce de la structure n’y entre.
 Repère : celui de l’Abri (voir abri.py) ; le Pignon technique est le mur
 gauche (x = 0), sa console est décrite dans pignon.py.
 
-Le chemin des fientes et de l’eau, de l’Abri vers la console :
-
-- le Tapis, une bande par travée du plénum (entre deux lisses d’appui), court
-  sous le caillebotis et sort par le Pignon technique ; au bout, un racleur par
-  bande le vide dans le bac à fientes, posé sur la console ; le moteur du Tapis
-  entraîne l’arbre commun des bandes, au bout de la dernière ;
-- sous chaque bande, un Bac de rétention étanche recueille l’eau du Lavage. Son
-  fond descend de 2 % vers le Pignon technique, jusqu’au-dessus du filtre posé
-  sur la console ; l’eau filtrée part par le départ d’épandage.
+Le Tapis, ses racleurs et son moteur, les Bacs de rétention sous lui, sur
+la console les bacs à fientes, le filtre et le départ d’épandage, et dans
+l’Abri les buses de lavage ne sont plus réservés : ils sont dessinés
+(nettoyage.py, groupe « Nettoyage »).
 
 La console porte aussi le coffret technique, d’où montent les gaines (eau,
 230 V, signaux) : elles entrent dans l’Abri par le Pignon technique, au-dessus
-des nids, et filent le long du mur arrière. Les buses de lavage et l’éclairage
-d’hiver sont au-dessus de la hauteur de circulation, hors du Couloir. La
+des nids, et filent le long du mur arrière. L’éclairage d’hiver est
+au-dessus de la hauteur de circulation, hors du Couloir. La
 gouttière des œufs longe le devant de chaque rangée de nids, descend au bout
 des nids et sort par le Pignon technique vers le point de comptage.
 
@@ -50,15 +45,7 @@ COULEURS = {
     "Porte abri → préau": (0.90, 0.10, 0.10),
     "Trappe préau → Parc A": (0.95, 0.45, 0.05),
     "Trappe préau → Parc B": (0.95, 0.70, 0.05),
-    "Tapis": (0.10, 0.55, 0.95),
-    "Racleur": (0.05, 0.25, 0.70),
-    "Moteur du tapis": (0.55, 0.10, 0.85),
-    "Buse de lavage": (0.00, 0.80, 0.80),
-    "Bac de rétention": (0.20, 0.80, 0.30),
-    "Filtre": (0.05, 0.45, 0.15),
-    "Bac à fientes": (0.55, 0.35, 0.10),
     "Coffret technique": (0.95, 0.10, 0.60),
-    "Départ d’épandage": (0.45, 0.70, 0.10),
     "Gaine eau": (0.15, 0.35, 1.00),
     "Gaine 230 V": (1.00, 0.85, 0.00),
     "Gaine signaux": (0.70, 0.70, 0.70),
@@ -69,21 +56,10 @@ COULEURS = {
     "Éclairage d’hiver": (1.00, 1.00, 0.40),
 }
 
-# Le plénum et la console.
-PENTE_BAC = 0.02  # vers le Pignon technique
-BAC_PROFONDEUR = 30  # au point haut
-JEU = 10
-FILTRE = 300  # le long de x, sous le point bas des Bacs de rétention
-RACLEUR = 60
-BAC_FIENTES = 400  # le long de x, sous les racleurs
-MOTEUR = (260, 250)  # le long de x, de y
-DEPART = (200, 150)  # le long de x, hauteur
+# La console.
 COFFRET = (250, 600, 800)  # profondeur, largeur, hauteur
 
 # Dans l’Abri.
-BUSE = 80
-BUSES_PAR_MUR = 4  # façade et arrière : 8 buses, lavées 3 ou 4 à la fois
-BUSES_Z = {"arrière": 1850, "façade": 2050}  # dessous, au-dessus du Sol
 LAMPE = (300, 60, 60)
 LAMPES = 2
 LAMPES_Z = 2150
@@ -95,6 +71,7 @@ COMPTAGE = (200, 100)  # saillie hors du bardage, débord autour de la sortie
 COURSE_PORTE = 600  # course et moteur au-dessus de la porte des poules
 COURSE_TRAPPE = 150  # au-dessus de la trappe relevée
 EPAISSEUR_PORTE = 60
+JEU = 10  # entre une trappe et son lecteur RFID
 RFID = (100, 300)  # largeur, hauteur
 
 # Les pipettes du Préau.
@@ -132,41 +109,10 @@ def _volume(pieces: Collecte, designation, forme, lieu=""):
              forme, lieu)
 
 
-# --- Plénum et Pignon technique -----------------------------------------------
+# --- Pignon technique -----------------------------------------------
 
 
-def _plenum(imp: abri.Implantation, c: pignon.Console, pieces: Collecte) -> None:
-    bandes = imp.bandes()
-    x_bas = c.x1 - FILTRE  # bout du Tapis, point bas des Bacs de rétention
-    x_haut = imp.L - abri.MUR - JEU
-    z_bas = imp.H
-    z_haut = z_bas + PENTE_BAC * (x_haut - x_bas)
-    bord = z_haut + BAC_PROFONDEUR
-    dessus = imp.H + abri.LISSE_APPUI[1]
-    for k, (y0, y1) in enumerate(bandes, 1):
-        lieu = f"bande {k}"
-        # Le Bac de rétention : fond en pente, bord horizontal.
-        contour = Part.makePolygon([
-            V(x_bas, y0, z_bas), V(x_haut, y0, z_haut), V(x_haut, y0, bord),
-            V(x_bas, y0, bord), V(x_bas, y0, z_bas),
-        ])
-        bac = Part.Face(contour).extrude(V(0, y1 - y0, 0))
-        _volume(pieces, "Bac de rétention", bac, lieu)
-        _volume(pieces, "Tapis", _boite(x_bas, x_haut, y0, y1, bord, dessus), lieu)
-        _volume(pieces, "Racleur",
-                _boite(x_bas - RACLEUR, x_bas, y0, y1, bord, dessus), lieu)
-    y_a, y_b = bandes[0][0], bandes[-1][1]
-    mx, my = MOTEUR
-    _volume(pieces, "Moteur du tapis",
-            _boite(x_bas - RACLEUR, x_bas - RACLEUR + mx, y_b, y_b + my, bord, dessus))
-
-    # Sur la console.
-    _volume(pieces, "Bac à fientes",
-            _boite(x_bas - BAC_FIENTES, x_bas, y_a, y_b, c.dessus, bord - JEU))
-    _volume(pieces, "Filtre", _boite(x_bas, c.x1, y_a, y_b, c.dessus, z_bas - JEU))
-    dx, dz = DEPART
-    _volume(pieces, "Départ d’épandage",
-            _boite(c.x1 - dx, c.x1, y_b + JEU, c.y1, c.dessus, c.dessus + dz))
+def _console(imp: abri.Implantation, c: pignon.Console, pieces: Collecte) -> None:
     px, py, pz = COFFRET
     yc = (c.y0 + c.y1) / 2
     coffret = _boite(c.x0, c.x0 + px, yc - py / 2, yc + py / 2, c.dessus, c.dessus + pz)
@@ -191,14 +137,6 @@ def _plenum(imp: abri.Implantation, c: pignon.Console, pieces: Collecte) -> None
 
 
 def _abri(imp: abri.Implantation, pieces: Collecte) -> None:
-    pas = (imp.xi1 - imp.xi0) / BUSES_PAR_MUR
-    for lieu, (y0, y1) in (("façade", (imp.yi0, imp.yi0 + BUSE)),
-                           ("arrière", (imp.yi1 - BUSE, imp.yi1))):
-        z = imp.sol + BUSES_Z[lieu]
-        for k in range(BUSES_PAR_MUR):
-            xc = imp.xi0 + (k + 0.5) * pas
-            _volume(pieces, "Buse de lavage",
-                    _boite(xc - BUSE / 2, xc + BUSE / 2, y0, y1, z, z + BUSE), lieu)
     lx, ly, lz = LAMPE
     pas = (imp.xi1 - imp.xi0) / LAMPES
     z = imp.sol + LAMPES_Z
@@ -283,7 +221,7 @@ def reservations(p: Parametres) -> list[Piece]:
     c = pignon.Console.depuis(p)
     pieces = Collecte((GROUPE,))
     _portes(imp, pimp, pieces)
-    _plenum(imp, c, pieces)
+    _console(imp, c, pieces)
     _abri(imp, pieces)
     return pieces.liste()
 

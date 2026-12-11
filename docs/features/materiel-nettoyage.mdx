@@ -1,0 +1,354 @@
+---
+sidebar_position: 4
+title: Matériel du nettoyage
+---
+
+import FichePiece from '@site/src/components/FichePiece';
+import Vue3D from '@site/src/components/Vue3D';
+
+# Matériel du nettoyage
+
+Ce qui se vend pour chaque élément du nettoyage de l’Abri, ce qui a été choisi et pourquoi. Chaque pièce retenue a son dessin, tiré du modèle 3D, ce qu’elle fait et une fiche produit où l’on voit ce qu’on achète ; le [lexique](#lexique) explique les mots du métier. Le montage est décrit pas à pas dans les guides de montage du [tapis et des bacs de rétention](guide-tapis-et-bacs-de-retention) et des [bacs à fientes et du filtre](guide-bacs-a-fientes-et-filtre) et du [lavage](guide-lavage). Les choix viennent du grilling de la version `choix-nettoyage` (11 décembre 2026) ; la décision complète est dans la spec (`docs/specs/choix-nettoyage.md`) et le principe du tapis dans l’[ADR 0004](../adr/0004-tapis-en-boucle-sans-fin-assemble.md).
+
+Aucun tapis à fientes ne se vend pour un élevage de 30 poules : les équipementiers vendent des batteries entières, sur devis. Le nettoyage est donc **assemblé à partir de pièces du commerce**, en un sous-ensemble autonome (son module dans le modèle, sa section dans la liste chiffrée). Il est alimenté en **24 V** (moteur et vannes) ; les portes Thyra sont en 12 V, le coffret fournira les deux.
+
+## Le cycle en animation
+
+La vue 3D de l’Abri s’ouvre ici sur l’animation du cycle : la bande avance et le racleur fait tomber les fientes sur la grille, puis dans les bacs ; les buses de la zone façade puis de la zone arrière s’allument pendant que la bande avance, l’eau part sur son dessus jusqu’au racleur et tombe sur la grille ; l’évacuation des bacs de rétention, en secours, les vide par leur point bas sur la même grille ; les solides glissent dans les bacs à fientes et l’eau filtrée part au drain du parc au repos. Les commandes sont décrites sur la page des [plans](plans-abri-preau#lanimation-du-nettoyage). Une illustration du principe, pas le programme du boîtier.
+
+<Vue3D src="/plans/abri-preau.glb" animer />
+
+## Lire les prix
+
+- Les prix sont relevés le **11 décembre 2026** sur les pages citées en source, TTC sauf mention « HT ». Ils changent : ce sont des ordres de grandeur pour comparer, pas des devis.
+- **« Sur devis »** : le vendeur ne publie pas de prix. **« À confirmer par devis »** : un prix existe, mais pas pour la pièce exacte, ou sans le port, la douane ou la découpe.
+- Restent à confirmer par un devis avant de commander : la **bande soudée importée** (port et douane compris), les **paliers**, le **moteur** et les **racleurs**, et tout ce que les tableaux marquent ainsi.
+- Les prix entrent dans `plans/prix.csv`, d’où la liste des pièces chiffrée tire son total.
+- Les dessins des pièces sont tirés du modèle 3D (simplifiés comme dans la vue 3D), pas des photos de vendeur : la photo du produit est sur sa fiche.
+
+## Tapis (bande)
+
+Une boucle sans fin par bande (2 bandes de 1,34 m de large), qui avance chaque matin et se vide par le racleur sur la console.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Bande à fientes en boucle sans fin, soudée en usine** (retenue) | Largeur sur mesure (1,34 m), longueur ≈ 2 × l’abri ; 1,0 à 1,3 mm | Polypropylène blanc, lisse | Rouleau motorisé (voir Moteur) | Lavée en place chaque semaine ; une bande se remplace d’un bloc | ≈ 1,6 à 2,2 $/m² départ usine ; soudure, port et douane **à confirmer par devis** | Fabricants chinois de matériel avicole | [Annilte 1,0 mm](https://cnan.en.alibaba.com/product/1600534863410-922771890/ANNILTE_1_0mm_pp_manure_belt_Polypropylene_Poultry_plastic_chicken_manure_Removal_conveyor_belt_for_chicken_farming.html), [Qingdao Muyuan](https://qdpoultryequipment.en.made-in-china.com/product/HtfYZmdPnXWO/China-Poultry-Cage-Custom-PP-Manure-Cleaning-Belt-White-Conveyor-Belt.html), [Alibaba](https://www.alibaba.com/product-detail/PP-manure-conveyor-belt-for-chicken_62078071235.html) |
+| Bande en rouleau, coupée et jointe sur place | Idem, rouleaux de 200 m | Polypropylène | Idem | Le joint fait sur place est le point faible (agrafes qui accrochent le racleur) | Même bande ; vendue au rouleau | Mêmes fabricants | [QMY](https://madeinchina.com/mall/show-997527.html) |
+| Système de batterie complet (tapis, entraînement, racleurs) | Rangées de batteries, largeurs de l’ordre de 1,3 à 1,7 m hors tout | Polypropylène, acier galvanisé | 230 / 400 V | Fait pour des milliers de poules | **Sur devis**, par lots | Équipementiers (Big Dutchman…) | [Big Dutchman UniVent](https://www.bigdutchman.com/en/products/egg-production/poultry-cages/univent/), [fiche UV788](https://www.bigdutchmanusa.com/wp-content/uploads/2024/12/UV788_Eng.pdf) |
+| Enrouleur en va-et-vient (moteur de volet roulant) | Bande enroulée hors de l’abri | Toile ou polypropylène | 230 V ou 24 V, fins de course intégrées | Montage éprouvé nulle part | Moins cher | Magasins de bricolage | [ADR 0004](../adr/0004-tapis-en-boucle-sans-fin-assemble.md) |
+
+**Retenu : la boucle sans fin soudée en usine.** C’est le principe des élevages, sans joint qui accroche le racleur. Le système complet est fait pour des milliers de poules et ne se vend pas à l’unité ; l’enrouleur est écarté (bande qui déborde loin hors de l’abri, durée de marche courte des moteurs de volet, arrêt mal maîtrisé sur un bourrage : ADR 0004).
+
+<FichePiece image="/plans/nettoyage-bande.svg" nom="Bande à fientes en boucle sans fin">
+
+**À quoi ça sert** : elle porte les fientes tombées du caillebotis et, en avançant, les amène dehors jusqu’au racleur ; pendant le lavage, elle porte aussi l’eau.
+
+**Fiche produit** : [Bande PP 1,0 mm (Annilte, Alibaba)](https://cnan.en.alibaba.com/product/1600534863410-922771890/ANNILTE_1_0mm_pp_manure_belt_Polypropylene_Poultry_plastic_chicken_manure_Removal_conveyor_belt_for_chicken_farming.html), [bande PP blanche (Qingdao Muyuan)](https://qdpoultryequipment.en.made-in-china.com/product/HtfYZmdPnXWO/China-Poultry-Cage-Custom-PP-Manure-Cleaning-Belt-White-Conveyor-Belt.html).
+
+</FichePiece>
+
+## Rouleaux et paliers
+
+Deux rouleaux par bande : le rouleau extérieur, commun aux deux bandes, est entraîné ; celui du fond porte le tendeur à vis. Ils doivent tenir dans les **≈ 10 cm** que le Bac de rétention laisse sous le haut des lisses d’appui (plénum de 29 cm).
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Rouleau en tube galvanisé** (retenu) | Ø 60,3 à 76 mm, paroi ≈ 3 mm, axe soudé | Acier galvanisé à chaud (EN 10255) | — | Aucun ; contrôler la galvanisation au grand nettoyage annuel | ≈ 10,50 £ HT/m (Ø 60,3, Royaume-Uni) ; usinage des axes **sur devis** | Négoce d’acier, métallerie | [The Metal Store](https://www.themetalstore.co.uk/products/galvanised-tube-size-e-60-3-mm), [ArcelorMittal e-steel](https://e-steel.arcelormittal.com/FR/en/Tube/Steel/Round/Welded-steel-pipe-EN-10255/p/000000000002117423) |
+| Rouleau de convoyeur du commerce | Ø 50 à 89 mm, longueur sur mesure | Acier ou PVC | — | Roulements intégrés, non démontables | **Sur devis** à cette longueur | Fabricants de convoyeurs | — (non relevé) |
+| **Palier polymère à rotule** (retenu, ou inox) | Alésage 20 mm, applique 2 trous | Polymère (igus), sans graissage | — | Aucun ; ne rouille pas | ≈ 18 € HT (igus, à confirmer) ; inox **à confirmer par devis** | RS, igus | [Palier igus 20 mm, 2 trous](https://fr.rs-online.com/web/p/paliers-a-roulement/3112746) |
+| Palier fonte UCFL | Alésage 20 mm, applique 2 trous | Fonte peinte, roulement acier | — | Graissage ; rouille dans un plénum humide | ≈ 37,93 € HT | Distributeurs de roulements | [CMW UCFL204](https://www.hellopro.fr/cmw-ucfl204-paliers-auto-aligneurs-ovale-applique-2-trous-vis-pointeau-bague-courte-diam-interieur-20-mm-1001115-10816772-produit.html) |
+
+**Retenu : tube galvanisé de 60 à 76 mm sur paliers polymère ou inox.** Le plénum est lavé chaque semaine : un palier fonte y rouille et demande du graissage, un polymère non. Le diamètre est fixé par la place sous le Bac de rétention ; les paliers restent **à confirmer par devis**.
+
+<FichePiece image="/plans/nettoyage-rouleau.svg" nom="Rouleau en tube galvanisé">
+
+**À quoi ça sert** : la bande s’enroule autour de lui à chaque bout ; le rouleau extérieur, entraîné, la fait avancer, celui du fond la tend.
+
+**Fiche produit** : [Tube galvanisé Ø 60,3 mm (The Metal Store)](https://www.themetalstore.co.uk/products/galvanised-tube-size-e-60-3-mm).
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-palier.svg" nom="Palier polymère à rotule">
+
+**À quoi ça sert** : il tient le bout de l’axe du rouleau sur la rive du bac et le laisse tourner, sans graissage ; sa rotule rattrape un axe un peu de travers.
+
+**Fiche produit** : [Palier igus EFOM-20, 2 trous, alésage 20 mm (RS)](https://fr.rs-online.com/web/p/paliers-a-roulement/3112746).
+
+</FichePiece>
+
+## Moteur et détection
+
+Le rouleau extérieur commun est entraîné par un motoréducteur. Besoin calculé : **15 à 25 N·m** avec une marge de 3 pour les fientes collées et le gel, 10 à 30 tr/min, moins d’une minute de marche par jour.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Motoréducteur à vis sans fin DOGA, ≈ 25 N·m** (retenu) | Arbre Ø 9 à 14 mm | Réducteur à vis sans fin (irréversible) | **24 V** continu | Aucun à moins d’une minute de marche par jour | ≈ 203,46 € HT pour la référence 25 N·m catalogue, qui tourne à 70 tr/min ; la vitesse de 10 à 30 tr/min est **à confirmer par devis** | RS | [DOGA 25 N·m (RS)](https://befr.rs-online.com/web/p/dc-motors/7736775) |
+| Motoréducteur DOGA 15 N·m, 25 tr/min | Arbre Ø 14 mm, 40 W | Idem | 24 V continu | Idem | Prix non relevé | RS | [DOGA 15 N·m](https://uk.rs-online.com/web/p/dc-motors/6685534) |
+| Motoréducteur DOGA 12 N·m, 25 tr/min | Arbre Ø 9 mm | Idem | 24 V continu | Idem | Prix non relevé | RS | [DOGA 12 N·m](https://uk.rs-online.com/web/p/dc-motors/1816490) |
+| Moteur tubulaire de volet roulant | Dans le rouleau | — | 230 V ou 24 V | Durée de marche limitée | Moins cher | Bricolage | [ADR 0004](../adr/0004-tapis-en-boucle-sans-fin-assemble.md) |
+
+**Retenu : DOGA 24 V à vis sans fin, ≈ 25 N·m.** 12 et 15 N·m sont sous la marge de 3 ; la vis sans fin tient le tapis à l’arrêt ; 24 V comme les vannes. Le moteur reste **à confirmer par devis** (la référence exacte qui donne 25 N·m entre 10 et 30 tr/min).
+
+**Détection** : un **capteur de rotation** (un aimant sur le rouleau du fond, un détecteur à effet Hall en face) voit un tapis bloqué ou qui patine : si le rouleau entraîné tourne et que celui du fond ne tourne pas, la bande glisse. Le courant du moteur complète (un bourrage le fait monter).
+
+<FichePiece image="/plans/nettoyage-motoreducteur.svg" nom="Motoréducteur DOGA 24 V à vis sans fin">
+
+**À quoi ça sert** : il fait tourner le rouleau extérieur, donc avancer les deux bandes, moins d’une minute par jour ; sa vis sans fin bloque le tapis à l’arrêt.
+
+**Fiche produit** : [DOGA 25 N·m, 24 V (RS)](https://befr.rs-online.com/web/p/dc-motors/7736775).
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-capteur.svg" nom="Capteur de rotation à effet Hall">
+
+**À quoi ça sert** : il voit passer l’aimant du rouleau du fond à chaque tour : si le moteur tourne et pas ce rouleau, la bande patine ou est bloquée, et le boîtier s’arrête.
+
+**Fiche produit** : [Capteur à effet Hall 24 V à bride (RS PRO)](https://fr.rs-online.com/web/p/capteurs-a-effet-hall/2892079), ≈ 22,79 € TTC.
+
+</FichePiece>
+
+## Racleurs
+
+Un par bande, sur la console : la lame plaquée contre la bande fait tomber ce qu’elle porte **sur la grille filtrante** : les fientes chaque jour, et pendant le lavage l’eau et ce que les buses ont décollé, car la bande avance pendant le lavage et l’eau reste sur son dessus. La grille verse ensuite les solides dans les bacs à fientes.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Lame souple bridée sur cornière articulée, plaquée par deux ressorts** (retenue) | Lame de 1,34 m | Polyuréthane (ou EPDM), cornière galvanisée | — (passive) | Lame d’usure remplaçable ; ressorts à retendre | Lame **sur devis** (≈ 78 à 222 € la lame polyuréthane de 1 à 3 m, à recouper) ; cornière et ressorts au mètre | Fabricants de racleurs de convoyeur | [Lame polyuréthane (Ratioparts)](https://www.ratioparts.fr/schurfleiste-polyurethan-schurfleiste-poly/) |
+| Racleur de convoyeur complet (tendeur intégré) | Largeur de bande normalisée | Polyuréthane, acier | — | Réglage du tendeur | **Sur devis** | Flexco, Siegling | [Siegling](https://www.usinenouvelle.com/expo/siegling-racleur-de-bande-p262463678.html) |
+| Racle rigide (tôle) | 1,34 m | Acier ou inox | — | Use et raye la bande | Faible | Métallerie | — (non relevé) |
+
+**Retenu : lame en polyuréthane ou EPDM sur cornière articulée et ressorts.** Une lame souple ne raye pas le polypropylène ; les racleurs complets sont faits pour des bandes industrielles et leurs largeurs normalisées. Les racleurs restent **à confirmer par devis**.
+
+<FichePiece image="/plans/nettoyage-racleur.svg" nom="Racleur à lame souple">
+
+**À quoi ça sert** : sa lame, plaquée contre la bande par deux ressorts, fait tomber sur la grille tout ce que la bande porte : fientes, eau et saletés du lavage.
+
+**Fiche produit** : [Lame polyuréthane, à recouper à 1,34 m (Ratioparts)](https://www.ratioparts.fr/schurfleiste-polyurethan-schurfleiste-poly/).
+
+</FichePiece>
+
+## Bacs de rétention
+
+Un bac par bande, sous le tapis, dans le plénum. C’est une **sécurité** : l’eau du lavage reste sur la bande (une bande pleine ne la laisse pas passer) ; le bac recueille les gouttes des bords et du brin du retour, et une fuite, et les mène à 2 % de pente vers son **évacuation au point bas, sans seuil** (~~trop-plein~~ jusqu’au ticket #40 : l’eau restait sous son seuil et croupissait, odeur et moustiques), toujours ouverte, qui se vide sur la **grille** de la console : le bac ne garde jamais d’eau. Plein, évacuation bouchée, un bac pèse ≈ 270 kg.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Membrane EPDM sur fond en contreplaqué porté par des tasseaux à 2 %** (retenue) | ≈ 1,4 × 3,3 m par bac, 30 mm de profondeur ; membrane 1,14 mm | EPDM, contreplaqué extérieur, tasseaux | — (gravité) | Rincée par le lavage ; une membrane se répare à la colle EPDM | ≈ 8 à 10 €/m² hors pose en 1,14 mm (relevé du 11 décembre 2026) ; ≈ 10,94 £ HT/m² en Firestone RubberCover | Négoce de toiture, jardineries (bâche de bassin) | [Prix de la membrane EPDM selon l’épaisseur](https://www.prix-pose.com/membrane-epdm), [Firestone RubberCover 1,14 mm](https://www.theskylightcompany.co.uk/?p=22020), [prix moyen](https://www.prix-travaux-m2.com/prix-toiture-epdm.php) |
+| Bac en tôle inox pliée | Idem, d’une pièce | Inox 1.4301 | — | Aucun ; le plus durable | **Sur devis** (pliage sur mesure) | Métallerie | [Béné Inox](https://www.hellopro.fr/toles-2007089-3767501-produit.html) |
+| Membrane posée sur les tubes du châssis | Idem | EPDM | — | — | Comme l’EPDM | — | — |
+
+**Retenu : membrane EPDM 1,14 mm sur contreplaqué porté sur toute sa surface.** L’EPDM est la membrane d’étanchéité des toitures, vendue au mètre et soudable à froid ; le contreplaqué porte les ≈ 270 kg que les tubes du châssis, espacés de 1,5 m, ne portent pas. Une **bonde PVC Ø40 à collerette**, posée sous la membrane contre la rive du point bas, son entrée au ras de la membrane, déverse sur la grille du filtre (~~un trop-plein~~, ticket #40). L’inox plié reste une évolution possible.
+
+<FichePiece image="/plans/nettoyage-bac-de-retention.svg" nom="Bac de rétention : membrane EPDM sur contreplaqué">
+
+**À quoi ça sert** : sous la bande, il recueille les gouttes et une fuite et les mène en pente vers son évacuation, qui les vide sur la grille : rien ne coule dans le plénum.
+
+**Fiche produit** : [Membrane EPDM Firestone RubberCover 1,14 mm, au m² (The Skylight Company)](https://www.theskylightcompany.co.uk/?p=22020).
+
+</FichePiece>
+
+## Bacs à fientes
+
+Sur la console, au-delà du collecteur, sous le bout bas de la grille : ils reçoivent les fientes et les solides du lavage qui y glissent, et partent au compost.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Quatre bacs norme Europe pleins de 120 mm, sous un capot fixe fendu** (retenus) | 600 × 400 × 120 mm, ≈ 22 L chacun ; deux par bande | Polypropylène, contact alimentaire | — | Vidés au compost, lavés au jet ; un couvercle pour le transport | ≈ 22,80 € TTC (19 € HT, Rolléco, relevé du 11 décembre 2026) | Fournisseurs de manutention | [Bac 600 × 400 × 120 (Rolléco)](https://www.hellopro.fr/bac-norme-europe-couleur-600-x-400-x-120-mm-1002243-6454508-produit.html) |
+| Bacs norme Europe pleins de 220 mm (retenus jusqu’au ticket #36) | 600 × 400 × 220 mm, ≈ 52 L chacun | Polypropylène, contact alimentaire | — | Idem | ≈ 23,85 € HT (28,62 € TTC) ; ≈ 24,60 € HT en Rolléco | Fournisseurs de manutention | [Bac 600 × 400 × 220 gris](https://www.hellopro.fr/bacs-norme-europe-plastique-l600xp400xh220mm-coloris-gris-1002243-5621573-produit.html), [Rolléco](https://www.hellopro.fr/bac-norme-europe-couleur-600-x-400-x-220-mm-1002243-6454513-produit.html), [BE First Pro](https://la-bs.com/fr/art/bac600400-220_be-first-pro-bac---eu---en-polypropylene-be1st-pro---600x400x220mm---52-8l.htm) |
+| Bac norme Europe ajouré | 600 × 400 × 220 mm | Polypropylène | — | Laisse couler le jus des fientes | Moins cher que le bac plein ; prix non relevé | Idem | — (non relevé) |
+| Bac plus haut | 600 × 400 × 330 mm, 55 L | Polypropylène | — | Plus lourd à porter plein | Prix non relevé | Bricolage | [Leroy Merlin](https://www.leroymerlin.fr/produits/bac-de-manutention-polypropylene-gerbable-norme-europe-55l-charge-maxi-40kg-400x600x330-88529326.html) |
+| Un seul grand bac à fientes | ≈ 1,4 × 0,6 m | Plastique ou inox | — | Trop lourd plein pour être porté | — | — | — |
+
+**Retenus : quatre bacs Europe pleins de 120 mm** (~~220 mm~~ jusqu’au ticket #36). Ils se trouvent partout, se portent pleins à la main jusqu’au compost et retiennent le jus. Le **capot fixe** (une fente sous le bout bas de la grille) les protège de la pluie et des rongeurs. Ils pendent entre les bras de la console, chacun sur **deux glissières** en cornière d’aluminium 30 × 30 × 3 posées sur les traverses du berceau (≈ 8 € TTC le mètre, estimation à relever ; ticket #37) : le bac glisse sur l’aile à plat, l’aile montante le guide. On le sort **comme un tiroir** vers le bout des bras, sans démonter le capot, ouvert de ce côté ; le plateau du coffret technique est rehaussé de 12 cm pour que le bac passe dessous. Leur hauteur vient de la grille : pentue de 30 à 35° depuis le dessous de l’évacuation des bacs de rétention jusqu’au-delà du racleur et du collecteur, elle descend de 12 cm, et un bac de 220 mm dépasserait son bout bas. Un bac de 120 mm reçoit ≈ 22 L : environ deux semaines de fientes par bande avec deux bacs, à vérifier au banc d’essai.
+
+<FichePiece image="/plans/nettoyage-bac-a-fientes.svg" nom="Bac à fientes norme Europe sur ses glissières">
+
+**À quoi ça sert** : il reçoit les fientes et les solides que la grille fait glisser ; on le tire comme un tiroir et on le porte au compost.
+
+**Fiche produit** : [Bac norme Europe 600 × 400 × 120 (Rolléco)](https://www.hellopro.fr/bac-norme-europe-couleur-600-x-400-x-120-mm-1002243-6454508-produit.html).
+
+</FichePiece>
+
+## Filtre
+
+Une grille par bande, de la largeur du racleur, **sous le racleur et sous l’évacuation** du Bac de rétention. Le racleur y fait tomber les fientes chaque jour et, au lavage, l’eau et ce que les buses ont décollé ; les solides glissent jusqu’à son bout bas, au-dessus des bacs à fientes ; l’eau la traverse, puis la chaussette (pendue sous la chute du racleur), le collecteur, posé sous toute la grille hors des bacs, et la vanne 3 voies jusqu’au drain du parc au repos. La grille est pentue de **30 à 35°** (32° dessinés) pour que des fientes collantes y glissent aussi à sec : pente **à confirmer au banc d’essai**.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Grille inclinée en inox perforé, chaussette en nylon en finition** (retenue) | Trous de 0,5 à 1 mm ; largeur du racleur (≈ 1,3 m), ≈ 23 cm de long à 32° | Inox 1.4301 ou 1.4404 ; nylon | — (gravité) | Autonettoyante : les solides glissent au bac ; chaussette rincée ou changée | Tôle **sur devis** | Négoce d’inox | [Tôle perforée inox 1000 × 500 (RS PRO)](https://uk.rs-online.com/web/p/metal-sheets/2103791), [Béné Inox, sur devis](https://www.hellopro.fr/toles-2007089-3767501-produit.html) |
+| Treillis inox maille 1 mm | 300 × 210 mm la pièce | Inox 304 | — | Fragile, se colmate | ≈ 23,24 € les 2 pièces | ManoMano | [Treillis inox 1 mm](https://www.manomano.fr/p/2-pieces-treillis-metallique-maille-20-acier-inox-trou-1mm-grillage-filtration-anti-rongeurs-insectes-300x210mm-209815827) |
+| Tôle perforée en acier brut | 1000 × 500 × 1 mm | Acier brut | — | Rouille | ≈ 56,90 € | Castorama | [Tôle perforée acier](https://www.castorama.fr/tole-perforee-trefle-acier-brut-ep-1-mm-100-x-50-cm/3232630221556_CAFR.prd) |
+
+**Retenu : grille inclinée en inox perforé.** Inclinée de 30 à 35°, elle se vide seule dans le bac à fientes ; l’inox ne rouille pas ; le treillis est trop fragile et l’acier brut rouille. La chaussette en nylon retient ce qui passe encore.
+
+<FichePiece image="/plans/nettoyage-grille.svg" nom="Grille filtrante en inox perforé et chaussette">
+
+**À quoi ça sert** : l’eau passe à travers ses trous et file au collecteur, les solides glissent sur sa pente jusqu’aux bacs à fientes ; la chaussette retient ce qui passe encore.
+
+**Fiche produit** : [Tôle perforée inox 1000 × 500 (RS PRO)](https://uk.rs-online.com/web/p/metal-sheets/2103791), à découper ; la grille à trous de 1 mm reste sur devis.
+
+</FichePiece>
+
+## Épandage
+
+L’eau filtrée part par gravité vers le parc au repos, loin du puits, sans rejet ponctuel. La gravité ne donne que ≈ 0,1 bar.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Drain agricole annelé perforé Ø 80, un par parc** (retenu) | Ø 80 mm, couronne de 25 m | PVC | — (gravité, ≈ 0,1 bar suffit) | Rincer au jet s’il se bouche ; posé au sol, se déplace | ≈ 53,90 € la couronne de 25 m (2,16 €/m) | Bricolage | [Drain Ø 80 × 25 m (Castorama)](https://www.castorama.fr/drain-annele-diametre-80-mm-l-25-m-fitt/3396049025089_CAFR.prd), [Bricomarché](https://www.bricomarche.com/p/drain-annele-pvc-d80/3396049025089) |
+| Drain annelé Ø 100 | Ø 100 mm, 25 m | PVC | — | Idem | ≈ 79,90 € | Brico Dépôt | [Drain Ø 100](https://www.bricodepot.fr/p/6503000000420/drain-annele-pvc-d-10-cm-longueur-25-m-jaune-perfore-et-manchonne) |
+| Tuyau poreux (suintant) | Ø 13 à 16 mm, 25 m | Caoutchouc recyclé | **0,5 à 1 bar** minimum | Se colmate avec une eau chargée | Prix non relevé | Bricolage | [Tuyau poreux 25 m](https://www.castorama.fr/tuyau-d-arrosage-poreux-l-25-m-x-13-16-mm-noir/8000625903511_CAFR.prd) |
+| **Vanne 3 voies motorisée** (retenue, aiguillage) | DN 32 à 50 | Laiton ou PVC-U | **24 V** | Aucun | ≈ 65,99 € (laiton DN 32, 24 V) ; PVC-U **sur devis** | ManoMano, Bevo | [Vanne 3 voies DN 32, 24 V](https://www.manomano.fr/p/vanne-a-bille-motorisee-3-voies-dn32-en-laiton-pour-systeme-de-climatisation-commande-electrique-dc-24v-209264965), [Bevo, PVC-U 24 V](https://www.bevo.com/en/index.php/detail/d3fa542a9b161c45f1d164ff9cda8349) |
+
+**Retenu : un drain Ø 80 de 25 m par parc, aiguillé par une vanne 3 voies motorisée vers le parc au repos.** Le tuyau poreux demande au moins 0,5 bar, la gravité en donne ≈ 0,1 : il est exclu. Ø 80 suffit au débit d’une zone (≈ 18 L/min). La longueur des drains est un paramètre ; leur tracé sur les parcs viendra avec les plans des parcs.
+
+<FichePiece image="/plans/nettoyage-drain.svg" nom="Drain agricole annelé perforé Ø 80">
+
+**À quoi ça sert** : posé dans le parc au repos, il répand l’eau filtrée sur toute sa longueur par ses fentes, au lieu de la rejeter en un point.
+
+**Fiche produit** : [Drain annelé Ø 80 × 25 m (Castorama)](https://www.castorama.fr/drain-annele-diametre-80-mm-l-25-m-fitt/3396049025089_CAFR.prd).
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-vanne-3-voies.svg" nom="Vanne 3 voies motorisée">
+
+**À quoi ça sert** : elle envoie l’eau filtrée dans le drain du Parc A ou dans celui du Parc B, celui qui se repose cette semaine.
+
+**Fiche produit** : [Vanne à bille 3 voies DN 32, 24 V (ManoMano)](https://www.manomano.fr/p/vanne-a-bille-motorisee-3-voies-dn32-en-laiton-pour-systeme-de-climatisation-commande-electrique-dc-24v-209264965).
+
+</FichePiece>
+
+## Buses de lavage
+
+8 buses aux places réservées (4 en façade, 4 à l’arrière), en **2 zones** lavées l’une après l’autre, sur des **lignes en polyéthylène 25 mm** le long des murs, arrivées par la gaine eau.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Rain Bird 8 VAN en demi-cercle, sur adaptateur PA-8S et té** (retenue) | Portée 1,8 à 2,4 m ; secteur réglable de 0 à 330° | Plastique, filtre intégré | Réseau, **1,0 à 2,1 bar** (optimum 2,1) : **4,5 L/min à 2,1 bar** en demi-cercle | Filtre à rincer ; secteur réglé une fois | ≈ 2,80 € la buse (lot de 5 à 14 €) ; PA-8S ≈ 2,83 £ (boîte de 250) | Jardineries, grossistes en arrosage | [Rain Bird VAN](https://www.rainbird.com/products/van-series-variable-arc-nozzles), [tableaux de performance](https://rainbird.com/media/4184), [lot de 5](https://www.manomano.fr/p/buses-de-diffusion-8-van-portee-240-metres-pack-x-5-offre-exclusive-88690240), [PA-8S](https://www.bosta.com/rain-bird-sprinkler-adaptor-pa-8-s-7008115m?fs=1), [série PA](https://www.rainbird.com/fr/products/adaptateurs-pour-arbustes-de-la-serie-pa) |
+| La même buse en quart de cercle (angles) | Portée 2,4 m à 2,1 bar | Idem | 2,7 L/min à 2,1 bar | Idem | Idem | Idem | [tableaux de performance](https://rainbird.com/media/4184) |
+| Rain Bird R-VAN (rotative) | Portées de plusieurs mètres (voir la fiche) | Plastique | Pression : voir la fiche | Idem | Prix non relevé | Idem | [R-VAN](https://www.rainbird.com/fr/products/buses-rotatives-r-van) |
+
+Débit de la 8 VAN en demi-cercle selon la pression (tableau métrique Rain Bird) :
+
+| Pression aux buses | Portée | Débit d’une buse | Débit d’une zone (4 buses) |
+| --- | --- | --- | --- |
+| 1,0 bar | 1,8 m | 3,2 L/min | 12,8 L/min |
+| 1,5 bar | 2,1 m | 3,8 L/min | 15,2 L/min |
+| 2,0 bar | 2,3 m | 4,4 L/min | 17,6 L/min |
+| 2,1 bar | 2,4 m | 4,5 L/min | 18,0 L/min |
+
+**Retenu : 8 VAN en demi-cercle.** Posée contre un mur, une buse en demi-cercle arrose le sol devant elle sans mouiller le mur ; sa portée (2,4 m) couvre la moitié de l’abri de 3 m depuis chaque côté ; elle travaille dès 1 bar, ce qu’un réseau donne toujours. Une rotative n’apporte rien : la VAN couvre déjà l’abri. Le **trempage puis rinçage** par zones ramollit ce qui colle aux croisements des lattes. Lignes en polyéthylène 25 mm : ≈ 41,90 € la couronne de 25 m (16 bar, GSB), tés à compression 25 × ½″ mâle ≈ 4 € ; adaptateur PA-8S ≈ 5 € à l’unité.
+
+<FichePiece image="/plans/nettoyage-buse.svg" nom="Buse Rain Bird 8 VAN sur adaptateur PA-8S et té">
+
+**À quoi ça sert** : vissée sous la ligne de lavage, elle arrose en demi-cercle le sol de l’Abri devant le mur, jusqu’à 2,4 m.
+
+**Fiche produit** : [Buses 8 VAN, lot de 5 (ManoMano)](https://www.manomano.fr/p/buses-de-diffusion-8-van-portee-240-metres-pack-x-5-offre-exclusive-88690240), [adaptateur PA-8S (Bosta)](https://www.bosta.com/rain-bird-sprinkler-adaptor-pa-8-s-7008115m?fs=1).
+
+</FichePiece>
+
+## Électrovannes
+
+Une vanne par zone de lavage, sur la nourrice. Elle doit s’ouvrir quelle que soit la pression du réseau, et le boîtier doit savoir si elle est ouverte.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Vanne à bille motorisée « 5 fils », à contacts de position** (retenue) | DN 15 à 20 | Laiton, bille inox | **24 V** ; ouvre et ferme par moteur, reste en place sans courant | Aucun ; manœuvrer de temps en temps | 5 fils **à confirmer par devis** ; ≈ 63,76 € en 3 fils, ≈ 64,79 € en 2 fils | Tameson, ManoMano, Fruugo | [G3/4″ 24 V continu à contacts de fin de course (Tameson)](https://tameson.com/products/bl2ba-034-ag4-024dc-g3-4inch-24vdc-2-way-brass-electrical-ball-valve-bl2ba), [3 fils DN 15/20](https://www.manomano.fr/p/vanne-a-bille-motorisee-en-laiton-a-2-voies-et-3-fils-pour-climatiseur-dn15-dn20-219046278), [2 fils DN 15](https://www.fruugo.fr/vanne-a-bille-electrique-bsp-en-laiton-motorise-mini-dn15-12-po-dc9-24v-2-fils-configuration-de-retour-automatique/p-339964531-745755855) |
+| Électrovanne d’arrosage à membrane | 1″ | Plastique | 24 V **alternatif** ; demande au moins ≈ 1 bar (plage 1,04 à 10,4 bar) | Membrane à changer | ≈ 26,10 € (Rain Bird 100-HV) | Grossistes en arrosage | [Rain Bird 100-HV](https://dvs-beregnung.de/electrovanne-hv-vanne-1-ff-100-hv-rain-bird-h01000), [plage de pression](https://www.rainbird.com/fr/professionals/specifier/vannes-en-plastique) |
+| Électrovanne PVC 24 V | 26 × 34 | PVC | 24 V | Membrane | Prix non relevé | Bricomarché | [Techno 24 V](https://www.bricomarche.com/p/electrovanne-24vmm-26x34-techno/3539259865919) |
+
+**Retenue : vanne à bille motorisée 24 V « 5 fils ».** Elle n’a pas de pression minimale (une électrovanne à membrane en demande ≈ 1 bar) ; ses deux contacts de position disent au boîtier si elle est ouverte ou fermée ; elle est en 24 V continu comme le moteur. Une coupure de courant la laisse dans sa position : le boîtier ferme tout au redémarrage, et le compteur d’eau surveille.
+
+<FichePiece image="/plans/nettoyage-vanne-a-bille.svg" nom="Vanne à bille motorisée 24 V à contacts de position">
+
+**À quoi ça sert** : elle ouvre puis ferme l’eau d’une zone de lavage ; ses contacts disent au boîtier si elle est bien ouverte ou fermée.
+
+**Fiche produit** : [Vanne à bille G3/4″ 24 V continu, contacts de fin de course (Tameson)](https://tameson.com/products/bl2ba-034-ag4-024dc-g3-4inch-24vdc-2-way-brass-electrical-ball-valve-bl2ba).
+
+</FichePiece>
+
+## Nourrice et réducteur
+
+La rampe de distribution de l’eau de lavage, de bas en haut dans le sens de l’eau : arrivée depuis le coffret technique, **réducteur de pression**, **manomètre**, **robinet de purge** au point bas de la nourrice (vidange avant le gel), puis les deux vannes (une par zone). La vanne générale et le compteur de chaque circuit sont dans le coffret technique.
+
+Elle est **hors de la console**, qui débordait (tests humains, ticket #35), dans un **petit coffret étanche** en polyester IP66, plaque de montage et presse-étoupes, ≈ 110 € (estimation à relever). ~~Le coffret de 300 × 700 × 200 mm était fixé sur la face extérieure du côté gauche du préau.~~ Depuis le ticket #47, un coffret **étroit et debout** de 500 × 180 × 200 mm (hauteur × largeur × profondeur) est fixé par une équerre **sur le mur du pignon technique, dans son angle arrière**, sa porte tournée vers l’arrière. On l’ouvre debout derrière l’abri, hors de l’enclos, sans console devant soi. Il ne dépasse pas de la face gauche du préau. Son dessous est à 2 cm au-dessus du plancher (PHE + 32 cm). Le manomètre, la purge et les vannes sont entre 0,94 et 1,30 m du sol tant que la PHE le permet ; avec un plancher haut, un marchepied reste à prévoir. Les deux lignes sortent par le dessus du coffret, montent droit contre le pignon et entrent par leur propre passage, près de l’angle arrière.
+
+| Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Réducteur de pression réglable, avec manomètre** (retenu) | 3/4″ (DN 20), réglage 1 à 6 bar | Laiton | Réseau | Filtre à rincer ; réglé une fois sur place | Watts Precisio 3/4″ ≈ 98,14 € (≈ 64,04 € au premier relevé) ; Caleffi 5350 **sur devis** | Négoce de plomberie | [Watts Precisio F 3/4″](https://www.rueducommerce.fr/p/m26049526456.html) |
+| Réducteur sans manomètre | 3/4″, réglage 1,5 à 5 bar | Laiton DZR | Réseau | Manomètre à ajouter | ≈ 70,75 € (Watts Redufix) | Bricolage | [Watts Redufix](https://www.rueducommerce.fr/p/m26049526557.html) |
+| Réducteur avec filtre et manomètre, sans marque | 3/4″, 0,5 à 6 bar | Laiton | Réseau | Qualité inconnue | Prix non relevé | ManoMano | [Réducteur avec manomètre](https://www.manomano.fr/p/water-pressure-reducer-3-4-20-27-inch-dn-20-with-pressure-gauge-and-filter-reusable-brass-pressure-regulator-282439995) |
+
+**Retenu : un réducteur réglable avec manomètre, suivi d’un manomètre lisible sur la nourrice.** On règle le réducteur à la lecture du manomètre ; une marque connue garde son réglage et se répare. Manomètre, tés et robinet de purge : prix non relevés.
+
+<FichePiece image="/plans/nettoyage-reducteur.svg" nom="Réducteur de pression et manomètre">
+
+**À quoi ça sert** : il abaisse la pression du réseau à ≈ 2,4 bar et la tient constante, pour que les buses reçoivent leur 2,1 bar ; le manomètre montre la pression réglée.
+
+**Fiche produit** : [Watts Precisio F 3/4″ (Rue du Commerce)](https://www.rueducommerce.fr/p/m26049526456.html), ≈ 98,14 €.
+
+</FichePiece>
+
+## Pression et débit : exigence d’installation
+
+Pour **2,1 bar aux buses** (optimum Rain Bird), une zone de 4 buses demande **≈ 18 L/min** (4 × 4,5 L/min).
+
+- **Réglage du réducteur : ≈ 2,4 bar.** Depuis le coffret de la nourrice sur le pignon (ticket #47), la montée jusqu’aux buses de la façade (les plus hautes) est de 2,08 m, soit 0,20 bar (~~2,29 m et 0,22 bar depuis le préau~~). La ligne (≈ 7,6 m de PE 25 de 20,4 mm intérieur et 6 coudes ; ~~≈ 8,6 m et 8 coudes~~) en perd ≈ 0,07 bar, en comptant toute la zone, 18 L/min, sur toute sa longueur. 2,1 + 0,20 + 0,07 ≈ 2,4 bar ; le réglage fin se fait sur place, à la lecture du manomètre. Le calcul est dans le modèle (`nettoyage.hydraulique`) : la montée ne dépend pas de la hauteur du plancher, coffret et buses montant avec lui.
+- **Débit du réseau : au moins 18 L/min**, pendant qu’une zone lave.
+- **Sous ≈ 2,7 bar d’entrée, le réducteur ne régule plus** : il laisse passer ce qu’il reçoit, moins sa propre perte. Avec 2 bar d’entrée, les buses reçoivent ≈ 1,4 bar, soit ≈ 3,8 L/min chacune (≈ 15 L/min la zone) : c’est encore dans leur plage (1,0 à 2,1 bar), la portée passe de 2,4 à ≈ 2,1 m. Le lavage marche, un peu moins loin.
+
+### Mesurer sur place
+
+La pression et le débit du réseau ne sont pas connus (entre 2 et 4 bar supposés) : à mesurer avant de commander.
+
+1. **Pression statique** : visser un manomètre (0 à 10 bar, filetage de robinet) sur un robinet extérieur, tous les autres robinets fermés, et ouvrir en grand. Lire la pression. Refaire la mesure à une heure de forte consommation : c’est la plus basse qui compte.
+2. **Débit** : ouvrir le même robinet en grand au-dessus d’un seau de volume connu (10 L) et chronométrer le remplissage. Débit (L/min) = volume (L) × 60 ÷ temps (s). 10 L en 30 s font 20 L/min : c’est assez. Plus de 33 s pour 10 L, le réseau donne moins de 18 L/min : la zone de lavage reçoit moins d’eau, ou passe à 3 buses.
+3. **Les deux à la fois** (si possible) : manomètre sur un robinet, débit mesuré sur un autre ; la pression lue pendant que l’eau coule est celle que verra le réducteur.
+
+Une pression statique de 2,7 bar ou plus et un débit d’au moins 18 L/min : le réducteur réglé à 2,4 bar donne l’optimum aux buses.
+
+## Lexique
+
+Les mots du métier qu’emploie cette page, chacun avec le dessin de la pièce tiré du modèle.
+
+<FichePiece image="/plans/nettoyage-palier.svg" nom="Palier">
+
+Le support qui tient le bout d’un axe qui tourne. Ici, une petite pièce en plastique technique vissée sur la rive du bac (une **applique**, à deux trous) ; dedans, une **rotule** (une bille percée) laisse l’axe tourner et s’incliner un peu, sans graisse.
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-tendeur.svg" nom="Tendeur">
+
+Une tige filetée qui tire le palier du rouleau du fond vers l’arrière de l’Abri. En vissant l’écrou, on éloigne les deux rouleaux : la bande se tend et ne patine plus. On le retend quand la bande s’est allongée.
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-racleur.svg" nom="Racleur">
+
+Une lame souple plaquée contre la bande là où elle fait demi-tour sur le rouleau extérieur. La bande passe, la lame reste : tout ce que la bande porte tombe devant elle, sur la grille. La lame s’use et se remplace.
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-motoreducteur.svg" nom="Motoréducteur">
+
+Un moteur électrique et un **réducteur** (des engrenages) dans un même boîtier : le moteur tourne vite et sans force, l’arbre de sortie tourne lentement et avec force. Une **vis sans fin** ne peut pas être entraînée par la charge : le tapis reste en place quand le moteur s’arrête.
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-reducteur.svg" nom="Réducteur de pression">
+
+Une vanne qui se règle à la main (une vis sur le dessus) et qui laisse passer l’eau du réseau à une pression plus basse et constante, quelle que soit la pression d’arrivée au-dessus de celle réglée. Le **manomètre**, à côté, affiche la pression en bar.
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-te.svg" nom="Té à compression">
+
+Un raccord en forme de T qui se monte sur le tube polyéthylène sans colle ni outil : on enfonce le tube et on serre l’écrou, qui écrase une bague contre lui et rend le joint étanche. La branche du milieu, filetée, reçoit l’adaptateur de la buse.
+
+</FichePiece>
+
+<FichePiece image="/plans/nettoyage-vanne-3-voies.svg" nom="Vanne 3 voies">
+
+Une vanne à une entrée et deux sorties : un moteur tourne sa bille pour envoyer l’eau dans l’une ou l’autre. Ici, vers le drain du Parc A ou celui du Parc B.
+
+</FichePiece>

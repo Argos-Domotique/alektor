@@ -18,6 +18,7 @@ const config: Config = {
   tagline: TAGLINE,
   url: `https://${OWNER}.github.io`,
   baseUrl: `/${REPO}/`,
+  favicon: 'img/alektor.svg',
 
   organizationName: OWNER,
   projectName: REPO,
@@ -70,6 +71,10 @@ const config: Config = {
     },
     navbar: {
       title: TITLE,
+      logo: {
+        alt: 'Alektor',
+        src: 'img/alektor.svg',
+      },
       items: [
         {
           to: '/',

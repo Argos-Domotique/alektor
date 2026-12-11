@@ -1,0 +1,123 @@
+.guide {
+  margin-bottom: 2rem;
+}
+
+.repere {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.3rem;
+  border: 2px solid #b5532a;
+  border-radius: 999px;
+  color: #b5532a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+  text-decoration: none;
+  background: #fff;
+}
+
+.repere:hover {
+  text-decoration: none;
+  color: #fff;
+  background: #b5532a;
+}
+
+.liste td {
+  vertical-align: top;
+}
+
+.etape {
+  margin: 2rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.titre {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--ifm-color-primary);
+  font-size: 1.1rem;
+}
+
+.corps {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.vue {
+  flex: 0 0 46%;
+  max-width: 46%;
+  padding: 0.4rem;
+  border-radius: var(--ifm-global-radius);
+  /* Le trait du dessin est sombre : fond clair aussi en thème sombre. */
+  background: #f4f7fa;
+}
+
+.vue img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.texte {
+  flex: 1;
+  min-width: 0;
+}
+
+.besoins dt {
+  font-weight: 700;
+  margin-top: 0.4rem;
+}
+
+.besoins dd {
+  margin: 0 0 0.4rem;
+}
+
+.besoins ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.besoins li {
+  margin-bottom: 0.25rem;
+}
+
+.besoins p {
+  margin: 0;
+}
+
+.reference {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+}
+
+.consignes li {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .corps {
+    flex-direction: column;
+  }
+
+  .vue {
+    max-width: 100%;
+    width: 100%;
+  }
+}

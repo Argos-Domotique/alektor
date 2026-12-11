@@ -1,13 +1,13 @@
 ---
-sidebar_label: "Choisir les portes et les dessiner dans les plans"
+sidebar_label: "Intégrer la porte Thyra dans les plans"
 sidebar_position: 1
 ---
 
-# Choisir les portes et les dessiner dans les plans
+# Intégrer la porte Thyra dans les plans
 
 > Extrait de la feuille de route.
 
-**État.** Ouvrable.
+**État.** Bloquée : il reste **thyra/conception-porte** (1 sur 2).
 
 **Nom.** `choix-portes`
 
@@ -15,14 +15,16 @@ sidebar_position: 1
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Le propriétaire choisit ses portes en connaissance de cause : un comparatif des portes et trappes automatiques pour poulailler qui existent déjà (guillotine ou battante, dimensions, alimentation, fins de course, sécurité anti-écrasement, prix, où les acheter) mène à un choix. La porte abri → préau et les trappes vers le Parc A et le Parc B sont ensuite dessinées pour de vrai dans la vue 3D et les plans, à la place de leurs Réservations, et entrent dans la liste des pièces chiffrée.
+**Objectif.** Le propriétaire voit ses vraies portes dans les plans et dans le prix : la porte automatique Thyra, conçue comme un produit à part entière dans son propre dépôt (mécanique, électronique, boîtier, matériaux, API), est dessinée pour de vrai à la place des Réservations de la porte abri → préau et des trappes vers le Parc A et le Parc B, et entre dans la liste des pièces chiffrée. La façade suit la porte (la fenêtre est remontée si la porte ouverte la masque) ; la place de deux antennes RFID, une de chaque côté de chaque passage, reste réservée.
 
 **Bloquée par.**
 
 - **plans-abri-preau** — les Réservations à remplacer sont dans les plans de l’abri et du préau.
+- **thyra/conception-porte** — la porte, ses cotes, ses pièces et son API sont conçues dans le dépôt Thyra.
 
 **Hors périmètre.**
 
-- Le programme qui ouvre et ferme les portes → `portes-automatiques`.
-- L’essai physique des portes choisies → `banc-essai`.
-- Le coffret et le câblage → `choix-coffret`.
+- La conception de la porte, son programme et son essai physique → dépôt Thyra.
+- Les règles du poulailler qui commandent les portes → `portes-automatiques`.
+- L’alimentation et le câblage des portes depuis le coffret → `choix-coffret`.
+- Le lecteur RFID et la logique d’entrée et de sortie des poules → *Suivi individuel par bague RFID* (Plus tard).

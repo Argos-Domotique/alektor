@@ -18,11 +18,12 @@ from array import array
 from collections import Counter
 from dataclasses import dataclass
 
-from alektor import reservations
+from alektor import nettoyage, reservations
 from alektor.chassis import ACIER
 from alektor.etapes import etape, par_etape
 from alektor.modele import Modele
 from alektor.piece import Piece
+from alektor.scenario import scenario
 
 # Écart de corde de la triangulation (mm) : assez fin pour des tubes ronds.
 TOLERANCE_MAILLAGE = 1.0
@@ -91,6 +92,33 @@ MATERIAUX = {
                                                   maille=MAILLE_13),
     "Grillage soudé galvanisé maille 13 mm, agrafé sur cadre 27×40": Rendu((0.60, 0.62, 0.63), 0.7, 0.50,
                                                                          maille=MAILLE_13),
+    # Le Nettoyage (nettoyage.py).
+    "Contreplaqué extérieur CTBX 15 mm": Rendu((0.62, 0.42, 0.24), 0.0, 0.70),
+    "Membrane EPDM 1,14 mm": Rendu((0.05, 0.05, 0.05), 0.0, 0.85),
+    "PVC gris d’évacuation": Rendu((0.55, 0.57, 0.58), 0.0, 0.40),
+    "Polypropylène blanc 1 mm, boucle soudée en usine": Rendu((0.90, 0.90, 0.87), 0.0, 0.35),
+    "Polymère sans graissage (palier igus)": Rendu((0.85, 0.65, 0.10), 0.0, 0.50),
+    "Inox A2": Rendu((0.75, 0.76, 0.77), 0.9, 0.25),
+    "Lame polyuréthane sur cornière galvanisée, deux ressorts": Rendu((0.80, 0.45, 0.10), 0.3, 0.55),
+    "Motoréducteur à vis sans fin, carter aluminium": Rendu((0.30, 0.32, 0.35), 0.8, 0.40),
+    "Boîtier plastique étanche, aimant": Rendu((0.15, 0.30, 0.60), 0.0, 0.40),
+    # Le Nettoyage sur la console.
+    "Polypropylène gris, bac norme Europe": Rendu((0.42, 0.44, 0.46), 0.0, 0.55),
+    "Tôle d’acier galvanisé 1,5 mm": Rendu((0.68, 0.70, 0.71), 0.8, 0.40),
+    "Inox perforé 1,5 mm, trous Ø1 mm": Rendu((0.80, 0.81, 0.82), 0.9, 0.35),
+    "Nylon filtrant 200 µm": Rendu((0.95, 0.95, 0.92), 0.0, 0.90),
+    "PEHD noir soudé": Rendu((0.08, 0.08, 0.09), 0.0, 0.60),
+    "Laiton": Rendu((0.78, 0.60, 0.25), 1.0, 0.35),
+    "Polyéthylène noir PE 25": Rendu((0.06, 0.06, 0.06), 0.0, 0.50),
+    "Manomètre : boîtier inox, cadran Ø63": Rendu((0.85, 0.86, 0.87), 0.9, 0.20),
+    "Vanne motorisée : corps laiton, servomoteur 24 V": Rendu((0.20, 0.22, 0.25), 0.2, 0.50),
+    "Drain agricole PVC annelé perforé": Rendu((0.90, 0.72, 0.10), 0.0, 0.60),
+    "Aluminium, cornière de glissière": Rendu((0.82, 0.83, 0.85), 0.9, 0.30),
+    # Le Lavage : la nourrice dans son coffret, les lignes et les buses.
+    "Polyester gris clair, coffret étanche IP66": Rendu((0.80, 0.81, 0.79), 0.0, 0.50),
+    "Buse Rain Bird : plastique, vis de réglage inox": Rendu((0.20, 0.55, 0.85), 0.0, 0.45),
+    "Plastique noir, adaptateur Rain Bird": Rendu((0.10, 0.10, 0.11), 0.0, 0.50),
+    "Polypropylène noir, raccord à compression": Rendu((0.14, 0.14, 0.16), 0.0, 0.55),
 }
 COULEUR_RESERVATION_PAR_DEFAUT = (0.8, 0.8, 0.8)
 PREFIXE_RESERVATION = "Réservation : "
@@ -247,11 +275,17 @@ def _chunk(type_: bytes, contenu: bytes, bourrage: bytes) -> bytes:
     return struct.pack("<I4s", len(contenu), type_) + contenu
 
 
+# Les groupes que la vue 3D montre aussi élément par élément (ticket #41) :
+# chaque élément et ses désignations, dans l’ordre de leurs cases.
+_ELEMENTS = {nettoyage.GROUPE_LAVAGE: nettoyage.ELEMENTS_LAVAGE}
+
+
 def glb(modele: Modele) -> bytes:
     """Le modèle en glTF 2.0 binaire (.glb) : un nœud par groupe, un nœud
-    enfant par pièce, nommés pour être affichés ou masqués, chaque pièce avec
-    ses données dans ses extras, la scène les étapes de montage dans les
-    siennes. Les pièces identiques partagent un même
+    enfant par pièce (ou, pour un groupe en éléments, par élément, ses pièces
+    dessous), nommés pour être affichés ou masqués, chaque pièce avec
+    ses données dans ses extras, la scène les étapes de montage et le
+    scénario du nettoyage dans les siennes. Les pièces identiques partagent un même
     maillage, placé par la translation du nœud. Un matériau 3D par matériau
     réel (et par Réservation) ; grillage, filet et grilles portent une texture
     de maille embarquée."""
@@ -288,6 +322,7 @@ def glb(modele: Modele) -> bytes:
 
     for groupe in groupes:
         enfants = []
+        par_element: dict[str, list[int]] = {}
         for piece in modele.groupe(groupe):
             positions, normales = _triangles(piece.locale)
             g = cles.index(_cle_materiau(piece))
@@ -312,6 +347,15 @@ def glb(modele: Modele) -> bytes:
                 "translation": list(_sommet(piece.position)),
                 "extras": _extras(piece, identiques),
             })
+            if groupe in _ELEMENTS:
+                (element,) = [e for e, ds in _ELEMENTS[groupe].items()
+                              if piece.designation in ds]
+                par_element.setdefault(element, []).append(len(noeuds) - 1)
+            else:
+                enfants.append(len(noeuds) - 1)
+        # Un groupe en éléments : un nœud par élément, ses pièces dessous.
+        for element in _ELEMENTS.get(groupe, {}):
+            noeuds.append({"name": element, "children": par_element[element]})
             enfants.append(len(noeuds) - 1)
         noeuds.append({"name": groupe, "children": enfants})
         racines.append(len(noeuds) - 1)
@@ -323,7 +367,8 @@ def glb(modele: Modele) -> bytes:
         "asset": {"version": "2.0", "generator": "alektor/plans"},
         "scene": 0,
         "scenes": [{"name": "Alektor", "nodes": racines,
-                    "extras": {"etapes": par_etape(modele)}}],
+                    "extras": {"etapes": par_etape(modele),
+                               "nettoyage": scenario(modele)}}],
         "nodes": noeuds,
         "meshes": maillages,
         "materials": materiaux,
