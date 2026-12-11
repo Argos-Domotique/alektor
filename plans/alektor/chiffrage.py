@@ -178,7 +178,7 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("MOTOREDUCTEUR-DOGA-24V", "u", designation="Motoréducteur du tapis"),
     RegleDebit("CAPTEUR-HALL", "u", designation="Capteur de rotation"),
     RegleDebit("ACIER-TC-30x30x2", "m", materiau=ACIER, section="Tube carré 30×30×2"),
-    RegleDebit("BAC-EUROPE-600x400x220", "u", designation="Bac à fientes"),
+    RegleDebit("BAC-EUROPE-600x400x120", "u", designation="Bac à fientes"),
     RegleDebit("CAPOT-BACS-FIENTES", "u", designation="Capot des bacs à fientes"),
     RegleDebit("GRILLE-INOX-PERFOREE", "u", designation="Grille filtrante"),
     RegleDebit("CHAUSSETTE-NYLON-200", "u", designation="Chaussette filtrante"),

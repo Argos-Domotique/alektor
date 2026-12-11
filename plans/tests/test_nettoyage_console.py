@@ -1,8 +1,11 @@
 """Le Nettoyage sur la console (ticket #28) : bacs à fientes et leur capot,
 grilles filtrantes et chaussettes, collecteur, vanne 3 voies et drains,
 vérifiés sur la géométrie du modèle pour plusieurs jeux de paramètres. La
-nourrice n’y est plus (ticket #35, test_nourrice.py)."""
+nourrice n’y est plus (ticket #35, test_nourrice.py). Depuis le ticket #36,
+la grille reçoit ce que le racleur fait tomber et le trop-plein de secours :
+elle est sous les deux, pentue à 30 à 35°, et le collecteur est sous elle."""
 
+import math
 from collections import Counter
 
 import FreeCAD
@@ -89,7 +92,7 @@ def test_les_bacs_a_fientes_sont_a_la_norme_europe(jeu):
     for bac in _de(modele, "Bac à fientes"):
         b = bac.forme.BoundBox
         assert sorted((round(b.XLength), round(b.YLength), round(b.ZLength))) == [
-            220, 400, 600], bac.nom
+            120, 400, 600], bac.nom
         # Ouvert par-dessus : bien moins de matière que sa boîte.
         assert bac.forme.Volume < 0.2 * b.XLength * b.YLength * b.ZLength, bac.nom
 
@@ -103,22 +106,66 @@ def test_les_reservations_remplacees_n_existent_plus(jeu):
     assert "Coffret technique" in designations
 
 
-def test_chaque_bac_a_fientes_est_sous_un_racleur(jeu):
+def _grille_de(modele, piece):
+    """La grille de la bande de la pièce (même lieu « bande k »)."""
+    (lieu,) = [m for m in ("bande 1", "bande 2", "bande 3", "bande 4")
+               if f" {m} " in f" {piece.nom} "]
+    (grille,) = [g for g in _de(modele, "Grille filtrante") if f" {lieu} " in f" {g.nom} "]
+    return grille
+
+
+def _pente_degres(grille):
+    g = grille.forme.BoundBox
+    xa, xb = g.XMin + 5, g.XMax - 5
+    return math.degrees(math.atan2(_dessous_a(grille.forme, xb) - _dessous_a(grille.forme, xa),
+                                   xb - xa))
+
+
+def test_la_grille_est_sous_le_racleur_et_sous_le_trop_plein(jeu):
+    """Le racleur fait tomber sur la grille ce que porte la bande (fientes
+    chaque jour, eau et résidus au lavage) ; le trop-plein du Bac de
+    rétention, une sécurité, se vide sur la même grille."""
+    _, modele = jeu
+    for racleur in _de(modele, "Racleur"):
+        r = racleur.forme.BoundBox
+        g = _grille_de(modele, racleur).forme.BoundBox
+        assert g.XMin <= r.XMin and r.XMax <= g.XMax, racleur.nom
+        assert r.YMin <= g.YMin and g.YMax <= r.YMax, racleur.nom
+        assert g.ZMax < r.ZMin, racleur.nom
+    for trop_plein in _de(modele, "Trop-plein"):
+        t = trop_plein.forme.BoundBox
+        grille = _grille_de(modele, trop_plein)
+        g = grille.forme.BoundBox
+        assert g.XMin <= t.XMin and t.XMax <= g.XMax, grille.nom
+        assert g.YMin <= t.YMin and t.YMax <= g.YMax, grille.nom
+        assert g.ZMax <= t.ZMin, grille.nom
+
+
+def test_la_grille_est_pentue_de_30_a_35_degres_vers_les_bacs(jeu):
+    """Assez pentue pour que des fientes collantes y glissent aussi à sec (à
+    confirmer au banc d’essai) ; le bout bas, côté extérieur."""
+    _, modele = jeu
+    for grille in _de(modele, "Grille filtrante"):
+        assert 30 <= _pente_degres(grille) <= 35, grille.nom
+        assert math.isclose(_pente_degres(grille),
+                            nettoyage.PENTE_GRILLE, abs_tol=0.1), grille.nom
+
+
+def test_chaque_bac_a_fientes_est_sous_le_bout_bas_de_la_grille_de_sa_bande(jeu):
     p, modele = jeu
-    racleurs = _de(modele, "Racleur")
-    par_racleur = Counter()
+    par_grille = Counter()
     for bac in _de(modele, "Bac à fientes"):
         b = bac.forme.BoundBox
-        dessus = [r for r in racleurs
-                  if b.XMin <= r.forme.BoundBox.XMin and r.forme.BoundBox.XMax <= b.XMax + TOL
-                  and r.forme.BoundBox.YMin <= b.YMin and b.YMax <= r.forme.BoundBox.YMax
-                  and b.ZMax <= r.forme.BoundBox.ZMin]
-        assert len(dessus) == 1, bac.nom
-        par_racleur[dessus[0].nom] += 1
-    assert sorted(par_racleur.values()) == [2] * p.bandes_tapis
+        grille = _grille_de(modele, bac)
+        g = grille.forme.BoundBox
+        assert b.XMin < g.XMin < b.XMax, bac.nom
+        assert g.YMin <= b.YMin and b.YMax <= g.YMax, bac.nom
+        assert b.ZMax < g.ZMin, bac.nom
+        par_grille[grille.nom] += 1
+    assert sorted(par_grille.values()) == [2] * p.bandes_tapis
 
 
-def test_le_capot_couvre_les_bacs_et_s_ouvre_sous_la_sortie_du_tapis(jeu):
+def test_le_capot_couvre_les_bacs_et_s_ouvre_sous_le_bout_bas_de_la_grille(jeu):
     _, modele = jeu
     bacs = _de(modele, "Bac à fientes")
     for capot in _de(modele, "Capot des bacs à fientes"):
@@ -128,31 +175,28 @@ def test_le_capot_couvre_les_bacs_et_s_ouvre_sous_la_sortie_du_tapis(jeu):
         assert len(sous) == 2, capot.nom
         for b in sous:
             assert c.XMin <= b.XMin and c.ZMax > b.ZMax, capot.nom
-        # La fente : sous chaque racleur, une verticale passe sans toucher le capot.
-        (racleur,) = [r for r in _de(modele, "Racleur")
-                      if r.forme.BoundBox.YMin <= c.Center.y <= r.forme.BoundBox.YMax]
-        r = racleur.forme.BoundBox
-        assert _passe_librement(capot.forme, (r.XMin + r.XMax) / 2, c.Center.y)
+        # La fente : là où les solides quittent la grille, une verticale passe
+        # sans toucher le capot, au droit de chaque bac.
+        g = _grille_de(modele, capot).forme.BoundBox
+        assert c.ZMax < g.ZMin, capot.nom
+        for b in sous:
+            assert _passe_librement(capot.forme, g.XMin - 2, (b.YMin + b.YMax) / 2), capot.nom
 
 
-def test_la_grille_est_sous_la_sortie_des_bacs_de_retention_et_au_dessus_d_un_bac(jeu):
+def test_le_collecteur_recoit_l_eau_qui_traverse_la_grille(jeu):
+    """Sous la grille, de son bout haut jusqu’au-delà du racleur : l’eau qui la
+    traverse ne tombe pas dans un bac à fientes."""
     _, modele = jeu
-    grilles = _de(modele, "Grille filtrante")
-    bacs = _de(modele, "Bac à fientes")
-    for trop_plein in _de(modele, "Trop-plein"):
-        t = trop_plein.forme.BoundBox
-        (grille,) = [g for g in grilles
-                     if g.forme.BoundBox.XMin <= t.XMin and t.XMax <= g.forme.BoundBox.XMax
-                     and g.forme.BoundBox.YMin <= t.YMin and t.YMax <= g.forme.BoundBox.YMax]
-        g = grille.forme.BoundBox
-        assert g.ZMax <= t.ZMin, grille.nom
-        # Inclinée vers le bac : son bout bas, côté extérieur, au-dessus d’un bac.
-        assert _dessous_a(grille.forme, g.XMin + 1) < _dessous_a(
-            grille.forme, g.XMax - 1) - 10, grille.nom
-        (bac,) = [b for b in bacs
-                  if b.forme.BoundBox.XMin <= g.XMin <= b.forme.BoundBox.XMax
-                  and b.forme.BoundBox.YMin <= g.YMin and g.YMax <= b.forme.BoundBox.YMax]
-        assert bac.forme.BoundBox.ZMax <= g.ZMin, grille.nom
+    (collecteur,) = _de(modele, "Collecteur d’eau filtrée")
+    k = collecteur.forme.BoundBox
+    for racleur in _de(modele, "Racleur"):
+        grille = _grille_de(modele, racleur)
+        g, r = grille.forme.BoundBox, racleur.forme.BoundBox
+        assert k.XMin <= r.XMin and g.XMax <= k.XMax, grille.nom
+        assert k.YMin <= g.YMin and g.YMax <= k.YMax, grille.nom
+        assert k.ZMax <= _dessous_a(grille.forme, k.XMin + 1), grille.nom
+    for bac in _de(modele, "Bac à fientes"):
+        assert k.XMin > bac.forme.BoundBox.XMax, bac.nom
 
 
 def test_la_chaussette_est_sous_la_grille_dans_le_collecteur(jeu):
@@ -161,12 +205,15 @@ def test_la_chaussette_est_sous_la_grille_dans_le_collecteur(jeu):
     k = collecteur.forme.BoundBox
     for chaussette in _de(modele, "Chaussette filtrante"):
         c = chaussette.forme.BoundBox
-        (grille,) = [g for g in _de(modele, "Grille filtrante")
-                     if g.forme.BoundBox.YMin <= c.Center.y <= g.forme.BoundBox.YMax]
+        grille = _grille_de(modele, chaussette)
         g = grille.forme.BoundBox
         assert g.XMin <= c.XMin and c.XMax <= g.XMax, chaussette.nom
-        assert c.ZMax <= _dessous_a(grille.forme, c.Center.x) + TOL, chaussette.nom
+        assert c.ZMax <= _dessous_a(grille.forme, c.XMin + 1) + TOL, chaussette.nom
         assert k.XMin <= c.XMin and c.XMax <= k.XMax and k.ZMin < c.ZMin, chaussette.nom
+        # Sous la chute du racleur : l’eau du lavage la traverse.
+        (racleur,) = [r for r in _de(modele, "Racleur") if _grille_de(modele, r) is grille]
+        r = racleur.forme.BoundBox
+        assert c.XMin < (r.XMin + r.XMax) / 2 < c.XMax, chaussette.nom
 
 
 def test_l_eau_filtree_descend_du_collecteur_a_la_vanne_puis_aux_drains(jeu):

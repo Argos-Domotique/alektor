@@ -11,7 +11,7 @@
 - **Règles** — ce que le poulailler applique seul (horaires, programmes, seuils). ArgOS les modifie ; il ne les remplace pas.
 - **PHE** — cote des plus hautes eaux de la crue de référence ; le plancher de l’Abri est au-dessus de PHE + 30 cm.
 - **Réservation** — l’emplacement d’un automatisme futur (porte, tapis, buse, lecteur…) gardé libre et coté dans le modèle, sans mécanisme choisi.
-- **Bac de rétention** — le bac étanche sous le Tapis qui recueille l’eau du Lavage et la mène au filtre.
+- **Bac de rétention** — le bac étanche sous le Tapis, une sécurité : il recueille les gouttes de la bande et une fuite, et son trop-plein se vide sur la grille du filtre (l’eau du Lavage, elle, reste sur la bande).
 - **Pignon technique** — le pignon gauche de l’Abri, côté nids : une console du châssis, hors de l’enclos et au-dessus de la PHE, y porte le Coffret technique, le bac à fientes, le filtre et le départ d’épandage.
 - **Plénum** — le vide entre le châssis et le caillebotis de l’Abri : le Bac de rétention et le Tapis y courent, l’air des entrées basses y débouche.
 - **Hauteur de circulation** — 1,80 m au-dessus du sol de l’Abri : on circule dessous ; les buses et les lignes du Lavage restent au-dessus (et au-dessus du Couloir, qui garde 2,00 m libres).
@@ -24,7 +24,7 @@
 - **Catalogue de quincaillerie** — chaque référence de quincaillerie de la liste chiffrée, vis comprises, montrée à part en 3D détaillée avec sa fiche (quantité, conditionnement, prix, sous-ensembles), ouverte par « Voir en 3D ».
 - **Étape de montage** — un pas du chantier dans l’ordre (pieux, châssis, plancher, ossature…) : le curseur de la vue 3D ajoute les pièces étape par étape, avec une phrase et la liste des pièces.
 - **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails, détail du plénum et de la console ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.
-- **Racleur** — la lame plaquée par des ressorts contre le bout de chaque bande du Tapis, sur la console : elle fait tomber les fientes dans le bac à fientes.
+- **Racleur** — la lame plaquée par des ressorts contre le bout de chaque bande du Tapis, sur la console : elle fait tomber ce que porte la bande (fientes, eau et résidus du Lavage) sur la grille du filtre, qui verse les solides dans les bacs à fientes.
 - **Nourrice** — la rampe de distribution de l’eau de Lavage, dans un coffret étanche sur la face extérieure du Préau côté Pignon technique (plus sur la console) : arrivée depuis le Coffret technique, réducteur de pression, manomètre, une vanne motorisée par zone de lavage et robinet de purge.
 - **Ligne de lavage** — le tube en polyéthylène 25 mm d’une zone de Lavage, de sa vanne sur la Nourrice à ses 4 buses : le long de l’angle extérieur de l’Abri, par le passage des gaines, puis le long de son mur.
 - **Scénario du nettoyage** — le déroulé du cycle écrit par le modèle dans la vue 3D (phases, pièces actives, trajets des fientes et de l’eau) et joué par l’animation du site.

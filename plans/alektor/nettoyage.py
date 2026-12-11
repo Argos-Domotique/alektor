@@ -21,24 +21,31 @@ Repère : celui de l’Abri (voir abri.py), le Pignon technique est le mur gauch
   descend vers le Pignon technique et sort de l’Abri, en porte-à-faux, jusqu’au
   bout du tapis au-dessus de la console ;
 - une **membrane** EPDM 1,14 mm sur le fond, relevée sur des **rives** en
-  tasseau tout autour : c’est le Bac de rétention ; l’eau du lavage sort à son
-  point bas par le **trop-plein**, un tube PVC qui déverse sur le filtre ;
+  tasseau tout autour : c’est le Bac de rétention, une **sécurité** (gouttes
+  des bords et du brin du retour de la bande, fuite) ; s’il se remplit, il se
+  vide à son point bas par le **trop-plein**, un tube PVC qui déverse sur la
+  grille filtrante ;
 - la **bande**, une boucle sans fin en polypropylène 1 mm, tendue entre le
   **rouleau du fond** (dans l’Abri, deux **tendeurs à vis**) et le **rouleau
   extérieur**, commun aux bandes et entraîné par le **motoréducteur** 24 V posé
   au bout ; les rouleaux tournent dans des **paliers** posés sur les rives ;
 - au bout, dehors, le **racleur** (lame plaquée par deux ressorts contre la
-  bande sur le rouleau extérieur) fait tomber les fientes dans le bac à fientes
-  de la console (ADR 0004).
+  bande sur le rouleau extérieur) fait tomber ce que porte la bande sur la
+  grille filtrante de la console (ADR 0004) : les fientes chaque jour, l’eau
+  et ce que les buses décollent pendant le lavage, car la bande avance pendant
+  le lavage et l’eau reste sur son dessus (ticket #36).
 
 Sur la console (ticket #28), tout au-dessus de la PHE :
 
-- par bande, deux **bacs à fientes** norme Europe 600 × 400 × 220 sous le
-  racleur, couverts d’un **capot** fixe en tôle fendu sous la sortie du tapis ;
-- par bande, sous le trop-plein, une **grille filtrante** inclinée en inox
-  perforé : l’eau la traverse, les solides glissent dans un des bacs ; sous
-  elle, une **chaussette filtrante** pend dans le **collecteur d’eau filtrée**,
-  commun aux bandes, posé sur les bras ;
+- par bande, une **grille filtrante** en inox perforé, sous le racleur et sous
+  le trop-plein, pentue à ≈ 32° (de 30 à 35° pour que des fientes collantes y
+  glissent aussi à sec, à confirmer au banc d’essai) : l’eau la traverse, les
+  solides glissent jusqu’à son bout bas et tombent dans les bacs ; sous elle,
+  le **collecteur d’eau filtrée**, commun aux bandes, posé sur les bras, où
+  pend une **chaussette filtrante** sous la chute du racleur ;
+- par bande, deux **bacs à fientes** norme Europe 600 × 400 × 120 au-delà du
+  collecteur, sous le bout bas de la grille, couverts d’un **capot** fixe en
+  tôle fendu sous ce bout bas ;
 - sous le collecteur, la **vanne 3 voies motorisée** envoie l’eau dans le
   **drain d’épandage** du Parc au repos (un par Parc, longueur en paramètre,
   dessiné jusqu’à la console seulement).
@@ -65,12 +72,14 @@ celles de l’arrière sous le point bas du toit, toutes au-dessus de la hauteur
 de circulation.
 
 Les hauteurs commandent : l’eau sort du trop-plein à 8 mm sous le châssis, soit
-29 cm au-dessus de la PHE. Un bac de 22 cm posé sur le plateau aurait son bord
-au-dessus de cette sortie : la grille n’y verserait rien. Les bacs pendent
-donc plus bas, entre les bras, sur des **traverses de berceau** posées 0 à
-30 mm au-dessus de la PHE, et le plateau s’arrête avant eux (pignon.py). Ils
-sont tournés 600 mm le long des bras, pour que deux tiennent sous chaque bande
-(même dans un Abri de 2,5 m), et placés entre les bras.
+29 cm au-dessus de la PHE, et la grille passe dessous. Pentue à 32° du
+trop-plein jusqu’au-delà du racleur et du collecteur, elle descend de 12 cm :
+son bout bas est à 16 cm au-dessus de la PHE. Les bacs pendent donc bas,
+entre les bras, sur des **traverses de berceau** 30 mm au-dessus de la PHE, et
+ne font que 120 mm de haut (ticket #36 ; ceux de 220 mm du ticket #28
+dépasseraient le bout de la grille). Ils sont tournés 600 mm le long des
+bras, pour que deux tiennent sous chaque bande (même dans un Abri de 2,5 m),
+et placés entre les bras ; le plateau s’arrête avant eux (pignon.py).
 """
 
 from __future__ import annotations
@@ -151,8 +160,10 @@ MOTEUR_CORPS = (120, 200, 80)  # le long de x, de y, hauteur
 MOTEUR_JEU = 5
 CAPTEUR_CORPS = (28, 30)  # le long de x, hauteur
 
-# Sur la console (ticket #28). Hauteurs au-dessus de la PHE.
-BAC_FIENTES = (600, 400, 220)  # le long de x, de y, hauteur (norme Europe)
+# Sur la console (ticket #28 ; chemin de l’eau du ticket #36). Hauteurs
+# au-dessus de la PHE.
+BAC_FIENTES = (600, 400, 120)  # le long de x, de y, hauteur (norme Europe)
+BAC_RECUL = 75  # du bout du fond au bout des bacs : le collecteur est entre
 BAC_PAROI = 4
 BAC_JEU = 20  # entre deux bacs
 BAC_DESSOUS = 30  # au-dessus de la PHE : le dessus des traverses
@@ -163,14 +174,23 @@ TRAVERSE_RETRAIT = 10  # du bout d’un bac à sa traverse
 CAPOT = 1.5
 CAPOT_JEU = (5, 10)  # au-dessus du bord des bacs, autour d’eux
 CAPOT_JUPE = 60
-FENTE = (-65, -15)  # de x_bas : la fente sous le racleur (et le bout de la grille)
-GRILLE = (-40, 100, 250, 1.5)  # de x_bas : bout bas, bout haut ; largeur, épaisseur
-GRILLE_JEU = (6, 3)  # au-dessus du bord des bacs, sous le trop-plein
-CHAUSSETTE = (80, 140)  # diamètre, longueur
-COLLECTEUR = (2, 100, 3)  # de x_bas : bord intérieur, largeur ; paroi
+FENTE = (-40, 20)  # du bout bas de la grille : la fente où tombent les solides
+# La grille : pentue de 30 à 35° (ticket #36 ; à confirmer au banc d’essai).
+PENTE_GRILLE = 32.0  # degrés
+GRILLE_EPAISSEUR = 1.5
+GRILLE_HAUT = 25  # de l’axe du trop-plein au bout haut, vers l’Abri
+GRILLE_DEBORD = 30  # du bout des bacs au bout bas, au-dessus d’eux
+GRILLE_JEU = 3  # sous le trop-plein
+CHUTE_JEU = 3  # de la cornière du racleur à la chute de ce que porte la bande
+CHAUSSETTE = (80, 100)  # diamètre, longueur
+CHAUSSETTE_DEPUIS = 25  # de x_bas à son axe, vers l’extérieur : sous la chute
+COLLECTEUR_RECUL = 5  # du bout des bacs (vers l’Abri) à la paroi du collecteur
+COLLECTEUR_HAUT = 5  # au-delà du bout haut de la grille
+COLLECTEUR_PAROI = 3
 COLLECTEUR_JEU = 3  # sous la grille
 VANNE_3V = (60, 120, 8)  # diamètre et longueur du corps, tubulure jusqu’au collecteur
 VANNE_3V_MOTEUR = (80, 70)  # le long de x, de y
+VANNE_3V_ENTREE = 20  # rayon de la tubulure, et de la bonde du collecteur
 DRAIN_DIAMETRE = 80
 DRAIN_DESSIN = 300  # ce que les plans dessinent du drain, sous la vanne
 DRAIN_ECART = 45  # de l’axe de la vanne à l’axe de chaque drain
@@ -263,6 +283,17 @@ class Plenum:
         return self.x_bas + ROULEAU / 2
 
     @property
+    def x_trop_plein(self) -> float:
+        """Axe du trop-plein, au point bas, contre la rive de bout."""
+        return self.x_bas + RIVE[0] + TROP_PLEIN
+
+    @property
+    def x_chute(self) -> float:
+        """Là où tombe ce que le racleur fait quitter la bande : passé la lame
+        et sa cornière (voir _tapis)."""
+        return self.x_exterieur - ROULEAU / 2 - BANDE - LAME[0] - CORNIERE[0] - CHUTE_JEU
+
+    @property
     def x_fond(self) -> float:
         """Axe du rouleau du fond, devant la rive de bout."""
         return self.x_haut - RIVE[0] - JEU_ROULEAU - ROULEAU / 2
@@ -315,7 +346,7 @@ def _bac(pl: Plenum, y0: float, y1: float, y_tp: float, lieu: str,
         pieces.ajouter(GROUPE, "Tasseau de bac", BOIS, "45×95, taillé à 2 %", longueur,
                        _tasseau(pl, y), lieu)
     # Le trop-plein, au point bas, entre deux tasseaux, au-dessus d’une grille.
-    x_tp = pl.x_bas + RIVE[0] + TROP_PLEIN
+    x_tp = pl.x_trop_plein
     z_tp = pl.z_chassis - TROP_PLEIN_DESSOUS
     trou = Part.makeCylinder(TROP_PLEIN / 2, 500, V(x_tp, y_tp, z_tp))
 
@@ -466,9 +497,12 @@ class Console:
     x_plateau: float  # bord extérieur du plateau (le coffret y est posé)
     bras: tuple[tuple[float, float], ...]  # (y0, y1) de chaque bras
     bacs: tuple[tuple[tuple[float, float], ...], ...]  # par bande, (y0, y1) de ses bacs
-    sous_grille: tuple[int, ...]  # par bande, l’indice du bac sous sa grille
+    sous_grille: tuple[int, ...]  # par bande, l’indice du bac sous son trop-plein
     trop_pleins: tuple[float, ...]  # par bande, y du trop-plein
+    racleurs: tuple[tuple[float, float], ...]  # par bande, (y0, y1) du racleur
     x_bas: float
+    x_trop_plein: float
+    x_chute: float
     z_chassis: float
     coffret: tuple[float, float, float, float]  # x0, x1, y0, y1
     longueur_drain_mm: float
@@ -489,15 +523,16 @@ class Console:
         return Console(
             phe=c.z_bras - pignon.MARGE, dessus=c.dessus, x_plateau=c.x0, bras=bras,
             bacs=bacs, sous_grille=sous_grille, trop_pleins=trop_pleins, x_bas=pl.x_bas,
-            z_chassis=pl.z_chassis,
+            racleurs=tuple((y0 + r, y1 - r) for y0, y1 in pl.bandes),
+            x_trop_plein=pl.x_trop_plein, x_chute=pl.x_chute, z_chassis=pl.z_chassis,
             coffret=(c.x0, c.x0 + px, milieu - py / 2, milieu + py / 2),
             longueur_drain_mm=p.longueur_drain * 1000,
         )
 
     @property
     def x_bacs(self) -> tuple[float, float]:
-        """Les bacs finissent sous le racleur, 1 mm avant le fond."""
-        x1 = self.x_bas - 1
+        """Les bacs commencent au-delà du collecteur, sous le bout bas des grilles."""
+        x1 = self.x_bas - BAC_RECUL
         return x1 - BAC_FIENTES[0], x1
 
     @property
@@ -505,19 +540,29 @@ class Console:
         z0 = self.phe + BAC_DESSOUS
         return z0, z0 + BAC_FIENTES[2]
 
+    @property
+    def x_grille(self) -> tuple[float, float]:
+        """Le bout bas, au-dessus des bacs, et le bout haut, passé le trop-plein."""
+        return self.x_bacs[1] - GRILLE_DEBORD, self.x_trop_plein + GRILLE_HAUT
+
     def grille(self, k: int) -> tuple[float, float, float, float]:
-        """(x0, x1, y0, y1) de la grille de la bande k (à partir de 0)."""
-        demi = GRILLE[2] / 2
-        y = self.trop_pleins[k]
-        return self.x_bas + GRILLE[0], self.x_bas + GRILLE[1], y - demi, y + demi
+        """(x0, x1, y0, y1) de la grille de la bande k (à partir de 0) : de la
+        largeur du racleur, sous lui et sous le trop-plein ; son bout bas
+        au-dessus des deux bacs de la bande."""
+        y0, y1 = self.racleurs[k]
+        return (*self.x_grille, y0, y1)
 
     def dessous_grille(self, x: float) -> float:
-        """Le dessous des grilles au droit de x : du bord des bacs (+ jeu) au
-        bout bas jusqu’au dessous du trop-plein (− jeu) au bout haut."""
-        x0, x1 = self.x_bas + GRILLE[0], self.x_bas + GRILLE[1]
-        bas = self.z_bacs[1] + GRILLE_JEU[0]
-        haut = self.z_chassis - TROP_PLEIN_DESSOUS - GRILLE_JEU[1] - GRILLE[3]
-        return bas + (haut - bas) * (x - x0) / (x1 - x0)
+        """Le dessous des grilles au droit de x : GRILLE_JEU sous le trop-plein au
+        bout haut, puis la pente vers l’extérieur."""
+        x1 = self.x_grille[1]
+        haut = self.z_chassis - TROP_PLEIN_DESSOUS - GRILLE_JEU - GRILLE_EPAISSEUR
+        return haut - (x1 - x) * math.tan(math.radians(PENTE_GRILLE))
+
+    @property
+    def x_collecteur(self) -> tuple[float, float]:
+        """Sous toute la grille hors des bacs : de leur bout au bout haut."""
+        return self.x_bacs[1] + COLLECTEUR_RECUL, self.x_grille[1] + COLLECTEUR_HAUT
 
 
 def _places_des_bacs(r0: float, r1: float,
@@ -576,13 +621,14 @@ def _bacs_a_fientes(co: Console, pieces: Collecte) -> None:
         for y0, y1 in bande:
             pieces.ajouter(GROUPE, "Bac à fientes", BAC_PP, section, long_x,
                            _bac_ouvert(x0, x1, y0, y1, z0, z1, BAC_PAROI), lieu)
-        # Le capot : un dessus fendu sous le racleur, une jupe devant et sur
-        # les côtés ; ouvert côté Abri, sous le fond du Bac de rétention.
+        # Le capot : un dessus fendu sous le bout bas de la grille, une jupe
+        # devant et sur les côtés ; ouvert côté Abri, contre le collecteur.
         ya, yb = bande[0][0] - jeu - CAPOT, bande[-1][1] + jeu + CAPOT
-        xa, xb = x0 - jeu - CAPOT, co.x_bas - 3
+        xa, xb = x0 - jeu - CAPOT, x1 + 3
         za, zb = z1 + jeu_z, z1 + jeu_z + CAPOT
+        x_grille = co.x_grille[0]
         dessus = _boite(xa, xb, ya, yb, za, zb).cut(
-            _boite(co.x_bas + FENTE[0], co.x_bas + FENTE[1], ya + jeu + CAPOT,
+            _boite(x_grille + FENTE[0], x_grille + FENTE[1], ya + jeu + CAPOT,
                    yb - jeu - CAPOT, za - 1, zb + 1))
         jupes = [_boite(xa, xa + CAPOT, ya, yb, zb - CAPOT_JUPE, za),
                  _boite(xa, xb, ya, ya + CAPOT, zb - CAPOT_JUPE, za),
@@ -594,7 +640,7 @@ def _bacs_a_fientes(co: Console, pieces: Collecte) -> None:
 
 
 def _filtre(co: Console, pieces: Collecte) -> None:
-    epaisseur = GRILLE[3]
+    epaisseur = GRILLE_EPAISSEUR
     for k in range(len(co.bacs)):
         x0, x1, y0, y1 = co.grille(k)
         a, b = co.dessous_grille(x0), co.dessous_grille(x1)
@@ -605,33 +651,36 @@ def _filtre(co: Console, pieces: Collecte) -> None:
         lieu = f"bande {k + 1}"
         pieces.ajouter(GROUPE, "Grille filtrante", INOX_PERFORE,
                        f"Inox perforé, largeur {round(y1 - y0)}", longueur, grille, lieu)
-    # Le collecteur, commun aux bandes, posé sur les bras ; une chaussette pend
-    # sous chaque grille.
-    xc0 = co.x_bas + COLLECTEUR[0]
-    xc1 = xc0 + COLLECTEUR[1]
-    paroi = COLLECTEUR[2]
+    # Le collecteur, commun aux bandes, posé sur les bras sous toute la partie
+    # des grilles qui n’est pas au-dessus des bacs ; une chaussette pend sous
+    # chaque grille, sous la chute du racleur, au droit du trop-plein.
+    xc0, xc1 = co.x_collecteur
+    paroi = COLLECTEUR_PAROI
     ys = [co.grille(k)[2:] for k in range(len(co.bacs))]
     yc0, yc1 = min(y for y, _ in ys) - 10, max(y for _, y in ys) + 10
     zc0 = co.dessus - pignon.PLATEAU  # dessus des bras
     zc1 = co.dessous_grille(xc0) - COLLECTEUR_JEU
+    xv, yv = _place_de_la_vanne(co, (xc0, yc0, yc1))
+    bonde = Part.makeCylinder(VANNE_3V_ENTREE, paroi + 2, V(xv, yv, zc0 - 1))
     pieces.ajouter(GROUPE, "Collecteur d’eau filtrée", PEHD,
-                   f"Auge PEHD {COLLECTEUR[1]}×{round(zc1 - zc0)}", yc1 - yc0,
-                   _bac_ouvert(xc0, xc1, yc0, yc1, zc0, zc1, paroi))
+                   f"Auge PEHD {round(xc1 - xc0)}×{round(zc1 - zc0)}, sortie Ø40", yc1 - yc0,
+                   _bac_ouvert(xc0, xc1, yc0, yc1, zc0, zc1, paroi).cut(bonde))
     diametre, longueur = CHAUSSETTE
-    xs = (xc0 + xc1) / 2
+    xs = co.x_bas - CHAUSSETTE_DEPUIS
     for k in range(len(co.bacs)):
         y = co.trop_pleins[k]
-        z1 = min(co.dessous_grille(xs - diametre / 2), zc1)
+        z1 = co.dessous_grille(xs - diametre / 2)
         pieces.ajouter(GROUPE, "Chaussette filtrante", NYLON, f"Ø{diametre}, 200 µm", longueur,
                        Part.makeCylinder(diametre / 2, longueur, V(xs, y, z1 - longueur)),
                        f"bande {k + 1}")
-    _vanne_3_voies(co, (xc0, xc1, yc0, yc1, zc0), pieces)
+    _vanne_3_voies(co, (xv, yv, zc0), pieces)
 
 
-def _vanne_3_voies(co: Console, collecteur, pieces: Collecte) -> None:
-    xc0, xc1, yc0, yc1, zc0 = collecteur
-    diametre, longueur, tubulure = VANNE_3V
-    # Au plus près du milieu du collecteur, entre deux bras.
+def _place_de_la_vanne(co: Console, collecteur) -> tuple[float, float]:
+    """(x, y) de la vanne 3 voies sous le collecteur (xc0, yc0, yc1) : au plus
+    près de son milieu, entre deux bras."""
+    xc0, yc0, yc1 = collecteur
+    diametre, longueur, _ = VANNE_3V
     demi = longueur / 2 + JEU_BRAS
     milieu = (yc0 + yc1) / 2
     candidats = [milieu] + [y for a, b in co.bras for y in (a - demi, b + demi)]
@@ -639,12 +688,17 @@ def _vanne_3_voies(co: Console, collecteur, pieces: Collecte) -> None:
              if yc0 + demi <= y <= yc1 - demi
              and all(y + demi <= a or y - demi >= b for a, b in co.bras)),
             key=lambda y: abs(y - milieu))
-    x = xc0 + diametre / 2 + 3
+    return xc0 + diametre / 2 + 3, y
+
+
+def _vanne_3_voies(co: Console, place, pieces: Collecte) -> None:
+    x, y, zc0 = place
+    diametre, longueur, tubulure = VANNE_3V
     z1 = zc0 - tubulure
     z0 = z1 - diametre
     zc = (z0 + z1) / 2
     corps = Part.makeCylinder(diametre / 2, longueur, V(x, y - longueur / 2, zc), V(0, 1, 0))
-    entree = Part.makeCylinder(20, tubulure + 0.5, V(x, y, z1 - 0.5))
+    entree = Part.makeCylinder(VANNE_3V_ENTREE, tubulure + 0.5, V(x, y, z1 - 0.5))
     mx, my = VANNE_3V_MOTEUR
     moteur = _boite(x + diametre / 2, x + diametre / 2 + mx, y - my / 2, y + my / 2, z0, z1)
     pieces.ajouter(GROUPE, "Vanne 3 voies motorisée", VANNE, "DN32, 24 V, 3 voies en L",

@@ -133,6 +133,13 @@ def test_le_detail_cote_plenum_pente_rouleaux_et_console_au_dessus_de_la_phe(pdf
     assert "+0,50 m PHE supposée" in t
 
 
+def test_le_detail_montre_la_pente_de_la_grille_a_confirmer(pdf):
+    """La grille reçoit ce que le racleur fait tomber : sa pente, ≈ 30 à 35°,
+    est à confirmer au banc d’essai (ticket #36)."""
+    t = textes(pdf[DETAIL])
+    assert "grille 32°, à confirmer au banc d’essai" in t
+
+
 def test_le_detail_suit_la_phe(modele):
     t = textes(planches(construire(Parametres(hauteur_plancher=1.80)), [DETAIL])[DETAIL])
     assert "+1,50 m PHE supposée" in t

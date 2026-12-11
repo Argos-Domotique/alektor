@@ -1,16 +1,23 @@
 """Le scénario du nettoyage (ticket #31) : écrit par le modèle dans les extras de
 la scène du .glb, il dit les phases du cycle, leurs pièces actives et les
 trajets des fientes et de l’eau, calculés depuis la géométrie. Vérifié pour
-plusieurs jeux de paramètres."""
+plusieurs jeux de paramètres.
+
+Depuis le ticket #36, la bande avance pendant le lavage : l’eau reste sur son
+dessus et part avec elle jusqu’au racleur, qui la fait tomber sur la grille ;
+le Bac de rétention n’est plus qu’une sécurité, son trop-plein se vide sur la
+même grille. Aucun trajet ne traverse une pièce pleine."""
 
 import json
 
+import FreeCAD
+import Part
 import pytest
 
-from alektor import nettoyage, reservations
+from alektor import abri, nettoyage, reservations
 from alektor.export import glb
 from alektor.modele import construire
-from alektor.scenario import PHASES, SEMAINES, scenario
+from alektor.scenario import EAU_FILTREE, PHASES, SECOURS, SEMAINES, scenario
 from lecture_glb import lire
 from parametres import Parametres
 
@@ -166,37 +173,192 @@ def test_chaque_trajet_d_eau_descend_sans_jamais_remonter(jeu):
         assert _descend(trajet["points"]), (trajet["de"], trajet["vers"], trajet["points"])
 
 
-def test_l_eau_descend_des_bacs_de_retention_jusqu_au_depart_du_drain(jeu):
-    """Pour chaque bande et chaque semaine, l’écoulement puis l’eau filtrée
-    forment un seul trajet continu, du Bac de rétention au drain du parc au
-    repos, qui ne remonte jamais : aucune pompe."""
-    p, modele, sc = jeu
-    noms = _par_nom(modele)
-    ecoulement = _phase(sc, "Écoulement des bacs de rétention jusqu’à la grille")["trajets"]
-    drain = _phase(sc, "Eau filtrée vers le drain du parc au repos")
-    assert len(ecoulement) == p.bandes_tapis
-    for amont in ecoulement:
-        assert amont["nature"] == "eau"
-        assert noms[amont["de"]].designation == "Membrane de bac"
-        assert _dans(amont["points"][0], noms[amont["de"]])
-        assert noms[amont["vers"]].designation == "Grille filtrante"
-        for semaine, variante in drain["selon_la_semaine"].items():
-            (aval,) = [t for t in variante["trajets"] if t["de"] == amont["vers"]]
-            assert aval["points"][0] == amont["points"][-1], semaine
-            complet = amont["points"] + aval["points"][1:]
-            assert _descend(complet), (semaine, complet)
-            assert noms[aval["vers"]].designation == "Drain d’épandage"
+LAVAGES = ("Lavage de la zone façade", "Lavage de la zone arrière")
+AVANCE = "Avance du tapis et chute des fientes"
+SOLIDES = "Solides vers le bac à fientes"
+# Ce que l’eau traverse sans que ce soit une faute : la grille et la chaussette
+# filtrent, le trop-plein, la vanne et le drain sont des conduits. Les fientes
+# ne traversent que le caillebotis.
+PERMEABLES = {
+    "eau": {"Panneau de caillebotis", "Grille filtrante", "Chaussette filtrante",
+            "Trop-plein", "Vanne 3 voies motorisée", "Drain d’épandage"},
+    "fientes": {"Panneau de caillebotis"},
+}
+TRAVERSEE_MAX = 1.0  # mm : un point posé sur une face, arrondi au millimètre
 
 
-def test_l_eau_de_chaque_buse_tombe_dans_un_bac_de_retention(jeu):
+def _mm(point):
+    """.glb (m, y vers le haut) → FreeCAD (mm, z vers le haut)."""
+    x, y, z = point
+    return FreeCAD.Vector(x * 1000, -z * 1000, y * 1000)
+
+
+def _lieu(piece):
+    (lieu,) = [f"bande {k}" for k in range(1, 5) if f" bande {k} " in f" {piece.nom} "]
+    return lieu
+
+
+def _de_la_bande(modele, designation, lieu):
+    (piece,) = [x for x in modele.groupe(nettoyage.GROUPE)
+                if x.designation == designation and f" {lieu} " in f" {x.nom} "]
+    return piece
+
+
+def _indices(points, piece):
+    return [i for i, pt in enumerate(points) if _dans(pt, piece)]
+
+
+def _passe_par(points, *pieces):
+    """Les points passent par chaque pièce, dans cet ordre."""
+    debut = 0
+    for piece in pieces:
+        suivants = [i for i in _indices(points, piece) if i >= debut]
+        if not suivants:
+            return False
+        debut = suivants[0]
+    return True
+
+
+def test_aucun_trajet_ne_traverse_une_piece_pleine(jeu):
+    """La bande en premier : l’eau d’une buse ne tombe plus à travers elle dans
+    le Bac de rétention, elle reste dessus. Chaque segment de chaque trajet est
+    confronté à toutes les pièces du modèle (sauf les Réservations), hors ce
+    que sa nature traverse normalement et la pièce où il finit."""
     _, modele, sc = jeu
     noms = _par_nom(modele)
-    for nom in ("Lavage de la zone façade", "Lavage de la zone arrière"):
-        for trajet in _phase(sc, nom)["trajets"]:
-            assert noms[trajet["de"]].designation == "Buse 8 VAN"
-            assert _dans(trajet["points"][0], noms[trajet["de"]])
-            assert noms[trajet["vers"]].designation == "Membrane de bac"
-            assert _dans(trajet["points"][-1], noms[trajet["vers"]])
+    pieces = [x for x in modele.pieces if x.groupe != reservations.GROUPE]
+    for trajet in _tous_les_trajets(sc):
+        permeables = PERMEABLES[trajet["nature"]]
+        points = [_mm(pt) for pt in trajet["points"]]
+        for a, b in zip(points, points[1:]):
+            if (b - a).Length < 1e-6:
+                continue
+            segment = Part.LineSegment(a, b).toShape()
+            boite = segment.BoundBox
+            boite.enlarge(1)
+            for piece in pieces:
+                if piece.designation in permeables or piece is noms[trajet["vers"]]:
+                    continue
+                if not boite.intersect(piece.forme.BoundBox):
+                    continue
+                dedans = segment.common(piece.forme).Length
+                assert dedans <= TRAVERSEE_MAX, (
+                    f"{trajet['nature']} de {trajet['de']} vers {trajet['vers']} traverse "
+                    f"{piece.nom} sur {dedans:.1f} mm entre {a} et {b}")
+
+
+def test_les_trajets_restent_au_dessus_de_la_phe(jeu):
+    p, _, sc = jeu
+    for trajet in _tous_les_trajets(sc):
+        for point in trajet["points"]:
+            assert point[1] >= p.phe - TOL_M, (trajet["de"], trajet["vers"], point)
+
+
+def test_les_fientes_vont_du_caillebotis_au_bac_par_la_bande_le_racleur_et_la_grille(jeu):
+    p, modele, sc = jeu
+    noms = _par_nom(modele)
+    caillebotis = max(x.forme.BoundBox.ZMax for x in modele.groupe(abri.PLANCHER)
+                      if x.designation == "Panneau de caillebotis") / 1000
+    trajets = _phase(sc, AVANCE)["trajets"]
+    assert len(trajets) == 2 * p.bandes_tapis
+    for trajet in trajets:
+        points = trajet["points"]
+        bac = noms[trajet["vers"]]
+        lieu = _lieu(bac)
+        assert points[0][1] == pytest.approx(caillebotis, abs=TOL_M)
+        assert noms[trajet["de"]] is _de_la_bande(modele, "Bande du tapis", lieu)
+        assert _passe_par(points, *(_de_la_bande(modele, d, lieu) for d in (
+            "Bande du tapis", "Racleur", "Grille filtrante")), bac), trajet
+
+
+def test_l_eau_de_chaque_buse_part_sur_la_bande_jusqu_au_racleur_puis_sur_la_grille(jeu):
+    _, modele, sc = jeu
+    noms = _par_nom(modele)
+    for nom in LAVAGES:
+        trajets = _phase(sc, nom)["trajets"]
+        assert trajets, nom
+        for trajet in trajets:
+            buse, grille = noms[trajet["de"]], noms[trajet["vers"]]
+            assert buse.designation == "Buse 8 VAN"
+            assert grille.designation == "Grille filtrante"
+            lieu = _lieu(grille)
+            points = trajet["points"]
+            assert _dans(points[0], buse)
+            assert _dans(points[-1], grille)
+            assert _passe_par(points, buse, *(_de_la_bande(modele, d, lieu) for d in (
+                "Bande du tapis", "Racleur")), grille), trajet
+            # Sur le dessus de la bande, puis le long d’elle vers le racleur.
+            bande = _de_la_bande(modele, "Bande du tapis", lieu)
+            sur_la_bande = [pt for pt in points if _dans(pt, bande)]
+            assert len(sur_la_bande) >= 2, trajet
+            assert all(pt[1] >= bande.forme.BoundBox.ZMax / 1000 - TOL_M
+                       for pt in sur_la_bande[:2]), trajet
+
+
+def test_les_phases_de_lavage_font_avancer_la_bande_jusqu_au_racleur(jeu):
+    _, modele, sc = jeu
+    tapis = {x.nom for x in modele.groupe(nettoyage.GROUPE)
+             if x.designation in ("Bande du tapis", "Rouleau extérieur", "Rouleau du fond",
+                                  "Motoréducteur du tapis", "Racleur", "Grille filtrante")}
+    for nom in LAVAGES:
+        assert tapis <= set(_phase(sc, nom)["pieces"]), nom
+
+
+def test_le_trop_plein_de_chaque_bac_de_retention_se_vide_sur_la_grille(jeu):
+    p, modele, sc = jeu
+    noms = _par_nom(modele)
+    secours = _phase(sc, SECOURS)
+    assert len(secours["trajets"]) == p.bandes_tapis
+    for trajet in secours["trajets"]:
+        membrane, grille = noms[trajet["de"]], noms[trajet["vers"]]
+        assert membrane.designation == "Membrane de bac"
+        assert grille.designation == "Grille filtrante"
+        lieu = _lieu(membrane)
+        assert _lieu(grille) == lieu
+        assert _dans(trajet["points"][0], membrane)
+        assert _passe_par(trajet["points"], membrane,
+                          _de_la_bande(modele, "Trop-plein", lieu), grille), trajet
+
+
+def test_l_eau_filtree_va_de_la_chaussette_au_drain_par_le_collecteur_et_la_vanne(jeu):
+    _, modele, sc = jeu
+    noms = _par_nom(modele)
+    (collecteur,) = [x for x in modele.groupe(nettoyage.GROUPE)
+                     if x.designation == "Collecteur d’eau filtrée"]
+    (vanne,) = [x for x in modele.groupe(nettoyage.GROUPE)
+                if x.designation == "Vanne 3 voies motorisée"]
+    for semaine, variante in _phase(sc, EAU_FILTREE)["selon_la_semaine"].items():
+        for trajet in variante["trajets"]:
+            grille = noms[trajet["de"]]
+            chaussette = _de_la_bande(modele, "Chaussette filtrante", _lieu(grille))
+            assert _passe_par(trajet["points"], grille, chaussette, collecteur, vanne,
+                              noms[trajet["vers"]]), (semaine, trajet)
+
+
+def test_l_eau_descend_du_racleur_et_du_trop_plein_jusqu_au_drain(jeu):
+    """Pour chaque bande et chaque semaine, l’eau du lavage (de chaque buse) et
+    celle du trop-plein de secours finissent sur la grille, là où commence
+    l’eau filtrée de la bande, et le trajet complet, jusqu’au drain du parc au
+    repos, ne remonte jamais : aucune pompe."""
+    p, modele, sc = jeu
+    noms = _par_nom(modele)
+    drain = _phase(sc, EAU_FILTREE)
+    amonts = [t for nom in LAVAGES for t in _phase(sc, nom)["trajets"]]
+    amonts += _phase(sc, SECOURS)["trajets"]
+    assert len({t["vers"] for t in amonts}) == p.bandes_tapis
+    for semaine, variante in drain["selon_la_semaine"].items():
+        for amont in amonts:
+            (aval,) = [t for t in variante["trajets"] if t["de"] == amont["vers"]]
+            assert noms[aval["vers"]].designation == "Drain d’épandage"
+            assert _dans(aval["points"][0], noms[amont["vers"]])
+            if noms[amont["de"]].designation == "Membrane de bac":
+                assert aval["points"][0] == amont["points"][-1], semaine
+            else:
+                # L’eau d’une buse tombe du racleur à la même hauteur, à son y.
+                assert aval["points"][0][1] == pytest.approx(amont["points"][-1][1],
+                                                              abs=TOL_M), semaine
+            complet = amont["points"] + aval["points"]
+            assert _descend(complet), (semaine, complet)
 
 
 def test_chaque_trajet_de_fientes_finit_dans_un_bac_a_fientes(jeu):
@@ -208,12 +370,12 @@ def test_chaque_trajet_de_fientes_finit_dans_un_bac_a_fientes(jeu):
         assert bac.designation == "Bac à fientes", trajet["vers"]
         assert _dans(trajet["points"][-1], bac), (trajet["vers"], trajet["points"][-1])
         assert _descend(trajet["points"]), trajet["points"]
-    # Le tapis remplit chaque bac ; les solides de chaque grille glissent dans un bac.
-    tapis = _phase(sc, "Avance du tapis et chute des fientes")["trajets"]
+    # Le tapis remplit chaque bac ; les solides de chaque grille glissent dans ses bacs.
+    tapis = _phase(sc, AVANCE)["trajets"]
     bacs = {x.nom for x in modele.groupe(nettoyage.GROUPE) if x.designation == "Bac à fientes"}
     assert {t["vers"] for t in tapis} == bacs
-    solides = _phase(sc, "Solides vers le bac à fientes")["trajets"]
-    assert len(solides) == p.bandes_tapis
+    solides = _phase(sc, SOLIDES)["trajets"]
+    assert {t["vers"] for t in solides} == bacs
     assert {noms[t["de"]].designation for t in solides} == {"Grille filtrante"}
 
 

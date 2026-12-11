@@ -35,11 +35,13 @@ PLATEAU = 30
 PLATEAU_SECTION = "Caillebotis acier galvanisé 30 mm, maille 30×30, largeur {}"
 MARGE = 20  # entre la PHE et le dessous des bras
 # La console commence au-delà du grillage du dessous de l’Abri (65 mm au-delà
-# du châssis, voir preau.DEGAGEMENT_ABRI). Le Nettoyage occupe ses 90 premiers
-# centimètres (bacs à fientes de 600 mm sous les racleurs, grilles) ; le plateau
-# en occupe le bout, pour le coffret technique.
+# du châssis, voir preau.DEGAGEMENT_ABRI). Le Nettoyage occupe son premier
+# mètre (grilles et collecteur sous les racleurs, puis bacs à fientes de
+# 600 mm) ; le plateau en occupe le bout, pour le coffret technique. Les bras
+# passent de 1,30 à 1,40 m quand le collecteur s’étend sous la chute des
+# racleurs et repousse les bacs (ticket #36).
 RECUL = 100  # du nu du châssis au bord intérieur de la console
-PORTEE = 1300  # du nu du châssis au bout des bras (bord extérieur du plateau)
+PORTEE = 1400  # du nu du châssis au bout des bras (bord extérieur du plateau)
 PLATEAU_LARGEUR = 290  # le long des bras, depuis leur bout
 
 

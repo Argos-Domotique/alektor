@@ -83,3 +83,33 @@ def test_les_ancres_de_la_page_des_plans_restent_hors_des_blocs_replies():
     hors_blocs = re.sub(r"<details>.*?</details>", "", texte, flags=re.S)
     assert "\n## Liste des pièces\n" in hors_blocs
     assert "\n### Tableau des cotes\n" in hors_blocs
+
+
+PAGE_MATERIEL = DEPOT / "docs" / "features" / "materiel-nettoyage.mdx"
+CONTEXTE = DEPOT / "docs" / "contexte.md"
+
+
+def _section(texte, titre):
+    debut = texte.index(f"\n## {titre}\n")
+    fin = texte.find("\n## ", debut + 1)
+    return texte[debut:fin if fin >= 0 else None]
+
+
+def test_le_chemin_de_l_eau_du_lavage_est_decrit_sur_la_page_du_materiel():
+    """Ticket #36 : l’eau du lavage reste sur le dessus de la bande jusqu’au
+    racleur, qui la fait tomber sur la grille ; le Bac de rétention est une
+    sécurité dont le trop-plein se vide sur la même grille."""
+    texte = PAGE_MATERIEL.read_text("utf-8")
+    racleurs = _section(texte, "Racleurs")
+    assert "grille" in racleurs and "lavage" in racleurs
+    retention = _section(texte, "Bacs de rétention")
+    assert "sécurité" in retention and "trop-plein" in retention and "grille" in retention
+    filtre = _section(texte, "Filtre")
+    assert "racleur" in filtre and "30 à 35°" in filtre and "banc d’essai" in filtre
+    assert "600 × 400 × 120" in _section(texte, "Bacs à fientes")
+
+
+def test_le_contexte_decrit_le_chemin_de_l_eau_du_lavage():
+    texte = CONTEXTE.read_text("utf-8")
+    for mot in ("dessus de la bande", "30 à 35°", "banc d’essai", "ticket #36"):
+        assert mot in texte, mot

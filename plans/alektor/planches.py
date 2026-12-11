@@ -563,6 +563,12 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     xe = pl.x_exterieur
     r.cote((xe - rouleau / 2, pl.axe + rouleau / 2), (xe + rouleau / 2, pl.axe + rouleau / 2),
            5, diametre)
+    # La pente de la grille, qui reçoit ce que le racleur fait tomber : à
+    # confirmer au banc d’essai (ticket #36).
+    xg0, xg1 = co.x_grille
+    u, v = r.p(xg0, co.dessous_grille(xg0))
+    r.page.texte(u - 3, v + 6, f"grille {nettoyage.PENTE_GRILLE:.0f}°, à confirmer au banc d’essai",
+                 taille=2.2, ancre="droite")
     r.titre("Sortie du tapis sur la console", f"1:{r.echelle} ; même coupe que le plénum ; "
             f"dessous des bras à PHE + {console.z_bras - c.phe:.0f}")
 

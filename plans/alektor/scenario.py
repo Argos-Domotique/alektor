@@ -8,17 +8,28 @@ des nœuds du .glb) et les trajets des fientes et de l’eau. Une phase dont le
 déroulé dépend de la semaine (le drain du parc au repos) porte ses variantes
 dans `selon_la_semaine`.
 
+Le chemin (ticket #36) : la bande avance chaque jour et pendant le lavage ; ce
+qu’elle porte (fientes, eau et ce que les buses décollent) reste sur son dessus
+jusqu’au racleur, qui le fait tomber sur la grille. Les solides glissent dans
+les bacs à fientes, l’eau traverse la grille, la chaussette, le collecteur et
+la vanne 3 voies jusqu’au drain du parc au repos. Le Bac de rétention n’est
+plus qu’une sécurité : son trop-plein se vide sur la même grille.
+
 Les trajets sont des polylignes calculées depuis la géométrie du modèle (boîtes
 englobantes et dessus des pièces), dans le repère du .glb : mètres, y vers le
 haut, arrondis au millimètre. Chacun dit sa nature (« fientes » ou « eau »),
-la pièce d’où il part et celle où il finit. L’écoulement d’une bande puis son
-eau filtrée se suivent : le premier finit où le second commence, sur la grille.
+la pièce d’où il part et celle où il finit. Il passe 1 mm au-dessus des faces
+qu’il longe et ne traverse aucune pièce pleine (la bande en premier) : l’eau
+ne traverse que la grille, la chaussette et les conduits, les fientes que le
+caillebotis. L’eau de secours finit sur la grille là où commence l’eau
+filtrée ; celle d’une buse, à la même hauteur, à son y.
 
 L’export l’écrit dans les extras de la scène, à côté des étapes de montage.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import FreeCAD
@@ -31,7 +42,11 @@ from alektor.piece import Piece
 AVERTISSEMENT = "Une illustration du principe, pas le programme du boîtier."
 REPERE = "Celui du .glb : mètres, y vers le haut, arrondi au millimètre."
 DEDANS = 5  # mm : un point posé au fond d’un bac est à l’intérieur de sa boîte
+DESSUS = 1  # mm : au-dessus d’une face que le trajet longe
 MARGE_BANDE = 50  # mm : l’eau d’une buse tombe à au moins 50 mm du bord d’une bande
+AUTOUR = 34  # mm : rayon du tour du rouleau extérieur, hors de la bande
+AU_BOUT = 2  # mm : au-delà du bout bas de la grille, d’où les solides tombent
+ENTRE_LAMBOURDES = 10  # mm : d’une lambourde à la verticale qui passe à côté
 
 # Semaine paire, le Parc A est ouvert : le Parc B se repose (et inversement).
 SEMAINES = {"paire": "Parc B", "impaire": "Parc A"}
@@ -44,33 +59,40 @@ class DefinitionPhase:
     phrase: str
 
 
+AVANCE = "Avance du tapis et chute des fientes"
+SECOURS = "Trop-plein des bacs de rétention, en secours"
+SOLIDES = "Solides vers le bac à fientes"
 EAU_FILTREE = "Eau filtrée vers le drain du parc au repos"  # la phase qui suit la semaine
 PHASES = (
-    ("Avance du tapis et chute des fientes", DefinitionPhase(
+    (AVANCE, DefinitionPhase(
         "chaque jour", 45,
         "Chaque matin, le motoréducteur fait avancer les bandes : les fientes tombées "
         "la nuit à travers le caillebotis vont jusqu’au racleur, qui les fait tomber "
-        "par la fente du capot dans les bacs à fientes ; le capteur de rotation "
-        "vérifie que le tapis tourne.")),
+        "sur la grille ; elles y glissent jusqu’à la fente du capot et tombent dans "
+        "les bacs à fientes. Le capteur de rotation vérifie que le tapis tourne.")),
     ("Lavage de la zone façade", DefinitionPhase(
         "chaque semaine", 300,
-        "La vanne de la zone façade s’ouvre : ses 4 buses arrosent en demi-cercle, "
-        "un trempage qui ramollit ce qui colle aux lattes puis un rinçage ; l’eau "
-        "traverse le caillebotis et tombe dans les bacs de rétention.")),
+        "La vanne de la zone façade s’ouvre et les bandes avancent : les 4 buses "
+        "arrosent en demi-cercle, un trempage qui ramollit ce qui colle aux lattes "
+        "puis un rinçage. L’eau traverse le caillebotis, reste sur le dessus des "
+        "bandes et part avec elles jusqu’au racleur, qui la fait tomber sur la "
+        "grille avec ce que les buses ont décollé.")),
     ("Lavage de la zone arrière", DefinitionPhase(
         "chaque semaine", 300,
         "La vanne de la zone façade se ferme, celle de la zone arrière s’ouvre : ses "
-        "4 buses trempent puis rincent l’arrière de l’abri, l’eau tombe dans les bacs "
-        "de rétention.")),
-    ("Écoulement des bacs de rétention jusqu’à la grille", DefinitionPhase(
+        "4 buses trempent puis rincent l’arrière de l’abri, et les bandes portent "
+        "l’eau jusqu’au racleur, qui la fait tomber sur la grille.")),
+    (SECOURS, DefinitionPhase(
+        "chaque semaine", 300,
+        "Le bac de rétention sous chaque bande est une sécurité : il reçoit les "
+        "gouttes des bords et du brin du retour, ou une fuite. S’il se remplit, "
+        "l’eau descend sa pente de 2 % jusqu’au trop-plein, au point bas, qui la "
+        "vide sur la même grille.")),
+    (SOLIDES, DefinitionPhase(
         "chaque semaine", 600,
-        "L’eau descend la pente de 2 % de chaque bac de rétention jusqu’à son "
-        "trop-plein, au point bas au-dessus de la console, et tombe sur la grille "
-        "filtrante.")),
-    ("Solides vers le bac à fientes", DefinitionPhase(
-        "chaque semaine", 600,
-        "Les solides restent sur la grille inclinée et glissent dans le bac à fientes "
-        "placé sous son bout bas : ils iront au compost.")),
+        "Les solides restent sur la grille, pentue à 32°, et glissent jusqu’à son "
+        "bout bas : ils tombent par la fente du capot dans les bacs à fientes et "
+        "iront au compost.")),
     (EAU_FILTREE, DefinitionPhase(
         "chaque semaine", 900,
         "L’eau traverse la grille puis la chaussette, coule dans le collecteur et "
@@ -108,12 +130,28 @@ def _centre(piece: Piece) -> tuple[float, float]:
 
 class _Pieces:
     """Les pièces du Nettoyage, par désignation et par lieu (« bande 1 »,
-    « zone façade », « Parc A »)."""
+    « zone façade », « Parc A »), et les cotes du plénum."""
 
     def __init__(self, modele: Modele):
         self.toutes = modele.groupe(nettoyage.GROUPE)
+        self.plenum = nettoyage.Plenum.depuis(modele.parametres)
         self.caillebotis = max(x.forme.BoundBox.ZMax for x in modele.groupe(abri.PLANCHER)
                                if x.designation == "Panneau de caillebotis")
+        self.lambourdes = sorted((x.forme.BoundBox.XMin, x.forme.BoundBox.XMax)
+                                 for x in modele.groupe(abri.PLANCHER)
+                                 if x.designation == "Lambourde")
+
+    def entre_les_lambourdes(self, x: float) -> float:
+        """Le x le plus proche où une verticale passe entre deux lambourdes, à
+        ENTRE_LAMBOURDES au moins de chacune : l’eau et les fientes traversent
+        le caillebotis entre elles."""
+        if all(x <= a - ENTRE_LAMBOURDES or x >= b + ENTRE_LAMBOURDES
+               for a, b in self.lambourdes):
+            return x
+        libres = [(b1 + ENTRE_LAMBOURDES, a2 - ENTRE_LAMBOURDES)
+                  for (_, b1), (a2, _) in zip(self.lambourdes, self.lambourdes[1:])
+                  if a2 - b1 > 2 * ENTRE_LAMBOURDES]
+        return min((min(max(x, a), b) for a, b in libres), key=lambda v: abs(v - x))
 
     def de(self, designation: str, lieu: str | None = None) -> list[Piece]:
         return [x for x in self.toutes if x.designation == designation
@@ -131,104 +169,126 @@ class _Pieces:
     def bandes(self) -> list[str]:
         return [f"bande {k}" for k in range(1, len(self.de("Bande du tapis")) + 1)]
 
-    def bac_sous(self, x: float, y: float) -> Piece:
-        (bac,) = [b for b in self.de("Bac à fientes")
-                  if b.forme.BoundBox.XMin < x < b.forme.BoundBox.XMax
-                  and b.forme.BoundBox.YMin < y < b.forme.BoundBox.YMax]
-        return bac
+    def sur_la_grille(self, bande: str, x: float, y: float) -> tuple[float, float, float]:
+        return x, y, _dessus(self.une("Grille filtrante", bande), x, y) + DESSUS
+
+
+def _par_le_racleur(pc: _Pieces, bande: str, y: float) -> list[tuple[float, float, float]]:
+    """Du dessus de la bande sur le rouleau extérieur, autour de lui, sur la
+    lame du racleur, puis la chute (passé sa cornière) jusque sur la grille."""
+    pl = pc.plenum
+    xe, axe = pl.x_exterieur, pl.axe
+    dessus = pc.une("Bande du tapis", bande).forme.BoundBox.ZMax + DESSUS
+    racleur = pc.une("Racleur", bande).forme.BoundBox
+    lame = racleur.XMax - nettoyage.LAME[0] / 2
+    tour = [(xe - AUTOUR * math.cos(math.radians(a)), y, axe + AUTOUR * math.sin(math.radians(a)))
+            for a in (60, 30)]
+    return [(xe, y, dessus), *tour, (lame, y, racleur.ZMax + DESSUS),
+            (pl.x_chute, y, racleur.ZMax + DESSUS), pc.sur_la_grille(bande, pl.x_chute, y)]
+
+
+def _de_la_grille_au_bac(pc: _Pieces, bande: str, y: float, bac: Piece):
+    """Le long de la grille, de sa chute à son bout bas, puis dans le bac."""
+    grille = pc.une("Grille filtrante", bande).forme.BoundBox
+    x_bout = grille.XMin + DEDANS
+    z_bout = _dessus(pc.une("Grille filtrante", bande), grille.XMin + 0.5, y) + DESSUS
+    return [(x_bout, y, _dessus(pc.une("Grille filtrante", bande), x_bout, y) + DESSUS),
+            (grille.XMin - AU_BOUT, y, z_bout),
+            (grille.XMin - AU_BOUT, y, bac.forme.BoundBox.ZMin + DEDANS)]
 
 
 def _avance_du_tapis(pc: _Pieces) -> tuple[list[str], list[dict]]:
     """Par bac à fientes : du caillebotis à la bande, le long de la bande
-    jusqu’au rouleau extérieur, au racleur, puis au fond du bac."""
-    xe = _centre(pc.une("Rouleau extérieur"))[0]
+    jusqu’au rouleau extérieur, par le racleur sur la grille, puis au fond du
+    bac."""
     trajets = []
     for bande in pc.bandes():
-        tapis = pc.une("Bande du tapis", bande).forme.BoundBox
-        xf = _centre(pc.une("Rouleau du fond", bande))[0]
-        racleur = pc.une("Racleur", bande).forme.BoundBox
-        xr = (racleur.XMin + racleur.XMax) / 2
-        x0 = (xe + xf) / 2  # sous les perchoirs, au milieu de l’abri
+        tapis = pc.une("Bande du tapis", bande)
+        dessus = tapis.forme.BoundBox.ZMax + DESSUS
+        # Sous les perchoirs, au milieu de l’abri, entre deux lambourdes.
+        x0 = pc.entre_les_lambourdes((pc.plenum.x_exterieur + pc.plenum.x_fond) / 2)
         for bac in pc.de("Bac à fientes", bande):
             y = _centre(bac)[1]
-            trajets.append(_trajet("fientes", pc.une("Bande du tapis", bande), bac, [
-                (x0, y, pc.caillebotis), (x0, y, tapis.ZMax), (xe, y, tapis.ZMax),
-                (xr, y, racleur.ZMax), (xr, y, bac.forme.BoundBox.ZMin + DEDANS)]))
-    pieces = pc.noms({"Bande du tapis", "Rouleau du fond", "Rouleau extérieur",
-                      "Motoréducteur du tapis", "Capteur de rotation", "Racleur",
-                      "Capot des bacs à fientes", "Bac à fientes"})
+            trajets.append(_trajet("fientes", tapis, bac, [
+                (x0, y, pc.caillebotis), (x0, y, dessus), *_par_le_racleur(pc, bande, y),
+                *_de_la_grille_au_bac(pc, bande, y, bac)]))
+    pieces = pc.noms(_TAPIS | {"Grille filtrante", "Capot des bacs à fientes",
+                               "Bac à fientes"})
     return pieces, trajets
+
+
+_TAPIS = frozenset({"Bande du tapis", "Rouleau du fond", "Rouleau extérieur",
+                    "Motoréducteur du tapis", "Capteur de rotation", "Racleur"})
 
 
 def _lavage(pc: _Pieces, mur: str) -> tuple[list[str], list[dict]]:
-    """Par buse de la zone : de la buse, à travers le caillebotis, dans le Bac
-    de rétention de la bande la plus proche."""
+    """Par buse de la zone : de la buse, à travers le caillebotis, sur le dessus
+    de la bande la plus proche, avec elle jusqu’au racleur, puis sur la grille."""
     zone = f"zone {mur}"
-    bandes = [(pc.une("Bande du tapis", b).forme.BoundBox, pc.une("Membrane de bac", b))
-              for b in pc.bandes()]
+    bandes = [(b, pc.une("Bande du tapis", b).forme.BoundBox) for b in pc.bandes()]
     trajets = []
     for buse in pc.de("Buse 8 VAN", zone):
         x, y = _centre(buse)
-        tapis, membrane = min(bandes, key=lambda t: max(t[0].YMin - y, y - t[0].YMax, 0))
+        bande, tapis = min(bandes, key=lambda t: max(t[1].YMin - y, y - t[1].YMax, 0))
         y_sol = min(max(y, tapis.YMin + MARGE_BANDE), tapis.YMax - MARGE_BANDE)
-        trajets.append(_trajet("eau", buse, membrane, [
-            (x, y, buse.forme.BoundBox.ZMin), (x, y_sol, pc.caillebotis),
-            (x, y_sol, _dessus(membrane, x, y_sol))]))
+        x_sol = pc.entre_les_lambourdes(x)
+        trajets.append(_trajet("eau", buse, pc.une("Grille filtrante", bande), [
+            (x, y, buse.forme.BoundBox.ZMin), (x_sol, y_sol, pc.caillebotis),
+            (x_sol, y_sol, tapis.ZMax + DESSUS), *_par_le_racleur(pc, bande, y_sol)]))
     pieces = (pc.noms({"Coffret de la nourrice", "Arrivée de la nourrice",
                        "Réducteur de pression", "Manomètre", "Nourrice"})
-              + pc.noms({"Vanne à bille motorisée"} | nettoyage.LAVAGE, zone))
+              + pc.noms({"Vanne à bille motorisée"} | nettoyage.LAVAGE, zone)
+              + pc.noms(_TAPIS | {"Grille filtrante"}))
     return pieces, trajets
 
 
-def _sur_la_grille(pc: _Pieces, bande: str) -> tuple[float, float, float]:
-    """Où l’eau du trop-plein de la bande tombe sur sa grille."""
-    x, y = _centre(pc.une("Trop-plein", bande))
-    return x, y, _dessus(pc.une("Grille filtrante", bande), x, y)
+def _chute(pc: _Pieces, bande: str) -> tuple[float, float, float]:
+    """Où tombe, sur la grille de la bande, ce que le racleur fait tomber au
+    droit du trop-plein : là commence l’eau filtrée."""
+    return pc.sur_la_grille(bande, pc.plenum.x_chute, _centre(pc.une("Trop-plein", bande))[1])
 
 
-def _ecoulement(pc: _Pieces) -> tuple[list[str], list[dict]]:
+def _secours(pc: _Pieces) -> tuple[list[str], list[dict]]:
     """Par bande : du fond du Bac de rétention, le long de sa pente, au
-    trop-plein, puis sur la grille."""
+    trop-plein, sur la grille, puis le long d’elle jusqu’à la chute."""
     trajets = []
     for bande in pc.bandes():
         membrane = pc.une("Membrane de bac", bande)
         trop_plein = pc.une("Trop-plein", bande)
-        grille = pc.une("Grille filtrante", bande)
-        x0 = _centre(pc.une("Rouleau du fond", bande))[0]
-        x, y, z = _sur_la_grille(pc, bande)
+        x, y = _centre(trop_plein)
+        x0 = pc.plenum.x_fond
         t = trop_plein.forme.BoundBox
-        trajets.append(_trajet("eau", membrane, grille, [
-            (x0, y, _dessus(membrane, x0, y)), (x, y, t.ZMax), (x, y, t.ZMin), (x, y, z)]))
-    return pc.noms({"Membrane de bac", "Trop-plein"}), trajets
+        trajets.append(_trajet("eau", membrane, pc.une("Grille filtrante", bande), [
+            (x0, y, _dessus(membrane, x0, y) + DESSUS), (x, y, t.ZMax + DESSUS),
+            (x, y, t.ZMin), pc.sur_la_grille(bande, x, y), _chute(pc, bande)]))
+    return pc.noms({"Membrane de bac", "Trop-plein", "Grille filtrante"}), trajets
 
 
 def _solides(pc: _Pieces) -> tuple[list[str], list[dict]]:
-    """Par bande : de là où l’eau tombe sur la grille, le long de sa pente, au
-    fond du bac à fientes sous son bout bas."""
-    trajets, bacs = [], []
+    """Par bac : de la chute du racleur sur la grille, le long de sa pente,
+    au fond du bac sous son bout bas."""
+    trajets = []
     for bande in pc.bandes():
         grille = pc.une("Grille filtrante", bande)
-        x, y, z = _sur_la_grille(pc, bande)
-        x_bas = grille.forme.BoundBox.XMin + DEDANS
-        bac = pc.bac_sous(x_bas, y)
-        bacs.append(bac.nom)
-        trajets.append(_trajet("fientes", grille, bac, [
-            (x, y, z), (x_bas, y, _dessus(grille, x_bas, y)),
-            (x_bas, y, bac.forme.BoundBox.ZMin + DEDANS)]))
-    return pc.noms({"Grille filtrante"}) + bacs, trajets
+        for bac in pc.de("Bac à fientes", bande):
+            y = _centre(bac)[1]
+            trajets.append(_trajet("fientes", grille, bac, [
+                pc.sur_la_grille(bande, pc.plenum.x_chute, y),
+                *_de_la_grille_au_bac(pc, bande, y, bac)]))
+    return pc.noms({"Grille filtrante", "Capot des bacs à fientes", "Bac à fientes"}), trajets
 
 
 def _eau_filtree(pc: _Pieces) -> tuple[list[str], dict]:
-    """Par semaine et par bande : de la grille, par la chaussette, le collecteur
-    et la vanne 3 voies, au départ du drain du parc au repos."""
+    """Par semaine et par bande : de la chute sur la grille, par la chaussette,
+    le collecteur et la vanne 3 voies, au départ du drain du parc au repos."""
     collecteur = pc.une("Collecteur d’eau filtrée").forme.BoundBox
-    vanne = pc.une("Vanne 3 voies motorisée").forme.BoundBox
+    vanne = pc.une("Vanne 3 voies motorisée")
     drains = {parc: pc.une("Drain d’épandage", parc) for parc in SEMAINES.values()}
     centres = [_centre(d) for d in drains.values()]
     xv = sum(x for x, _ in centres) / len(centres)
     yv = sum(y for _, y in centres) / len(centres)
-    zv = (vanne.ZMin + vanne.ZMax) / 2
-    z_collecteur = collecteur.ZMin + nettoyage.COLLECTEUR[2]
+    zv = vanne.forme.BoundBox.ZMin + nettoyage.VANNE_3V[0] / 2
+    z_collecteur = collecteur.ZMin + nettoyage.COLLECTEUR_PAROI + DESSUS
     selon = {}
     for semaine, parc in SEMAINES.items():
         drain = drains[parc]
@@ -240,9 +300,9 @@ def _eau_filtree(pc: _Pieces) -> tuple[list[str], dict]:
             xc, yc = _centre(chaussette)
             c = chaussette.forme.BoundBox
             trajets.append(_trajet("eau", pc.une("Grille filtrante", bande), drain, [
-                _sur_la_grille(pc, bande), (xc, yc, c.ZMax), (xc, yc, c.ZMin),
+                _chute(pc, bande), (xc, yc, c.ZMax), (xc, yc, c.ZMin),
                 (xc, yc, z_collecteur), (xv, yv, z_collecteur), (xv, yv, zv), (xd, yd, zv),
-                (xd, yd, d.ZMax), (xd, yd, d.ZMin)]))
+                (xd, yd, d.ZMax)]))
         selon[semaine] = {"parc_au_repos": parc, "pieces": [drain.nom], "trajets": trajets}
     pieces = pc.noms({"Chaussette filtrante", "Collecteur d’eau filtrée",
                       "Vanne 3 voies motorisée"})
@@ -254,11 +314,11 @@ def scenario(modele: Modele) -> dict:
     scène : déterministe (ordre du modèle, points au millimètre)."""
     pc = _Pieces(modele)
     contenus = {
-        "Avance du tapis et chute des fientes": _avance_du_tapis(pc),
+        AVANCE: _avance_du_tapis(pc),
         "Lavage de la zone façade": _lavage(pc, "façade"),
         "Lavage de la zone arrière": _lavage(pc, "arrière"),
-        "Écoulement des bacs de rétention jusqu’à la grille": _ecoulement(pc),
-        "Solides vers le bac à fientes": _solides(pc),
+        SECOURS: _secours(pc),
+        SOLIDES: _solides(pc),
     }
     phases = []
     for numero, (nom, definition) in enumerate(PHASES, start=1):
