@@ -23,6 +23,7 @@ from alektor.chassis import ACIER
 from alektor.etapes import etape, par_etape
 from alektor.modele import Modele
 from alektor.piece import Piece
+from alektor.scenario import scenario
 
 # Écart de corde de la triangulation (mm) : assez fin pour des tubes ronds.
 TOLERANCE_MAILLAGE = 1.0
@@ -276,8 +277,8 @@ def _chunk(type_: bytes, contenu: bytes, bourrage: bytes) -> bytes:
 def glb(modele: Modele) -> bytes:
     """Le modèle en glTF 2.0 binaire (.glb) : un nœud par groupe, un nœud
     enfant par pièce, nommés pour être affichés ou masqués, chaque pièce avec
-    ses données dans ses extras, la scène les étapes de montage dans les
-    siennes. Les pièces identiques partagent un même
+    ses données dans ses extras, la scène les étapes de montage et le
+    scénario du nettoyage dans les siennes. Les pièces identiques partagent un même
     maillage, placé par la translation du nœud. Un matériau 3D par matériau
     réel (et par Réservation) ; grillage, filet et grilles portent une texture
     de maille embarquée."""
@@ -349,7 +350,8 @@ def glb(modele: Modele) -> bytes:
         "asset": {"version": "2.0", "generator": "alektor/plans"},
         "scene": 0,
         "scenes": [{"name": "Alektor", "nodes": racines,
-                    "extras": {"etapes": par_etape(modele)}}],
+                    "extras": {"etapes": par_etape(modele),
+                               "nettoyage": scenario(modele)}}],
         "nodes": noeuds,
         "meshes": maillages,
         "materials": materiaux,
