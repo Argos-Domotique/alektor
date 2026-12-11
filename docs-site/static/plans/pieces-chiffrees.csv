@@ -259,7 +259,7 @@ Quincaillerie;Console du pignon technique;Boulons des bras sur les poteaux (2 pa
 Quincaillerie;Console du pignon technique;Boulons des rehausses du plateau sur les bras (2 par rehausse);;;;6;u;6;BOULON-M12x200;Boulon HM12×200 galvanisé, écrou et 2 rondelles;6;pièces;2,40;14,40;2026-12-10;quincaillerie
 Quincaillerie;Console du pignon technique;Agrafes du caillebotis sur les rehausses (4 par rehausse);;;;12;u;12;AGRAFE-CAILLEBOTIS;Agrafe de fixation de caillebotis acier;12;pièces;2,50;30,00;2026-12-10;métallerie
 Nettoyage;Tapis et bacs de rétention;Bande du tapis;PP 1 mm, largeur 1244;Polypropylène blanc 1 mm, boucle soudée en usine;6591;2;m²;16,40;BANDE-PP-1;Bande à fientes polypropylène 1 mm, départ usine (soudure, port et douane à confirmer);18,04;m²;2,50;45,10;2026-12-11;sur devis
-Nettoyage;Tapis et bacs de rétention;Capteur de rotation;Effet Hall, 24 V;Boîtier plastique étanche, aimant;28;1;u;1;CAPTEUR-HALL;Capteur de rotation à effet Hall et aimant, 24 V;1;pièce;15,00;15,00;2026-12-11;électronique
+Nettoyage;Tapis et bacs de rétention;Capteur de rotation;Effet Hall, 24 V;Boîtier plastique étanche, aimant;28;1;u;1;CAPTEUR-HALL;Capteur de rotation à effet Hall et aimant, 24 V (RS PRO 289-2079);1;pièce;22,79;22,79;2026-12-11;électronique
 Nettoyage;Tapis et bacs de rétention;Fond de bac;CTBX 15 mm, largeur 1338;Contreplaqué extérieur CTBX 15 mm;3295;2;m²;8,82;CTBX-15;Contreplaqué extérieur CTBX 15 mm;9,70;m²;28,00;271,60;2026-12-11;négoce bois
 Nettoyage;Tapis et bacs de rétention;Membrane de bac;EPDM 1,14 mm, largeur 1472;Membrane EPDM 1,14 mm;3429;2;m²;10,09;MEMBRANE-EPDM-114;Membrane EPDM 1,14 mm, au mètre (rouleau de 4,57 m de large);11,11;m²;10,00;111,10;2026-12-11;négoce de toiture
 Nettoyage;Tapis et bacs de rétention;Motoréducteur du tapis;24 V, 25 N·m;Motoréducteur à vis sans fin, carter aluminium;200;1;u;1;MOTOREDUCTEUR-DOGA-24V;Motoréducteur à vis sans fin DOGA 24 V, 25 N·m (vitesse à confirmer);1;pièce;244,15;244,15;2026-12-11;sur devis
@@ -272,7 +272,7 @@ Nettoyage;Tapis et bacs de rétention;Rouleau extérieur;Tube Ø60,3×2,9, axes 
 Nettoyage;Tapis et bacs de rétention;Tasseau de bac;45×95, taillé à 2 %;Résineux traité autoclave classe 3;3295;12;m;39,54;BOIS-C3-45x95;Résineux traité classe 3, 45×95;43,50;m;3,20;139,20;2026-12-10;négoce bois
 Nettoyage;Tapis et bacs de rétention;Tendeur à vis;Tige M12 et patte de tension;Inox A2;39;4;u;4;TENDEUR-VIS-M12;Tendeur à vis inox M12, tige filetée et patte;4;pièces;15,00;60,00;2026-12-11;quincaillerie
 Nettoyage;Tapis et bacs de rétention;Évacuation de bac;Bonde PVC Ø40 à collerette, sans seuil;PVC gris d’évacuation;35;2;u;2;BONDE-EVACUATION-40;Bonde PVC Ø40 à collerette et tube, posée au point bas du bac, sans seuil;2;pièces;9,00;18,00;2026-12-11;GSB
-Nettoyage;Bacs à fientes et filtre;Bac à fientes;Norme Europe 600×400×120;Polypropylène gris, bac norme Europe;600;4;u;4;BAC-EUROPE-600x400x120;Bac plastique norme Europe 600×400×120, polypropylène (estimation, à relever);4;pièces;20,00;80,00;2026-12-11;fournisseur de manutention
+Nettoyage;Bacs à fientes et filtre;Bac à fientes;Norme Europe 600×400×120;Polypropylène gris, bac norme Europe;600;4;u;4;BAC-EUROPE-600x400x120;Bac plastique norme Europe 600×400×120, polypropylène (Rolléco);4;pièces;22,80;91,20;2026-12-11;fournisseur de manutention
 Nettoyage;Bacs à fientes et filtre;Capot des bacs à fientes;Tôle galvanisée pliée, fente de 60;Tôle d’acier galvanisé 1,5 mm;843;2;u;2;CAPOT-BACS-FIENTES;Capot en tôle galvanisée 1,5 mm pliée, fente sous le bout bas de la grille, fabriqué sur mesure;2;pièces;60,00;120,00;2026-12-11;sur devis
 Nettoyage;Bacs à fientes et filtre;Chaussette filtrante;Ø80, 200 µm;Nylon filtrant 200 µm;100;2;u;2;CHAUSSETTE-NYLON-200;Chaussette filtrante nylon 200 µm, Ø 80;2;pièces;9,00;18,00;2026-12-11;fournitures de bassin
 Nettoyage;Bacs à fientes et filtre;Collecteur d’eau filtrée;Auge PEHD 149×115, sortie Ø40;PEHD noir soudé;2686;1;u;1;COLLECTEUR-PEHD;Auge collectrice en PEHD soudé, sortie Ø40, fabriquée sur mesure sous les grilles des deux bandes (estimation, à relever);1;pièce;120,00;120,00;2026-12-11;sur devis
@@ -306,7 +306,7 @@ Nettoyage;Lavage;Manomètre;0–6 bar, Ø63;Manomètre : boîtier inox, cadran �
 Nettoyage;Lavage;Nourrice;Collecteur laiton 1″, 2 départs;Laiton;370;1;u;1;NOURRICE-LAITON-2;Collecteur laiton 1″, 2 départs 3/4″, tés compris (estimation, à relever);1;pièce;25,00;25,00;2026-12-11;plomberie
 Nettoyage;Lavage;Raccord de la vanne;Raccord à compression PE 25 × ¾″ mâle;Polypropylène noir, raccord à compression;45;2;u;2;RACCORD-PE-25-M34;Raccord à compression PE 25 × ¾″ mâle (estimation, à relever);2;pièces;3,00;6,00;2026-12-11;GSB
 Nettoyage;Lavage;Robinet de purge;1/2″, à boisseau sphérique;Laiton;50;1;u;1;ROBINET-PURGE-15;Robinet de purge 1/2″ à boisseau sphérique (estimation, à relever);1;pièce;7,00;7,00;2026-12-11;GSB
-Nettoyage;Lavage;Réducteur de pression;3/4″, réglé à 2,4 bar;Laiton;90;1;u;1;REDUCTEUR-PRESSION-20;Réducteur de pression 3/4″ réglable 1 à 6 bar (Watts Precisio);1;pièce;64,04;64,04;2026-12-11;négoce de plomberie
+Nettoyage;Lavage;Réducteur de pression;3/4″, réglé à 2,4 bar;Laiton;90;1;u;1;REDUCTEUR-PRESSION-20;Réducteur de pression 3/4″ réglable 1 à 6 bar (Watts Precisio);1;pièce;98,14;98,14;2026-12-11;négoce de plomberie
 Nettoyage;Lavage;Té de la buse;Té à compression PE 25 × ½″ mâle;Polypropylène noir, raccord à compression;90;8;u;8;TE-PE-25-M12;Té à compression PE 25 × ½″ mâle × 25, PN16;8;pièces;4,00;32,00;2026-12-11;vente en ligne
 Nettoyage;Lavage;Vanne à bille motorisée;DN20, 24 V, 5 fils;Vanne motorisée : corps laiton, servomoteur 24 V;184;2;u;2;VANNE-BILLE-MOTORISEE-24V;Vanne à bille motorisée DN20, 24 V, 5 fils (contacts de position), prix d’une 3 fils;2;pièces;64,00;128,00;2026-12-11;sur devis
 Nettoyage;Tapis et bacs de rétention;Vis inox des paliers (2 par palier), des rives et du fond (tous les 30 cm);;;;228;u;228;VIS-INOX-5x60;Vis inox A2 5×60 pour terrasse;2;boîtes de 200;22,00;44,00;2026-12-10;quincaillerie
@@ -332,6 +332,6 @@ Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de
 Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB
 Sous-total;;Débit;;;;;;;;;;;;9700,46;;
 Sous-total;;Quincaillerie;;;;;;;;;;;;1298,00;;
-Sous-total;;Nettoyage;;;;;;;;;;;;2651,10;;
+Sous-total;;Nettoyage;;;;;;;;;;;;2704,19;;
 Sous-total;;Outils;;;;;;;;;;;;1255,00;;
-Total;;Total;;;;;;;;;;;;14904,56;2026-12-10;
+Total;;Total;;;;;;;;;;;;14957,65;2026-12-10;

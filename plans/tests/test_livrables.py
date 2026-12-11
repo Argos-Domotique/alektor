@@ -1,3 +1,4 @@
+from alektor.illustrations import ILLUSTRATIONS
 from alektor.livrables import ecrire_livrables
 from alektor.planches import PLANCHES
 from parametres import Parametres
@@ -6,7 +7,8 @@ from parametres import Parametres
 def test_ecrit_la_vue_3d_la_liste_des_pieces_et_les_plans(tmp_path):
     ecrits = ecrire_livrables(Parametres(), tmp_path / "plans")
     noms = sorted(["abri-preau.glb", "pieces.csv", "pieces-chiffrees.csv",
-                   "reservations.csv", "catalogue.glb", "catalogue.csv", *PLANCHES])
+                   "reservations.csv", "catalogue.glb", "catalogue.csv", *PLANCHES,
+                   *(i.fichier for i in ILLUSTRATIONS)])
     assert sorted(f.name for f in ecrits) == noms
     assert sorted(f.name for f in (tmp_path / "plans").iterdir()) == noms
     assert (tmp_path / "plans" / "pieces.csv").read_text("utf-8").startswith("groupe;")
