@@ -75,16 +75,17 @@ export async function chargerGlb(src: string): Promise<GLTF> {
   return new GLTFLoader().loadAsync(src);
 }
 
-/** Vise le centre de l’objet et recule la caméra de `recul` fois sa taille
+/** Vise le centre de l’objet (ou des objets) et recule la caméra de `recul` fois sa taille
  *  dans la direction donnée (depuis le centre). Rend le centre et la taille
  *  (diagonale de la boîte englobante). */
 export function cadrer(
   {THREE, camera, controles}: Scene3D,
-  objet: Object3D,
+  objet: Object3D | Object3D[],
   direction: [number, number, number],
   recul = 1,
 ): {centre: InstanceType<typeof THREE.Vector3>; taille: number} {
-  const boite = new THREE.Box3().setFromObject(objet);
+  const boite = new THREE.Box3();
+  for (const o of [objet].flat()) boite.expandByObject(o);
   const centre = boite.getCenter(new THREE.Vector3());
   const taille = boite.getSize(new THREE.Vector3()).length();
   controles.target.copy(centre);

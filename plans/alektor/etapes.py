@@ -1,10 +1,9 @@
 """Les étapes de montage : l’ordre du chantier, des pieux aux accès.
 
-Chaque étape pose un ou plusieurs groupes de pièces, après ce qui les porte.
-Un groupe peut se poser en deux étapes : l’une ne prend que certaines de ses
-désignations (`seulement`), l’autre les lui laisse (`sauf`) ; ainsi le
-Nettoyage, posé sur la console, dans le plénum, puis le Lavage dans l’Abri
-doublé. Les Réservations n’ont pas d’étape : on ne les pose pas, on les prévoit (la vue
+Chaque étape pose un ou plusieurs groupes de pièces, après ce qui les porte ;
+un groupe se pose en une seule étape. Ainsi le Nettoyage, en trois blocs
+(ticket #37) : les bacs à fientes et le filtre sur la console, le tapis et les
+bacs de rétention dans le plénum, puis le Lavage une fois le préau clos. Les Réservations n’ont pas d’étape : on ne les pose pas, on les prévoit (la vue
 3D les montre ou les masque avec leur seule case).
 """
 
@@ -24,14 +23,6 @@ class Etape:
     nom: str
     phrase: str  # ce qu’on fait à cette étape, et pourquoi à ce moment
     groupes: tuple[str, ...]  # les groupes de pièces posés à cette étape
-    seulement: frozenset[str] = frozenset()  # si non vide : ces désignations seules
-    sauf: frozenset[str] = frozenset()  # désignations posées à une autre étape
-
-    def pose(self, groupe: str, designation: str) -> bool:
-        """L’étape pose-t-elle une pièce de ce groupe et de cette désignation ?"""
-        return (groupe in self.groupes
-                and (not self.seulement or designation in self.seulement)
-                and designation not in self.sauf)
 
 
 def _etapes(*definitions: tuple) -> tuple[Etape, ...]:
@@ -49,13 +40,13 @@ ETAPES = _etapes(
      ("Châssis",)),
     ("Console",
      "Fixer la console du pignon technique en prolongement du châssis : elle portera "
-     "le coffret technique, les bacs à fientes et le filtre.",
+     "le coffret technique sur son plateau rehaussé, les bacs à fientes et le filtre.",
      ("Console du pignon technique",)),
     ("Nettoyage sur la console",
-     "Boulonner les traverses du berceau entre les bras, y poser les bacs à fientes "
-     "et leur capot fendu ; poser le collecteur sur les bras, la vanne 3 voies dessous "
+     "Boulonner les traverses du berceau entre les bras, y fixer les glissières, y "
+     "poser les bacs à fientes et leur capot fendu ; poser le collecteur sur les bras, la vanne 3 voies dessous "
      "et le départ des deux drains, les chaussettes et les grilles.",
-     (nettoyage.GROUPE,), nettoyage.SUR_LA_CONSOLE),
+     (nettoyage.GROUPE_BACS,)),
     ("Lisses d’appui",
      "Boulonner les lisses d’appui sur le châssis : elles bordent les travées du "
      "plénum où courent les bandes du tapis.",
@@ -64,8 +55,7 @@ ETAPES = _etapes(
      "Poser dans chaque travée les tasseaux, le fond et la membrane du bac de "
      "rétention, puis les rouleaux, les bandes, les racleurs, le moteur et le "
      "capteur : le plénum est encore ouvert par-dessus.",
-     (nettoyage.GROUPE,), frozenset(),
-     nettoyage.SUR_LA_CONSOLE | nettoyage.NOURRICE | nettoyage.LAVAGE),
+     (nettoyage.GROUPE_TAPIS,)),
     ("Lambourdes et caillebotis",
      "Poser les lisses de rive et les lambourdes au-dessus du tapis, puis le "
      "caillebotis.",
@@ -118,15 +108,14 @@ ETAPES = _etapes(
      "doublage au-dessus de la hauteur de circulation ; y visser les tés, les "
      "adaptateurs et les buses tournées vers le bas, régler chaque buse en "
      "demi-cercle, puis le réducteur au manomètre.",
-     (nettoyage.GROUPE,), nettoyage.NOURRICE | nettoyage.LAVAGE),
+     (nettoyage.GROUPE_LAVAGE,)),
     ("Accès",
      "Poser la rampe des poules face à leur porte, puis le palier de la porte de "
      "service sur ses poteaux et l’escalier de meunier.",
      ("Accès",)),
 )
 
-_PAR_GROUPE = {groupe: e for e in ETAPES for groupe in e.groupes
-               if not e.seulement and not e.sauf}
+_PAR_GROUPE = {groupe: e for e in ETAPES for groupe in e.groupes}
 
 
 def etape(piece: Piece) -> Etape | None:
@@ -138,9 +127,8 @@ def etape(piece: Piece) -> Etape | None:
     if piece.fixation is not None:
         # La quincaillerie se pose avec ce qu’elle fixe.
         return _PAR_GROUPE[piece.fixation.sous_ensemble]
-    for e in ETAPES:
-        if e.pose(piece.groupe, piece.designation):
-            return e
+    if piece.groupe in _PAR_GROUPE:
+        return _PAR_GROUPE[piece.groupe]
     raise KeyError(f"groupe sans étape de montage : {piece.groupe!r} "
                    f"({piece.nom}) ; le ranger dans etapes.ETAPES")
 

@@ -59,17 +59,19 @@ def test_les_groupes_rendus_transparents_sont_des_groupes_du_glb(document):
     assert {"Ossature", "Bardage", "Toit", "Plancher"} <= set(groupes)
 
 
-def test_le_groupe_cadre_et_celui_des_reservations_sont_ceux_du_glb(document):
+def test_les_groupes_cadres_et_celui_des_reservations_sont_ceux_du_glb(document):
+    """Les trois blocs du nettoyage (ticket #37) : l’animation les connaît tous."""
     racines = _racines(document)
-    assert f"GROUPE_NETTOYAGE = '{nettoyage.GROUPE}'" in ANIMATION.read_text("utf-8")
-    assert nettoyage.GROUPE in racines
+    assert tuple(_liste_ts(ANIMATION.read_text("utf-8"), "GROUPES_NETTOYAGE")) == nettoyage.GROUPES
+    assert set(nettoyage.GROUPES) <= set(racines)
     assert reservations.GROUPE in racines
 
 
-def test_chaque_piece_active_du_scenario_est_un_noeud_du_groupe_nettoyage(document):
+def test_chaque_piece_active_du_scenario_est_un_noeud_d_un_bloc_du_nettoyage(document):
     """La vue allume les pièces actives en les cherchant, par leur nom glTF,
-    sous le groupe Nettoyage."""
-    noms = set(_noms_sous(document, _racines(document)[nettoyage.GROUPE]))
+    sous les trois groupes du Nettoyage."""
+    racines = _racines(document)
+    noms = {nom for g in nettoyage.GROUPES for nom in _noms_sous(document, racines[g])}
     scenario = document["scenes"][0]["extras"]["nettoyage"]
     for phase in scenario["phases"]:
         actives = list(phase["pieces"])

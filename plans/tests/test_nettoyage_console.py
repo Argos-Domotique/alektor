@@ -65,17 +65,17 @@ def _passe_librement(forme, x, y):
 
 
 def _de(modele, designation):
-    return [x for x in modele.groupe(nettoyage.GROUPE) if x.designation == designation]
+    return [x for x in nettoyage.pieces(modele) if x.designation == designation]
 
 
 def _console(modele):
-    return [x for x in modele.groupe(nettoyage.GROUPE)
+    return [x for x in nettoyage.pieces(modele)
             if x.designation in nettoyage.SUR_LA_CONSOLE]
 
 
 def test_le_groupe_nettoyage_montre_le_materiel_de_la_console(jeu):
     p, modele = jeu
-    comptes = Counter(x.designation for x in modele.groupe(nettoyage.GROUPE))
+    comptes = Counter(x.designation for x in nettoyage.pieces(modele))
     for designation, n in PAR_BANDE.items():
         assert comptes[designation] == n * p.bandes_tapis, designation
     for designation, n in COMMUNS.items():
@@ -252,13 +252,13 @@ def _chevauche(a, b) -> bool:
 def test_aucune_piece_de_la_console_ne_chevauche_la_structure_le_coffret_ni_une_autre(jeu):
     _, modele = jeu
     console = _console(modele)
-    autres = [x for x in modele.pieces if x.groupe != nettoyage.GROUPE]
+    autres = [x for x in modele.pieces if x.groupe not in nettoyage.GROUPES]
     assert any(x.designation == "Coffret technique" for x in autres)
     for piece in console:
         for autre in autres:
             assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
     for i, piece in enumerate(console):
-        for autre in modele.groupe(nettoyage.GROUPE):
+        for autre in nettoyage.pieces(modele):
             if autre is not piece and (autre not in console or console.index(autre) > i):
                 assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
 
@@ -297,7 +297,7 @@ def prix():
 def test_chaque_piece_de_la_console_a_un_prix_et_les_drains_sont_chiffres(prix, nom):
     p = JEUX[nom]
     c = chiffrer(construire(p), prix)
-    lignes = [l for l in c.lignes if l.groupe == nettoyage.GROUPE]
+    lignes = [l for l in c.lignes if l.groupe in nettoyage.GROUPES]
     assert {l.designation for l in lignes} >= set(PAR_BANDE) | set(COMMUNS)
     assert [(l.designation, l.section) for l in lignes if l.montant is None] == []
     drains = [l for l in lignes if l.designation == "Drain d’épandage"]
@@ -311,7 +311,7 @@ def test_l_etape_nettoyage_sur_la_console_suit_la_console():
     noms = [e.nom for e in ETAPES]
     assert noms.index("Nettoyage sur la console") == noms.index("Console") + 1
     modele = construire(Parametres())
-    for piece in modele.groupe(nettoyage.GROUPE):
+    for piece in nettoyage.pieces(modele):
         if piece.designation in nettoyage.LAVAGE | nettoyage.NOURRICE:
             continue  # test_lavage.py, test_nourrice.py
         attendue = ("Nettoyage sur la console" if piece.designation in nettoyage.SUR_LA_CONSOLE

@@ -377,8 +377,7 @@ AU_DESSUS_DU_SOL = 150  # ce que les vues gardent au-dessus du Sol de l’Abri
 
 
 def _nettoyage_du_detail(c: Contexte) -> list[Piece]:
-    return [x for x in c.modele.groupe(nettoyage.GROUPE)
-            if x.designation not in nettoyage.LAVAGE | nettoyage.NOURRICE]
+    return c.modele.groupe(nettoyage.GROUPE_TAPIS) + c.modele.groupe(nettoyage.GROUPE_BACS)
 
 
 def _garder(pieces, plans) -> list[tuple[Piece, Part.Shape]]:
@@ -573,11 +572,13 @@ def _detail_nettoyage(c: Contexte) -> Planche:
             f"dessous des bras à PHE + {console.z_bras - c.phe:.0f}")
 
     # C : la console vue depuis le pignon (la nourrice n’y est plus : elle est
-    # dans son coffret, sur le préau).
+    # dans son coffret, sur le préau). Les bacs à fientes se sortent de ce
+    # côté, sur leurs glissières (ticket #37).
     gardees = _garder(ne + c.groupes(pignon.GROUPE), _boite(xmax=0, zmin=zmin, zmax=zmax))
     cc = _VueDetail(gardees, [], GAUCHE, tuple(
         (d, 0.5) for d in (
-            "Motoréducteur du tapis", "Vanne 3 voies motorisée", "Drain d’épandage")))
+            "Motoréducteur du tapis", "Glissière de bac à fientes", "Vanne 3 voies motorisée",
+            "Drain d’épandage")))
     r = planche.placer(cc.vue(), case_c, marges=(16, 24, 44, 14))
     reperes += _poser_reperes(planche, r, cc, len(reperes) + 1)
     r.horizontale(c.phe)
@@ -585,7 +586,9 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     r.niveau(plateau, f"{niveau(plateau)} Plateau")
     r.cote((r.u0, c.phe), (r.u0, plateau), -8)
     _largeur_hors_tout(r)
-    r.titre("Console vue depuis le pignon", f"1:{r.echelle}")
+    r.titre("Console vue depuis le pignon",
+            f"1:{r.echelle} ; les bacs à fientes se sortent vers l’observateur sur leurs "
+            "glissières, sous le plateau rehaussé")
 
     # D : le rouleau du fond, coupé au bord de la bande (palier, tendeur,
     # capteur de rotation).

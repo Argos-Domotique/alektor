@@ -115,7 +115,7 @@ def test_chaque_piece_active_nommee_existe_dans_le_modele(jeu):
     for phase in sc["phases"]:
         for nom in _pieces(phase):
             assert nom in noms, (phase["nom"], nom)
-            assert noms[nom].groupe == nettoyage.GROUPE, (phase["nom"], nom)
+            assert noms[nom].groupe in nettoyage.GROUPES, (phase["nom"], nom)
         for trajet in _trajets(phase):
             assert trajet["de"] in noms and trajet["vers"] in noms, (phase["nom"], trajet)
 
@@ -125,9 +125,9 @@ def test_chaque_buse_et_chaque_vanne_apparait_dans_sa_phase(jeu):
     for mur, nom_phase in (("façade", "Lavage de la zone façade"),
                            ("arrière", "Lavage de la zone arrière")):
         zone = f" zone {mur} "
-        buses = {x.nom for x in modele.groupe(nettoyage.GROUPE)
+        buses = {x.nom for x in nettoyage.pieces(modele)
                  if x.designation == "Buse 8 VAN" and zone in f" {x.nom} "}
-        (vanne,) = [x.nom for x in modele.groupe(nettoyage.GROUPE)
+        (vanne,) = [x.nom for x in nettoyage.pieces(modele)
                     if x.designation == "Vanne à bille motorisée" and zone in f" {x.nom} "]
         assert len(buses) == 4
         for phase in sc["phases"]:
@@ -138,7 +138,7 @@ def test_chaque_buse_et_chaque_vanne_apparait_dans_sa_phase(jeu):
                 assert buses == {t["de"] for t in phase["trajets"] if t["nature"] == "eau"}
             else:
                 assert not (buses | {vanne}) & actives, (mur, phase["nom"])
-    (vanne_3_voies,) = [x.nom for x in modele.groupe(nettoyage.GROUPE)
+    (vanne_3_voies,) = [x.nom for x in nettoyage.pieces(modele)
                         if x.designation == "Vanne 3 voies motorisée"]
     drain = _phase(sc, "Eau filtrée vers le drain du parc au repos")
     assert vanne_3_voies in drain["pieces"]
@@ -199,7 +199,7 @@ def _lieu(piece):
 
 
 def _de_la_bande(modele, designation, lieu):
-    (piece,) = [x for x in modele.groupe(nettoyage.GROUPE)
+    (piece,) = [x for x in nettoyage.pieces(modele)
                 if x.designation == designation and f" {lieu} " in f" {x.nom} "]
     return piece
 
@@ -297,7 +297,7 @@ def test_l_eau_de_chaque_buse_part_sur_la_bande_jusqu_au_racleur_puis_sur_la_gri
 
 def test_les_phases_de_lavage_font_avancer_la_bande_jusqu_au_racleur(jeu):
     _, modele, sc = jeu
-    tapis = {x.nom for x in modele.groupe(nettoyage.GROUPE)
+    tapis = {x.nom for x in nettoyage.pieces(modele)
              if x.designation in ("Bande du tapis", "Rouleau extérieur", "Rouleau du fond",
                                   "Motoréducteur du tapis", "Racleur", "Grille filtrante")}
     for nom in LAVAGES:
@@ -323,9 +323,9 @@ def test_le_trop_plein_de_chaque_bac_de_retention_se_vide_sur_la_grille(jeu):
 def test_l_eau_filtree_va_de_la_chaussette_au_drain_par_le_collecteur_et_la_vanne(jeu):
     _, modele, sc = jeu
     noms = _par_nom(modele)
-    (collecteur,) = [x for x in modele.groupe(nettoyage.GROUPE)
+    (collecteur,) = [x for x in nettoyage.pieces(modele)
                      if x.designation == "Collecteur d’eau filtrée"]
-    (vanne,) = [x for x in modele.groupe(nettoyage.GROUPE)
+    (vanne,) = [x for x in nettoyage.pieces(modele)
                 if x.designation == "Vanne 3 voies motorisée"]
     for semaine, variante in _phase(sc, EAU_FILTREE)["selon_la_semaine"].items():
         for trajet in variante["trajets"]:
@@ -372,7 +372,7 @@ def test_chaque_trajet_de_fientes_finit_dans_un_bac_a_fientes(jeu):
         assert _descend(trajet["points"]), trajet["points"]
     # Le tapis remplit chaque bac ; les solides de chaque grille glissent dans ses bacs.
     tapis = _phase(sc, AVANCE)["trajets"]
-    bacs = {x.nom for x in modele.groupe(nettoyage.GROUPE) if x.designation == "Bac à fientes"}
+    bacs = {x.nom for x in nettoyage.pieces(modele) if x.designation == "Bac à fientes"}
     assert {t["vers"] for t in tapis} == bacs
     solides = _phase(sc, SOLIDES)["trajets"]
     assert {t["vers"] for t in solides} == bacs

@@ -133,7 +133,7 @@ class _Pieces:
     « zone façade », « Parc A »), et les cotes du plénum."""
 
     def __init__(self, modele: Modele):
-        self.toutes = modele.groupe(nettoyage.GROUPE)
+        self.toutes = nettoyage.pieces(modele)
         self.plenum = nettoyage.Plenum.depuis(modele.parametres)
         self.caillebotis = max(x.forme.BoundBox.ZMax for x in modele.groupe(abri.PLANCHER)
                                if x.designation == "Panneau de caillebotis")

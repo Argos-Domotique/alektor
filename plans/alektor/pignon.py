@@ -4,8 +4,9 @@ Repère : celui de l’Abri (voir abri.py). Le Pignon technique est le mur gauch
 (x = 0). Un bras en tube acier prolonge chaque file de poteaux du châssis vers
 l’extérieur (x < 0), boulonné sur la face gauche des poteaux, son dessous au
 moins MARGE au-dessus de la PHE. Un plateau en caillebotis acier repose sur le
-bout des bras : le coffret technique (une Réservation, voir reservations.py) y
-est posé ; la nourrice du lavage n’y est plus, elle est dans son coffret sur le
+bout des bras, rehaussé par un tube debout sur chacun (ticket #37) : les bacs à
+fientes, tirés sur leurs glissières vers le bout des bras, passent dessous. Le
+coffret technique (une Réservation, voir reservations.py) y est posé ; la nourrice du lavage n’y est plus, elle est dans son coffret sur le
 Préau (nettoyage.py). Entre le plateau et le grillage qui ferme
 le dessous de l’Abri, les bras portent le Nettoyage de la console (bacs à
 fientes pendus plus bas que le plateau, grilles, collecteur, vanne 3 voies :
@@ -43,6 +44,10 @@ MARGE = 20  # entre la PHE et le dessous des bras
 RECUL = 100  # du nu du châssis au bord intérieur de la console
 PORTEE = 1400  # du nu du châssis au bout des bras (bord extérieur du plateau)
 PLATEAU_LARGEUR = 290  # le long des bras, depuis leur bout
+# Sous le plateau, sur le bout de chaque bras, un tube debout : le dessous du
+# plateau passe au-dessus des bacs à fientes qu’on sort (ticket #37).
+REHAUSSE = (60, 120)  # largeur, hauteur
+REHAUSSE_SECTION = "Tube rectangulaire 120×60×4"
 
 
 @dataclass(frozen=True)
@@ -63,7 +68,7 @@ class Console:
         profondeur = p.abri_profondeur * 1000
         return Console(
             x0=-PORTEE, x1=-RECUL, y0=0, y1=profondeur, z_bras=z_bras,
-            dessus=z_bras + BRAS[1] + PLATEAU,
+            dessus=z_bras + BRAS[1] + REHAUSSE[1] + PLATEAU,
             files=tuple(chassis.positions(profondeur)),
         )
 
@@ -83,6 +88,12 @@ def console(p: Parametres) -> list[Piece]:
                      chassis.ACIER, BRAS_SECTION, PORTEE, forme)
         for k, forme in enumerate(c.bras(), 1)
     ]
+    largeur, hauteur = REHAUSSE
+    for k, y in enumerate(c.files, 1):
+        rehausse = Part.makeBox(PLATEAU_LARGEUR, largeur, hauteur,
+                                V(c.x0, y - largeur / 2, c.z_bras + BRAS[1]))
+        pieces.append(depuis_forme(f"Rehausse du plateau {k}", GROUPE, "Rehausse du plateau",
+                                   chassis.ACIER, REHAUSSE_SECTION, PLATEAU_LARGEUR, rehausse))
     plateau = Part.makeBox(PLATEAU_LARGEUR, c.y1 - c.y0, PLATEAU,
                            V(c.x0, c.y0, c.dessus - PLATEAU))
     pieces.append(depuis_forme("Plateau de console", GROUPE, "Plateau de console",

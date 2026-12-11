@@ -9,6 +9,7 @@ import pytest
 from alektor.chiffrage import (
     CHUTES, DEBIT, OUTILS, QUINCAILLERIE, chiffrer, csv_chiffrage,
 )
+from alektor import nettoyage
 from alektor.export import csv_pieces
 from alektor.modele import construire
 from alektor.prix import table_versionnee
@@ -79,7 +80,11 @@ def test_quincaillerie_et_outils_par_sous_ensemble(modele, chiffrage):
     groupes = set(modele.groupes()) - {"Réservations", "Quincaillerie"}
     quincaillerie = _lignes(chiffrage, QUINCAILLERIE)
     outils = _lignes(chiffrage, OUTILS)
-    assert {l.groupe for l in quincaillerie} == groupes
+    # La fixation des bacs à fientes, du filtre et du Lavage n’est pas encore
+    # chiffrée : le montage détaillé de chaque bloc du nettoyage est à
+    # `guide-montage` (ticket #37).
+    sans_quincaillerie = {nettoyage.GROUPE_BACS, nettoyage.GROUPE_LAVAGE}
+    assert {l.groupe for l in quincaillerie} == groupes - sans_quincaillerie
     assert {l.groupe for l in outils} <= groupes
     assert {"Pieux", "Châssis", "Ossature", "Toit"} <= {l.groupe for l in outils}
     assert all(l.besoin > 0 for l in quincaillerie + outils)

@@ -41,12 +41,12 @@ def jeu(request):
 
 
 def _de(modele, designation, zone=None):
-    return [x for x in modele.groupe(nettoyage.GROUPE) if x.designation == designation
+    return [x for x in nettoyage.pieces(modele) if x.designation == designation
             and (zone is None or f" {zone} " in f" {x.nom} ")]
 
 
 def _lavage(modele, zone=None):
-    return [x for x in modele.groupe(nettoyage.GROUPE) if x.designation in nettoyage.LAVAGE
+    return [x for x in nettoyage.pieces(modele) if x.designation in nettoyage.LAVAGE
             and (zone is None or f" {zone} " in f" {x.nom} ")]
 
 
@@ -201,7 +201,7 @@ def test_le_lavage_ne_chevauche_ni_la_structure_ni_une_reservation_ni_le_nettoya
     _, modele = jeu
     lavage = _lavage(modele)
     autres = [x for x in modele.pieces if x.designation not in nettoyage.LAVAGE
-              or x.groupe != nettoyage.GROUPE]
+              or x.groupe not in nettoyage.GROUPES]
     for piece in lavage:
         for autre in autres:
             assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
@@ -218,7 +218,7 @@ def prix():
 @pytest.mark.parametrize("nom", list(JEUX))
 def test_buses_adaptateurs_tes_tube_et_raccords_sont_chiffres(prix, nom):
     c = chiffrer(construire(JEUX[nom]), prix)
-    lignes = [l for l in c.lignes if l.groupe == nettoyage.GROUPE
+    lignes = [l for l in c.lignes if l.groupe in nettoyage.GROUPES
               and l.designation in nettoyage.LAVAGE]
     assert {l.designation for l in lignes} == nettoyage.LAVAGE
     assert [(l.designation, l.section) for l in lignes if l.montant is None] == []

@@ -39,7 +39,7 @@ def jeu(request):
 
 
 def _de(modele, designation, zone=None):
-    return [x for x in modele.groupe(nettoyage.GROUPE) if x.designation == designation
+    return [x for x in nettoyage.pieces(modele) if x.designation == designation
             and (zone is None or f" {zone} " in f" {x.nom} ")]
 
 
@@ -59,7 +59,7 @@ def test_la_nourrice_n_est_plus_sur_la_console(jeu):
     c = pignon.Console.depuis(p)
     assert not nettoyage.NOURRICE & nettoyage.SUR_LA_CONSOLE
     assert not _de(modele, "Platine de la nourrice")
-    nourrice = [x for x in modele.groupe(nettoyage.GROUPE)
+    nourrice = [x for x in nettoyage.pieces(modele)
                 if x.designation in nettoyage.NOURRICE - {"Arrivée de la nourrice"}]
     assert {x.designation for x in nourrice} == nettoyage.NOURRICE - {"Arrivée de la nourrice"}
     for piece in nourrice:
@@ -83,7 +83,7 @@ def test_le_coffret_est_sur_la_face_gauche_exterieure_du_preau_au_dessus_de_la_p
 def test_les_organes_de_la_nourrice_sont_dans_son_coffret_dans_l_ordre(jeu):
     _, modele = jeu
     c = _coffret(modele)
-    comptes = Counter(x.designation for x in modele.groupe(nettoyage.GROUPE))
+    comptes = Counter(x.designation for x in nettoyage.pieces(modele))
     for designation, n in ORGANES.items():
         assert comptes[designation] == n, designation
     centres = []
@@ -154,7 +154,7 @@ def _chevauche(a, b) -> bool:
 
 def test_la_nourrice_ne_chevauche_rien(jeu):
     _, modele = jeu
-    nourrice = [x for x in modele.groupe(nettoyage.GROUPE)
+    nourrice = [x for x in nettoyage.pieces(modele)
                 if x.designation in nettoyage.NOURRICE]
     for piece in nourrice:
         for autre in modele.pieces:
@@ -184,7 +184,7 @@ def test_le_reglage_du_reducteur_est_recalcule_depuis_la_nouvelle_place(jeu):
 @pytest.mark.parametrize("nom", list(JEUX))
 def test_le_coffret_et_la_nourrice_sont_chiffres(nom):
     c = chiffrer(construire(JEUX[nom]), table_versionnee())
-    lignes = [l for l in c.lignes if l.groupe == nettoyage.GROUPE
+    lignes = [l for l in c.lignes if l.groupe in nettoyage.GROUPES
               and l.designation in nettoyage.NOURRICE]
     assert {l.designation for l in lignes} == nettoyage.NOURRICE
     assert [(l.designation, l.section) for l in lignes if l.montant is None] == []
@@ -195,6 +195,6 @@ def test_le_coffret_et_la_nourrice_se_posent_a_l_etape_lavage_apres_le_preau():
     assert noms.index("Lavage") > noms.index("Grillage et filet")
     assert noms.index("Lavage") > noms.index("Isolation et doublage")
     modele = construire(Parametres())
-    for piece in modele.groupe(nettoyage.GROUPE):
+    for piece in nettoyage.pieces(modele):
         if piece.designation in nettoyage.NOURRICE:
             assert etape(piece).nom == "Lavage", piece.nom

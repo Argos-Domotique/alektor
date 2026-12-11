@@ -14,22 +14,17 @@ def modele():
     return construire(Parametres())
 
 
-# Le Nettoyage se pose en trois étapes : on les désigne à part.
+# Le Nettoyage se pose en trois étapes, une par bloc (ticket #37) : on désigne
+# ces étapes par leur nom.
 _PARTIES = {
-    "Nettoyage du plénum": lambda p: (p.groupe == nettoyage.GROUPE
-                                      and p.designation not in nettoyage.SUR_LA_CONSOLE
-                                      and p.designation not in nettoyage.LAVAGE
-                                      and p.designation not in nettoyage.NOURRICE),
-    "Lavage": lambda p: (p.groupe == nettoyage.GROUPE
-                         and p.designation in nettoyage.LAVAGE | nettoyage.NOURRICE),
-    "Nettoyage sur la console": lambda p: (p.groupe == nettoyage.GROUPE
-                                           and p.designation in nettoyage.SUR_LA_CONSOLE),
+    "Nettoyage du plénum": nettoyage.GROUPE_TAPIS,
+    "Nettoyage sur la console": nettoyage.GROUPE_BACS,
+    "Lavage": nettoyage.GROUPE_LAVAGE,
 }
 
 
 def _numero(modele, groupe: str) -> int:
-    pieces = (list(filter(_PARTIES[groupe], modele.pieces)) if groupe in _PARTIES
-              else modele.groupe(groupe))
+    pieces = modele.groupe(_PARTIES.get(groupe, groupe))
     assert pieces, groupe
     numeros = {etape(p).numero for p in pieces}
     assert len(numeros) == 1, groupe
@@ -50,7 +45,7 @@ def test_chaque_piece_hors_reservations_appartient_a_exactement_une_etape(modele
         if piece.fixation:
             dans = [e for e in ETAPES if piece.fixation.sous_ensemble in e.groupes]
         else:
-            dans = [e for e in ETAPES if e.pose(piece.groupe, piece.designation)]
+            dans = [e for e in ETAPES if piece.groupe in e.groupes]
         if piece.groupe == reservations.GROUPE:
             assert dans == [] and etape(piece) is None
         else:

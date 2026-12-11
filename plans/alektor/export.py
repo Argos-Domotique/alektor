@@ -113,6 +113,7 @@ MATERIAUX = {
     "Manomètre : boîtier inox, cadran Ø63": Rendu((0.85, 0.86, 0.87), 0.9, 0.20),
     "Vanne motorisée : corps laiton, servomoteur 24 V": Rendu((0.20, 0.22, 0.25), 0.2, 0.50),
     "Drain agricole PVC annelé perforé": Rendu((0.90, 0.72, 0.10), 0.0, 0.60),
+    "Aluminium, cornière de glissière": Rendu((0.82, 0.83, 0.85), 0.9, 0.30),
     # Le Lavage : la nourrice dans son coffret, les lignes et les buses.
     "Polyester gris clair, coffret étanche IP66": Rendu((0.80, 0.81, 0.79), 0.0, 0.50),
     "Buse Rain Bird : plastique, vis de réglage inox": Rendu((0.20, 0.55, 0.85), 0.0, 0.45),

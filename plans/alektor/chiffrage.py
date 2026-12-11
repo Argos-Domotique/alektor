@@ -31,7 +31,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Callable, Iterable
 
-from alektor import reservations
+from alektor import nettoyage, reservations
 from alektor.chassis import ACIER
 from alektor.modele import Modele
 from alektor.piece import Piece
@@ -178,6 +178,7 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("MOTOREDUCTEUR-DOGA-24V", "u", designation="Motoréducteur du tapis"),
     RegleDebit("CAPTEUR-HALL", "u", designation="Capteur de rotation"),
     RegleDebit("ACIER-TC-30x30x2", "m", materiau=ACIER, section="Tube carré 30×30×2"),
+    RegleDebit("ALU-CORNIERE-30x30x3", "m", designation="Glissière de bac à fientes"),
     RegleDebit("BAC-EUROPE-600x400x120", "u", designation="Bac à fientes"),
     RegleDebit("CAPOT-BACS-FIENTES", "u", designation="Capot des bacs à fientes"),
     RegleDebit("GRILLE-INOX-PERFOREE", "u", designation="Grille filtrante"),
@@ -357,7 +358,7 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "BOULON-M10x160", _places("BOULON-M10x160")),
     Q("Lisses d’appui", "Boulons des lisses d’appui sur le châssis (tous les 60 cm)",
       "BOULON-M10x160", _places("BOULON-M10x160")),
-    Q("Nettoyage", "Vis inox des paliers (2 par palier), des rives et du fond (tous les 30 cm)",
+    Q(nettoyage.GROUPE_TAPIS, "Vis inox des paliers (2 par palier), des rives et du fond (tous les 30 cm)",
       "VIS-INOX-5x60", _somme(_fois(2, _n("Palier")), _par(300, "Rive de bac", plus=1),
                               _par(300, "Tasseau de bac", plus=1))),
     Q("Isolation et doublage", "Vis inox des lames PVC (2 tous les 60 cm)",
@@ -440,8 +441,10 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
                               "Main courante de palier"))),
     Q("Console du pignon technique", "Boulons des bras sur les poteaux (2 par bras)",
       "BOULON-M12x100", _fois(2, _n("Bras de console"))),
-    Q("Console du pignon technique", "Agrafes du caillebotis sur les bras (4 par bras)",
-      "AGRAFE-CAILLEBOTIS", _fois(4, _n("Bras de console"))),
+    Q("Console du pignon technique", "Boulons des rehausses du plateau sur les bras (2 par rehausse)",
+      "BOULON-M12x200", _fois(2, _n("Rehausse du plateau"))),
+    Q("Console du pignon technique", "Agrafes du caillebotis sur les rehausses (4 par rehausse)",
+      "AGRAFE-CAILLEBOTIS", _fois(4, _n("Rehausse du plateau"))),
 ]
 
 

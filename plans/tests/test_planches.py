@@ -110,9 +110,9 @@ def test_le_detail_nomme_chaque_piece_du_nettoyage_du_plenum_et_de_la_console(mo
     console (le Lavage dans l’Abri reste à la vue 3D), et chaque repère est
     posé sur une vue : son numéro figure dans la nomenclature et sur la vue."""
     t = textes(pdf[DETAIL])
-    attendues = ({x.designation for x in modele.groupe(nettoyage.GROUPE)}
+    attendues = ({x.designation for x in nettoyage.pieces(modele)}
                  - nettoyage.LAVAGE - nettoyage.NOURRICE)
-    assert len(attendues) == 21
+    assert len(attendues) == 22  # glissières comprises (ticket #37)
     for designation in attendues:
         assert designation in t, designation
     # Ni le Lavage dans l’Abri, ni la nourrice : elle n’est plus sur la console.
@@ -128,8 +128,8 @@ def test_le_detail_cote_plenum_pente_rouleaux_et_console_au_dessus_de_la_phe(pdf
     assert "290 : plénum" in t
     assert "pente 2 %" in t
     assert t.count("Ø60,3") >= 2  # rouleau extérieur et rouleau du fond
-    assert "+0,61 m Plateau (PHE + 110)" in t  # la console au-dessus de la PHE
-    assert t.count("110") >= 2  # et sa cote, sur la sortie du tapis et sur la console
+    assert "+0,73 m Plateau (PHE + 230)" in t  # la console au-dessus de la PHE
+    assert t.count("230") >= 2  # et sa cote, sur la sortie du tapis et sur la console
     assert "+0,50 m PHE supposée" in t
 
 
@@ -143,7 +143,7 @@ def test_le_detail_montre_la_pente_de_la_grille_a_confirmer(pdf):
 def test_le_detail_suit_la_phe(modele):
     t = textes(planches(construire(Parametres(hauteur_plancher=1.80)), [DETAIL])[DETAIL])
     assert "+1,50 m PHE supposée" in t
-    assert "+1,61 m Plateau (PHE + 110)" in t
+    assert "+1,73 m Plateau (PHE + 230)" in t
 
 
 # Rien qui localise le terrain : pas de coordonnées, de référence cadastrale,

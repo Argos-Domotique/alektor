@@ -1,8 +1,11 @@
 """Le Nettoyage : sous-ensemble autonome du modèle (spec `choix-nettoyage`).
 
 Il pourra sortir dans son propre dépôt-produit, comme la porte Thyra : tout ce
-qu’il dessine vit ici, dans un seul groupe, avec sa section dans la liste
-chiffrée. Ce qu’il demande au reste du poulailler :
+qu’il dessine vit ici, en trois blocs (ticket #37), chacun un groupe de la vue
+3D avec sa case, son étape de montage et sa section dans la liste chiffrée :
+« Tapis et bacs de rétention » (le plénum), « Bacs à fientes et filtre » (la
+console) et « Lavage » (la nourrice, les lignes, les buses). Ce qu’il demande
+au reste du poulailler :
 
 - **place** : dans le plénum, une travée par bande entre deux lisses d’appui,
   du dessus du châssis au dessous des lambourdes (195 mm), et le passage de
@@ -45,7 +48,11 @@ Sur la console (ticket #28), tout au-dessus de la PHE :
   pend une **chaussette filtrante** sous la chute du racleur ;
 - par bande, deux **bacs à fientes** norme Europe 600 × 400 × 120 au-delà du
   collecteur, sous le bout bas de la grille, couverts d’un **capot** fixe en
-  tôle fendu sous ce bout bas ;
+  tôle fendu sous ce bout bas ; chaque bac glisse sur deux **glissières** en
+  cornière d’aluminium posées sur les traverses du berceau (ticket #37) et se
+  sort comme un tiroir vers le bout des bras, sans démonter le capot, ouvert
+  de ce côté ; le plateau du coffret technique est rehaussé pour qu’il passe
+  dessous (pignon.py) ;
 - sous le collecteur, la **vanne 3 voies motorisée** envoie l’eau dans le
   **drain d’épandage** du Parc au repos (un par Parc, longueur en paramètre,
   dessiné jusqu’à la console seulement).
@@ -97,7 +104,11 @@ from parametres import Parametres
 
 V = FreeCAD.Vector
 
-GROUPE = "Nettoyage"
+# Les trois blocs (ticket #37) : une case chacun dans la vue 3D.
+GROUPE_TAPIS = "Tapis et bacs de rétention"
+GROUPE_BACS = "Bacs à fientes et filtre"
+GROUPE_LAVAGE = "Lavage"
+GROUPES = (GROUPE_TAPIS, GROUPE_BACS, GROUPE_LAVAGE)
 
 # Matériaux réels (un rendu chacun dans export.MATERIAUX).
 BOIS = abri.BOIS
@@ -124,6 +135,7 @@ DRAIN = "Drain agricole PVC annelé perforé"
 BUSE_MATIERE = "Buse Rain Bird : plastique, vis de réglage inox"
 ADAPTATEUR = "Plastique noir, adaptateur Rain Bird"
 RACCORD_PE = "Polypropylène noir, raccord à compression"
+GLISSIERE_MATIERE = "Aluminium, cornière de glissière"
 
 # Le Bac de rétention.
 PENTE = 0.02  # vers le Pignon technique
@@ -171,6 +183,11 @@ JEU_BRAS = 10  # entre un bac (ou la vanne) et un bras de la console
 TRAVERSE = 30  # tube carré, sous les bacs, d’un bras à l’autre
 TRAVERSE_SECTION = "Tube carré 30×30×2"
 TRAVERSE_RETRAIT = 10  # du bout d’un bac à sa traverse
+# Les glissières (ticket #37) : sous chaque grand côté d’un bac, une cornière
+# posée sur les traverses ; le bac glisse sur l’aile à plat, l’aile montante le
+# guide de l’extérieur. Il se sort vers le bout des bras.
+GLISSIERE = (30, 30, 3)  # aile à plat (sous le bac), aile montante, épaisseur
+GLISSIERE_SECTION = "Cornière aluminium 30×30×3"
 CAPOT = 1.5
 CAPOT_JEU = (5, 10)  # au-dessus du bord des bacs, autour d’eux
 CAPOT_JUPE = 60
@@ -206,7 +223,9 @@ COFFRET_TROU = 4  # jeu d’un presse-étoupe autour de son tube
 NOURRICE_AXE = (45, 90)  # de la face de la plaque ; au-dessus du dessous du coffret
 NOURRICE_DEBUT = 50  # du bord du coffret côté Parc A au début de la nourrice
 NOURRICE_TUBE = 33  # diamètre du corps en laiton 1"
-ARRIVEE_SOUS = 60  # de l’arrivée, sous le coffret
+# De l’arrivée, sous le coffret : elle quitte le coffret technique au-dessus de
+# son plateau, rehaussé au ticket #37 (dessus à PHE + 230, voir pignon.py).
+ARRIVEE_SOUS = 40
 # Les vannes de zone sur la nourrice : y depuis son début. La façade, plus
 # près de l’angle de l’Abri : sa ligne passe sous celle de l’arrière.
 VANNES_Y = {"arrière": 290, "façade": 410}
@@ -343,7 +362,7 @@ def _bac(pl: Plenum, y0: float, y1: float, y_tp: float, lieu: str,
          pieces: Collecte) -> None:
     longueur = pl.x_haut - pl.x_bas
     for y in _positions_tasseaux(y0, y1):
-        pieces.ajouter(GROUPE, "Tasseau de bac", BOIS, "45×95, taillé à 2 %", longueur,
+        pieces.ajouter(GROUPE_TAPIS, "Tasseau de bac", BOIS, "45×95, taillé à 2 %", longueur,
                        _tasseau(pl, y), lieu)
     # Le trop-plein, au point bas, entre deux tasseaux, au-dessus d’une grille.
     x_tp = pl.x_trop_plein
@@ -354,7 +373,7 @@ def _bac(pl: Plenum, y0: float, y1: float, y_tp: float, lieu: str,
         return pl.dessous_fond(x) + FOND
 
     fond = _rampe(pl, pl.x_bas, pl.x_haut, y0, y1, pl.dessous_fond, FOND).cut(trou)
-    pieces.ajouter(GROUPE, "Fond de bac", CONTREPLAQUE,
+    pieces.ajouter(GROUPE_TAPIS, "Fond de bac", CONTREPLAQUE,
                    f"CTBX 15 mm, largeur {round(y1 - y0)}", longueur, fond, lieu)
 
     # La membrane : sur tout le fond, relevée contre les rives.
@@ -372,21 +391,21 @@ def _bac(pl: Plenum, y0: float, y1: float, y_tp: float, lieu: str,
     ]
     membrane = nappe.fuse(releves).removeSplitter().cut(trou)
     developpe = 2 * (r + h)
-    pieces.ajouter(GROUPE, "Membrane de bac", EPDM,
+    pieces.ajouter(GROUPE_TAPIS, "Membrane de bac", EPDM,
                    f"EPDM 1,14 mm, largeur {round(y1 - y0 + developpe)}",
                    longueur + developpe, membrane, lieu)
 
     # Les rives, posées sur la membrane : deux le long, deux en bout.
     for ya, yb in ((y0, y0 + r), (y1 - r, y1)):
-        pieces.ajouter(GROUPE, "Rive de bac", BOIS, "27×40", longueur,
+        pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", longueur,
                        _rampe(pl, pl.x_bas, pl.x_haut, ya, yb, pl.dessus_membrane, h),
                        lieu)
     for xa, xb in ((pl.x_bas, pl.x_bas + r), (pl.x_haut - r, pl.x_haut)):
-        pieces.ajouter(GROUPE, "Rive de bac", BOIS, "27×40", y1 - y0 - 2 * r,
+        pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", y1 - y0 - 2 * r,
                        _rampe(pl, xa, xb, y0 + r, y1 - r, pl.dessus_membrane, h), lieu)
 
     hauteur = pl.dessus_membrane(x_tp) - z_tp
-    pieces.ajouter(GROUPE, "Trop-plein", PVC, "Tube PVC Ø40 et collerette", hauteur,
+    pieces.ajouter(GROUPE_TAPIS, "Trop-plein", PVC, "Tube PVC Ø40 et collerette", hauteur,
                    Part.makeCylinder(TROP_PLEIN / 2, hauteur, V(x_tp, y_tp, z_tp)), lieu)
 
 
@@ -411,14 +430,14 @@ def _tapis(pl: Plenum, y0: float, y1: float, lieu: str, pieces: Collecte) -> Non
 
     boucle = stade(rayon + BANDE).cut(stade(rayon)).removeSplitter()
     developpe = 2 * (xf - xe) + math.pi * ROULEAU
-    pieces.ajouter(GROUPE, "Bande du tapis", POLYPROPYLENE,
+    pieces.ajouter(GROUPE_TAPIS, "Bande du tapis", POLYPROPYLENE,
                    f"PP 1 mm, largeur {round(b1 - b0)}", developpe, boucle, lieu)
 
     # Le rouleau du fond, ses paliers et ses tendeurs.
-    pieces.ajouter(GROUPE, "Rouleau du fond", ACIER, ROULEAU_SECTION, y1 - y0 - 2 * r,
+    pieces.ajouter(GROUPE_TAPIS, "Rouleau du fond", ACIER, ROULEAU_SECTION, y1 - y0 - 2 * r,
                    _cylindre_y(xf, y0 + r, y1 - r, z, ROULEAU), lieu)
     for ya, yb in ((y0, y0 + r), (y1 - r, y1)):
-        pieces.ajouter(GROUPE, "Palier", POLYMERE, "Palier à rotule, alésage 20 mm",
+        pieces.ajouter(GROUPE_TAPIS, "Palier", POLYMERE, "Palier à rotule, alésage 20 mm",
                        PALIER, _palier(pl, xf, ya, yb), lieu)
         # Tige filetée du palier à la patte de tension, sur la rive de bout.
         x_tige = xf + PALIER / 2
@@ -426,7 +445,7 @@ def _tapis(pl: Plenum, y0: float, y1: float, lieu: str, pieces: Collecte) -> Non
                                  V(x_tige, (ya + yb) / 2, z), V(1, 0, 0))
         patte = _boite(pl.x_haut - r, pl.x_haut, ya, yb, pl.dessus_rive(pl.x_haut),
                        z + TENDEUR_DESSUS)
-        pieces.ajouter(GROUPE, "Tendeur à vis", INOX, "Tige M12 et patte de tension",
+        pieces.ajouter(GROUPE_TAPIS, "Tendeur à vis", INOX, "Tige M12 et patte de tension",
                        pl.x_haut - x_tige, tige.fuse(patte).removeSplitter(), lieu)
 
     # Le racleur, devant la bande sur le rouleau extérieur.
@@ -443,7 +462,7 @@ def _tapis(pl: Plenum, y0: float, y1: float, lieu: str, pieces: Collecte) -> Non
                                   V(1, 0, 0))
                 for y in (y0 + r + 150, y1 - r - 150)]
     racleur = lame.fuse([corniere, *ressorts]).removeSplitter()
-    pieces.ajouter(GROUPE, "Racleur", RACLEUR, f"Lame de {round(y1 - y0 - 2 * r)}",
+    pieces.ajouter(GROUPE_TAPIS, "Racleur", RACLEUR, f"Lame de {round(y1 - y0 - 2 * r)}",
                    y1 - y0 - 2 * r, racleur, lieu)
 
 
@@ -451,19 +470,19 @@ def _commun(pl: Plenum, pieces: Collecte) -> None:
     r = RIVE[0]
     y_a, y_b = pl.bandes[0][0], pl.bandes[-1][1]
     xe, z = pl.x_exterieur, pl.axe
-    pieces.ajouter(GROUPE, "Rouleau extérieur", ACIER, ROULEAU_SECTION,
+    pieces.ajouter(GROUPE_TAPIS, "Rouleau extérieur", ACIER, ROULEAU_SECTION,
                    y_b - y_a - 2 * r, _cylindre_y(xe, y_a + r, y_b - r, z, ROULEAU))
     for ya, yb in ((y_a, y_a + r), (y_b - r, y_b)):
-        pieces.ajouter(GROUPE, "Palier", POLYMERE, "Palier à rotule, alésage 20 mm",
+        pieces.ajouter(GROUPE_TAPIS, "Palier", POLYMERE, "Palier à rotule, alésage 20 mm",
                        PALIER, _palier(pl, xe, ya, yb), "extérieur")
     mx, my, mz = MOTEUR_CORPS
     y0 = y_b + MOTEUR_JEU
-    pieces.ajouter(GROUPE, "Motoréducteur du tapis", MOTEUR, "24 V, 25 N·m", my,
+    pieces.ajouter(GROUPE_TAPIS, "Motoréducteur du tapis", MOTEUR, "24 V, 25 N·m", my,
                    _boite(xe - mx / 2, xe + mx / 2, y0, y0 + my, z - mz / 2, z + mz / 2))
     # Le capteur sur la rive, contre le palier du rouleau du fond de la bande 1.
     cx, cz = CAPTEUR_CORPS
     x1 = pl.x_fond - PALIER / 2 - 2
-    pieces.ajouter(GROUPE, "Capteur de rotation", CAPTEUR, "Effet Hall, 24 V", cx,
+    pieces.ajouter(GROUPE_TAPIS, "Capteur de rotation", CAPTEUR, "Effet Hall, 24 V", cx,
                    _boite(x1 - cx, x1, y_a, y_a + r, pl.dessus_rive(x1),
                           pl.dessus_rive(x1) + cz))
 
@@ -472,8 +491,9 @@ def _commun(pl: Plenum, pieces: Collecte) -> None:
 
 # Les désignations posées à l’étape « Nettoyage sur la console » (etapes.py).
 SUR_LA_CONSOLE = frozenset({
-    "Traverse de berceau", "Bac à fientes", "Capot des bacs à fientes",
-    "Grille filtrante", "Chaussette filtrante", "Collecteur d’eau filtrée",
+    "Traverse de berceau", "Glissière de bac à fientes", "Bac à fientes",
+    "Capot des bacs à fientes", "Grille filtrante", "Chaussette filtrante",
+    "Collecteur d’eau filtrée",
     "Vanne 3 voies motorisée", "Drain d’épandage",
 })
 # Les désignations posées à l’étape « Lavage » (etapes.py) : la nourrice dans
@@ -493,7 +513,7 @@ class Console:
     """Les cotes du Nettoyage sur la console (mm)."""
 
     phe: float
-    dessus: float  # dessus du plateau
+    dessus_bras: float
     x_plateau: float  # bord extérieur du plateau (le coffret y est posé)
     bras: tuple[tuple[float, float], ...]  # (y0, y1) de chaque bras
     bacs: tuple[tuple[tuple[float, float], ...], ...]  # par bande, (y0, y1) de ses bacs
@@ -521,7 +541,8 @@ class Console:
                             for (y0, y1), b, i in zip(pl.bandes, bacs, sous_grille))
         px, py, _ = reservations.COFFRET
         return Console(
-            phe=c.z_bras - pignon.MARGE, dessus=c.dessus, x_plateau=c.x0, bras=bras,
+            phe=c.z_bras - pignon.MARGE, dessus_bras=c.z_bras + pignon.BRAS[1],
+            x_plateau=c.x0, bras=bras,
             bacs=bacs, sous_grille=sous_grille, trop_pleins=trop_pleins, x_bas=pl.x_bas,
             racleurs=tuple((y0 + r, y1 - r) for y0, y1 in pl.bandes),
             x_trop_plein=pl.x_trop_plein, x_chute=pl.x_chute, z_chassis=pl.z_chassis,
@@ -537,7 +558,8 @@ class Console:
 
     @property
     def z_bacs(self) -> tuple[float, float]:
-        z0 = self.phe + BAC_DESSOUS
+        """Posés sur l’aile à plat des glissières, sur les traverses."""
+        z0 = self.phe + BAC_DESSOUS + GLISSIERE[2]
         return z0, z0 + BAC_FIENTES[2]
 
     @property
@@ -605,6 +627,8 @@ def _bac_ouvert(x0, x1, y0, y1, z0, z1, paroi) -> Part.Shape:
 def _bacs_a_fientes(co: Console, pieces: Collecte) -> None:
     x0, x1 = co.x_bacs
     z0, z1 = co.z_bacs
+    plat, montante, ep = GLISSIERE
+    zt = z0 - ep  # dessus des traverses
     long_x, long_y, haut = BAC_FIENTES
     section = f"Norme Europe {long_x}×{long_y}×{haut}"
     # Les traverses : deux par intervalle entre deux bras qui porte un bac.
@@ -613,16 +637,25 @@ def _bacs_a_fientes(co: Console, pieces: Collecte) -> None:
                       for bande in co.bacs for y0, y1 in bande})
     for ya, yb in portees:
         for xt in (x0 + TRAVERSE_RETRAIT, x1 - TRAVERSE_RETRAIT - TRAVERSE):
-            pieces.ajouter(GROUPE, "Traverse de berceau", ACIER, TRAVERSE_SECTION, yb - ya,
-                           _boite(xt, xt + TRAVERSE, ya, yb, z0 - TRAVERSE, z0))
+            pieces.ajouter(GROUPE_BACS, "Traverse de berceau", ACIER, TRAVERSE_SECTION, yb - ya,
+                           _boite(xt, xt + TRAVERSE, ya, yb, zt - TRAVERSE, zt))
     jeu_z, jeu = CAPOT_JEU
     for k, bande in enumerate(co.bacs, 1):
         lieu = f"bande {k}"
         for y0, y1 in bande:
-            pieces.ajouter(GROUPE, "Bac à fientes", BAC_PP, section, long_x,
+            # Les deux glissières du bac, l’aile montante à l’extérieur.
+            for y, sens in ((y0, 1), (y1, -1)):
+                ga, gb = sorted((y - sens * ep, y - sens * ep + sens * plat))
+                ma, mb = sorted((y - sens * ep, y))
+                glissiere = _boite(x0, x1, ga, gb, zt, z0).fuse(
+                    _boite(x0, x1, ma, mb, zt, zt + montante)).removeSplitter()
+                pieces.ajouter(GROUPE_BACS, "Glissière de bac à fientes", GLISSIERE_MATIERE,
+                               GLISSIERE_SECTION, long_x, glissiere, lieu)
+            pieces.ajouter(GROUPE_BACS, "Bac à fientes", BAC_PP, section, long_x,
                            _bac_ouvert(x0, x1, y0, y1, z0, z1, BAC_PAROI), lieu)
         # Le capot : un dessus fendu sous le bout bas de la grille, une jupe
-        # devant et sur les côtés ; ouvert côté Abri, contre le collecteur.
+        # sur les côtés ; ouvert côté Abri, contre le collecteur, et vers le
+        # bout des bras, d’où les bacs se sortent sur leurs glissières.
         ya, yb = bande[0][0] - jeu - CAPOT, bande[-1][1] + jeu + CAPOT
         xa, xb = x0 - jeu - CAPOT, x1 + 3
         za, zb = z1 + jeu_z, z1 + jeu_z + CAPOT
@@ -630,11 +663,10 @@ def _bacs_a_fientes(co: Console, pieces: Collecte) -> None:
         dessus = _boite(xa, xb, ya, yb, za, zb).cut(
             _boite(x_grille + FENTE[0], x_grille + FENTE[1], ya + jeu + CAPOT,
                    yb - jeu - CAPOT, za - 1, zb + 1))
-        jupes = [_boite(xa, xa + CAPOT, ya, yb, zb - CAPOT_JUPE, za),
-                 _boite(xa, xb, ya, ya + CAPOT, zb - CAPOT_JUPE, za),
+        jupes = [_boite(xa, xb, ya, ya + CAPOT, zb - CAPOT_JUPE, za),
                  _boite(xa, xb, yb - CAPOT, yb, zb - CAPOT_JUPE, za)]
         capot = dessus.fuse(jupes).removeSplitter()
-        pieces.ajouter(GROUPE, "Capot des bacs à fientes", TOLE,
+        pieces.ajouter(GROUPE_BACS, "Capot des bacs à fientes", TOLE,
                        f"Tôle galvanisée pliée, fente de {FENTE[1] - FENTE[0]}",
                        yb - ya, capot, lieu)
 
@@ -649,7 +681,7 @@ def _filtre(co: Console, pieces: Collecte) -> None:
         grille = Part.Face(contour).extrude(V(0, y1 - y0, 0))
         longueur = math.hypot(x1 - x0, b - a)
         lieu = f"bande {k + 1}"
-        pieces.ajouter(GROUPE, "Grille filtrante", INOX_PERFORE,
+        pieces.ajouter(GROUPE_BACS, "Grille filtrante", INOX_PERFORE,
                        f"Inox perforé, largeur {round(y1 - y0)}", longueur, grille, lieu)
     # Le collecteur, commun aux bandes, posé sur les bras sous toute la partie
     # des grilles qui n’est pas au-dessus des bacs ; une chaussette pend sous
@@ -658,11 +690,11 @@ def _filtre(co: Console, pieces: Collecte) -> None:
     paroi = COLLECTEUR_PAROI
     ys = [co.grille(k)[2:] for k in range(len(co.bacs))]
     yc0, yc1 = min(y for y, _ in ys) - 10, max(y for _, y in ys) + 10
-    zc0 = co.dessus - pignon.PLATEAU  # dessus des bras
+    zc0 = co.dessus_bras
     zc1 = co.dessous_grille(xc0) - COLLECTEUR_JEU
     xv, yv = _place_de_la_vanne(co, (xc0, yc0, yc1))
     bonde = Part.makeCylinder(VANNE_3V_ENTREE, paroi + 2, V(xv, yv, zc0 - 1))
-    pieces.ajouter(GROUPE, "Collecteur d’eau filtrée", PEHD,
+    pieces.ajouter(GROUPE_BACS, "Collecteur d’eau filtrée", PEHD,
                    f"Auge PEHD {round(xc1 - xc0)}×{round(zc1 - zc0)}, sortie Ø40", yc1 - yc0,
                    _bac_ouvert(xc0, xc1, yc0, yc1, zc0, zc1, paroi).cut(bonde))
     diametre, longueur = CHAUSSETTE
@@ -670,7 +702,7 @@ def _filtre(co: Console, pieces: Collecte) -> None:
     for k in range(len(co.bacs)):
         y = co.trop_pleins[k]
         z1 = co.dessous_grille(xs - diametre / 2)
-        pieces.ajouter(GROUPE, "Chaussette filtrante", NYLON, f"Ø{diametre}, 200 µm", longueur,
+        pieces.ajouter(GROUPE_BACS, "Chaussette filtrante", NYLON, f"Ø{diametre}, 200 µm", longueur,
                        Part.makeCylinder(diametre / 2, longueur, V(xs, y, z1 - longueur)),
                        f"bande {k + 1}")
     _vanne_3_voies(co, (xv, yv, zc0), pieces)
@@ -701,10 +733,10 @@ def _vanne_3_voies(co: Console, place, pieces: Collecte) -> None:
     entree = Part.makeCylinder(VANNE_3V_ENTREE, tubulure + 0.5, V(x, y, z1 - 0.5))
     mx, my = VANNE_3V_MOTEUR
     moteur = _boite(x + diametre / 2, x + diametre / 2 + mx, y - my / 2, y + my / 2, z0, z1)
-    pieces.ajouter(GROUPE, "Vanne 3 voies motorisée", VANNE, "DN32, 24 V, 3 voies en L",
+    pieces.ajouter(GROUPE_BACS, "Vanne 3 voies motorisée", VANNE, "DN32, 24 V, 3 voies en L",
                    longueur, corps.fuse([entree, moteur]).removeSplitter())
     for parc, dy in (("Parc A", -DRAIN_ECART), ("Parc B", DRAIN_ECART)):
-        pieces.ajouter(GROUPE, "Drain d’épandage", DRAIN, f"Drain annelé perforé Ø{DRAIN_DIAMETRE}",
+        pieces.ajouter(GROUPE_BACS, "Drain d’épandage", DRAIN, f"Drain annelé perforé Ø{DRAIN_DIAMETRE}",
                        co.longueur_drain_mm,
                        Part.makeCylinder(DRAIN_DIAMETRE / 2, DRAIN_DESSIN,
                                          V(x, y + dy, z0 - DRAIN_DESSIN)), parc)
@@ -777,7 +809,7 @@ def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
              for xv, yv, _ in nr.vannes().values()]
     trous.append(Part.makeCylinder(LIGNE / 2 + COFFRET_TROU / 2, haut, V(x, y0 + 30, z0 - 1)))
     coffret = caisse.fuse(plaque).removeSplitter().cut(trous)
-    pieces.ajouter(GROUPE, "Coffret de la nourrice", COFFRET_MATIERE,
+    pieces.ajouter(GROUPE_LAVAGE, "Coffret de la nourrice", COFFRET_MATIERE,
                    f"Polyester IP66 {haut}×{larg}×{prof}, plaque de montage", larg, coffret)
 
     def le_long(diametre, ya, yb):
@@ -789,28 +821,28 @@ def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
     # L’arrivée vient du coffret technique (vanne générale et compteur :
     # choix-coffret) et entre par le fond du coffret.
     chemin = nr.arrivee()
-    pieces.ajouter(GROUPE, "Arrivée de la nourrice", PE, "Tube PE 25 et raccords",
+    pieces.ajouter(GROUPE_LAVAGE, "Arrivée de la nourrice", PE, "Tube PE 25 et raccords",
                    _longueur(chemin), _tube(chemin, LIGNE))
     reducteur = le_long(50, y0 + 60, y0 + 150).fuse(
         debout(60, z + 20, z + 80, y0 + 105)).removeSplitter()
-    pieces.ajouter(GROUPE, "Réducteur de pression", LAITON,
+    pieces.ajouter(GROUPE_LAVAGE, "Réducteur de pression", LAITON,
                    f"3/4″, réglé à {reglage:.1f} bar".replace(".", ","), 90, reducteur)
-    pieces.ajouter(GROUPE, "Nourrice", LAITON, "Collecteur laiton 1″, 2 départs", 370,
+    pieces.ajouter(GROUPE_LAVAGE, "Nourrice", LAITON, "Collecteur laiton 1″, 2 départs", 370,
                    le_long(NOURRICE_TUBE, y0 + 150, y0 + 520))
     tige = debout(14, z + NOURRICE_TUBE / 2, z + 70, y0 + 190)
     cadran = Part.makeCylinder(63 / 2, 30, V(x - 15, y0 + 190, z + 70 + 63 / 2), V(1, 0, 0))
-    pieces.ajouter(GROUPE, "Manomètre", MANOMETRE, "0–6 bar, Ø63", 63,
+    pieces.ajouter(GROUPE_LAVAGE, "Manomètre", MANOMETRE, "0–6 bar, Ø63", 63,
                    tige.fuse(cadran).removeSplitter())
     for mur, dy in VANNES_Y.items():
         zone, y = f"zone {mur}", y0 + dy
         corps = debout(45, z + NOURRICE_TUBE / 2, z + 90, y)
         moteur = Part.makeBox(70, 70, 65, V(x - 35, y - 35, z + 90))
         sortie = debout(25, z + 155, z + VANNE_SORTIE, y)
-        pieces.ajouter(GROUPE, "Vanne à bille motorisée", VANNE, "DN20, 24 V, 5 fils", 200 - 16,
+        pieces.ajouter(GROUPE_LAVAGE, "Vanne à bille motorisée", VANNE, "DN20, 24 V, 5 fils", 200 - 16,
                        corps.fuse([moteur, sortie]).removeSplitter(), zone)
     purge = le_long(30, y0 + 520, y0 + 570).fuse(
         Part.makeBox(10, 10, 60, V(x - 5, y0 + 540, z + 15))).removeSplitter()
-    pieces.ajouter(GROUPE, "Robinet de purge", LAITON, "1/2″, à boisseau sphérique", 50, purge)
+    pieces.ajouter(GROUPE_LAVAGE, "Robinet de purge", LAITON, "1/2″, à boisseau sphérique", 50, purge)
 
 
 def _cylindre(a, b, diametre) -> Part.Shape:
@@ -865,20 +897,20 @@ def _ligne(ligne: Ligne, mur: str, vanne, pieces: Collecte) -> None:
     corps, longueur, branche, sous_axe = TE_BUSE
     x_fin = chemin[-1][0]
 
-    pieces.ajouter(GROUPE, "Raccord de la vanne", RACCORD_PE,
+    pieces.ajouter(GROUPE_LAVAGE, "Raccord de la vanne", RACCORD_PE,
                    "Raccord à compression PE 25 × ¾″ mâle", RACCORD[1],
                    Part.makeCylinder(RACCORD[0] / 2, RACCORD[1], V(x_v, y_v, z_v)), zone)
     for a, b in zip(chemin, chemin[1:]):
-        pieces.ajouter(GROUPE, "Ligne de lavage", PE, "Tube PE 25", (V(*b) - V(*a)).Length,
+        pieces.ajouter(GROUPE_LAVAGE, "Ligne de lavage", PE, "Tube PE 25", (V(*b) - V(*a)).Length,
                        _cylindre(a, b, LIGNE), zone)
     diametre, bras = COUDE
     for avant, coin, apres in zip(chemin, chemin[1:], chemin[2:]):
         coude = Part.makeSphere(diametre / 2, V(*coin)).fuse(
             [_cylindre(coin, _vers(coin, avant, bras), diametre),
              _cylindre(coin, _vers(coin, apres, bras), diametre)]).removeSplitter()
-        pieces.ajouter(GROUPE, "Coude de la ligne", RACCORD_PE, "Coude à compression PE 25",
+        pieces.ajouter(GROUPE_LAVAGE, "Coude de la ligne", RACCORD_PE, "Coude à compression PE 25",
                        2 * bras, coude, zone)
-    pieces.ajouter(GROUPE, "Bouchon de la ligne", RACCORD_PE, "Bouchon à compression PE 25",
+    pieces.ajouter(GROUPE_LAVAGE, "Bouchon de la ligne", RACCORD_PE, "Bouchon à compression PE 25",
                    BOUCHON[1], _cylindre((x_fin, y_mur, z_mur),
                                          (x_fin + BOUCHON[1], y_mur, z_mur), BOUCHON[0]), zone)
 
@@ -887,23 +919,28 @@ def _ligne(ligne: Ligne, mur: str, vanne, pieces: Collecte) -> None:
         te = _cylindre((x - longueur / 2, y_mur, z_mur), (x + longueur / 2, y_mur, z_mur),
                        corps).fuse(Part.makeCylinder(branche / 2, sous_axe,
                                                      V(x, y_mur, z_mur - sous_axe)))
-        pieces.ajouter(GROUPE, "Té de la buse", RACCORD_PE,
+        pieces.ajouter(GROUPE_LAVAGE, "Té de la buse", RACCORD_PE,
                        "Té à compression PE 25 × ½″ mâle", longueur, te.removeSplitter(), zone)
         z = z_mur - sous_axe - PA_8S[1]
-        pieces.ajouter(GROUPE, "Adaptateur PA-8S", ADAPTATEUR, "Rain Bird PA-8S, ½″ femelle",
+        pieces.ajouter(GROUPE_LAVAGE, "Adaptateur PA-8S", ADAPTATEUR, "Rain Bird PA-8S, ½″ femelle",
                        PA_8S[1], Part.makeCylinder(PA_8S[0] / 2, PA_8S[1], V(x, y_mur, z)),
                        zone)
         z -= BUSE_8VAN[1]
-        pieces.ajouter(GROUPE, "Buse 8 VAN", BUSE_MATIERE, "Rain Bird 8 VAN, demi-cercle",
+        pieces.ajouter(GROUPE_LAVAGE, "Buse 8 VAN", BUSE_MATIERE, "Rain Bird 8 VAN, demi-cercle",
                        BUSE_8VAN[1],
                        Part.makeCylinder(BUSE_8VAN[0] / 2, BUSE_8VAN[1], V(x, y_mur, z)),
                        zone)
 
 
+def pieces(modele) -> list[Piece]:
+    """Les pièces du Nettoyage d’un modèle : ses trois blocs, dans l’ordre."""
+    return [x for g in GROUPES for x in modele.groupe(g)]
+
+
 def nettoyage(p: Parametres) -> list[Piece]:
     pl = Plenum.depuis(p)
     co = Console.depuis(p, pl)
-    pieces = Collecte((GROUPE,))
+    pieces = Collecte(GROUPES)
     for k, (y0, y1) in enumerate(pl.bandes, 1):
         lieu = f"bande {k}"
         _bac(pl, y0, y1, co.trop_pleins[k - 1], lieu, pieces)

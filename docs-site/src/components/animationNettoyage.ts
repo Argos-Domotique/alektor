@@ -14,10 +14,15 @@ import {GROUPE_RESERVATIONS} from './groupes';
 import {GROUPES_TRANSPARENTS, type Instant} from './cycleNettoyage';
 import {cadrer, type Scene3D} from './scene3D';
 
-/** Le groupe que la caméra cadre, depuis le pignon technique (côté x
- *  négatifs), un peu vers l’arrière : le préau, devant la façade, ne cache
- *  rien. */
-const GROUPE_NETTOYAGE = 'Nettoyage';
+/** Les trois blocs du nettoyage (nettoyage.GROUPES, ticket #37), chacun sa
+ *  case dans la vue : leurs pièces s’allument ou s’estompent, et la caméra
+ *  les cadre ensemble, depuis le pignon technique (côté x négatifs), un peu
+ *  vers l’arrière : le préau, devant la façade, ne cache rien. */
+export const GROUPES_NETTOYAGE = [
+  'Tapis et bacs de rétention',
+  'Bacs à fientes et filtre',
+  'Lavage',
+];
 const GROUPE_CONSOLE = 'Console du pignon technique';
 const DEPUIS_LE_PIGNON: [number, number, number] = [-1, 0.6, -0.6];
 const RECUL = 1.05;
@@ -46,10 +51,11 @@ export function preparerAnimation(
   const {THREE, scene, camera, controles} = vue;
   const racines = new Map(modele.children.map((n) => [libelle(n), n]));
 
-  // Les maillages de chaque pièce du Nettoyage (les enfants de son groupe),
-  // par nom glTF.
+  // Les maillages de chaque pièce du Nettoyage (les enfants de ses trois
+  // groupes), par nom glTF.
+  const blocs = GROUPES_NETTOYAGE.flatMap((nom) => racines.get(nom) ?? []);
   const pieces = new Map<string, Mesh[]>();
-  for (const n of racines.get(GROUPE_NETTOYAGE)?.children ?? []) {
+  for (const n of blocs.flatMap((b) => b.children)) {
     const maillages: Mesh[] = [];
     n.traverse((m) => {
       if (m instanceof THREE.Mesh) maillages.push(m);
@@ -139,8 +145,7 @@ export function preparerAnimation(
     for (const nom of GROUPES_TRANSPARENTS) voiler(nom, transparents, rendreTransparent);
     voiler(GROUPE_CONSOLE, estompes, estomper);
     scene.add(mobiles);
-    const nettoyage = racines.get(GROUPE_NETTOYAGE);
-    if (nettoyage) cadrer(vue, nettoyage, DEPUIS_LE_PIGNON, RECUL);
+    if (blocs.length > 0) cadrer(vue, blocs, DEPUIS_LE_PIGNON, RECUL);
   };
 
   const afficher = (instant: Instant) => {

@@ -53,7 +53,7 @@ def jeu(request):
 
 
 def _de(modele, designation):
-    return [x for x in modele.groupe(nettoyage.GROUPE) if x.designation == designation]
+    return [x for x in nettoyage.pieces(modele) if x.designation == designation]
 
 
 def _dans(petite, grande, tol=TOL):
@@ -63,7 +63,7 @@ def _dans(petite, grande, tol=TOL):
 def test_le_groupe_nettoyage_montre_chaque_piece_par_bande(jeu):
     p, modele = jeu
     imp = abri.Implantation(p)
-    comptes = Counter(x.designation for x in modele.groupe(nettoyage.GROUPE))
+    comptes = Counter(x.designation for x in nettoyage.pieces(modele))
     for designation, n in PAR_BANDE.items():
         assert comptes[designation] == n * p.bandes_tapis, designation
     for designation, n in COMMUNS.items():
@@ -84,7 +84,7 @@ def test_le_groupe_nettoyage_montre_chaque_piece_par_bande(jeu):
 
 def test_chaque_piece_du_nettoyage_a_un_materiau_reel(jeu):
     _, modele = jeu
-    for piece in modele.groupe(nettoyage.GROUPE):
+    for piece in nettoyage.pieces(modele):
         assert piece.materiau in export.MATERIAUX, piece.nom
         assert not piece.materiau.startswith(export.PREFIXE_RESERVATION), piece.nom
         assert piece.forme.Volume > 0, piece.nom
@@ -166,8 +166,8 @@ def _chevauche(a, b) -> bool:
 
 def test_aucune_piece_du_nettoyage_ne_chevauche_la_structure_ni_une_reservation(jeu):
     _, modele = jeu
-    autres = [x for x in modele.pieces if x.groupe != nettoyage.GROUPE]
-    for piece in modele.groupe(nettoyage.GROUPE):
+    autres = [x for x in modele.pieces if x.groupe not in nettoyage.GROUPES]
+    for piece in nettoyage.pieces(modele):
         for autre in autres:
             assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
 
@@ -180,7 +180,7 @@ def prix():
 @pytest.mark.parametrize("nom", list(JEUX))
 def test_chaque_piece_du_nettoyage_a_un_prix(prix, nom):
     c = chiffrer(construire(JEUX[nom]), prix)
-    lignes = [l for l in c.lignes if l.groupe == nettoyage.GROUPE]
+    lignes = [l for l in c.lignes if l.groupe in nettoyage.GROUPES]
     assert {l.designation for l in lignes} >= set(PAR_BANDE) | set(COMMUNS)
     assert [(l.designation, l.section) for l in lignes if l.montant is None] == []
 
@@ -193,7 +193,7 @@ def test_les_etapes_du_plenum_remplacent_plancher_et_plenum():
                              "Lambourdes et caillebotis"]
     modele = construire(Parametres())
     numero = {e.nom: e.numero for e in ETAPES}
-    for piece in modele.groupe(nettoyage.GROUPE):
+    for piece in nettoyage.pieces(modele):
         if piece.designation not in (nettoyage.SUR_LA_CONSOLE | nettoyage.NOURRICE
                                      | nettoyage.LAVAGE):
             assert etape(piece).nom == "Nettoyage du plénum", piece.nom
@@ -209,5 +209,5 @@ def test_la_legende_donne_les_materiaux_du_nettoyage():
     modele = construire(Parametres())
     document, _ = lire(glb(modele))
     noms = {m["name"] for m in document["materials"]}
-    for piece in modele.groupe(nettoyage.GROUPE):
+    for piece in nettoyage.pieces(modele):
         assert piece.materiau in noms, piece.nom
