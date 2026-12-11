@@ -30,7 +30,7 @@
   /* Pousse un peu vers le bord droit du container. */
   margin-right: -0.5rem;
   padding-left: 0.5rem;
-  border-left: 1px solid var(--bbass-bordure);
+  border-left: 1px solid var(--alektor-bordure);
 }
 
 .colonneDroite h2 {
@@ -41,7 +41,7 @@
 .intro {
   margin: 0 0 1rem;
   font-size: 0.9rem;
-  color: var(--bbass-muted-texte);
+  color: var(--alektor-muted-texte);
 }
 
 @media (max-width: 900px) {
@@ -54,7 +54,7 @@
     margin-right: 0;
     padding-left: 0;
     border-left: none;
-    border-top: 1px solid var(--bbass-bordure);
+    border-top: 1px solid var(--alektor-bordure);
     padding-top: 1.5rem;
   }
 }
