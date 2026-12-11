@@ -98,15 +98,30 @@ def _section(texte, titre):
 def test_le_chemin_de_l_eau_du_lavage_est_decrit_sur_la_page_du_materiel():
     """Ticket #36 : l’eau du lavage reste sur le dessus de la bande jusqu’au
     racleur, qui la fait tomber sur la grille ; le Bac de rétention est une
-    sécurité dont le trop-plein se vide sur la même grille."""
+    sécurité qui se vide sur la même grille."""
     texte = PAGE_MATERIEL.read_text("utf-8")
     racleurs = _section(texte, "Racleurs")
     assert "grille" in racleurs and "lavage" in racleurs
     retention = _section(texte, "Bacs de rétention")
-    assert "sécurité" in retention and "trop-plein" in retention and "grille" in retention
+    assert "sécurité" in retention and "grille" in retention
     filtre = _section(texte, "Filtre")
     assert "racleur" in filtre and "30 à 35°" in filtre and "banc d’essai" in filtre
     assert "600 × 400 × 120" in _section(texte, "Bacs à fientes")
+
+
+def test_les_bacs_de_retention_s_evacuent_au_point_bas_dans_la_documentation():
+    """Ticket #40 : la page du matériel, la liste chiffrée, la planche A3 et le
+    contexte disent évacuation au point bas ; le trop-plein remplacé reste
+    cité, barré."""
+    retention = _section(PAGE_MATERIEL.read_text("utf-8"), "Bacs de rétention")
+    contexte = CONTEXTE.read_text("utf-8")
+    for texte in (retention, contexte):
+        assert "point bas, sans seuil" in texte
+        assert "~~trop-plein" in texte.lower() or "~~un trop-plein" in texte.lower()
+        assert "ticket #40" in texte
+    chiffree = (DEPOT / "docs-site" / "static" / "plans" / "pieces-chiffrees.csv").read_text("utf-8")
+    assert "Évacuation de bac" in chiffree and "point bas" in chiffree
+    assert "Trop-plein" not in chiffree and "trop-plein" not in chiffree
 
 
 def test_le_contexte_decrit_le_chemin_de_l_eau_du_lavage():

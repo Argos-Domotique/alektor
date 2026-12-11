@@ -190,7 +190,7 @@ REGLES_DEBIT: list[RegleDebit] = [
     # Nettoyage
     RegleDebit("CTBX-15", "m²", designation="Fond de bac"),
     RegleDebit("MEMBRANE-EPDM-114", "m²", designation="Membrane de bac"),
-    RegleDebit("TROP-PLEIN-40", "u", designation="Trop-plein"),
+    RegleDebit("BONDE-EVACUATION-40", "u", designation="Évacuation de bac"),
     RegleDebit("BANDE-PP-1", "m²", designation="Bande du tapis"),
     RegleDebit("TUBE-GALVA-60", "m", section="Tube Ø60,3×2,9, axes Ø20"),
     RegleDebit("PALIER-POLYMERE-20", "u", designation="Palier"),

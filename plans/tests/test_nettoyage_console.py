@@ -2,7 +2,7 @@
 grilles filtrantes et chaussettes, collecteur, vanne 3 voies et drains,
 vérifiés sur la géométrie du modèle pour plusieurs jeux de paramètres. La
 nourrice n’y est plus (ticket #35, test_nourrice.py). Depuis le ticket #36,
-la grille reçoit ce que le racleur fait tomber et le trop-plein de secours :
+la grille reçoit ce que le racleur fait tomber et l’évacuation de secours :
 elle est sous les deux, pentue à 30 à 35°, et le collecteur est sous elle."""
 
 import math
@@ -121,10 +121,10 @@ def _pente_degres(grille):
                                    xb - xa))
 
 
-def test_la_grille_est_sous_le_racleur_et_sous_le_trop_plein(jeu):
+def test_la_grille_est_sous_le_racleur_et_sous_l_evacuation(jeu):
     """Le racleur fait tomber sur la grille ce que porte la bande (fientes
-    chaque jour, eau et résidus au lavage) ; le trop-plein du Bac de
-    rétention, une sécurité, se vide sur la même grille."""
+    chaque jour, eau et résidus au lavage) ; l’évacuation du Bac de
+    rétention, une sécurité, se vide sur la même grille (ticket #40)."""
     _, modele = jeu
     for racleur in _de(modele, "Racleur"):
         r = racleur.forme.BoundBox
@@ -132,9 +132,9 @@ def test_la_grille_est_sous_le_racleur_et_sous_le_trop_plein(jeu):
         assert g.XMin <= r.XMin and r.XMax <= g.XMax, racleur.nom
         assert r.YMin <= g.YMin and g.YMax <= r.YMax, racleur.nom
         assert g.ZMax < r.ZMin, racleur.nom
-    for trop_plein in _de(modele, "Trop-plein"):
-        t = trop_plein.forme.BoundBox
-        grille = _grille_de(modele, trop_plein)
+    for evacuation in _de(modele, "Évacuation de bac"):
+        t = evacuation.forme.BoundBox
+        grille = _grille_de(modele, evacuation)
         g = grille.forme.BoundBox
         assert g.XMin <= t.XMin and t.XMax <= g.XMax, grille.nom
         assert g.YMin <= t.YMin and t.YMax <= g.YMax, grille.nom

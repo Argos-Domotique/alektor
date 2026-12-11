@@ -5,8 +5,8 @@ plusieurs jeux de paramètres.
 
 Depuis le ticket #36, la bande avance pendant le lavage : l’eau reste sur son
 dessus et part avec elle jusqu’au racleur, qui la fait tomber sur la grille ;
-le Bac de rétention n’est plus qu’une sécurité, son trop-plein se vide sur la
-même grille. Aucun trajet ne traverse une pièce pleine."""
+le Bac de rétention n’est plus qu’une sécurité, il se vide par son point bas
+sur la même grille (ticket #40). Aucun trajet ne traverse une pièce pleine."""
 
 import json
 
@@ -177,11 +177,11 @@ LAVAGES = ("Lavage de la zone façade", "Lavage de la zone arrière")
 AVANCE = "Avance du tapis et chute des fientes"
 SOLIDES = "Solides vers le bac à fientes"
 # Ce que l’eau traverse sans que ce soit une faute : la grille et la chaussette
-# filtrent, le trop-plein, la vanne et le drain sont des conduits. Les fientes
+# filtrent, l’évacuation des bacs, la vanne et le drain sont des conduits. Les fientes
 # ne traversent que le caillebotis.
 PERMEABLES = {
     "eau": {"Panneau de caillebotis", "Grille filtrante", "Chaussette filtrante",
-            "Trop-plein", "Vanne 3 voies motorisée", "Drain d’épandage"},
+            "Évacuation de bac", "Vanne 3 voies motorisée", "Drain d’épandage"},
     "fientes": {"Panneau de caillebotis"},
 }
 TRAVERSEE_MAX = 1.0  # mm : un point posé sur une face, arrondi au millimètre
@@ -304,7 +304,10 @@ def test_les_phases_de_lavage_font_avancer_la_bande_jusqu_au_racleur(jeu):
         assert tapis <= set(_phase(sc, nom)["pieces"]), nom
 
 
-def test_le_trop_plein_de_chaque_bac_de_retention_se_vide_sur_la_grille(jeu):
+def test_chaque_bac_de_retention_se_vide_par_son_point_bas_sur_la_grille(jeu):
+    """Ticket #40 : le trajet de secours part du point bas du bac, au pied de
+    la rive de bout, passe par l’évacuation et descend jusqu’à la grille sans
+    jamais remonter."""
     p, modele, sc = jeu
     noms = _par_nom(modele)
     secours = _phase(sc, SECOURS)
@@ -316,8 +319,13 @@ def test_le_trop_plein_de_chaque_bac_de_retention_se_vide_sur_la_grille(jeu):
         lieu = _lieu(membrane)
         assert _lieu(grille) == lieu
         assert _dans(trajet["points"][0], membrane)
-        assert _passe_par(trajet["points"], membrane,
-                          _de_la_bande(modele, "Trop-plein", lieu), grille), trajet
+        evacuation = _de_la_bande(modele, "Évacuation de bac", lieu)
+        assert _passe_par(trajet["points"], membrane, evacuation, grille), trajet
+        # Le départ : au point bas, entre la rive de bout et l’évacuation.
+        e, m = evacuation.forme.BoundBox, membrane.forme.BoundBox
+        x0 = trajet["points"][0][0] * 1000
+        assert m.XMin + nettoyage.RIVE[0] - 1 <= x0 <= e.XMax + 1, trajet
+        assert _descend(trajet["points"]), trajet
 
 
 def test_l_eau_filtree_va_de_la_chaussette_au_drain_par_le_collecteur_et_la_vanne(jeu):
@@ -335,9 +343,9 @@ def test_l_eau_filtree_va_de_la_chaussette_au_drain_par_le_collecteur_et_la_vann
                               noms[trajet["vers"]]), (semaine, trajet)
 
 
-def test_l_eau_descend_du_racleur_et_du_trop_plein_jusqu_au_drain(jeu):
+def test_l_eau_descend_du_racleur_et_des_bacs_de_retention_jusqu_au_drain(jeu):
     """Pour chaque bande et chaque semaine, l’eau du lavage (de chaque buse) et
-    celle du trop-plein de secours finissent sur la grille, là où commence
+    celle de l’évacuation de secours finissent sur la grille, là où commence
     l’eau filtrée de la bande, et le trajet complet, jusqu’au drain du parc au
     repos, ne remonte jamais : aucune pompe."""
     p, modele, sc = jeu

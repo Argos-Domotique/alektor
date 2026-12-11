@@ -34,7 +34,7 @@ JEUX = {
     "40 poules": Parametres(nombre_poules=40),
 }
 TAPIS = {
-    "Tasseau de bac", "Fond de bac", "Membrane de bac", "Rive de bac", "Trop-plein",
+    "Tasseau de bac", "Fond de bac", "Membrane de bac", "Rive de bac", "Évacuation de bac",
     "Bande du tapis", "Rouleau du fond", "Rouleau extérieur", "Palier", "Tendeur à vis",
     "Racleur", "Motoréducteur du tapis", "Capteur de rotation",
 }

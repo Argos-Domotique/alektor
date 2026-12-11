@@ -13,7 +13,8 @@ qu’elle porte (fientes, eau et ce que les buses décollent) reste sur son dess
 jusqu’au racleur, qui le fait tomber sur la grille. Les solides glissent dans
 les bacs à fientes, l’eau traverse la grille, la chaussette, le collecteur et
 la vanne 3 voies jusqu’au drain du parc au repos. Le Bac de rétention n’est
-plus qu’une sécurité : son trop-plein se vide sur la même grille.
+plus qu’une sécurité : il se vide par son point bas, sans seuil, sur la même
+grille (ticket #40).
 
 Les trajets sont des polylignes calculées depuis la géométrie du modèle (boîtes
 englobantes et dessus des pièces), dans le repère du .glb : mètres, y vers le
@@ -60,7 +61,7 @@ class DefinitionPhase:
 
 
 AVANCE = "Avance du tapis et chute des fientes"
-SECOURS = "Trop-plein des bacs de rétention, en secours"
+SECOURS = "Évacuation des bacs de rétention, en secours"
 SOLIDES = "Solides vers le bac à fientes"
 EAU_FILTREE = "Eau filtrée vers le drain du parc au repos"  # la phase qui suit la semaine
 PHASES = (
@@ -85,9 +86,9 @@ PHASES = (
     (SECOURS, DefinitionPhase(
         "chaque semaine", 300,
         "Le bac de rétention sous chaque bande est une sécurité : il reçoit les "
-        "gouttes des bords et du brin du retour, ou une fuite. S’il se remplit, "
-        "l’eau descend sa pente de 2 % jusqu’au trop-plein, au point bas, qui la "
-        "vide sur la même grille.")),
+        "gouttes des bords et du brin du retour, ou une fuite. L’eau descend sa "
+        "pente de 2 % jusqu’à son point bas, où l’évacuation, sans seuil et "
+        "toujours ouverte, la vide sur la même grille : le bac ne garde pas d’eau.")),
     (SOLIDES, DefinitionPhase(
         "chaque semaine", 600,
         "Les solides restent sur la grille, pentue à 32°, et glissent jusqu’à son "
@@ -244,24 +245,26 @@ def _lavage(pc: _Pieces, mur: str) -> tuple[list[str], list[dict]]:
 
 def _chute(pc: _Pieces, bande: str) -> tuple[float, float, float]:
     """Où tombe, sur la grille de la bande, ce que le racleur fait tomber au
-    droit du trop-plein : là commence l’eau filtrée."""
-    return pc.sur_la_grille(bande, pc.plenum.x_chute, _centre(pc.une("Trop-plein", bande))[1])
+    droit de l’évacuation : là commence l’eau filtrée."""
+    return pc.sur_la_grille(bande, pc.plenum.x_chute,
+                            _centre(pc.une("Évacuation de bac", bande))[1])
 
 
 def _secours(pc: _Pieces) -> tuple[list[str], list[dict]]:
-    """Par bande : du fond du Bac de rétention, le long de sa pente, au
-    trop-plein, sur la grille, puis le long d’elle jusqu’à la chute."""
+    """Par bande : du point bas du Bac de rétention, au pied de la rive de
+    bout, dans l’évacuation, sur la grille, puis le long d’elle jusqu’à la
+    chute ; toujours en descendant (ticket #40)."""
     trajets = []
     for bande in pc.bandes():
         membrane = pc.une("Membrane de bac", bande)
-        trop_plein = pc.une("Trop-plein", bande)
-        x, y = _centre(trop_plein)
-        x0 = pc.plenum.x_fond
-        t = trop_plein.forme.BoundBox
+        evacuation = pc.une("Évacuation de bac", bande)
+        x, y = _centre(evacuation)
+        x0 = pc.plenum.x_point_bas
+        e = evacuation.forme.BoundBox
         trajets.append(_trajet("eau", membrane, pc.une("Grille filtrante", bande), [
-            (x0, y, _dessus(membrane, x0, y) + DESSUS), (x, y, t.ZMax + DESSUS),
-            (x, y, t.ZMin), pc.sur_la_grille(bande, x, y), _chute(pc, bande)]))
-    return pc.noms({"Membrane de bac", "Trop-plein", "Grille filtrante"}), trajets
+            (x0, y, e.ZMax + DESSUS), (x, y, e.ZMax + DESSUS),
+            (x, y, e.ZMin), pc.sur_la_grille(bande, x, y), _chute(pc, bande)]))
+    return pc.noms({"Membrane de bac", "Évacuation de bac", "Grille filtrante"}), trajets
 
 
 def _solides(pc: _Pieces) -> tuple[list[str], list[dict]]:

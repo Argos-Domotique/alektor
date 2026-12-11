@@ -13,7 +13,7 @@ Aucun tapis à fientes ne se vend pour un élevage de 30 poules : les équipemen
 
 ## Le cycle en animation
 
-La vue 3D de l’Abri s’ouvre ici sur l’animation du cycle : la bande avance et le racleur fait tomber les fientes sur la grille, puis dans les bacs ; les buses de la zone façade puis de la zone arrière s’allument pendant que la bande avance, l’eau part sur son dessus jusqu’au racleur et tombe sur la grille ; le trop-plein des bacs de rétention, en secours, se vide sur la même grille ; les solides glissent dans les bacs à fientes et l’eau filtrée part au drain du parc au repos. Les commandes sont décrites sur la page des [plans](plans-abri-preau#lanimation-du-nettoyage). Une illustration du principe, pas le programme du boîtier.
+La vue 3D de l’Abri s’ouvre ici sur l’animation du cycle : la bande avance et le racleur fait tomber les fientes sur la grille, puis dans les bacs ; les buses de la zone façade puis de la zone arrière s’allument pendant que la bande avance, l’eau part sur son dessus jusqu’au racleur et tombe sur la grille ; l’évacuation des bacs de rétention, en secours, les vide par leur point bas sur la même grille ; les solides glissent dans les bacs à fientes et l’eau filtrée part au drain du parc au repos. Les commandes sont décrites sur la page des [plans](plans-abri-preau#lanimation-du-nettoyage). Une illustration du principe, pas le programme du boîtier.
 
 <Vue3D src="/plans/abri-preau.glb" animer />
 
@@ -79,7 +79,7 @@ Un par bande, sur la console : la lame plaquée contre la bande fait tomber ce q
 
 ## Bacs de rétention
 
-Un bac par bande, sous le tapis, dans le plénum. C’est une **sécurité** : l’eau du lavage reste sur la bande (une bande pleine ne la laisse pas passer) ; le bac recueille les gouttes des bords et du brin du retour, et une fuite, et les mène à 2 % de pente vers son **trop-plein**, qui se vide sur la **grille** de la console. Plein, grille bouchée, un bac pèse ≈ 270 kg.
+Un bac par bande, sous le tapis, dans le plénum. C’est une **sécurité** : l’eau du lavage reste sur la bande (une bande pleine ne la laisse pas passer) ; le bac recueille les gouttes des bords et du brin du retour, et une fuite, et les mène à 2 % de pente vers son **évacuation au point bas, sans seuil** (~~trop-plein~~ jusqu’au ticket #40 : l’eau restait sous son seuil et croupissait, odeur et moustiques), toujours ouverte, qui se vide sur la **grille** de la console : le bac ne garde jamais d’eau. Plein, évacuation bouchée, un bac pèse ≈ 270 kg.
 
 | Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Un bac par bande, sous le tapis, dans le plénum. C’est une **sécurité** : l
 | Bac en tôle inox pliée | Idem, d’une pièce | Inox 1.4301 | — | Aucun ; le plus durable | **Sur devis** (pliage sur mesure) | Métallerie | [Béné Inox](https://www.hellopro.fr/toles-2007089-3767501-produit.html) |
 | Membrane posée sur les tubes du châssis | Idem | EPDM | — | — | Comme l’EPDM | — | — |
 
-**Retenu : membrane EPDM 1,14 mm sur contreplaqué porté sur toute sa surface.** L’EPDM est la membrane d’étanchéité des toitures, vendue au mètre et soudable à froid ; le contreplaqué porte les ≈ 270 kg que les tubes du châssis, espacés de 1,5 m, ne portent pas. Un **trop-plein** déverse sur la grille du filtre. L’inox plié reste une évolution possible.
+**Retenu : membrane EPDM 1,14 mm sur contreplaqué porté sur toute sa surface.** L’EPDM est la membrane d’étanchéité des toitures, vendue au mètre et soudable à froid ; le contreplaqué porte les ≈ 270 kg que les tubes du châssis, espacés de 1,5 m, ne portent pas. Une **bonde PVC Ø40 à collerette**, posée sous la membrane contre la rive du point bas, son entrée au ras de la membrane, déverse sur la grille du filtre (~~un trop-plein~~, ticket #40). L’inox plié reste une évolution possible.
 
 ## Bacs à fientes
 
@@ -101,11 +101,11 @@ Sur la console, au-delà du collecteur, sous le bout bas de la grille : ils reç
 | Bac plus haut | 600 × 400 × 330 mm, 55 L | Polypropylène | — | Plus lourd à porter plein | Prix non relevé | Bricolage | [Leroy Merlin](https://www.leroymerlin.fr/produits/bac-de-manutention-polypropylene-gerbable-norme-europe-55l-charge-maxi-40kg-400x600x330-88529326.html) |
 | Un seul grand bac à fientes | ≈ 1,4 × 0,6 m | Plastique ou inox | — | Trop lourd plein pour être porté | — | — | — |
 
-**Retenus : quatre bacs Europe pleins de 120 mm** (~~220 mm~~ jusqu’au ticket #36). Ils se trouvent partout, se portent pleins à la main jusqu’au compost et retiennent le jus. Le **capot fixe** (une fente sous le bout bas de la grille) les protège de la pluie et des rongeurs. Ils pendent entre les bras de la console, chacun sur **deux glissières** en cornière d’aluminium 30 × 30 × 3 posées sur les traverses du berceau (≈ 8 € TTC le mètre, estimation à relever ; ticket #37) : le bac glisse sur l’aile à plat, l’aile montante le guide. On le sort **comme un tiroir** vers le bout des bras, sans démonter le capot, ouvert de ce côté ; le plateau du coffret technique est rehaussé de 12 cm pour que le bac passe dessous. Leur hauteur vient de la grille : pentue de 30 à 35° depuis le dessous du trop-plein jusqu’au-delà du racleur et du collecteur, elle descend de 12 cm, et un bac de 220 mm dépasserait son bout bas. Un bac de 120 mm reçoit ≈ 22 L : environ deux semaines de fientes par bande avec deux bacs, à vérifier au banc d’essai.
+**Retenus : quatre bacs Europe pleins de 120 mm** (~~220 mm~~ jusqu’au ticket #36). Ils se trouvent partout, se portent pleins à la main jusqu’au compost et retiennent le jus. Le **capot fixe** (une fente sous le bout bas de la grille) les protège de la pluie et des rongeurs. Ils pendent entre les bras de la console, chacun sur **deux glissières** en cornière d’aluminium 30 × 30 × 3 posées sur les traverses du berceau (≈ 8 € TTC le mètre, estimation à relever ; ticket #37) : le bac glisse sur l’aile à plat, l’aile montante le guide. On le sort **comme un tiroir** vers le bout des bras, sans démonter le capot, ouvert de ce côté ; le plateau du coffret technique est rehaussé de 12 cm pour que le bac passe dessous. Leur hauteur vient de la grille : pentue de 30 à 35° depuis le dessous de l’évacuation des bacs de rétention jusqu’au-delà du racleur et du collecteur, elle descend de 12 cm, et un bac de 220 mm dépasserait son bout bas. Un bac de 120 mm reçoit ≈ 22 L : environ deux semaines de fientes par bande avec deux bacs, à vérifier au banc d’essai.
 
 ## Filtre
 
-Une grille par bande, de la largeur du racleur, **sous le racleur et sous le trop-plein** du Bac de rétention. Le racleur y fait tomber les fientes chaque jour et, au lavage, l’eau et ce que les buses ont décollé ; les solides glissent jusqu’à son bout bas, au-dessus des bacs à fientes ; l’eau la traverse, puis la chaussette (pendue sous la chute du racleur), le collecteur, posé sous toute la grille hors des bacs, et la vanne 3 voies jusqu’au drain du parc au repos. La grille est pentue de **30 à 35°** (32° dessinés) pour que des fientes collantes y glissent aussi à sec : pente **à confirmer au banc d’essai**.
+Une grille par bande, de la largeur du racleur, **sous le racleur et sous l’évacuation** du Bac de rétention. Le racleur y fait tomber les fientes chaque jour et, au lavage, l’eau et ce que les buses ont décollé ; les solides glissent jusqu’à son bout bas, au-dessus des bacs à fientes ; l’eau la traverse, puis la chaussette (pendue sous la chute du racleur), le collecteur, posé sous toute la grille hors des bacs, et la vanne 3 voies jusqu’au drain du parc au repos. La grille est pentue de **30 à 35°** (32° dessinés) pour que des fientes collantes y glissent aussi à sec : pente **à confirmer au banc d’essai**.
 
 | Option | Dimensions | Matériau | Alimentation | Entretien | Prix | Où acheter | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |

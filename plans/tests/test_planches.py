@@ -122,6 +122,15 @@ def test_le_detail_nomme_chaque_piece_du_nettoyage_du_plenum_et_de_la_console(mo
         assert t.count(str(n)) >= 2, n
 
 
+def test_le_detail_coupe_dans_l_axe_de_l_evacuation_au_point_bas(pdf):
+    """Ticket #40 : plus de trop-plein ; la coupe passe par l’évacuation au
+    point bas du Bac de rétention."""
+    texte = " ".join(textes(pdf[DETAIL]))
+    assert "trop-plein" not in texte.lower()
+    assert "Évacuation de bac" in texte
+    assert "axe de l’évacuation au point bas" in texte
+
+
 def test_le_detail_cote_plenum_pente_rouleaux_et_console_au_dessus_de_la_phe(pdf):
     t = textes(pdf[DETAIL])
     assert "Détail du plénum et de la console" in t  # le cartouche

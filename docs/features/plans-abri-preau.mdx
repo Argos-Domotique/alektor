@@ -54,7 +54,7 @@ Le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux acc�
 Le bouton **Animer le nettoyage** joue le cycle, phase par phase. Le temps est compressé : une minute réelle dure environ une seconde, le cycle entier ≈ 45 s.
 
 - Chaque jour : avance du tapis et chute des fientes.
-- Chaque semaine : lavage de la zone façade puis de la zone arrière (la bande avance et porte l’eau jusqu’au racleur, qui la fait tomber sur la grille), trop-plein des bacs de rétention en secours, solides vers le bac à fientes, eau filtrée vers le drain du parc au repos.
+- Chaque semaine : lavage de la zone façade puis de la zone arrière (la bande avance et porte l’eau jusqu’au racleur, qui la fait tomber sur la grille), évacuation des bacs de rétention en secours, par leur point bas, solides vers le bac à fientes, eau filtrée vers le drain du parc au repos.
 
 - Les pièces actives de la phase s’allument ; les fientes (brunes) et l’eau (bleue) suivent leurs trajets.
 - Pendant l’animation, la caméra se place sur le pignon technique ; murs, bardage, toit et caillebotis deviennent transparents, les Réservations sont masquées et toutes les pièces sont posées.
@@ -104,10 +104,10 @@ Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses 
   - Les lambourdes sont portées par des lisses d’appui 45×195 posées sur le châssis entre les bandes du Tapis, et par des lisses de rive dans l’ossature (sabots).
   - Le plénum de 29 cm sous le caillebotis loge le Bac de rétention et le Tapis, et reçoit l’air des entrées basses.
 - **Tapis et bacs de rétention** (case du même nom) : dans chaque travée du plénum, le vrai Bac de rétention et le vrai Tapis ([choix du matériel](materiel-nettoyage)).
-  - Le bac : des tasseaux taillés à 2 % posés sur le châssis portent un fond en contreplaqué extérieur, couvert d’une membrane EPDM 1,14 mm relevée sur des rives ; c’est une sécurité (gouttes de la bande, fuite) : un trop-plein, au point bas, se vide sur la grille.
+  - Le bac : des tasseaux taillés à 2 % posés sur le châssis portent un fond en contreplaqué extérieur, couvert d’une membrane EPDM 1,14 mm relevée sur des rives ; c’est une sécurité (gouttes de la bande, fuite) : une évacuation au point bas, sans seuil (~~un trop-plein~~, ticket #40), le vide sur la grille, il ne garde pas d’eau.
   - Le tapis : une bande en polypropylène 1 mm en boucle sans fin entre deux rouleaux galvanisés Ø 60,3 sur paliers polymère ; le rouleau du fond a deux tendeurs à vis et un capteur de rotation, le rouleau extérieur, commun aux bandes, porte le motoréducteur 24 V ; un racleur à ressorts au bout de chaque bande.
 - **Bacs à fientes et filtre** (case du même nom), sur la console, tout au-dessus de la PHE :
-  - sous le racleur et le trop-plein de chaque bande, une grille en inox perforé de la largeur du racleur, pentue à 32° (à confirmer au banc d’essai) : le racleur y fait tomber les fientes et l’eau du lavage ; l’eau la traverse, les solides glissent jusqu’à son bout bas ; une chaussette en nylon pend sous la chute du racleur dans le collecteur d’eau filtrée, posé sur les bras sous toute la grille hors des bacs ;
+  - sous le racleur et l’évacuation de chaque bande, une grille en inox perforé de la largeur du racleur, pentue à 32° (à confirmer au banc d’essai) : le racleur y fait tomber les fientes et l’eau du lavage ; l’eau la traverse, les solides glissent jusqu’à son bout bas ; une chaussette en nylon pend sous la chute du racleur dans le collecteur d’eau filtrée, posé sur les bras sous toute la grille hors des bacs ;
   - au-delà du collecteur, deux bacs à fientes norme Europe 600 × 400 × 120 sous le bout bas de chaque grille, couverts d’un capot en tôle galvanisée fendu sous ce bout bas ; ils pendent entre les bras, chacun sur deux glissières en cornière d’aluminium 30 × 30 posées sur des traverses à 3 cm au-dessus de la PHE ; on les sort comme des tiroirs vers le bout des bras, sans démonter le capot, ouvert de ce côté, et ils passent sous le plateau rehaussé ;
   - sous le collecteur, la vanne 3 voies motorisée envoie l’eau dans le drain du parc au repos ; les deux drains (un par parc, 25 m, paramètre `longueur_drain`) sont dessinés jusqu’à la console et chiffrés sur toute leur longueur.
 - **Lavage** (case « Lavage »), deux zones lavées l’une après l’autre :

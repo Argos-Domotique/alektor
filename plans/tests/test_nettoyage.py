@@ -5,6 +5,7 @@ paramètres."""
 from collections import Counter
 
 import FreeCAD
+import Part
 import pytest
 
 from alektor import abri, export, nettoyage, reservations
@@ -23,12 +24,13 @@ JEUX = {
     "40 poules": Parametres(nombre_poules=40),
 }
 TOL = 1e-6
+V = FreeCAD.Vector
 
 # Par bande : ce que la spec demande, et combien.
 PAR_BANDE = {
     "Fond de bac": 1,
     "Membrane de bac": 1,
-    "Trop-plein": 1,
+    "Évacuation de bac": 1,
     "Bande du tapis": 1,
     "Rouleau du fond": 1,
     "Tendeur à vis": 2,
@@ -141,6 +143,42 @@ def test_le_fond_des_bacs_descend_de_2_pourcent_vers_le_pignon_technique(jeu):
         # Une plaque d’épaisseur constante : sa boîte monte de la pente.
         assert (b.ZLength - nettoyage.FOND) / b.XLength == pytest.approx(
             nettoyage.PENTE, abs=1e-4), fond.nom
+
+
+def _membrane_dessus(membrane, x, y):
+    """Le dessus de la membrane à la verticale de (x, y)."""
+    fil = Part.makeBox(0.2, 0.2, 2e5, V(x - 0.1, y - 0.1, -1e5))
+    return membrane.forme.common(fil).BoundBox.ZMax
+
+
+def test_chaque_bac_de_retention_s_evacue_a_son_point_bas_sans_seuil(jeu):
+    """Ticket #40 : l’eau ne croupit plus au fond des bacs. L’évacuation est
+    contre la rive du point bas, et son entrée n’est pas plus haute que le
+    point le plus bas de la membrane : aucun volume d’eau retenu sous elle.
+    Plus aucun trop-plein."""
+    p, modele = jeu
+    designations = {x.designation for x in nettoyage.pieces(modele)}
+    assert "Trop-plein" not in designations
+    evacuations = _de(modele, "Évacuation de bac")
+    assert len(evacuations) == p.bandes_tapis
+    for evacuation in evacuations:
+        e = evacuation.forme.BoundBox
+        lieu = " bande " + evacuation.nom.split(" bande ")[1].split()[0] + " "
+        (membrane,) = [x for x in _de(modele, "Membrane de bac") if lieu in x.nom + " "]
+        m = membrane.forme.BoundBox
+        # Le point bas : au pied du relevé de la rive de bout, côté console.
+        x_pied = m.XMin + nettoyage.RIVE[0] + nettoyage.MEMBRANE
+        assert e.XMin - x_pied <= 1, evacuation.nom
+        # Le plus bas de la membrane, à côté du trou, au pied de ce relevé.
+        y_cote = e.YMax + 10
+        point_bas = _membrane_dessus(membrane, x_pied + 0.2, y_cote)
+        assert point_bas == pytest.approx(min(
+            _membrane_dessus(membrane, x, y_cote)
+            for x in (x_pied + 0.2, (m.XMin + m.XMax) / 2, m.XMax - 50)), abs=TOL)
+        assert e.ZMax <= point_bas + TOL, evacuation.nom
+        # Elle traverse le fond et sort dessous.
+        (fond,) = [x for x in _de(modele, "Fond de bac") if lieu in x.nom + " "]
+        assert e.ZMin < fond.forme.BoundBox.ZMin, evacuation.nom
 
 
 def test_le_moteur_est_sur_le_rouleau_exterieur_et_le_capteur_sur_un_rouleau_du_fond(jeu):

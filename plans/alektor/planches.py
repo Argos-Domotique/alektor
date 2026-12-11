@@ -513,9 +513,9 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     structure = c.groupes(*STRUCTURE_DU_PLENUM)
     zmin, zmax = c.phe - SOUS_LA_PHE, c.sol + AU_DESSUS_DU_SOL
     y0, y1 = pl.bandes[0]
-    # Le plan des coupes : l’axe du trop-plein de la bande 1, qui coupe aussi
+    # Le plan des coupes : l’axe de l’évacuation de la bande 1, qui coupe aussi
     # sa grille, sa chaussette, le collecteur et un bac à fientes.
-    yc = co.trop_pleins[0]
+    yc = co.evacuations[0]
     plateau = console.dessus
     rouleau = nettoyage.ROULEAU
     diametre = f"Ø{rouleau:.1f}".replace(".", ",")
@@ -542,13 +542,13 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     r.cote((r.u1, c.plancher), (r.u1, c.plancher + PLENUM), 4, f"{PLENUM:.0f} : plénum")
     _pente(r, 0, pl.x_haut * 0.6, c.plancher - 150)
     r.titre("Coupe du plénum le long de la bande 1",
-            f"1:{r.echelle} ; plan vertical dans l’axe du trop-plein, vu depuis la façade")
+            f"1:{r.echelle} ; plan vertical dans l’axe de l’évacuation au point bas, vu depuis la façade")
 
     # B : la sortie du tapis sur la console, même coupe que A.
     gardees = _garder(ne + structure, _boite(xmin=co.x_plateau - 20, xmax=-150,
                                             zmin=c.phe - 50, zmax=c.sol))
     b = _VueDetail(*_coupe_y(gardees, yc), FACE, tuple((d, 0.5) for d in (
-        "Rouleau extérieur", "Palier", "Racleur", "Trop-plein", "Grille filtrante",
+        "Rouleau extérieur", "Palier", "Racleur", "Évacuation de bac", "Grille filtrante",
         "Chaussette filtrante", "Collecteur d’eau filtrée", "Bac à fientes",
         "Capot des bacs à fientes", "Traverse de berceau")))
     r = planche.placer(b.vue(), case_b, marges=(24, 24, 44, 14))

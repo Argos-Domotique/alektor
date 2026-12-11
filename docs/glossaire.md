@@ -11,7 +11,7 @@
 - **Règles** — ce que le poulailler applique seul (horaires, programmes, seuils). ArgOS les modifie ; il ne les remplace pas.
 - **PHE** — cote des plus hautes eaux de la crue de référence ; le plancher de l’Abri est au-dessus de PHE + 30 cm.
 - **Réservation** — l’emplacement d’un automatisme futur (porte, tapis, buse, lecteur…) gardé libre et coté dans le modèle, sans mécanisme choisi.
-- **Bac de rétention** — le bac étanche sous le Tapis, une sécurité : il recueille les gouttes de la bande et une fuite, et son trop-plein se vide sur la grille du filtre (l’eau du Lavage, elle, reste sur la bande).
+- **Bac de rétention** — le bac étanche sous le Tapis, une sécurité : il recueille les gouttes de la bande et une fuite, et son évacuation au point bas, sans seuil (~~trop-plein~~, ticket #40), le vide sur la grille du filtre : il ne garde pas d’eau (l’eau du Lavage, elle, reste sur la bande).
 - **Pignon technique** — le pignon gauche de l’Abri, côté nids : une console du châssis, hors de l’enclos et au-dessus de la PHE, y porte le Coffret technique, le bac à fientes, le filtre et le départ d’épandage.
 - **Plénum** — le vide entre le châssis et le caillebotis de l’Abri : le Bac de rétention et le Tapis y courent, l’air des entrées basses y débouche.
 - **Hauteur de circulation** — 1,80 m au-dessus du sol de l’Abri : on circule dessous ; les buses et les lignes du Lavage restent au-dessus (et au-dessus du Couloir, qui garde 2,00 m libres).
