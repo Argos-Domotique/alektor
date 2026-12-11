@@ -49,13 +49,12 @@ ETAPES = _etapes(
      ("Châssis",)),
     ("Console",
      "Fixer la console du pignon technique en prolongement du châssis : elle portera "
-     "le coffret, la nourrice, les bacs à fientes et le filtre.",
+     "le coffret technique, les bacs à fientes et le filtre.",
      ("Console du pignon technique",)),
     ("Nettoyage sur la console",
      "Boulonner les traverses du berceau entre les bras, y poser les bacs à fientes "
      "et leur capot fendu ; poser le collecteur sur les bras, la vanne 3 voies dessous "
-     "et le départ des deux drains, les chaussettes et les grilles ; dresser la "
-     "platine à côté du coffret et y monter la nourrice.",
+     "et le départ des deux drains, les chaussettes et les grilles.",
      (nettoyage.GROUPE,), nettoyage.SUR_LA_CONSOLE),
     ("Lisses d’appui",
      "Boulonner les lisses d’appui sur le châssis : elles bordent les travées du "
@@ -65,7 +64,8 @@ ETAPES = _etapes(
      "Poser dans chaque travée les tasseaux, le fond et la membrane du bac de "
      "rétention, puis les rouleaux, les bandes, les racleurs, le moteur et le "
      "capteur : le plénum est encore ouvert par-dessus.",
-     (nettoyage.GROUPE,), frozenset(), nettoyage.SUR_LA_CONSOLE | nettoyage.LAVAGE),
+     (nettoyage.GROUPE,), frozenset(),
+     nettoyage.SUR_LA_CONSOLE | nettoyage.NOURRICE | nettoyage.LAVAGE),
     ("Lambourdes et caillebotis",
      "Poser les lisses de rive et les lambourdes au-dessus du tapis, puis le "
      "caillebotis.",
@@ -78,12 +78,6 @@ ETAPES = _etapes(
      "Glisser l’isolant XPS entre les montants et doubler l’intérieur de lames de PVC "
      "alvéolaire, lisses et lavables.",
      ("Isolation et doublage",)),
-    ("Lavage",
-     "Monter les deux lignes de lavage depuis leur vanne sur la nourrice, le long de "
-     "la gaine eau et par le passage des gaines, puis contre le doublage au-dessus "
-     "de la hauteur de circulation ; y visser les tés, les adaptateurs et les "
-     "buses tournées vers le bas, régler chaque buse en demi-cercle.",
-     (nettoyage.GROUPE,), nettoyage.LAVAGE),
     ("Bardage",
      "Clouer les tasseaux sur l’ossature puis les lames de bardage : la lame d’air "
      "derrière le bardage ventile les murs.",
@@ -116,6 +110,15 @@ ETAPES = _etapes(
      "Agrafer le grillage sur les lisses, tendre le filet jusqu’au toit et poser la "
      "jupe anti-renard à plat : le préau est fermé aux prédateurs.",
      ("Grillage et filet",)),
+    ("Lavage",
+     "Fixer le coffret de la nourrice sur la clôture du côté gauche du préau, près "
+     "de son angle arrière, y monter la nourrice et amener l’arrivée depuis le "
+     "coffret technique ; monter les deux lignes de lavage depuis leur vanne, le "
+     "long de l’angle de l’abri et par le passage des gaines, puis contre le "
+     "doublage au-dessus de la hauteur de circulation ; y visser les tés, les "
+     "adaptateurs et les buses tournées vers le bas, régler chaque buse en "
+     "demi-cercle, puis le réducteur au manomètre.",
+     (nettoyage.GROUPE,), nettoyage.NOURRICE | nettoyage.LAVAGE),
     ("Accès",
      "Poser la rampe des poules face à leur porte, puis le palier de la porte de "
      "service sur ses poteaux et l’escalier de meunier.",

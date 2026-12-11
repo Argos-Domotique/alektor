@@ -174,8 +174,8 @@ def _lavage(pc: _Pieces, mur: str) -> tuple[list[str], list[dict]]:
         trajets.append(_trajet("eau", buse, membrane, [
             (x, y, buse.forme.BoundBox.ZMin), (x, y_sol, pc.caillebotis),
             (x, y_sol, _dessus(membrane, x, y_sol))]))
-    pieces = (pc.noms({"Arrivée de la nourrice", "Réducteur de pression", "Manomètre",
-                       "Nourrice"})
+    pieces = (pc.noms({"Coffret de la nourrice", "Arrivée de la nourrice",
+                       "Réducteur de pression", "Manomètre", "Nourrice"})
               + pc.noms({"Vanne à bille motorisée"} | nettoyage.LAVAGE, zone))
     return pieces, trajets
 

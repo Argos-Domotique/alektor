@@ -210,7 +210,7 @@ Débit;Accès;Tasseau de rampe;20×20;Résineux traité autoclave classe 3;400;1
 Débit;Console du pignon technique;Bras de console;Tube carré 60×60×4;Acier S235 galvanisé à chaud;1300;3;m;3,90;ACIER-TC-60x60x4;Tube carré 60×60×4 galvanisé à chaud;4,29;m;16,00;68,64;2026-12-10;métallerie
 Débit;Console du pignon technique;Plateau de console;Caillebotis acier galvanisé 30 mm, maille 30×30, largeur 290;Acier S235 galvanisé à chaud;3000;1;m²;0,87;CAILLEBOTIS-ACIER-30;Caillebotis acier galvanisé 30 mm, maille 30×30, sur mesure;0,96;m²;95,00;91,20;2026-12-10;métallerie
 Débit;Nettoyage;Adaptateur PA-8S;Rain Bird PA-8S, ½″ femelle;Plastique noir, adaptateur Rain Bird;104;8;u;8;ADAPTATEUR-RAINBIRD-PA8S;Adaptateur Rain Bird PA-8S, ½″ femelle;8;pièces;5,00;40,00;2026-12-11;vente en ligne
-Débit;Nettoyage;Arrivée de la nourrice;Tube PE 25 et raccord;Polyéthylène noir PE 25;80;1;u;1;ARRIVEE-PE-25;Tube PE 25 et raccord à compression;1;pièce;6,00;6,00;2026-12-11;GSB
+Débit;Nettoyage;Arrivée de la nourrice;Tube PE 25 et raccords;Polyéthylène noir PE 25;2731;1;m;2,73;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);3,01;m;1,68;5,06;2026-12-11;GSB
 Débit;Nettoyage;Bac à fientes;Norme Europe 600×400×220;Polypropylène gris, bac norme Europe;600;4;u;4;BAC-EUROPE-600x400x220;Bac plastique norme Europe 600×400×220, polypropylène;4;pièces;28,62;114,48;2026-12-11;fournisseur de manutention
 Débit;Nettoyage;Bande du tapis;PP 1 mm, largeur 1244;Polypropylène blanc 1 mm, boucle soudée en usine;6591;2;m²;16,40;BANDE-PP-1;Bande à fientes polypropylène 1 mm, départ usine (soudure, port et douane à confirmer);18,04;m²;2,50;45,10;2026-12-11;sur devis
 Débit;Nettoyage;Bouchon de la ligne;Bouchon à compression PE 25;Polypropylène noir, raccord à compression;40;2;u;2;BOUCHON-PE-25;Bouchon à compression PE 25 (estimation, à relever);2;pièces;2,50;5,00;2026-12-11;GSB
@@ -218,29 +218,32 @@ Débit;Nettoyage;Buse 8 VAN;Rain Bird 8 VAN, demi-cercle;Buse Rain Bird : plasti
 Débit;Nettoyage;Capot des bacs à fientes;Tôle galvanisée pliée, fente de 50;Tôle d’acier galvanisé 1,5 mm;843;2;u;2;CAPOT-BACS-FIENTES;Capot en tôle galvanisée 1,5 mm pliée, fente sous le racleur, fabriqué sur mesure;2;pièces;60,00;120,00;2026-12-11;sur devis
 Débit;Nettoyage;Capteur de rotation;Effet Hall, 24 V;Boîtier plastique étanche, aimant;28;1;u;1;CAPTEUR-HALL;Capteur de rotation à effet Hall et aimant, 24 V;1;pièce;15,00;15,00;2026-12-11;électronique
 Débit;Nettoyage;Chaussette filtrante;Ø80, 200 µm;Nylon filtrant 200 µm;140;2;u;2;CHAUSSETTE-NYLON-200;Chaussette filtrante nylon 200 µm, Ø 80;2;pièces;9,00;18,00;2026-12-11;fournitures de bassin
+Débit;Nettoyage;Coffret de la nourrice;Polyester IP66 300×700×200, plaque de montage;Polyester gris clair, coffret étanche IP66;700;1;u;1;COFFRET-NOURRICE-IP66;Coffret étanche polyester IP66 300×700×200, plaque de montage, presse-étoupes (estimation, à relever);1;pièce;110,00;110,00;2026-12-11;matériel électrique
 Débit;Nettoyage;Collecteur d’eau filtrée;Auge PEHD 100×182;PEHD noir soudé;1232;1;u;1;COLLECTEUR-PEHD;Auge collectrice en PEHD soudé, sortie Ø40, fabriquée sur mesure;1;pièce;70,00;70,00;2026-12-11;sur devis
-Débit;Nettoyage;Coude de la ligne;Coude à compression PE 25;Polypropylène noir, raccord à compression;60;10;u;10;COUDE-PE-25;Coude à compression PE 25 (estimation, à relever);10;pièces;3,50;35,00;2026-12-11;GSB
+Débit;Nettoyage;Coude de la ligne;Coude à compression PE 25;Polypropylène noir, raccord à compression;60;16;u;16;COUDE-PE-25;Coude à compression PE 25 (estimation, à relever);16;pièces;3,50;56,00;2026-12-11;GSB
 Débit;Nettoyage;Drain d’épandage;Drain annelé perforé Ø80;Drain agricole PVC annelé perforé;25000;2;m;50;DRAIN-ANNELE-80;Drain agricole PVC annelé perforé Ø 80, au mètre (couronne de 25 m à 53,90 €);55;m;2,16;118,80;2026-12-11;GSB
 Débit;Nettoyage;Fond de bac;CTBX 15 mm, largeur 1338;Contreplaqué extérieur CTBX 15 mm;3295;2;m²;8,82;CTBX-15;Contreplaqué extérieur CTBX 15 mm;9,70;m²;28,00;271,60;2026-12-11;négoce bois
 Débit;Nettoyage;Grille filtrante;Inox perforé, largeur 250;Inox perforé 1,5 mm, trous Ø1 mm;144;2;u;2;GRILLE-INOX-PERFOREE;Grille inox perforée 1,5 mm, trous Ø1 mm, 250×150 découpée;2;pièces;35,00;70,00;2026-12-11;sur devis
 Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;2501;1;m;2,50;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);2,76;m;1,68;4,64;2026-12-11;GSB
 Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;2451;1;m;2,45;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);2,70;m;1,68;4,54;2026-12-11;GSB
-Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1800;1;m;1,80;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,98;m;1,68;3,33;2026-12-11;GSB
-Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1750;1;m;1,75;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,93;m;1,68;3,24;2026-12-11;GSB
-Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1435;1;m;1,44;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,58;m;1,68;2,65;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1775;2;m;3,55;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);3,91;m;1,68;6,57;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1484;2;m;2,97;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);3,27;m;1,68;5,49;2026-12-11;GSB
 Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1405;1;m;1,41;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,55;m;1,68;2,60;2026-12-11;GSB
-Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1385;1;m;1,39;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,53;m;1,68;2,57;2026-12-11;GSB
 Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1305;1;m;1,30;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);1,44;m;1,68;2,42;2026-12-11;GSB
-Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;780;1;m;0,78;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,86;m;1,68;1,44;2026-12-11;GSB
-Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;660;1;m;0,66;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,73;m;1,68;1,23;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;479;1;m;0,48;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,53;m;1,68;0,89;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;445;1;m;0,45;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,49;m;1,68;0,82;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;429;1;m;0,43;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,48;m;1,68;0,81;2026-12-11;GSB
 Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;404;1;m;0,40;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,45;m;1,68;0,76;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;325;1;m;0,33;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,36;m;1,68;0,60;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;279;2;m;0,56;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,62;m;1,68;1,04;2026-12-11;GSB
 Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;109;1;m;0,11;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,12;m;1,68;0,20;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;95;1;m;0,10;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,11;m;1,68;0,18;2026-12-11;GSB
+Débit;Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;45;1;m;0,04;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);0,05;m;1,68;0,08;2026-12-11;GSB
 Débit;Nettoyage;Manomètre;0–6 bar, Ø63;Manomètre : boîtier inox, cadran Ø63;63;1;u;1;MANOMETRE-63;Manomètre 0–6 bar, Ø 63, raccord 1/4″ (estimation, à relever);1;pièce;9,00;9,00;2026-12-11;plomberie
 Débit;Nettoyage;Membrane de bac;EPDM 1,14 mm, largeur 1472;Membrane EPDM 1,14 mm;3429;2;m²;10,09;MEMBRANE-EPDM-114;Membrane EPDM 1,14 mm, au mètre (rouleau de 4,57 m de large);11,11;m²;10,50;116,66;2026-12-11;négoce de toiture
 Débit;Nettoyage;Motoréducteur du tapis;24 V, 25 N·m;Motoréducteur à vis sans fin, carter aluminium;200;1;u;1;MOTOREDUCTEUR-DOGA-24V;Motoréducteur à vis sans fin DOGA 24 V, 25 N·m (vitesse à confirmer);1;pièce;244,15;244,15;2026-12-11;sur devis
 Débit;Nettoyage;Nourrice;Collecteur laiton 1″, 2 départs;Laiton;370;1;u;1;NOURRICE-LAITON-2;Collecteur laiton 1″, 2 départs 3/4″, tés compris (estimation, à relever);1;pièce;25,00;25,00;2026-12-11;plomberie
 Débit;Nettoyage;Palier;Palier à rotule, alésage 20 mm;Polymère sans graissage (palier igus);50;6;u;6;PALIER-POLYMERE-20;Palier polymère à rotule, alésage 20 mm, applique 2 trous (à confirmer);6;pièces;21,60;129,60;2026-12-11;sur devis
-Débit;Nettoyage;Platine de la nourrice;PEHD 15 mm 600×600;PEHD blanc 15 mm;600;1;u;1;PLATINE-PEHD-15;Plaque PEHD 15 mm 600×600;1;pièce;35,00;35,00;2026-12-11;plasturgie
 Débit;Nettoyage;Raccord de la vanne;Raccord à compression PE 25 × ¾″ mâle;Polypropylène noir, raccord à compression;45;2;u;2;RACCORD-PE-25-M34;Raccord à compression PE 25 × ¾″ mâle (estimation, à relever);2;pièces;3,00;6,00;2026-12-11;GSB
 Débit;Nettoyage;Racleur;Lame de 1284;Lame polyuréthane sur cornière galvanisée, deux ressorts;1284;2;u;2;RACLEUR-PU;Racleur : lame polyuréthane 1,3 m, cornière galvanisée articulée, 2 ressorts;2;pièces;80,00;160,00;2026-12-11;sur devis
 Débit;Nettoyage;Rive de bac;27×40;Résineux traité autoclave classe 3;3295;4;m;13,18;BOIS-C3-27x40;Tasseau résineux traité classe 3, 27×40;14,50;m;1,10;15,95;2026-12-10;négoce bois
@@ -324,7 +327,7 @@ Outils;Toit;Travailler en hauteur;;;;1;u;1;LOCATION-ECHAFAUDAGE;Location d’un 
 Outils;Grillage et filet;Couper le grillage;;;;1;u;1;PINCE-COUPANTE;Pince coupante;1;pièce;20,00;20,00;2026-12-10;GSB
 Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de grillage;1;pièce;20,00;20,00;2026-12-10;GSB
 Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB
-Sous-total;;Débit;;;;;;;;;;;;12034,05;;
+Sous-total;;Débit;;;;;;;;;;;;12131,13;;
 Sous-total;;Quincaillerie;;;;;;;;;;;;1327,60;;
 Sous-total;;Outils;;;;;;;;;;;;1255,00;;
-Total;;Total;;;;;;;;;;;;14616,65;2026-12-10;
+Total;;Total;;;;;;;;;;;;14713,73;2026-12-10;

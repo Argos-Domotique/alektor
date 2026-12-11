@@ -194,7 +194,8 @@ def test_les_etapes_du_plenum_remplacent_plancher_et_plenum():
     modele = construire(Parametres())
     numero = {e.nom: e.numero for e in ETAPES}
     for piece in modele.groupe(nettoyage.GROUPE):
-        if piece.designation not in nettoyage.SUR_LA_CONSOLE | nettoyage.LAVAGE:
+        if piece.designation not in (nettoyage.SUR_LA_CONSOLE | nettoyage.NOURRICE
+                                     | nettoyage.LAVAGE):
             assert etape(piece).nom == "Nettoyage du plénum", piece.nom
     for piece in modele.pieces:
         if piece.designation == "Lisse d’appui":

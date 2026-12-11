@@ -18,9 +18,10 @@ def modele():
 _PARTIES = {
     "Nettoyage du plénum": lambda p: (p.groupe == nettoyage.GROUPE
                                       and p.designation not in nettoyage.SUR_LA_CONSOLE
-                                      and p.designation not in nettoyage.LAVAGE),
+                                      and p.designation not in nettoyage.LAVAGE
+                                      and p.designation not in nettoyage.NOURRICE),
     "Lavage": lambda p: (p.groupe == nettoyage.GROUPE
-                         and p.designation in nettoyage.LAVAGE),
+                         and p.designation in nettoyage.LAVAGE | nettoyage.NOURRICE),
     "Nettoyage sur la console": lambda p: (p.groupe == nettoyage.GROUPE
                                            and p.designation in nettoyage.SUR_LA_CONSOLE),
 }
@@ -81,6 +82,7 @@ def test_les_pieux_sont_la_premiere_etape(modele):
     ("Ossature", "Isolation et doublage"),
     ("Isolation et doublage", "Lavage"),
     ("Nettoyage sur la console", "Lavage"),
+    ("Grillage et filet", "Lavage"),
     ("Ossature", "Bardage"),
     ("Ossature", "Toit"),
     ("Ossature", "Ouvertures"),

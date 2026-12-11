@@ -108,13 +108,13 @@ MATERIAUX = {
     "Inox perforé 1,5 mm, trous Ø1 mm": Rendu((0.80, 0.81, 0.82), 0.9, 0.35),
     "Nylon filtrant 200 µm": Rendu((0.95, 0.95, 0.92), 0.0, 0.90),
     "PEHD noir soudé": Rendu((0.08, 0.08, 0.09), 0.0, 0.60),
-    "PEHD blanc 15 mm": Rendu((0.88, 0.90, 0.93), 0.0, 0.60),
     "Laiton": Rendu((0.78, 0.60, 0.25), 1.0, 0.35),
     "Polyéthylène noir PE 25": Rendu((0.06, 0.06, 0.06), 0.0, 0.50),
     "Manomètre : boîtier inox, cadran Ø63": Rendu((0.85, 0.86, 0.87), 0.9, 0.20),
     "Vanne motorisée : corps laiton, servomoteur 24 V": Rendu((0.20, 0.22, 0.25), 0.2, 0.50),
     "Drain agricole PVC annelé perforé": Rendu((0.90, 0.72, 0.10), 0.0, 0.60),
-    # Le Lavage.
+    # Le Lavage : la nourrice dans son coffret, les lignes et les buses.
+    "Polyester gris clair, coffret étanche IP66": Rendu((0.80, 0.81, 0.79), 0.0, 0.50),
     "Buse Rain Bird : plastique, vis de réglage inox": Rendu((0.20, 0.55, 0.85), 0.0, 0.45),
     "Plastique noir, adaptateur Rain Bird": Rendu((0.10, 0.10, 0.11), 0.0, 0.50),
     "Polypropylène noir, raccord à compression": Rendu((0.14, 0.14, 0.16), 0.0, 0.55),

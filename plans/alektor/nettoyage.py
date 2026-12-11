@@ -74,7 +74,7 @@ from dataclasses import dataclass
 import FreeCAD
 import Part
 
-from alektor import abri, pignon, reservations
+from alektor import abri, pignon, preau, reservations
 from alektor.chassis import ACIER
 from alektor.piece import Collecte, Piece
 from parametres import Parametres
@@ -99,7 +99,7 @@ TOLE = "Tôle d’acier galvanisé 1,5 mm"
 INOX_PERFORE = "Inox perforé 1,5 mm, trous Ø1 mm"
 NYLON = "Nylon filtrant 200 µm"
 PEHD = "PEHD noir soudé"
-PLATINE = "PEHD blanc 15 mm"
+COFFRET_MATIERE = "Polyester gris clair, coffret étanche IP66"
 LAITON = "Laiton"
 PE = "Polyéthylène noir PE 25"
 MANOMETRE = "Manomètre : boîtier inox, cadran Ø63"
@@ -167,12 +167,22 @@ VANNE_3V_MOTEUR = (80, 70)  # le long de x, de y
 DRAIN_DIAMETRE = 80
 DRAIN_DESSIN = 300  # ce que les plans dessinent du drain, sous la vanne
 DRAIN_ECART = 45  # de l’axe de la vanne à l’axe de chaque drain
-PLATINE_CORPS = (15, 600, 600)  # épaisseur, largeur, hauteur
-PLATINE_JEU = 20  # du coffret
-NOURRICE_AXE = (45, 350)  # de la face de la platine, au-dessus du plateau
+
+# La nourrice (ticket #35) : dans un coffret étanche sur la face extérieure du
+# côté gauche du Préau (celui du Pignon technique), près de son angle arrière.
+COFFRET_NOURRICE = (200, 700, 300)  # profondeur (x), largeur (y), hauteur
+COFFRET_PAROI = 3
+COFFRET_PLAQUE = 15  # plaque de montage contre le fond
+COFFRET_RECUL = 50  # de l’angle arrière du Préau au coffret
+COFFRET_DESSOUS = 300  # au-dessus de la PHE : à la hauteur du plancher
+COFFRET_TROU = 4  # jeu d’un presse-étoupe autour de son tube
+NOURRICE_AXE = (45, 90)  # de la face de la plaque ; au-dessus du dessous du coffret
+NOURRICE_DEBUT = 50  # du bord du coffret côté Parc A au début de la nourrice
 NOURRICE_TUBE = 33  # diamètre du corps en laiton 1"
-# Les vannes de zone sur la nourrice : y depuis le bord de la platine.
-VANNES_Y = {"façade": 290, "arrière": 410}
+ARRIVEE_SOUS = 60  # de l’arrivée, sous le coffret
+# Les vannes de zone sur la nourrice : y depuis son début. La façade, plus
+# près de l’angle de l’Abri : sa ligne passe sous celle de l’arrière.
+VANNES_Y = {"arrière": 290, "façade": 410}
 VANNE_SORTIE = 200  # haut de la sortie de la vanne, au-dessus de l’axe
 
 # Le Lavage (ticket #29). Rain Bird : la fiche de la série PA (D42454) donne
@@ -186,6 +196,20 @@ BUSES_DESSOUS = {"façade": 2050, "arrière": 1805}  # dessous des buses, au-des
 LIGNE = abri.LIGNE_LAVAGE  # diamètre du tube
 LIGNE_RECUL = 40  # de la face intérieure du mur longé à l’axe de la ligne
 LIGNE_PIGNON = {"arrière": 40, "façade": 90}  # de la face du Pignon technique à la montée
+# Dehors : au-dessus du coffret, de quoi passer l’une au-dessus de l’autre ;
+# le long de l’angle de l’Abri, à ces distances du bardage du Pignon
+# technique, et LIGNE_ANGLE derrière le plan de la façade.
+LIGNE_SUR_COFFRET = {"façade": 45, "arrière": 95}  # au-dessus du raccord
+LIGNE_COIN = {"façade": 35, "arrière": 85}
+LIGNE_ANGLE = 15
+
+# Le réglage du réducteur (spec : exigence d’installation).
+PRESSION_BUSES = 2.1  # bar, optimum Rain Bird 8 VAN
+DEBIT_ZONE = 18.0  # L/min : 4 buses à ≈ 4,5 L/min
+PE_INTERIEUR = 20.4  # mm, PE 25 PN16
+K_COUDE = 0.9  # perte d’un coude, en hauteurs dynamiques
+VISCOSITE = 1.0e-6  # m²/s, eau à 20 °C
+BAR_PAR_METRE = 0.0981  # colonne d’eau
 RACCORD = (40, 45)  # sur la sortie de la vanne : Ø, hauteur
 COUDE = (40, 30)  # Ø, longueur de chaque bras depuis le coin
 BOUCHON = (40, 40)  # Ø, longueur
@@ -412,11 +436,14 @@ def _commun(pl: Plenum, pieces: Collecte) -> None:
 SUR_LA_CONSOLE = frozenset({
     "Traverse de berceau", "Bac à fientes", "Capot des bacs à fientes",
     "Grille filtrante", "Chaussette filtrante", "Collecteur d’eau filtrée",
-    "Vanne 3 voies motorisée", "Drain d’épandage", "Platine de la nourrice",
-    "Arrivée de la nourrice", "Réducteur de pression", "Manomètre", "Nourrice",
-    "Vanne à bille motorisée", "Robinet de purge",
+    "Vanne 3 voies motorisée", "Drain d’épandage",
 })
-# Les désignations posées à l’étape « Lavage » (etapes.py).
+# Les désignations posées à l’étape « Lavage » (etapes.py) : la nourrice dans
+# son coffret sur le Préau, puis les lignes et les buses.
+NOURRICE = frozenset({
+    "Coffret de la nourrice", "Arrivée de la nourrice", "Réducteur de pression",
+    "Manomètre", "Nourrice", "Vanne à bille motorisée", "Robinet de purge",
+})
 LAVAGE = frozenset({
     "Raccord de la vanne", "Ligne de lavage", "Coude de la ligne", "Té de la buse",
     "Adaptateur PA-8S", "Buse 8 VAN", "Bouchon de la ligne",
@@ -622,14 +649,75 @@ def _vanne_3_voies(co: Console, collecteur, pieces: Collecte) -> None:
                                          V(x, y + dy, z0 - DRAIN_DESSIN)), parc)
 
 
-def _nourrice(co: Console, pieces: Collecte) -> None:
-    cx0, cx1, _, cy1 = co.coffret
-    ep, larg, haut = PLATINE_CORPS
-    y0 = cy1 + PLATINE_JEU
-    pieces.ajouter(GROUPE, "Platine de la nourrice", PLATINE, f"PEHD 15 mm {larg}×{haut}",
-                   larg, _boite(cx0, cx0 + ep, y0, y0 + larg, co.dessus, co.dessus + haut))
-    x = cx0 + ep + NOURRICE_AXE[0]
-    z = co.dessus + NOURRICE_AXE[1]
+@dataclass(frozen=True)
+class Nourrice:
+    """Les cotes de la nourrice et de son coffret (mm), sur la face extérieure
+    du côté gauche du Préau : le fond du coffret contre le grillage, sa porte
+    vers l’extérieur (x décroissants)."""
+
+    coffret: tuple[float, float, float, float, float, float]  # x0, x1, y0, y1, z0, z1
+    x: float  # axe de la nourrice
+    y0: float  # début de la nourrice (côté Parc A)
+    z: float  # axe de la nourrice
+    technique: tuple[float, float, float]  # x, y0, z : où l’arrivée quitte le coffret technique
+
+    @staticmethod
+    def depuis(p: Parametres, co: Console) -> Nourrice:
+        pimp = preau.Implantation(p)
+        prof, larg, haut = COFFRET_NOURRICE
+        x1 = pimp.X0
+        y1 = pimp.Y1 - COFFRET_RECUL
+        z0 = co.phe + COFFRET_DESSOUS
+        cx0, cx1, cy0, _ = co.coffret
+        return Nourrice(
+            coffret=(x1 - prof, x1, y1 - larg, y1, z0, z0 + haut),
+            x=x1 - COFFRET_PAROI - COFFRET_PLAQUE - NOURRICE_AXE[0],
+            y0=y1 - larg + NOURRICE_DEBUT,
+            z=z0 + NOURRICE_AXE[1],
+            technique=((cx0 + cx1) / 2, cy0, z0 - ARRIVEE_SOUS),
+        )
+
+    def vannes(self) -> dict[str, tuple[float, float, float]]:
+        """Par mur (façade, arrière), le haut de la sortie de la vanne de sa zone."""
+        return {mur: (self.x, self.y0 + dy, self.z + VANNE_SORTIE)
+                for mur, dy in VANNES_Y.items()}
+
+    def arrivee(self) -> list[tuple[float, float, float]]:
+        """Le chemin de l’arrivée : du coffret technique, sous le coffret de la
+        nourrice, puis par son fond jusqu’au réducteur."""
+        xt, yt, za = self.technique
+        y = self.y0 + 30
+        return [(xt, yt, za), (xt, y, za), (self.x, y, za), (self.x, y, self.z),
+                (self.x, self.y0 + 60, self.z)]
+
+
+def _tube(chemin, diametre) -> Part.Shape:
+    """Un tube le long d’une polyligne, coudes arrondis (une sphère à chaque coin)."""
+    morceaux = [_cylindre(a, b, diametre) for a, b in zip(chemin, chemin[1:])]
+    morceaux += [Part.makeSphere(diametre / 2, V(*c)) for c in chemin[1:-1]]
+    return morceaux[0].fuse(morceaux[1:]).removeSplitter()
+
+
+def _longueur(chemin) -> float:
+    return sum((V(*b) - V(*a)).Length for a, b in zip(chemin, chemin[1:]))
+
+
+def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
+    x0, x1, cy0, cy1, z0, z1 = nr.coffret
+    prof, larg, haut = COFFRET_NOURRICE
+    e = COFFRET_PAROI
+    x, y0, z = nr.x, nr.y0, nr.z
+    # Le coffret : une boîte fermée, sa plaque de montage contre le fond, percée
+    # en dessous pour l’arrivée et au-dessus pour le raccord de chaque ligne.
+    caisse = _boite(x0, x1, cy0, cy1, z0, z1).cut(
+        _boite(x0 + e, x1 - e, cy0 + e, cy1 - e, z0 + e, z1 - e))
+    plaque = _boite(x1 - e - COFFRET_PLAQUE, x1 - e, cy0 + e, cy1 - e, z0 + e, z1 - e)
+    trous = [Part.makeCylinder(RACCORD[0] / 2 + COFFRET_TROU / 2, haut, V(xv, yv, z0))
+             for xv, yv, _ in nr.vannes().values()]
+    trous.append(Part.makeCylinder(LIGNE / 2 + COFFRET_TROU / 2, haut, V(x, y0 + 30, z0 - 1)))
+    coffret = caisse.fuse(plaque).removeSplitter().cut(trous)
+    pieces.ajouter(GROUPE, "Coffret de la nourrice", COFFRET_MATIERE,
+                   f"Polyester IP66 {haut}×{larg}×{prof}, plaque de montage", larg, coffret)
 
     def le_long(diametre, ya, yb):
         return Part.makeCylinder(diametre / 2, yb - ya, V(x, ya, z), V(0, 1, 0))
@@ -637,13 +725,15 @@ def _nourrice(co: Console, pieces: Collecte) -> None:
     def debout(diametre, za, zb, y):
         return Part.makeCylinder(diametre / 2, zb - za, V(x, y, za))
 
-    # L’arrivée sort du coffret (vanne générale et compteur : choix-coffret).
-    pieces.ajouter(GROUPE, "Arrivée de la nourrice", PE, "Tube PE 25 et raccord", y0 + 60 - cy1,
-                   le_long(25, cy1, y0 + 60))
+    # L’arrivée vient du coffret technique (vanne générale et compteur :
+    # choix-coffret) et entre par le fond du coffret.
+    chemin = nr.arrivee()
+    pieces.ajouter(GROUPE, "Arrivée de la nourrice", PE, "Tube PE 25 et raccords",
+                   _longueur(chemin), _tube(chemin, LIGNE))
     reducteur = le_long(50, y0 + 60, y0 + 150).fuse(
         debout(60, z + 20, z + 80, y0 + 105)).removeSplitter()
-    pieces.ajouter(GROUPE, "Réducteur de pression", LAITON, "3/4″, réglé à 2,4 bar", 90,
-                   reducteur)
+    pieces.ajouter(GROUPE, "Réducteur de pression", LAITON,
+                   f"3/4″, réglé à {reglage:.1f} bar".replace(".", ","), 90, reducteur)
     pieces.ajouter(GROUPE, "Nourrice", LAITON, "Collecteur laiton 1″, 2 départs", 370,
                    le_long(NOURRICE_TUBE, y0 + 150, y0 + 520))
     tige = debout(14, z + NOURRICE_TUBE / 2, z + 70, y0 + 190)
@@ -662,14 +752,6 @@ def _nourrice(co: Console, pieces: Collecte) -> None:
     pieces.ajouter(GROUPE, "Robinet de purge", LAITON, "1/2″, à boisseau sphérique", 50, purge)
 
 
-def vannes(co: Console) -> dict[str, tuple[float, float, float]]:
-    """Par mur (façade, arrière), le haut de la sortie de la vanne de sa zone."""
-    cx0, _, _, cy1 = co.coffret
-    x = cx0 + PLATINE_CORPS[0] + NOURRICE_AXE[0]
-    z = co.dessus + NOURRICE_AXE[1] + VANNE_SORTIE
-    return {mur: (x, cy1 + PLATINE_JEU + dy, z) for mur, dy in VANNES_Y.items()}
-
-
 def _cylindre(a, b, diametre) -> Part.Shape:
     va, vb = V(*a), V(*b)
     return Part.makeCylinder(diametre / 2, (vb - va).Length, va, vb - va)
@@ -683,25 +765,48 @@ def _vers(a, b, longueur):
     return p.x, p.y, p.z
 
 
-def _ligne(imp: abri.Implantation, mur: str, vanne, pieces: Collecte) -> None:
+@dataclass(frozen=True)
+class Ligne:
+    """Le tracé d’une ligne de lavage, de sa vanne à son bouchon (mm)."""
+
+    chemin: tuple[tuple[float, float, float], ...]
+    buses: tuple[float, ...]  # x de chaque buse, le long du mur
+    y_mur: float
+    z_mur: float  # axe de la ligne le long du mur
+
+    @staticmethod
+    def depuis(imp: abri.Implantation, mur: str, vanne) -> Ligne:
+        """De la vanne, au-dessus du coffret jusqu’au-delà de l’angle arrière
+        du Préau, le long de l’angle extérieur de l’Abri jusqu’au passage des
+        gaines, par lui, contre le Pignon technique, puis le long du mur."""
+        x_v, y_v, z_v = vanne
+        ((_, y_p, z_p),) = [l for l in imp.lignes_lavage() if l[0] == mur]
+        x_m = imp.xi0 + LIGNE_PIGNON[mur]
+        _, _, _, sous_axe = TE_BUSE
+        z_mur = imp.sol + BUSES_DESSOUS[mur] + BUSE_8VAN[1] + PA_8S[1] + sous_axe
+        y_mur = imp.yi0 + LIGNE_RECUL if mur == "façade" else imp.yi1 - LIGNE_RECUL
+        pas = (imp.xi1 - imp.xi0) / BUSES_PAR_MUR
+        xs = tuple(imp.xi0 + (k + 0.5) * pas for k in range(BUSES_PAR_MUR))
+        z0 = z_v + RACCORD[1]
+        z_run = z0 + LIGNE_SUR_COFFRET[mur]
+        x_c = -abri.EXT - LIGNE_COIN[mur]
+        y_c = -abri.EXT + LIGNE_ANGLE
+        chemin = ((x_v, y_v, z0), (x_v, y_v, z_run), (x_v, y_c, z_run), (x_c, y_c, z_run),
+                  (x_c, y_c, z_p), (x_c, y_p, z_p), (x_m, y_p, z_p), (x_m, y_p, z_mur),
+                  (x_m, y_mur, z_mur), (xs[-1] + BOUCHON_DEPASSE, y_mur, z_mur))
+        return Ligne(chemin, xs, y_mur, z_mur)
+
+
+def _ligne(ligne: Ligne, mur: str, vanne, pieces: Collecte) -> None:
     zone = f"zone {mur}"
     x_v, y_v, z_v = vanne
-    ((_, y_p, z_p),) = [l for l in imp.lignes_lavage() if l[0] == mur]
-    x_m = imp.xi0 + LIGNE_PIGNON[mur]
+    chemin, y_mur, z_mur = ligne.chemin, ligne.y_mur, ligne.z_mur
     corps, longueur, branche, sous_axe = TE_BUSE
-    z_mur = imp.sol + BUSES_DESSOUS[mur] + BUSE_8VAN[1] + PA_8S[1] + sous_axe
-    y_mur = imp.yi0 + LIGNE_RECUL if mur == "façade" else imp.yi1 - LIGNE_RECUL
-    pas = (imp.xi1 - imp.xi0) / BUSES_PAR_MUR
-    xs = [imp.xi0 + (k + 0.5) * pas for k in range(BUSES_PAR_MUR)]
-    x_fin = xs[-1] + BOUCHON_DEPASSE
+    x_fin = chemin[-1][0]
 
     pieces.ajouter(GROUPE, "Raccord de la vanne", RACCORD_PE,
                    "Raccord à compression PE 25 × ¾″ mâle", RACCORD[1],
                    Part.makeCylinder(RACCORD[0] / 2, RACCORD[1], V(x_v, y_v, z_v)), zone)
-    # Le long de la gaine eau, par le passage des gaines, contre le Pignon
-    # technique, puis le long du mur.
-    chemin = [(x_v, y_v, z_v + RACCORD[1]), (x_v, y_v, z_p), (x_v, y_p, z_p), (x_m, y_p, z_p),
-              (x_m, y_p, z_mur), (x_m, y_mur, z_mur), (x_fin, y_mur, z_mur)]
     for a, b in zip(chemin, chemin[1:]):
         pieces.ajouter(GROUPE, "Ligne de lavage", PE, "Tube PE 25", (V(*b) - V(*a)).Length,
                        _cylindre(a, b, LIGNE), zone)
@@ -717,7 +822,7 @@ def _ligne(imp: abri.Implantation, mur: str, vanne, pieces: Collecte) -> None:
                                          (x_fin + BOUCHON[1], y_mur, z_mur), BOUCHON[0]), zone)
 
     # Sous chaque té, l’adaptateur puis la buse, tournée vers le bas.
-    for x in xs:
+    for x in ligne.buses:
         te = _cylindre((x - longueur / 2, y_mur, z_mur), (x + longueur / 2, y_mur, z_mur),
                        corps).fuse(Part.makeCylinder(branche / 2, sous_axe,
                                                      V(x, y_mur, z_mur - sous_axe)))
@@ -745,8 +850,59 @@ def nettoyage(p: Parametres) -> list[Piece]:
     _commun(pl, pieces)
     _bacs_a_fientes(co, pieces)
     _filtre(co, pieces)
-    _nourrice(co, pieces)
+    nr = Nourrice.depuis(p, co)
+    _nourrice(nr, hydraulique(p).reglage, pieces)
     imp = abri.Implantation(p)
-    for mur, vanne in vannes(co).items():
-        _ligne(imp, mur, vanne, pieces)
+    for mur, vanne in nr.vannes().items():
+        _ligne(Ligne.depuis(imp, mur, vanne), mur, vanne, pieces)
     return pieces.liste()
+
+
+# --- Le réglage du réducteur ------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Hydraulique:
+    """Ce que coûte la montée de la nourrice aux buses d’une zone, et le réglage
+    du réducteur qui en sort (lu au manomètre, à débit nul ≈ à débit établi)."""
+
+    mur: str  # la zone qui commande : celle qui demande le plus
+    denivele: float  # m, de l’axe de la nourrice au dessous des buses
+    longueur: float  # m, de la vanne à la dernière buse
+    montee: float  # bar
+    tuyau: float  # bar : frottements et coudes, tout le débit sur toute la ligne
+    reglage: float  # bar, arrondi au dixième
+
+    @property
+    def total(self) -> float:
+        return PRESSION_BUSES + self.montee + self.tuyau
+
+
+def _hauteur_dynamique() -> tuple[float, float]:
+    """(ρv²/2 en bar, coefficient de frottement de Blasius) dans le PE 25 au
+    débit d’une zone."""
+    d = PE_INTERIEUR / 1000
+    v = DEBIT_ZONE / 60_000 / (math.pi * d * d / 4)
+    return 1000 * v * v / 2 / 1e5, 0.316 / (v * d / VISCOSITE) ** 0.25
+
+
+def hydraulique(p: Parametres) -> Hydraulique:
+    """Le réglage du réducteur depuis la place de la nourrice : 2,1 bar aux
+    buses, plus la montée, plus les pertes du tube (majorées : le débit de
+    toute la zone sur toute la ligne) et de ses coudes."""
+    nr = Nourrice.depuis(p, Console.depuis(p, Plenum.depuis(p)))
+    imp = abri.Implantation(p)
+    dynamique, frottement = _hauteur_dynamique()
+    zones = []
+    for mur, vanne in nr.vannes().items():
+        ligne = Ligne.depuis(imp, mur, vanne)
+        dessous = imp.sol + BUSES_DESSOUS[mur]
+        denivele = (dessous - nr.z) / 1000
+        longueur = (_longueur(ligne.chemin) + RACCORD[1]) / 1000
+        tuyau = dynamique * (frottement * longueur / (PE_INTERIEUR / 1000)
+                             + K_COUDE * (len(ligne.chemin) - 2))
+        montee = denivele * BAR_PAR_METRE
+        zones.append(Hydraulique(mur, round(denivele, 3), round(longueur, 2),
+                                 round(montee, 3), round(tuyau, 3),
+                                 round(PRESSION_BUSES + montee + tuyau, 1)))
+    return max(zones, key=lambda h: h.total)

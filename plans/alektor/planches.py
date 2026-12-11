@@ -378,7 +378,7 @@ AU_DESSUS_DU_SOL = 150  # ce que les vues gardent au-dessus du Sol de l’Abri
 
 def _nettoyage_du_detail(c: Contexte) -> list[Piece]:
     return [x for x in c.modele.groupe(nettoyage.GROUPE)
-            if x.designation not in nettoyage.LAVAGE]
+            if x.designation not in nettoyage.LAVAGE | nettoyage.NOURRICE]
 
 
 def _garder(pieces, plans) -> list[tuple[Piece, Part.Shape]]:
@@ -551,7 +551,7 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     b = _VueDetail(*_coupe_y(gardees, yc), FACE, tuple((d, 0.5) for d in (
         "Rouleau extérieur", "Palier", "Racleur", "Trop-plein", "Grille filtrante",
         "Chaussette filtrante", "Collecteur d’eau filtrée", "Bac à fientes",
-        "Capot des bacs à fientes", "Traverse de berceau", "Platine de la nourrice")))
+        "Capot des bacs à fientes", "Traverse de berceau")))
     r = planche.placer(b.vue(), case_b, marges=(24, 24, 44, 14))
     reperes += _poser_reperes(planche, r, b, len(reperes) + 1)
     r.horizontale(c.phe)
@@ -566,15 +566,12 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     r.titre("Sortie du tapis sur la console", f"1:{r.echelle} ; même coupe que le plénum ; "
             f"dessous des bras à PHE + {console.z_bras - c.phe:.0f}")
 
-    # C : la console vue depuis le pignon, coupée juste derrière la platine de
-    # la nourrice, qui cacherait la nourrice.
-    xp = co.x_plateau + nettoyage.PLATINE_CORPS[0] + 1
+    # C : la console vue depuis le pignon (la nourrice n’y est plus : elle est
+    # dans son coffret, sur le préau).
     gardees = _garder(ne + c.groupes(pignon.GROUPE), _boite(xmax=0, zmin=zmin, zmax=zmax))
-    cc = _VueDetail(*_couper_gardees(gardees, (-1, 0, 0), -xp), GAUCHE, tuple(
+    cc = _VueDetail(gardees, [], GAUCHE, tuple(
         (d, 0.5) for d in (
-            "Motoréducteur du tapis", "Vanne 3 voies motorisée", "Drain d’épandage",
-            "Arrivée de la nourrice", "Réducteur de pression", "Manomètre", "Nourrice",
-            "Vanne à bille motorisée", "Robinet de purge")))
+            "Motoréducteur du tapis", "Vanne 3 voies motorisée", "Drain d’épandage")))
     r = planche.placer(cc.vue(), case_c, marges=(16, 24, 44, 14))
     reperes += _poser_reperes(planche, r, cc, len(reperes) + 1)
     r.horizontale(c.phe)
@@ -582,8 +579,7 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     r.niveau(plateau, f"{niveau(plateau)} Plateau")
     r.cote((r.u0, c.phe), (r.u0, plateau), -8)
     _largeur_hors_tout(r)
-    r.titre("Console vue depuis le pignon",
-            f"1:{r.echelle} ; coupe derrière la platine de la nourrice")
+    r.titre("Console vue depuis le pignon", f"1:{r.echelle}")
 
     # D : le rouleau du fond, coupé au bord de la bande (palier, tendeur,
     # capteur de rotation).

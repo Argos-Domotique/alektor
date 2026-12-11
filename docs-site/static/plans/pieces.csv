@@ -210,7 +210,7 @@ Accès;Tasseau de rampe;20×20;Résineux traité autoclave classe 3;400;15
 Console du pignon technique;Bras de console;Tube carré 60×60×4;Acier S235 galvanisé à chaud;1300;3
 Console du pignon technique;Plateau de console;Caillebotis acier galvanisé 30 mm, maille 30×30, largeur 290;Acier S235 galvanisé à chaud;3000;1
 Nettoyage;Adaptateur PA-8S;Rain Bird PA-8S, ½″ femelle;Plastique noir, adaptateur Rain Bird;104;8
-Nettoyage;Arrivée de la nourrice;Tube PE 25 et raccord;Polyéthylène noir PE 25;80;1
+Nettoyage;Arrivée de la nourrice;Tube PE 25 et raccords;Polyéthylène noir PE 25;2731;1
 Nettoyage;Bac à fientes;Norme Europe 600×400×220;Polypropylène gris, bac norme Europe;600;4
 Nettoyage;Bande du tapis;PP 1 mm, largeur 1244;Polypropylène blanc 1 mm, boucle soudée en usine;6591;2
 Nettoyage;Bouchon de la ligne;Bouchon à compression PE 25;Polypropylène noir, raccord à compression;40;2
@@ -218,29 +218,32 @@ Nettoyage;Buse 8 VAN;Rain Bird 8 VAN, demi-cercle;Buse Rain Bird : plastique, vi
 Nettoyage;Capot des bacs à fientes;Tôle galvanisée pliée, fente de 50;Tôle d’acier galvanisé 1,5 mm;843;2
 Nettoyage;Capteur de rotation;Effet Hall, 24 V;Boîtier plastique étanche, aimant;28;1
 Nettoyage;Chaussette filtrante;Ø80, 200 µm;Nylon filtrant 200 µm;140;2
+Nettoyage;Coffret de la nourrice;Polyester IP66 300×700×200, plaque de montage;Polyester gris clair, coffret étanche IP66;700;1
 Nettoyage;Collecteur d’eau filtrée;Auge PEHD 100×182;PEHD noir soudé;1232;1
-Nettoyage;Coude de la ligne;Coude à compression PE 25;Polypropylène noir, raccord à compression;60;10
+Nettoyage;Coude de la ligne;Coude à compression PE 25;Polypropylène noir, raccord à compression;60;16
 Nettoyage;Drain d’épandage;Drain annelé perforé Ø80;Drain agricole PVC annelé perforé;25000;2
 Nettoyage;Fond de bac;CTBX 15 mm, largeur 1338;Contreplaqué extérieur CTBX 15 mm;3295;2
 Nettoyage;Grille filtrante;Inox perforé, largeur 250;Inox perforé 1,5 mm, trous Ø1 mm;144;2
 Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;2501;1
 Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;2451;1
-Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1800;1
-Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1750;1
-Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1435;1
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1775;2
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1484;2
 Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1405;1
-Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1385;1
 Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;1305;1
-Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;780;1
-Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;660;1
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;479;1
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;445;1
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;429;1
 Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;404;1
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;325;1
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;279;2
 Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;109;1
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;95;1
+Nettoyage;Ligne de lavage;Tube PE 25;Polyéthylène noir PE 25;45;1
 Nettoyage;Manomètre;0–6 bar, Ø63;Manomètre : boîtier inox, cadran Ø63;63;1
 Nettoyage;Membrane de bac;EPDM 1,14 mm, largeur 1472;Membrane EPDM 1,14 mm;3429;2
 Nettoyage;Motoréducteur du tapis;24 V, 25 N·m;Motoréducteur à vis sans fin, carter aluminium;200;1
 Nettoyage;Nourrice;Collecteur laiton 1″, 2 départs;Laiton;370;1
 Nettoyage;Palier;Palier à rotule, alésage 20 mm;Polymère sans graissage (palier igus);50;6
-Nettoyage;Platine de la nourrice;PEHD 15 mm 600×600;PEHD blanc 15 mm;600;1
 Nettoyage;Raccord de la vanne;Raccord à compression PE 25 × ¾″ mâle;Polypropylène noir, raccord à compression;45;2
 Nettoyage;Racleur;Lame de 1284;Lame polyuréthane sur cornière galvanisée, deux ressorts;1284;2
 Nettoyage;Rive de bac;27×40;Résineux traité autoclave classe 3;3295;4

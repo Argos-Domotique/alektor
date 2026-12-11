@@ -229,9 +229,10 @@ def test_buses_adaptateurs_tes_tube_et_raccords_sont_chiffres(prix, nom):
 # --- L’étape de montage ---------------------------------------------------------
 
 
-def test_l_etape_lavage_suit_l_isolation_et_le_doublage():
+def test_l_etape_lavage_suit_le_doublage_et_le_grillage_du_preau():
     noms = [e.nom for e in ETAPES]
-    assert noms.index("Lavage") == noms.index("Isolation et doublage") + 1
+    assert noms.index("Lavage") == noms.index("Grillage et filet") + 1
+    assert noms.index("Lavage") > noms.index("Isolation et doublage")
     modele = construire(Parametres())
     for piece in _lavage(modele):
         assert etape(piece).nom == "Lavage", piece.nom

@@ -1,7 +1,7 @@
 """Le Nettoyage sur la console (ticket #28) : bacs à fientes et leur capot,
-grilles filtrantes et chaussettes, collecteur, nourrice, vanne 3 voies et
-drains, vérifiés sur la géométrie du modèle pour plusieurs jeux de
-paramètres."""
+grilles filtrantes et chaussettes, collecteur, vanne 3 voies et drains,
+vérifiés sur la géométrie du modèle pour plusieurs jeux de paramètres. La
+nourrice n’y est plus (ticket #35, test_nourrice.py)."""
 
 from collections import Counter
 
@@ -35,18 +35,11 @@ COMMUNS = {
     "Collecteur d’eau filtrée": 1,
     "Vanne 3 voies motorisée": 1,
     "Drain d’épandage": 2,
-    "Platine de la nourrice": 1,
-    "Arrivée de la nourrice": 1,
-    "Réducteur de pression": 1,
-    "Manomètre": 1,
-    "Nourrice": 1,
-    "Vanne à bille motorisée": 2,
-    "Robinet de purge": 1,
 }
 # Ce qui craint l’eau : au-dessus de la PHE.
 CRAINT_L_EAU = ("Bac à fientes", "Grille filtrante", "Chaussette filtrante",
-                "Réducteur de pression", "Manomètre", "Nourrice",
-                "Vanne à bille motorisée", "Robinet de purge", "Vanne 3 voies motorisée")
+                "Vanne 3 voies motorisée", "Coffret de la nourrice", "Réducteur de pression",
+                "Manomètre", "Nourrice", "Vanne à bille motorisée", "Robinet de purge")
 RETIREES = ("Bac à fientes", "Filtre", "Départ d’épandage")
 
 
@@ -192,26 +185,6 @@ def test_l_eau_filtree_descend_du_collecteur_a_la_vanne_puis_aux_drains(jeu):
         assert v.XMin <= d.Center.x <= v.XMax and v.YMin <= d.Center.y <= v.YMax, drain.nom
 
 
-def test_la_nourrice_est_a_cote_du_coffret_dans_l_ordre(jeu):
-    _, modele = jeu
-    (coffret,) = [x for x in modele.groupe(reservations.GROUPE)
-                  if x.designation == "Coffret technique"]
-    c = coffret.forme.BoundBox
-    ordre = ["Arrivée de la nourrice", "Réducteur de pression", "Manomètre",
-             "Vanne à bille motorisée", "Robinet de purge"]
-    centres = []
-    for designation in ordre:
-        pieces = sorted(_de(modele, designation), key=lambda x: x.forme.BoundBox.Center.y)
-        centres += [x.forme.BoundBox.Center.y for x in pieces]
-        for piece in pieces:
-            b = piece.forme.BoundBox
-            assert b.YMin >= c.YMax - TOL, piece.nom  # à côté, hors du coffret
-            assert c.XMin <= b.Center.x <= c.XMax, piece.nom
-    assert centres == sorted(centres)
-    assert sorted(x.nom for x in _de(modele, "Vanne à bille motorisée")) == [
-        "Vanne à bille motorisée zone arrière 1", "Vanne à bille motorisée zone façade 1"]
-
-
 def test_ce_qui_craint_l_eau_est_au_dessus_de_la_phe(jeu):
     p, modele = jeu
     phe = p.phe * 1000
@@ -243,16 +216,13 @@ def test_aucune_piece_de_la_console_ne_chevauche_la_structure_le_coffret_ni_une_
                 assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
 
 
-def test_le_plateau_s_arrete_avant_les_bacs_et_porte_coffret_et_nourrice(jeu):
+def test_le_plateau_s_arrete_avant_les_bacs(jeu):
     _, modele = jeu
     (plateau,) = [x for x in modele.groupe(pignon.GROUPE)
                   if x.designation == "Plateau de console"]
     pl = plateau.forme.BoundBox
     for bac in _de(modele, "Bac à fientes"):
         assert pl.XMax < bac.forme.BoundBox.XMin, bac.nom
-    (platine,) = _de(modele, "Platine de la nourrice")
-    assert platine.forme.BoundBox.ZMin == pytest.approx(pl.ZMax)
-    assert pl.XMin <= platine.forme.BoundBox.XMin and platine.forme.BoundBox.XMax <= pl.XMax
 
 
 # --- La longueur des drains ---------------------------------------------------
@@ -295,8 +265,8 @@ def test_l_etape_nettoyage_sur_la_console_suit_la_console():
     assert noms.index("Nettoyage sur la console") == noms.index("Console") + 1
     modele = construire(Parametres())
     for piece in modele.groupe(nettoyage.GROUPE):
-        if piece.designation in nettoyage.LAVAGE:
-            continue  # test_lavage.py
+        if piece.designation in nettoyage.LAVAGE | nettoyage.NOURRICE:
+            continue  # test_lavage.py, test_nourrice.py
         attendue = ("Nettoyage sur la console" if piece.designation in nettoyage.SUR_LA_CONSOLE
                     else "Nettoyage du plénum")
         assert etape(piece).nom == attendue, piece.nom

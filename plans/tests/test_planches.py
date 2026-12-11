@@ -110,11 +110,13 @@ def test_le_detail_nomme_chaque_piece_du_nettoyage_du_plenum_et_de_la_console(mo
     console (le Lavage dans l’Abri reste à la vue 3D), et chaque repère est
     posé sur une vue : son numéro figure dans la nomenclature et sur la vue."""
     t = textes(pdf[DETAIL])
-    attendues = {x.designation for x in modele.groupe(nettoyage.GROUPE)} - nettoyage.LAVAGE
-    assert len(attendues) == 28
+    attendues = ({x.designation for x in modele.groupe(nettoyage.GROUPE)}
+                 - nettoyage.LAVAGE - nettoyage.NOURRICE)
+    assert len(attendues) == 21
     for designation in attendues:
         assert designation in t, designation
-    for designation in nettoyage.LAVAGE:
+    # Ni le Lavage dans l’Abri, ni la nourrice : elle n’est plus sur la console.
+    for designation in nettoyage.LAVAGE | nettoyage.NOURRICE:
         assert designation not in t, designation
     for n in range(1, len(attendues) + 1):
         assert t.count(str(n)) >= 2, n
