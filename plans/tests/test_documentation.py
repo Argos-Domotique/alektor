@@ -113,3 +113,18 @@ def test_le_contexte_decrit_le_chemin_de_l_eau_du_lavage():
     texte = CONTEXTE.read_text("utf-8")
     for mot in ("dessus de la bande", "30 à 35°", "banc d’essai", "ticket #36"):
         assert mot in texte, mot
+
+
+PAGE_MATERIEL_NETTOYAGE = DEPOT / "docs" / "features" / "materiel-nettoyage.mdx"
+
+# Relevés morts aux tests humains de la version (#33) : 404 et 410.
+LIENS_MORTS = (
+    "ammeraalbeltech.com/globalassets/documents/product/ultrascraper-fr.pdf",
+    "hellopro.fr/toitures-4-57m-ep-1-14mm-epdm-2000635-6708975-produit.html",
+)
+
+
+def test_la_page_du_materiel_du_nettoyage_ne_cite_plus_de_lien_mort():
+    texte = PAGE_MATERIEL_NETTOYAGE.read_text("utf-8")
+    for lien in LIENS_MORTS:
+        assert lien not in texte

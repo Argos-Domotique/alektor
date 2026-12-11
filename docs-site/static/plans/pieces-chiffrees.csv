@@ -261,7 +261,7 @@ Quincaillerie;Console du pignon technique;Agrafes du caillebotis sur les rehauss
 Nettoyage;Tapis et bacs de rétention;Bande du tapis;PP 1 mm, largeur 1244;Polypropylène blanc 1 mm, boucle soudée en usine;6591;2;m²;16,40;BANDE-PP-1;Bande à fientes polypropylène 1 mm, départ usine (soudure, port et douane à confirmer);18,04;m²;2,50;45,10;2026-12-11;sur devis
 Nettoyage;Tapis et bacs de rétention;Capteur de rotation;Effet Hall, 24 V;Boîtier plastique étanche, aimant;28;1;u;1;CAPTEUR-HALL;Capteur de rotation à effet Hall et aimant, 24 V;1;pièce;15,00;15,00;2026-12-11;électronique
 Nettoyage;Tapis et bacs de rétention;Fond de bac;CTBX 15 mm, largeur 1338;Contreplaqué extérieur CTBX 15 mm;3295;2;m²;8,82;CTBX-15;Contreplaqué extérieur CTBX 15 mm;9,70;m²;28,00;271,60;2026-12-11;négoce bois
-Nettoyage;Tapis et bacs de rétention;Membrane de bac;EPDM 1,14 mm, largeur 1472;Membrane EPDM 1,14 mm;3429;2;m²;10,09;MEMBRANE-EPDM-114;Membrane EPDM 1,14 mm, au mètre (rouleau de 4,57 m de large);11,11;m²;10,50;116,66;2026-12-11;négoce de toiture
+Nettoyage;Tapis et bacs de rétention;Membrane de bac;EPDM 1,14 mm, largeur 1472;Membrane EPDM 1,14 mm;3429;2;m²;10,09;MEMBRANE-EPDM-114;Membrane EPDM 1,14 mm, au mètre (rouleau de 4,57 m de large);11,11;m²;10,00;111,10;2026-12-11;négoce de toiture
 Nettoyage;Tapis et bacs de rétention;Motoréducteur du tapis;24 V, 25 N·m;Motoréducteur à vis sans fin, carter aluminium;200;1;u;1;MOTOREDUCTEUR-DOGA-24V;Motoréducteur à vis sans fin DOGA 24 V, 25 N·m (vitesse à confirmer);1;pièce;244,15;244,15;2026-12-11;sur devis
 Nettoyage;Tapis et bacs de rétention;Palier;Palier à rotule, alésage 20 mm;Polymère sans graissage (palier igus);50;6;u;6;PALIER-POLYMERE-20;Palier polymère à rotule, alésage 20 mm, applique 2 trous (à confirmer);6;pièces;21,60;129,60;2026-12-11;sur devis
 Nettoyage;Tapis et bacs de rétention;Racleur;Lame de 1284;Lame polyuréthane sur cornière galvanisée, deux ressorts;1284;2;u;2;RACLEUR-PU;Racleur : lame polyuréthane 1,3 m, cornière galvanisée articulée, 2 ressorts;2;pièces;80,00;160,00;2026-12-11;sur devis
@@ -332,6 +332,6 @@ Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de
 Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB
 Sous-total;;Débit;;;;;;;;;;;;9700,46;;
 Sous-total;;Quincaillerie;;;;;;;;;;;;1298,00;;
-Sous-total;;Nettoyage;;;;;;;;;;;;2656,66;;
+Sous-total;;Nettoyage;;;;;;;;;;;;2651,10;;
 Sous-total;;Outils;;;;;;;;;;;;1255,00;;
-Total;;Total;;;;;;;;;;;;14910,12;2026-12-10;
+Total;;Total;;;;;;;;;;;;14904,56;2026-12-10;
