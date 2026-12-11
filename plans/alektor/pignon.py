@@ -4,8 +4,9 @@ Repère : celui de l’Abri (voir abri.py). Le Pignon technique est le mur gauch
 (x = 0). Un bras en tube acier prolonge chaque file de poteaux du châssis vers
 l’extérieur (x < 0), boulonné sur la face gauche des poteaux, son dessous au
 moins MARGE au-dessus de la PHE. Un plateau en caillebotis acier repose sur le
-bout des bras : le coffret technique (une Réservation, voir reservations.py) et
-la nourrice du lavage y sont posés. Entre le plateau et le grillage qui ferme
+bout des bras : le coffret technique (une Réservation, voir reservations.py) y
+est posé ; la nourrice du lavage n’y est plus, elle est dans son coffret sur le
+Préau (nettoyage.py). Entre le plateau et le grillage qui ferme
 le dessous de l’Abri, les bras portent le Nettoyage de la console (bacs à
 fientes pendus plus bas que le plateau, grilles, collecteur, vanne 3 voies :
 voir nettoyage.py).
@@ -36,7 +37,7 @@ MARGE = 20  # entre la PHE et le dessous des bras
 # La console commence au-delà du grillage du dessous de l’Abri (65 mm au-delà
 # du châssis, voir preau.DEGAGEMENT_ABRI). Le Nettoyage occupe ses 90 premiers
 # centimètres (bacs à fientes de 600 mm sous les racleurs, grilles) ; le plateau
-# en occupe le bout, pour le coffret technique et la nourrice.
+# en occupe le bout, pour le coffret technique.
 RECUL = 100  # du nu du châssis au bord intérieur de la console
 PORTEE = 1300  # du nu du châssis au bout des bras (bord extérieur du plateau)
 PLATEAU_LARGEUR = 290  # le long des bras, depuis leur bout

@@ -25,6 +25,6 @@
 - **Étape de montage** — un pas du chantier dans l’ordre (pieux, châssis, plancher, ossature…) : le curseur de la vue 3D ajoute les pièces étape par étape, avec une phrase et la liste des pièces.
 - **Planche** — une page A3 des plans PDF (vue d’ensemble, élévations, châssis et pieux, détails, détail du plénum et de la console ; DP2 plan de masse générique, DP3 coupe, DP4 façades), régénérée depuis le modèle.
 - **Racleur** — la lame plaquée par des ressorts contre le bout de chaque bande du Tapis, sur la console : elle fait tomber les fientes dans le bac à fientes.
-- **Nourrice** — la rampe de distribution de l’eau de Lavage sur la console, à côté du Coffret technique : réducteur de pression, manomètre, une vanne motorisée par zone de lavage et robinet de purge.
-- **Ligne de lavage** — le tube en polyéthylène 25 mm d’une zone de Lavage, de sa vanne sur la Nourrice à ses 4 buses, le long de la gaine eau puis de son mur.
+- **Nourrice** — la rampe de distribution de l’eau de Lavage, dans un coffret étanche sur la face extérieure du Préau côté Pignon technique (plus sur la console) : arrivée depuis le Coffret technique, réducteur de pression, manomètre, une vanne motorisée par zone de lavage et robinet de purge.
+- **Ligne de lavage** — le tube en polyéthylène 25 mm d’une zone de Lavage, de sa vanne sur la Nourrice à ses 4 buses : le long de l’angle extérieur de l’Abri, par le passage des gaines, puis le long de son mur.
 - **Scénario du nettoyage** — le déroulé du cycle écrit par le modèle dans la vue 3D (phases, pièces actives, trajets des fientes et de l’eau) et joué par l’animation du site.

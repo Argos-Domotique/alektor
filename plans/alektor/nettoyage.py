@@ -41,16 +41,23 @@ Sur la console (ticket #28), tout au-dessus de la PHE :
   commun aux bandes, posé sur les bras ;
 - sous le collecteur, la **vanne 3 voies motorisée** envoie l’eau dans le
   **drain d’épandage** du Parc au repos (un par Parc, longueur en paramètre,
-  dessiné jusqu’à la console seulement) ;
-- à côté du coffret, sur une **platine**, la **nourrice** du lavage : arrivée,
-  réducteur de pression, manomètre, une vanne à bille motorisée 24 V par zone
-  (façade, arrière), robinet de purge.
+  dessiné jusqu’à la console seulement).
+
+La nourrice n’est pas sur la console (ticket #35) : elle est dans un
+**coffret** étanche fixé sur la face extérieure du côté gauche du Préau (celui
+du Pignon technique), près de son angle arrière, son dessous à la hauteur du
+plancher. Dans l’ordre : l’**arrivée** depuis le coffret technique, le
+**réducteur de pression**, le **manomètre**, une **vanne à bille motorisée**
+24 V par zone (façade, arrière), le **robinet de purge**. `hydraulique` calcule
+le réglage du réducteur depuis cette place.
 
 Le Lavage (ticket #29) : de chaque vanne part une **ligne de lavage** en
-polyéthylène 25 mm, une par zone. Elle monte le long de la gaine eau, entre
-avec elle par le passage des gaines du Pignon technique (abri.py, au-dessus de
-la hauteur de circulation), monte encore contre le Pignon technique et longe
-son mur, façade ou arrière, où un **té** porte chacune de ses 4 buses ; un
+polyéthylène 25 mm, une par zone. Elle sort par le dessus du coffret, file
+contre le Préau jusqu’au-delà de son angle arrière, rejoint l’angle extérieur
+de l’Abri (façade et Pignon technique) et monte le long de lui, longe le Pignon
+technique jusqu’au passage des gaines, entre par lui (abri.py, au-dessus de la
+gaine eau et de la hauteur de circulation), monte encore contre le Pignon
+technique et longe son mur, façade ou arrière, où un **té** porte chacune de ses 4 buses ; un
 **bouchon** la ferme. Chaque **buse Rain Bird 8 VAN**, réglée en demi-cercle,
 est vissée sur un **adaptateur PA-8S**, lui-même vissé sous le té : elle arrose
 vers le bas, devant le mur. Les buses de la façade sont au-dessus du Couloir,

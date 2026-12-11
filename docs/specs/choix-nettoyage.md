@@ -30,7 +30,7 @@ Choix du grilling du 11 décembre 2026, après une étude de marché (sources su
 
 ### Pression et débit (exigence d’installation)
 
-Pour 2,1 bar aux buses (optimum Rain Bird), une zone de 4 buses demande ≈ 18 L/min ; la montée de la nourrice aux buses (≈ 2,5 m, à recalculer depuis sa nouvelle place) coûte 0,25 bar et le polyéthylène 25 mm ≈ 0,05 bar : le réducteur se règle à **≈ 2,4 bar** (à la lecture du manomètre, réglage fin sur place). Le réseau doit donner **au moins 18 L/min**. Sous ≈ 2,7 bar d’entrée, le réducteur ne régule plus : avec 2 bar d’entrée, les buses reçoivent ≈ 1,4 à 1,5 bar (≈ 3,8 L/min chacune), encore dans leur plage. La pression statique et le débit du réseau sont à mesurer sur place (point ouvert de `docs/contexte.md`).
+Pour 2,1 bar aux buses (optimum Rain Bird), une zone de 4 buses demande ≈ 18 L/min ; depuis le coffret de la nourrice, la montée aux buses de la façade (2,29 m) coûte 0,22 bar et la ligne en polyéthylène 25 mm (≈ 8,6 m et ses coudes, toute la zone sur toute la ligne) ≈ 0,08 bar : le réducteur se règle à **≈ 2,4 bar** (calcul du modèle, `nettoyage.hydraulique`) (à la lecture du manomètre, réglage fin sur place). Le réseau doit donner **au moins 18 L/min**. Sous ≈ 2,7 bar d’entrée, le réducteur ne régule plus : avec 2 bar d’entrée, les buses reçoivent ≈ 1,4 bar (≈ 3,8 L/min chacune), encore dans leur plage. La pression statique et le débit du réseau sont à mesurer sur place (point ouvert de `docs/contexte.md`).
 
 ### Prix
 
