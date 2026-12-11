@@ -7,20 +7,17 @@ Trappe préau → Parc B;Trappe préau → Parc B 1;3393;-3514;100;60;490;1150
 Lecteur RFID;Lecteur RFID trappe Parc B 1;3393;-3014;100;60;100;300
 Câble chauffant des pipettes;Câble chauffant des pipettes gauche 1;-253;-2769;450;40;1000;40
 Câble chauffant des pipettes;Câble chauffant des pipettes droite 1;3213;-2769;450;40;1000;40
-Bac à fientes;Bac à fientes 1;-800;140;610;400;2720;276
-Filtre;Filtre 1;-400;140;610;300;2720;180
-Départ d’épandage;Départ d’épandage 1;-300;2870;610;200;130;150
-Coffret technique;Coffret technique 1;-1100;1200;610;250;600;800
-Gaine eau;Gaine eau 1;-995;1430;1390;40;40;1430
-Gaine eau;Gaine eau 2;-995;1430;2780;1165;40;40
+Coffret technique;Coffret technique 1;-1300;1200;610;250;600;800
+Gaine eau;Gaine eau 1;-1195;1430;1390;40;40;1430
+Gaine eau;Gaine eau 2;-1195;1430;2780;1365;40;40
 Gaine eau;Gaine eau 3;130;1430;2780;40;1440;40
 Gaine eau;Gaine eau 4;130;2830;2780;2740;40;40
-Gaine 230 V;Gaine 230 V 1;-995;1480;1390;40;40;1490
-Gaine 230 V;Gaine 230 V 2;-995;1480;2840;1215;40;40
+Gaine 230 V;Gaine 230 V 1;-1195;1480;1390;40;40;1490
+Gaine 230 V;Gaine 230 V 2;-1195;1480;2840;1415;40;40
 Gaine 230 V;Gaine 230 V 3;180;1480;2840;40;1340;40
 Gaine 230 V;Gaine 230 V 4;180;2780;2840;2690;40;40
-Gaine signaux;Gaine signaux 1;-995;1530;1390;40;40;1550
-Gaine signaux;Gaine signaux 2;-995;1530;2900;1265;40;40
+Gaine signaux;Gaine signaux 1;-1195;1530;1390;40;40;1550
+Gaine signaux;Gaine signaux 2;-1195;1530;2900;1465;40;40
 Gaine signaux;Gaine signaux 3;230;1530;2900;40;1240;40
 Gaine signaux;Gaine signaux 4;230;2730;2900;2640;40;40
 Buse de lavage;Buse de lavage façade 1;414;105;3180;80;80;80

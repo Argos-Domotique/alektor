@@ -206,19 +206,34 @@ Accès;Poteau de palier;90×90;Résineux traité autoclave classe 4;658;4
 Accès;Solive de palier;45×145;Résineux traité autoclave classe 3;1000;4
 Accès;Sommier de palier;75×200;Résineux traité autoclave classe 3;1000;2
 Accès;Tasseau de rampe;20×20;Résineux traité autoclave classe 3;400;15
-Console du pignon technique;Bras de console;Tube carré 60×60×4;Acier S235 galvanisé à chaud;1100;3
-Console du pignon technique;Plateau de console;Caillebotis acier galvanisé 30 mm, maille 30×30, largeur 1000;Acier S235 galvanisé à chaud;3000;1
+Console du pignon technique;Bras de console;Tube carré 60×60×4;Acier S235 galvanisé à chaud;1300;3
+Console du pignon technique;Plateau de console;Caillebotis acier galvanisé 30 mm, maille 30×30, largeur 290;Acier S235 galvanisé à chaud;3000;1
+Nettoyage;Arrivée de la nourrice;Tube PE 25 et raccord;Polyéthylène noir PE 25;80;1
+Nettoyage;Bac à fientes;Norme Europe 600×400×220;Polypropylène gris, bac norme Europe;600;4
 Nettoyage;Bande du tapis;PP 1 mm, largeur 1244;Polypropylène blanc 1 mm, boucle soudée en usine;6591;2
+Nettoyage;Capot des bacs à fientes;Tôle galvanisée pliée, fente de 50;Tôle d’acier galvanisé 1,5 mm;843;2
 Nettoyage;Capteur de rotation;Effet Hall, 24 V;Boîtier plastique étanche, aimant;28;1
+Nettoyage;Chaussette filtrante;Ø80, 200 µm;Nylon filtrant 200 µm;140;2
+Nettoyage;Collecteur d’eau filtrée;Auge PEHD 100×182;PEHD noir soudé;1232;1
+Nettoyage;Drain d’épandage;Drain annelé perforé Ø80;Drain agricole PVC annelé perforé;25000;2
 Nettoyage;Fond de bac;CTBX 15 mm, largeur 1338;Contreplaqué extérieur CTBX 15 mm;3295;2
+Nettoyage;Grille filtrante;Inox perforé, largeur 250;Inox perforé 1,5 mm, trous Ø1 mm;144;2
+Nettoyage;Manomètre;0–6 bar, Ø63;Manomètre : boîtier inox, cadran Ø63;63;1
 Nettoyage;Membrane de bac;EPDM 1,14 mm, largeur 1472;Membrane EPDM 1,14 mm;3429;2
 Nettoyage;Motoréducteur du tapis;24 V, 25 N·m;Motoréducteur à vis sans fin, carter aluminium;200;1
+Nettoyage;Nourrice;Collecteur laiton 1″, 2 départs;Laiton;370;1
 Nettoyage;Palier;Palier à rotule, alésage 20 mm;Polymère sans graissage (palier igus);50;6
+Nettoyage;Platine de la nourrice;PEHD 15 mm 600×600;PEHD blanc 15 mm;600;1
 Nettoyage;Racleur;Lame de 1284;Lame polyuréthane sur cornière galvanisée, deux ressorts;1284;2
 Nettoyage;Rive de bac;27×40;Résineux traité autoclave classe 3;3295;4
 Nettoyage;Rive de bac;27×40;Résineux traité autoclave classe 3;1284;4
+Nettoyage;Robinet de purge;1/2″, à boisseau sphérique;Laiton;50;1
 Nettoyage;Rouleau du fond;Tube Ø60,3×2,9, axes Ø20;Acier S235 galvanisé à chaud;1284;2
 Nettoyage;Rouleau extérieur;Tube Ø60,3×2,9, axes Ø20;Acier S235 galvanisé à chaud;2666;1
+Nettoyage;Réducteur de pression;3/4″, réglé à 2,4 bar;Laiton;90;1
 Nettoyage;Tasseau de bac;45×95, taillé à 2 %;Résineux traité autoclave classe 3;3295;12
 Nettoyage;Tendeur à vis;Tige M12 et patte de tension;Inox A2;39;4
+Nettoyage;Traverse de berceau;Tube carré 30×30×2;Acier S235 galvanisé à chaud;1400;4
 Nettoyage;Trop-plein;Tube PVC Ø40 et collerette;PVC gris d’évacuation;35;2
+Nettoyage;Vanne 3 voies motorisée;DN32, 24 V, 3 voies en L;Vanne motorisée : corps laiton, servomoteur 24 V;120;1
+Nettoyage;Vanne à bille motorisée;DN20, 24 V, 5 fils;Vanne motorisée : corps laiton, servomoteur 24 V;184;2

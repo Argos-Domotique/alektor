@@ -96,8 +96,7 @@ def test_les_reservations_remplacees_n_existent_plus(jeu):
     for retiree in RETIREES:
         assert retiree not in designations
         assert retiree not in reservations.COULEURS
-    for restante in ("Filtre", "Bac à fientes", "Départ d’épandage", "Buse de lavage",
-                     "Coffret technique"):
+    for restante in ("Buse de lavage", "Coffret technique"):
         assert restante in designations
 
 
@@ -195,7 +194,8 @@ def test_les_etapes_du_plenum_remplacent_plancher_et_plenum():
     modele = construire(Parametres())
     numero = {e.nom: e.numero for e in ETAPES}
     for piece in modele.groupe(nettoyage.GROUPE):
-        assert etape(piece).nom == "Nettoyage du plénum", piece.nom
+        if piece.designation not in nettoyage.SUR_LA_CONSOLE:
+            assert etape(piece).nom == "Nettoyage du plénum", piece.nom
     for piece in modele.pieces:
         if piece.designation == "Lisse d’appui":
             assert etape(piece).nom == "Lisses d’appui"

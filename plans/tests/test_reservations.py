@@ -29,10 +29,7 @@ ATTENDUES = (
     "Trappe préau → Parc A",
     "Trappe préau → Parc B",
     "Buse de lavage",
-    "Filtre",
-    "Bac à fientes",
     "Coffret technique",
-    "Départ d’épandage",
     "Gaine eau",
     "Gaine 230 V",
     "Gaine signaux",
@@ -86,36 +83,16 @@ def test_console_du_pignon_technique_hors_de_l_enclos_au_dessus_de_la_phe(jeu):
         assert piece.forme.BoundBox.ZMin >= phe - TOL, piece.nom
     (plateau,) = [x for x in console if x.designation == "Plateau de console"]
     assert _hors_de(enclos, plateau)
-    # Ce que la console porte, hors de l’enclos, au-dessus de la PHE, sur le
-    # plateau.
+    # Le coffret, hors de l’enclos, au-dessus de la PHE, sur le plateau (le
+    # Nettoyage de la console : test_nettoyage_console.py).
     dessus = plateau.forme.BoundBox.ZMax
-    for designation in ("Coffret technique", "Bac à fientes", "Filtre",
-                        "Départ d’épandage"):
+    for designation in ("Coffret technique",):
         (piece,) = _de(modele, designation)
         b = piece.forme.BoundBox
         assert _hors_de(enclos, piece), piece.nom
         assert b.ZMin == pytest.approx(dessus), piece.nom
         assert plateau.forme.BoundBox.isInside(b.XMin, b.YMin, dessus), piece.nom
         assert plateau.forme.BoundBox.isInside(b.XMax, b.YMax, dessus), piece.nom
-
-
-def test_l_eau_et_les_fientes_descendent_vers_la_console(jeu):
-    """Le racleur déverse dans le bac à fientes, le trop-plein du Bac de
-    rétention dans le filtre : chacun est en dessous."""
-    _, modele = jeu
-    (bac_fientes,) = _de(modele, "Bac à fientes")
-    (filtre,) = _de(modele, "Filtre")
-    f = bac_fientes.forme.BoundBox
-    nettoyage = modele.groupe("Nettoyage")
-    for racleur in [x for x in nettoyage if x.designation == "Racleur"]:
-        r = racleur.forme.BoundBox
-        assert f.XMin <= r.XMin and r.XMax <= f.XMax, racleur.nom
-        assert f.ZMax <= r.ZMin + TOL, racleur.nom
-    g = filtre.forme.BoundBox
-    for trop_plein in [x for x in nettoyage if x.designation == "Trop-plein"]:
-        b = trop_plein.forme.BoundBox
-        assert g.XMin <= b.XMin and b.XMax <= g.XMax, trop_plein.nom
-        assert g.ZMax <= b.ZMin + TOL, trop_plein.nom
 
 
 def test_aucune_reservation_ne_chevauche_la_structure(jeu):

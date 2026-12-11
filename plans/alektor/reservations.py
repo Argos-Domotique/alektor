@@ -5,11 +5,9 @@ gardé libre : aucune pièce de la structure n’y entre.
 Repère : celui de l’Abri (voir abri.py) ; le Pignon technique est le mur
 gauche (x = 0), sa console est décrite dans pignon.py.
 
-Le Tapis, ses racleurs et son moteur, et les Bacs de rétention sous lui, ne
-sont plus réservés : ils sont dessinés (nettoyage.py, groupe « Nettoyage »).
-Au bout du Tapis, sur la console, restent réservés le bac à fientes (sous les
-racleurs) et le filtre (sous le point bas des Bacs de rétention), d’où l’eau
-filtrée part par le départ d’épandage.
+Le Tapis, ses racleurs et son moteur, les Bacs de rétention sous lui, et sur
+la console les bacs à fientes, le filtre et le départ d’épandage ne sont plus
+réservés : ils sont dessinés (nettoyage.py, groupe « Nettoyage »).
 
 La console porte aussi le coffret technique, d’où montent les gaines (eau,
 230 V, signaux) : elles entrent dans l’Abri par le Pignon technique, au-dessus
@@ -47,10 +45,7 @@ COULEURS = {
     "Trappe préau → Parc A": (0.95, 0.45, 0.05),
     "Trappe préau → Parc B": (0.95, 0.70, 0.05),
     "Buse de lavage": (0.00, 0.80, 0.80),
-    "Filtre": (0.05, 0.45, 0.15),
-    "Bac à fientes": (0.55, 0.35, 0.10),
     "Coffret technique": (0.95, 0.10, 0.60),
-    "Départ d’épandage": (0.45, 0.70, 0.10),
     "Gaine eau": (0.15, 0.35, 1.00),
     "Gaine 230 V": (1.00, 0.85, 0.00),
     "Gaine signaux": (0.70, 0.70, 0.70),
@@ -61,14 +56,7 @@ COULEURS = {
     "Éclairage d’hiver": (1.00, 1.00, 0.40),
 }
 
-# Le plénum et la console. Les cotes de l’ancien Bac de rétention réservé
-# (pente, profondeur) placent encore le bac à fientes et le filtre.
-PENTE_BAC = 0.02  # vers le Pignon technique
-BAC_PROFONDEUR = 30  # au point haut
-JEU = 10
-FILTRE = 300  # le long de x, sous le point bas des Bacs de rétention
-BAC_FIENTES = 400  # le long de x, sous les racleurs
-DEPART = (200, 150)  # le long de x, hauteur
+# La console.
 COFFRET = (250, 600, 800)  # profondeur, largeur, hauteur
 
 # Dans l’Abri.
@@ -86,6 +74,7 @@ COMPTAGE = (200, 100)  # saillie hors du bardage, débord autour de la sortie
 COURSE_PORTE = 600  # course et moteur au-dessus de la porte des poules
 COURSE_TRAPPE = 150  # au-dessus de la trappe relevée
 EPAISSEUR_PORTE = 60
+JEU = 10  # entre une trappe et son lecteur RFID
 RFID = (100, 300)  # largeur, hauteur
 
 # Les pipettes du Préau.
@@ -123,25 +112,10 @@ def _volume(pieces: Collecte, designation, forme, lieu=""):
              forme, lieu)
 
 
-# --- Plénum et Pignon technique -----------------------------------------------
+# --- Pignon technique -----------------------------------------------
 
 
-def _plenum(imp: abri.Implantation, c: pignon.Console, pieces: Collecte) -> None:
-    bandes = imp.bandes()
-    x_bas = c.x1 - FILTRE  # bout du Tapis, point bas des Bacs de rétention
-    x_haut = imp.L - abri.MUR - JEU
-    z_bas = imp.H
-    z_haut = z_bas + PENTE_BAC * (x_haut - x_bas)
-    bord = z_haut + BAC_PROFONDEUR
-    y_a, y_b = bandes[0][0], bandes[-1][1]
-
-    # Sur la console.
-    _volume(pieces, "Bac à fientes",
-            _boite(x_bas - BAC_FIENTES, x_bas, y_a, y_b, c.dessus, bord - JEU))
-    _volume(pieces, "Filtre", _boite(x_bas, c.x1, y_a, y_b, c.dessus, z_bas - JEU))
-    dx, dz = DEPART
-    _volume(pieces, "Départ d’épandage",
-            _boite(c.x1 - dx, c.x1, y_b + JEU, c.y1, c.dessus, c.dessus + dz))
+def _console(imp: abri.Implantation, c: pignon.Console, pieces: Collecte) -> None:
     px, py, pz = COFFRET
     yc = (c.y0 + c.y1) / 2
     coffret = _boite(c.x0, c.x0 + px, yc - py / 2, yc + py / 2, c.dessus, c.dessus + pz)
@@ -258,7 +232,7 @@ def reservations(p: Parametres) -> list[Piece]:
     c = pignon.Console.depuis(p)
     pieces = Collecte((GROUPE,))
     _portes(imp, pimp, pieces)
-    _plenum(imp, c, pieces)
+    _console(imp, c, pieces)
     _abri(imp, pieces)
     return pieces.liste()
 

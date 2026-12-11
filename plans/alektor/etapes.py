@@ -1,7 +1,9 @@
 """Les étapes de montage : l’ordre du chantier, des pieux aux accès.
 
 Chaque étape pose un ou plusieurs groupes de pièces, après ce qui les porte.
-Les Réservations n’ont pas d’étape : on ne les pose pas, on les prévoit (la vue
+Un groupe peut se poser en deux étapes : l’une ne prend que certaines de ses
+désignations (`seulement`), l’autre les lui laisse (`sauf`) ; ainsi le
+Nettoyage, posé dans le plénum puis sur la console. Les Réservations n’ont pas d’étape : on ne les pose pas, on les prévoit (la vue
 3D les montre ou les masque avec leur seule case).
 """
 
@@ -10,7 +12,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 
-from alektor import reservations
+from alektor import nettoyage, reservations
 from alektor.modele import Modele
 from alektor.piece import Piece
 
@@ -21,11 +23,18 @@ class Etape:
     nom: str
     phrase: str  # ce qu’on fait à cette étape, et pourquoi à ce moment
     groupes: tuple[str, ...]  # les groupes de pièces posés à cette étape
+    seulement: frozenset[str] = frozenset()  # si non vide : ces désignations seules
+    sauf: frozenset[str] = frozenset()  # désignations posées à une autre étape
+
+    def pose(self, groupe: str, designation: str) -> bool:
+        """L’étape pose-t-elle une pièce de ce groupe et de cette désignation ?"""
+        return (groupe in self.groupes
+                and (not self.seulement or designation in self.seulement)
+                and designation not in self.sauf)
 
 
-def _etapes(*definitions: tuple[str, str, tuple[str, ...]]) -> tuple[Etape, ...]:
-    return tuple(Etape(i, nom, phrase, groupes)
-                 for i, (nom, phrase, groupes) in enumerate(definitions, start=1))
+def _etapes(*definitions: tuple) -> tuple[Etape, ...]:
+    return tuple(Etape(i, *definition) for i, definition in enumerate(definitions, start=1))
 
 
 ETAPES = _etapes(
@@ -39,8 +48,14 @@ ETAPES = _etapes(
      ("Châssis",)),
     ("Console",
      "Fixer la console du pignon technique en prolongement du châssis : elle portera "
-     "le coffret, le bac à fientes et le filtre.",
+     "le coffret, la nourrice, les bacs à fientes et le filtre.",
      ("Console du pignon technique",)),
+    ("Nettoyage sur la console",
+     "Boulonner les traverses du berceau entre les bras, y poser les bacs à fientes "
+     "et leur capot fendu ; poser le collecteur sur les bras, la vanne 3 voies dessous "
+     "et le départ des deux drains, les chaussettes et les grilles ; dresser la "
+     "platine à côté du coffret et y monter la nourrice.",
+     (nettoyage.GROUPE,), nettoyage.SUR_LA_CONSOLE),
     ("Lisses d’appui",
      "Boulonner les lisses d’appui sur le châssis : elles bordent les travées du "
      "plénum où courent les bandes du tapis.",
@@ -49,7 +64,7 @@ ETAPES = _etapes(
      "Poser dans chaque travée les tasseaux, le fond et la membrane du bac de "
      "rétention, puis les rouleaux, les bandes, les racleurs, le moteur et le "
      "capteur : le plénum est encore ouvert par-dessus.",
-     ("Nettoyage",)),
+     (nettoyage.GROUPE,), frozenset(), nettoyage.SUR_LA_CONSOLE),
     ("Lambourdes et caillebotis",
      "Poser les lisses de rive et les lambourdes au-dessus du tapis, puis le "
      "caillebotis.",
@@ -100,7 +115,8 @@ ETAPES = _etapes(
      ("Accès",)),
 )
 
-_PAR_GROUPE = {groupe: e for e in ETAPES for groupe in e.groupes}
+_PAR_GROUPE = {groupe: e for e in ETAPES for groupe in e.groupes
+               if not e.seulement and not e.sauf}
 
 
 def etape(piece: Piece) -> Etape | None:
@@ -112,10 +128,11 @@ def etape(piece: Piece) -> Etape | None:
     if piece.fixation is not None:
         # La quincaillerie se pose avec ce qu’elle fixe.
         return _PAR_GROUPE[piece.fixation.sous_ensemble]
-    if piece.groupe not in _PAR_GROUPE:
-        raise KeyError(f"groupe sans étape de montage : {piece.groupe!r} "
-                       f"({piece.nom}) ; le ranger dans etapes.ETAPES")
-    return _PAR_GROUPE[piece.groupe]
+    for e in ETAPES:
+        if e.pose(piece.groupe, piece.designation):
+            return e
+    raise KeyError(f"groupe sans étape de montage : {piece.groupe!r} "
+                   f"({piece.nom}) ; le ranger dans etapes.ETAPES")
 
 
 def par_etape(modele: Modele) -> list[dict]:

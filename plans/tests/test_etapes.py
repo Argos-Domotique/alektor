@@ -3,7 +3,7 @@ from collections import Counter
 
 import pytest
 
-from alektor import reservations
+from alektor import nettoyage, reservations
 from alektor.etapes import ETAPES, etape, par_etape
 from alektor.modele import construire
 from parametres import Parametres
@@ -14,8 +14,20 @@ def modele():
     return construire(Parametres())
 
 
+# Le Nettoyage se pose en deux étapes : on les désigne à part.
+_PARTIES = {
+    "Nettoyage du plénum": lambda p: (p.groupe == nettoyage.GROUPE
+                                      and p.designation not in nettoyage.SUR_LA_CONSOLE),
+    "Nettoyage sur la console": lambda p: (p.groupe == nettoyage.GROUPE
+                                           and p.designation in nettoyage.SUR_LA_CONSOLE),
+}
+
+
 def _numero(modele, groupe: str) -> int:
-    numeros = {etape(p).numero for p in modele.groupe(groupe)}
+    pieces = (list(filter(_PARTIES[groupe], modele.pieces)) if groupe in _PARTIES
+              else modele.groupe(groupe))
+    assert pieces, groupe
+    numeros = {etape(p).numero for p in pieces}
     assert len(numeros) == 1, groupe
     return numeros.pop()
 
@@ -31,8 +43,10 @@ def test_etapes_ordonnees_nommees_avec_une_phrase():
 def test_chaque_piece_hors_reservations_appartient_a_exactement_une_etape(modele):
     for piece in modele.pieces:
         # La quincaillerie dessinée se pose avec le sous-ensemble qu’elle fixe.
-        groupe = piece.fixation.sous_ensemble if piece.fixation else piece.groupe
-        dans = [e for e in ETAPES if groupe in e.groupes]
+        if piece.fixation:
+            dans = [e for e in ETAPES if piece.fixation.sous_ensemble in e.groupes]
+        else:
+            dans = [e for e in ETAPES if e.pose(piece.groupe, piece.designation)]
         if piece.groupe == reservations.GROUPE:
             assert dans == [] and etape(piece) is None
         else:
@@ -57,8 +71,9 @@ def test_les_pieux_sont_la_premiere_etape(modele):
     ("Pieux", "Châssis"),
     ("Châssis", "Console du pignon technique"),
     ("Châssis", "Lisses d’appui"),
-    ("Lisses d’appui", "Nettoyage"),
-    ("Nettoyage", "Plancher"),
+    ("Console du pignon technique", "Nettoyage sur la console"),
+    ("Lisses d’appui", "Nettoyage du plénum"),
+    ("Nettoyage du plénum", "Plancher"),
     ("Châssis", "Ossature"),
     ("Ossature", "Isolation et doublage"),
     ("Ossature", "Bardage"),

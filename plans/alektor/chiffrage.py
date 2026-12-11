@@ -177,6 +177,21 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("RACLEUR-PU", "u", designation="Racleur"),
     RegleDebit("MOTOREDUCTEUR-DOGA-24V", "u", designation="Motoréducteur du tapis"),
     RegleDebit("CAPTEUR-HALL", "u", designation="Capteur de rotation"),
+    RegleDebit("ACIER-TC-30x30x2", "m", materiau=ACIER, section="Tube carré 30×30×2"),
+    RegleDebit("BAC-EUROPE-600x400x220", "u", designation="Bac à fientes"),
+    RegleDebit("CAPOT-BACS-FIENTES", "u", designation="Capot des bacs à fientes"),
+    RegleDebit("GRILLE-INOX-PERFOREE", "u", designation="Grille filtrante"),
+    RegleDebit("CHAUSSETTE-NYLON-200", "u", designation="Chaussette filtrante"),
+    RegleDebit("COLLECTEUR-PEHD", "u", designation="Collecteur d’eau filtrée"),
+    RegleDebit("VANNE-3V-MOTORISEE-DN32", "u", designation="Vanne 3 voies motorisée"),
+    RegleDebit("DRAIN-ANNELE-80", "m", designation="Drain d’épandage"),
+    RegleDebit("PLATINE-PEHD-15", "u", designation="Platine de la nourrice"),
+    RegleDebit("ARRIVEE-PE-25", "u", designation="Arrivée de la nourrice"),
+    RegleDebit("REDUCTEUR-PRESSION-20", "u", designation="Réducteur de pression"),
+    RegleDebit("MANOMETRE-63", "u", designation="Manomètre"),
+    RegleDebit("NOURRICE-LAITON-2", "u", designation="Nourrice"),
+    RegleDebit("VANNE-BILLE-MOTORISEE-24V", "u", designation="Vanne à bille motorisée"),
+    RegleDebit("ROBINET-PURGE-15", "u", designation="Robinet de purge"),
 ]
 
 _LARGEURS = (r"largeur(?: utile)? (\d+)", r"hauteur (\d+)", r"^\d+×(\d+)")
