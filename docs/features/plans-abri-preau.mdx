@@ -252,6 +252,8 @@ Pour acheter et découper, pour les paramètres par défaut. [Télécharger la l
 - **Quincaillerie**, par sous-ensemble : boulons, vis, sabots, étriers, pieds de poteau, mastic…
   - Comptée depuis les pièces du modèle selon les règles de l’art (deux sabots par lambourde, quatre boulons par pieu, une vis de bardage à chaque tasseau…), arrondie à la boîte.
   - Les règles sont écrites dans `plans/alektor/chiffrage.py`.
+- **Nettoyage** : tout le débit et la quincaillerie des trois blocs du nettoyage (tapis et bacs de rétention, bacs à fientes et filtre, lavage), avec son sous-total. Ces pièces ne sont comptées que là.
+  - Une pièce dont le prix est une estimation en attente de devis (bande, paliers, moteur, racleurs, capot, grilles, collecteur, vanne à bille motorisée…) porte la mention **sur devis** à côté de son montant. Son prix estimé est compté, jamais zéro.
 - **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois. Le sous-total à part permet de retirer ceux qu’on a déjà.
 
 #### D’où viennent les prix
@@ -270,7 +272,7 @@ Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main
 
 #### Voir une quincaillerie en 3D
 
-Dans le tableau **Quincaillerie**, le bouton **Voir en 3D** de chaque ligne ouvre la fiche de sa référence dans le catalogue de quincaillerie :
+Dans les tableaux **Quincaillerie** et **Nettoyage**, le bouton **Voir en 3D** de chaque ligne ouvre la fiche de sa référence dans le catalogue de quincaillerie :
 
 - une petite vue de son modèle détaillé, qui tourne seule jusqu’au premier geste, puis se tourne, se zoome et se déplace comme la vue d’ensemble ;
 - sa fiche : article, description, quantité totale de tous les sous-ensembles, achat, conditionnement, prix et sous-ensembles où elle sert.

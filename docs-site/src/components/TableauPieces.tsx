@@ -10,6 +10,8 @@ type Props = {
 
 // Valeur de montant_eur d’une ligne sans prix (plans/alektor/chiffrage.py).
 const SANS_PRIX = 'sans prix';
+// Type de fournisseur d’un prix venu d’un devis (chiffrage.SUR_DEVIS).
+const SUR_DEVIS = 'sur devis';
 
 type Colonne = {cle: string; titre: string; nombre?: boolean; rendu?: (l: Ligne) => ReactNode};
 
@@ -23,7 +25,19 @@ const voirEn3D = (l: Ligne) =>
     </a>
   ) : null;
 
-// Colonnes de chaque catégorie du CSV (csv_chiffrage) et leur titre.
+// Le prix d’une pièce sur devis est une estimation : il est compté, et signalé.
+const prixSignale = (l: Ligne) =>
+  l.type_fournisseur === SUR_DEVIS ? (
+    <>
+      {euros(l.montant_eur)} <span className="badge badge--warning">{SUR_DEVIS}</span>
+    </>
+  ) : (
+    euros(l.montant_eur)
+  );
+// Seule la quincaillerie (sans longueur de découpe) a sa fiche au catalogue.
+const voirEn3DSiQuincaillerie = (l: Ligne) => (l.longueur_mm ? null : voirEn3D(l));
+
+// Colonnes de chaque rubrique du CSV (csv_chiffrage, colonne categorie) et leur titre.
 const CATEGORIES: [string, Colonne[]][] = [
   ['Débit', [
     {cle: 'groupe', titre: 'Sous-ensemble'},
@@ -46,6 +60,17 @@ const CATEGORIES: [string, Colonne[]][] = [
     {cle: 'montant', titre: 'Montant', nombre: true, rendu: (l) => euros(l.montant_eur)},
     {cle: 'catalogue', titre: 'Catalogue', rendu: voirEn3D},
   ]],
+  ['Nettoyage', [
+    {cle: 'groupe', titre: 'Sous-ensemble'},
+    {cle: 'designation', titre: 'Pièce ou usage'},
+    {cle: 'section', titre: 'Section'},
+    {cle: 'longueur_mm', titre: 'Découpe (mm)', nombre: true},
+    {cle: 'achat', titre: 'Achat', nombre: true, rendu: achat},
+    {cle: 'reference', titre: 'Référence'},
+    {cle: 'prix', titre: 'P.U.', nombre: true, rendu: (l) => euros(l.prix_unitaire_eur)},
+    {cle: 'montant', titre: 'Montant', nombre: true, rendu: prixSignale},
+    {cle: 'catalogue', titre: 'Catalogue', rendu: voirEn3DSiQuincaillerie},
+  ]],
   ['Outils', [
     {cle: 'groupe', titre: 'Premier sous-ensemble'},
     {cle: 'designation', titre: 'Usage'},
@@ -62,10 +87,12 @@ function date(iso: string): string {
 
 /**
  * La liste des pièces chiffrée, lue dans le CSV que génère le modèle : un
- * tableau par catégorie (débit, quincaillerie, outils) et son sous-total, puis
- * le total daté du relevé de prix le plus ancien. Une ligne sans prix est
- * surlignée, et le total se dit partiel. Chaque ligne de quincaillerie a son
- * bouton « Voir en 3D », qui ouvre sa fiche du catalogue.
+ * tableau par rubrique (débit, quincaillerie, nettoyage, outils) et son
+ * sous-total, puis le total daté du relevé de prix le plus ancien. Une ligne
+ * sans prix est surlignée, et le total se dit partiel. Dans la rubrique
+ * Nettoyage, une pièce sur devis porte la mention « sur devis » à côté de son
+ * montant. Chaque ligne de quincaillerie a son bouton « Voir en 3D », qui
+ * ouvre sa fiche du catalogue.
  */
 export default function TableauPieces({src}: Props): ReactNode {
   const lignes = useCsv(src);
