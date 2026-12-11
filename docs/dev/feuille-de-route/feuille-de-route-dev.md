@@ -74,9 +74,9 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 - Le programme du boîtier → `portes-automatiques` et `nettoyage-automatique`.
 
-## Ensuite : Guide de montage de l’abri et du préau
+## Ensuite : Guide de montage par bloc
 
-**État.** Ouvrable.
+**État.** Bloquée : il reste **choix-nettoyage** (1 sur 2).
 
 **Nom.** `guide-montage`
 
@@ -84,16 +84,39 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Le propriétaire construit l’abri et le préau en suivant un guide pas à pas, à la manière d’une notice de meuble en kit : chaque étape du chantier se découpe en sous-étapes, chacune avec ses consignes techniques (quelles pièces, quelle quincaillerie, quel outil, dans quel ordre, quel réglage), des vues zoomées sur l’assemblage concerné et des repères numérotés qui renvoient à la liste des pièces.
+**Objectif.** Le propriétaire construit le poulailler bloc par bloc en suivant un guide détaillé, à la manière d’une notice de meuble en kit. Chaque bloc a son guide : pieux et châssis, lisses et plancher, ossature, isolation, bardage, toit, préau, accès, et les blocs du nettoyage (tapis et bacs de rétention, console et bacs à fientes, lavage). Chaque bloc se découpe en sous-étapes, chacune avec ses consignes techniques (quelles pièces, quelle quincaillerie, quel outil, dans quel ordre, quel réglage), une vue 3D zoomée sur l’assemblage concerné et des repères numérotés qui renvoient à la liste des pièces. Les guides de bloc se fusionnent dans le guide complet de montage ; l’ordre entre les blocs dit lequel attend lequel, donc quelles parties se montent en parallèle (par exemple la console et ses bacs à fientes pendant l’ossature).
 
 **Bloquée par.**
 
 - **plans-abri-preau** — le guide se construit sur le modèle détaillé, ses pièces et ses étapes de montage.
+- **choix-nettoyage** — les guides des blocs du nettoyage montent son matériel réel (tapis, bacs de rétention, console, bacs à fientes sur glissières, lavage).
 
 **Hors périmètre.**
 
-- Le montage des portes, du tapis et du coffret → leurs versions de choix, puis `mise-en-service`.
+- Les blocs des portes et du coffret → leurs versions de choix les ajoutent au guide, puis `mise-en-service`.
 - Le guide de la maternité et des parcs → `plans-maternite-parcs`.
+- Cocher ce qui est monté et suivre l’avancement → `suivi-chantier`.
+
+## Ensuite : Suivre l’avancement du chantier
+
+**État.** Bloquée : il reste **guide-montage**.
+
+**Nom.** `suivi-chantier`
+
+**Type.** mineure
+
+**N° prévu.** **0.1.0**
+
+**Objectif.** Le propriétaire coche dans le guide complet chaque sous-étape montée ; le guide montre ce qui est fait, ce qui reste et ce qui peut démarrer maintenant, en parallèle de ce qui est en cours, et la vue 3D n’affiche que ce qui est déjà monté. L’avancement est gardé dans un fichier versionné du dépôt : partagé entre ceux qui construisent et relu plus tard.
+
+**Bloquée par.**
+
+- **guide-montage** — on coche les sous-étapes du guide complet et on lit son ordre entre les blocs.
+
+**Hors périmètre.**
+
+- Les dates, durées et le planning du chantier → Plus tard.
+- Cocher depuis un téléphone sans commit → Plus tard.
 
 ## Ensuite : Banc d’essai du nettoyage
 
@@ -126,7 +149,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **Type.** mineure
 
-**N° prévu.** **0.1.0**
+**N° prévu.** **0.2.0**
 
 **Objectif.** Les trois portes (abri → préau, préau → parc A, préau → parc B) s’ouvrent et se ferment seules : l’abri se ferme à la tombée de la nuit et s’ouvre au lever du jour, les parcs s’ouvrent en alternance une semaine sur deux, et un mode confinement garde les poules dans l’abri et le préau. Les règles vivent dans le boîtier du poulailler, qui commande les portes Thyra par leur API, et s’appliquent même sans ArgOS ; une porte bloquée est signalée.
 
@@ -148,7 +171,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 **Type.** mineure
 
-**N° prévu.** **0.2.0**
+**N° prévu.** **0.3.0**
 
 **Objectif.** L’abri se nettoie sans intervention : chaque matin, le tapis avance et vide les fientes dans le bac extérieur ; chaque semaine, quand les poules sont dehors, un trempage puis un rinçage par zones décolle ce qui reste, et l’eau filtrée part vers le parc au repos. Un nettoyage qui échoue (tapis bloqué, pas d’eau) est signalé.
 
