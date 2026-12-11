@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 400" width="624" height="400" role="img">
+<title>Tapis et bacs de rétention, sous-étape 3 : Poser la bonde de l’évacuation, vue tirée du modèle</title>
+<path class="deja" d="M44 137.9L44 152.6M57 161.7L57 171.5M86.5 192.3L57 171.5M86.5 192.3L95.7 189M86.5 182.5L57 161.7M86.5 182.5L86.5 192.3M226.8 281.2L226.8 291M256.4 311.8L226.8 291M256.4 311.8L265.6 308.5M256.4 302L226.8 281.2M256.4 302L256.4 311.8M291.1 44L44 137.9M333.1 356L44 152.6M333.1 356L580.2 262.1M333.1 341.3L44 137.9M333.1 341.3L333.1 356M580.2 262.1L580.2 247.4M580.2 247.4L291.1 44M580.2 247.4L333.1 341.3" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M210.7 222.9L210.7 221.9M210.7 222.9L211.2 225.5L212.9 227.9L215.6 230.1L219.2 231.9L223.5 233.2L228.3 234L233.3 234.2L238.3 233.9L243.1 232.9L247.4 231.5L251 229.6L253.6 227.4L255.3 224.9L255.9 222.3M210.7 221.9L212.8 226.7L219.5 230.9L231.2 233.2L244.5 231.8L253.3 227.2L255.2 224.7L255.9 221.9M251.7 215.3L242.8 211.6L229.8 210.7L217.6 213.7L211.6 218.7L210.7 221.9M255.9 222.3L255.9 221.9M255.9 221.9L254.8 218.4L251.7 215.3" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="25.1" y1="324.7" x2="233.3" y2="234.2" stroke="#b5532a" stroke-width="1"/>
+<circle cx="233.3" cy="234.2" r="2" fill="#b5532a"/>
+<circle cx="15" cy="329.1" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="15" y="329.1" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">3</text>
+</svg>

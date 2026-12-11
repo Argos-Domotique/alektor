@@ -1,13 +1,14 @@
 """Écrit les livrables du modèle dans un dossier : vue 3D, listes CSV (liste
 brute, liste chiffrée au prix de plans/prix.csv, Réservations), catalogue de
-quincaillerie (.glb et résumé CSV), plans PDF A3 et leurs aperçus SVG, et
-dessins SVG des pièces retenues du nettoyage."""
+quincaillerie (.glb et résumé CSV), plans PDF A3 et leurs aperçus SVG,
+dessins SVG des pièces retenues du nettoyage, et guides de montage du
+nettoyage (JSON et vues SVG)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from alektor import catalogue, illustrations
+from alektor import catalogue, guides, illustrations
 from alektor.chiffrage import chiffrer, csv_chiffrage
 from alektor.export import csv_pieces, csv_reservations, glb
 from alektor.modele import construire
@@ -29,6 +30,7 @@ def ecrire_livrables(parametres: Parametres, dossier: Path,
         "reservations.csv": csv_reservations(modele),
         "catalogue.csv": catalogue.csv_catalogue(chiffrage),
         **illustrations.svgs(modele),
+        **guides.livrables(modele),
         **apercus,
     }
     binaires = {"abri-preau.glb": glb(modele), "catalogue.glb": catalogue.glb(chiffrage),

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 394" width="640" height="394" role="img">
+<title>Tapis et bacs de rétention, sous-étape 1 : Tailler et poser les tasseaux, vue tirée du modèle</title>
+<path class="deja" d="" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M44 145.3L44 149.2M55.9 157.6L44 149.2M55.9 157.6L322.3 62M55.9 153.6L44 145.3M55.9 153.6L55.9 157.6M112.4 193.4L112.4 197.3M124.3 205.7L112.4 197.3M124.3 205.7L390.7 110.1M124.3 201.8L112.4 193.4M124.3 201.8L124.3 205.7M180.9 241.5L180.9 245.5M192.8 253.9L180.9 245.5M192.8 253.9L459.1 158.3M192.8 249.9L180.9 241.5M192.8 249.9L192.8 253.9M249.3 289.7L249.3 293.6M261.2 302L249.3 293.6M261.2 302L527.6 206.4M261.2 298.1L249.3 289.7M261.2 298.1L261.2 302M310.3 44L44 145.3M317.7 337.8L317.7 341.8M322.3 62L322.3 52.4M322.3 52.4L55.9 153.6M322.3 52.4L310.3 44M329.7 350.1L317.7 341.8M329.7 350.1L596 254.6M329.7 346.2L317.7 337.8M329.7 346.2L329.7 350.1M378.8 92.2L112.4 193.4M390.7 110.1L390.7 100.5M390.7 100.5L124.3 201.8M390.7 100.5L378.8 92.2M447.2 140.3L180.9 241.5M459.1 158.3L459.1 148.7M459.1 148.7L192.8 249.9M459.1 148.7L447.2 140.3M515.7 188.4L249.3 289.7M527.6 206.4L527.6 196.8M527.6 196.8L261.2 298.1M527.6 196.8L515.7 188.4M584.1 236.6L317.7 337.8M596 254.6L596 245M596 245L329.7 346.2M596 245L584.1 236.6" fill="none" stroke="#2f3b45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="461.1" y1="23.5" x2="390.7" y2="110.1" stroke="#b5532a" stroke-width="1"/>
+<circle cx="390.7" cy="110.1" r="2" fill="#b5532a"/>
+<circle cx="468.1" cy="15" r="11" fill="#ffffff" stroke="#b5532a" stroke-width="1.5"/>
+<text x="468.1" y="15" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b5532a">1</text>
+</svg>
