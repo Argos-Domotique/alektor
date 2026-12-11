@@ -1,0 +1,38 @@
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.planche {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+}
+
+.lien {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.apercu {
+  display: block;
+  width: 100%;
+  aspect-ratio: 420 / 297;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  /* Le trait de la planche est noir : fond blanc aussi en thème sombre. */
+  background: #ffffff;
+}
+
+.lien:hover .apercu {
+  border-color: var(--ifm-color-primary);
+}
+
+.titre {
+  display: block;
+  font-weight: var(--ifm-font-weight-bold);
+  margin-bottom: 0.25rem;
+}

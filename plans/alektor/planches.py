@@ -805,9 +805,27 @@ _CONSTRUCTEURS = {
 }
 
 
+# Nom du PDF → nom de son aperçu SVG sur la page des plans (ticket #43).
+APERCUS = {nom: f"apercu-{nom.removesuffix('.pdf')}.svg" for nom in PLANCHES}
+
+
+def documents(modele: Modele, noms=None) -> dict[str, Planche]:
+    """Les planches mises en page (toutes, ou celles nommées), dans l’ordre de
+    PLANCHES : une page A3 chacune."""
+    contexte = Contexte(modele)
+    return {nom: _CONSTRUCTEURS[nom](contexte)
+            for nom in PLANCHES if noms is None or nom in noms}
+
+
 def planches(modele: Modele, noms=None) -> dict[str, bytes]:
     """Les PDF des planches (toutes, ou celles nommées), dans l’ordre de
     PLANCHES."""
-    contexte = Contexte(modele)
-    return {nom: _CONSTRUCTEURS[nom](contexte).octets()
-            for nom in PLANCHES if noms is None or nom in noms}
+    return {nom: document.octets() for nom, document in documents(modele, noms).items()}
+
+
+def planches_et_apercus(modele: Modele) -> tuple[dict[str, bytes], dict[str, str]]:
+    """Les PDF de toutes les planches et leurs aperçus SVG, mis en page une
+    seule fois."""
+    mis_en_page = documents(modele)
+    return ({nom: d.octets() for nom, d in mis_en_page.items()},
+            {APERCUS[nom]: d.page.svg() for nom, d in mis_en_page.items()})

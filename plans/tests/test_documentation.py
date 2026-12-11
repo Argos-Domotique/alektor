@@ -1,16 +1,30 @@
 from pathlib import Path
 
-from alektor.planches import PLANCHES
+from alektor.planches import APERCUS, PLANCHES
 
 DEPOT = Path(__file__).resolve().parents[2]
 PAGE = DEPOT / "docs" / "features" / "plans-a3.mdx"
 
 
-def test_la_page_des_plans_donne_chaque_pdf():
+def test_la_page_des_plans_montre_chaque_planche_en_apercu_qui_ouvre_son_pdf():
+    """Ticket #43 : un aperçu cliquable par planche, à la place des liens."""
     texte = PAGE.read_text("utf-8")
     for nom in PLANCHES:
-        assert f"(pathname:///plans/{nom})" in texte
+        assert f'<ApercuPlanche pdf="/plans/{nom}" apercu="/plans/{APERCUS[nom]}"' in texte
         assert (DEPOT / "docs-site" / "static" / "plans" / nom).is_file()
+        assert (DEPOT / "docs-site" / "static" / "plans" / APERCUS[nom]).is_file()
+
+
+def test_la_commande_de_regeneration_quitte_la_page_des_planches_pour_le_readme():
+    """Ticket #43 : « Régénérer » s’adresse au développeur ; plans/README.md
+    la porte, aperçus compris."""
+    texte = PAGE.read_text("utf-8")
+    assert "## Régénérer" not in texte
+    assert "freecadcmd" not in texte
+    readme = (DEPOT / "plans" / "README.md").read_text("utf-8")
+    assert "## Régénérer" in readme
+    assert "freecadcmd plans/generer.py" in readme
+    assert "aperçu" in readme
 
 
 def test_la_page_dit_que_le_plan_de_situation_est_hors_du_depot():

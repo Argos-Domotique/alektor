@@ -2,7 +2,8 @@
 
     python3 plans/comparer_livrables.py <dossier commité> <dossier régénéré>
 
-Les CSV et les PDF se comparent octet pour octet. Les .glb non : OCC ne découpe
+Les CSV, les SVG (aperçus des planches, dessins) et les PDF se comparent octet
+pour octet. Les .glb non : OCC ne découpe
 pas une même forme en triangles de la même façon sous macOS (où l’on génère) et
 sous Linux (la CI), même à version de FreeCAD égale. Un .glb se compare donc par
 ce qu’il dit du modèle : les nœuds et les données de chaque pièce, le nom et

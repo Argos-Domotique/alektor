@@ -25,8 +25,8 @@ Le modèle paramétrique de l’Abri et du Préau, en Python, piloté par FreeCA
 | `alektor/illustrations.py` | Les dessins des pièces retenues du nettoyage (ticket #42) : la vue axonométrique de chaque pièce nommée du modèle, lignes cachées retirées par TechDraw, écrite en SVG déterministe (`nettoyage-<pièce>.svg`) pour la page « Matériel du nettoyage » et son lexique. Une pièce absente du modèle est refusée. |
 | `alektor/etapes.py` | Étapes de montage : l’ordre du chantier (des pieux aux accès), une phrase et les groupes posés par étape ; numéro d’étape dans les extras de chaque pièce du .glb, liste des étapes et de leurs pièces dans ceux de la scène. |
 | `alektor/dessin.py` | Les vues des plans : projection TechDraw (lignes cachées retirées), coupe par un plan ; mise en page sur une planche A3 (échelle normalisée, cotes, niveaux, cartouche). |
-| `alektor/planches.py` | Les plans A3 : vue d’ensemble, élévations, châssis et pieux, détails, détail du plénum et de la console (nomenclature du nettoyage repérée sur les vues) ; plan de masse générique (DP2), coupe avec terrain, PHE et marge de 30 cm (DP3), façades et toitures (DP4). Rien qui localise le terrain. |
-| `alektor/pdf.py` | Écrivain PDF vectoriel minimal et déterministe (traits, texte Helvetica) : l’export PDF de TechDraw demande l’interface graphique et date les fichiers. |
+| `alektor/planches.py` | Les plans A3 et leurs aperçus SVG : vue d’ensemble, élévations, châssis et pieux, détails, détail du plénum et de la console (nomenclature du nettoyage repérée sur les vues) ; plan de masse générique (DP2), coupe avec terrain, PHE et marge de 30 cm (DP3), façades et toitures (DP4). Rien qui localise le terrain. |
+| `alektor/pdf.py` | Écrivain PDF vectoriel minimal et déterministe (traits, texte Helvetica) : l’export PDF de TechDraw demande l’interface graphique et date les fichiers. Chaque page s’écrit aussi en SVG, l’aperçu de la planche (`apercu-<planche>.svg`) sur la page des plans A3. |
 | `alektor/livrables.py` | Écrit les livrables dans un dossier. |
 
 ## Régénérer
@@ -39,7 +39,7 @@ freecadcmd plans/generer.py
 
 Sous macOS : `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd plans/generer.py`.
 
-Les livrables vont dans `docs-site/static/plans/` (publiés avec la documentation) : **commite-les**. `pieces-chiffrees.csv` y prend ses prix dans `prix.csv` : après un relevé, régénère. La CI (`.github/workflows/plans.yml`) relance le script, puis les tests, et échoue s’ils ne correspondent plus au modèle (`comparer_livrables.py`) : les CSV et les PDF octet pour octet, les `.glb` par ce qu’ils disent du modèle (pièces et leurs données, matériaux, étapes, scénario du nettoyage, textures, boîte englobante de chaque mesh à 2 mm près), car OCC ne découpe pas une forme en triangles de la même façon sous macOS et sous Linux.
+Les livrables vont dans `docs-site/static/plans/` (publiés avec la documentation) : **commite-les**. Chaque planche PDF y a son aperçu SVG (`apercu-<planche>.svg`), que la page des plans A3 montre et qui ouvre le PDF. `pieces-chiffrees.csv` y prend ses prix dans `prix.csv` : après un relevé, régénère. La CI (`.github/workflows/plans.yml`) relance le script, puis les tests, et échoue s’ils ne correspondent plus au modèle (`comparer_livrables.py`) : les CSV, les SVG (aperçus des planches, dessins du nettoyage) et les PDF octet pour octet, les `.glb` par ce qu’ils disent du modèle (pièces et leurs données, matériaux, étapes, scénario du nettoyage, textures, boîte englobante de chaque mesh à 2 mm près), car OCC ne découpe pas une forme en triangles de la même façon sous macOS et sous Linux.
 
 ## Tests
 

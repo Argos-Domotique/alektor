@@ -10,14 +10,19 @@ sont remplacés par un équivalent lisible.
 Pourquoi pas l’export PDF de TechDraw : il demande l’interface graphique de
 FreeCAD (absente de freecadcmd et de la CI) et date chaque fichier. TechDraw
 calcule les vues (voir alektor.dessin) ; ce module ne fait que les écrire.
+
+Chaque page s’écrit aussi en SVG (Page.svg) : l’aperçu de la planche sur la
+page des plans, mêmes traits et mêmes textes, tout aussi déterministe.
 """
 
 from __future__ import annotations
 
 import math
+from xml.sax.saxutils import escape
 
 POINT = 72 / 25.4  # points par millimètre
-A3_PAYSAGE = (420 * POINT, 297 * POINT)
+A3_MM = (420, 297)
+A3_PAYSAGE = (A3_MM[0] * POINT, A3_MM[1] * POINT)
 
 # Chasses Helvetica (millièmes de corps) de l’espace au tilde ; les lettres
 # accentuées prennent celle de leur lettre de base.
@@ -68,11 +73,25 @@ def _chaine(texte: str) -> bytes:
         b")", b"\\)") + b")"
 
 
+def _gris_svg(gris: float) -> str:
+    niveau = round(gris * 255)
+    return f"#{niveau:02x}{niveau:02x}{niveau:02x}"
+
+
+def _chemin_svg(points, ferme: bool = False) -> str:
+    """Le tracé SVG de points sur le papier : l’axe vertical retourné."""
+    hauteur = A3_MM[1]
+    etapes = [f"{'M' if i == 0 else 'L'}{_n(x)} {_n(hauteur - y)}"
+              for i, (x, y) in enumerate(points)]
+    return "".join(etapes) + ("Z" if ferme else "")
+
+
 class Page:
     """Une page A3 paysage ; coordonnées en millimètres sur le papier."""
 
     def __init__(self) -> None:
         self._operations: list[bytes] = []
+        self._svg: list[str] = []
 
     def trait(self, points, epaisseur: float = 0.25, tirets=None,
               ferme: bool = False, gris: float = 0.0) -> None:
@@ -91,6 +110,12 @@ class Page:
             morceaux.append(f"{_n(x * POINT)} {_n(y * POINT)} l")
         morceaux.append("s" if ferme else "S")
         self._operations.append(" ".join(morceaux).encode("ascii"))
+        style = f' stroke-width="{_n(epaisseur)}"'
+        if gris:
+            style += f' stroke="{_gris_svg(gris)}"'
+        if tirets:
+            style += f' stroke-dasharray="{" ".join(_n(t) for t in tirets)}"'
+        self._svg.append(f'<path d="{_chemin_svg(points, ferme)}"{style}/>')
 
     def plein(self, points, gris: float = 0.0) -> None:
         """Un polygone rempli (flèches, repères de niveau)."""
@@ -102,6 +127,8 @@ class Page:
             morceaux.append(f"{_n(x * POINT)} {_n(y * POINT)} l")
         morceaux.append("f")
         self._operations.append(" ".join(morceaux).encode("ascii"))
+        self._svg.append(f'<path d="{_chemin_svg(points, ferme=True)}" stroke="none" '
+                         f'fill="{_gris_svg(gris)}"/>')
 
     def rectangle(self, x, y, largeur, hauteur, epaisseur: float = 0.25) -> None:
         self.trait([(x, y), (x + largeur, y), (x + largeur, y + hauteur),
@@ -122,6 +149,27 @@ class Page:
             f"{_n(cos)} {_n(sin)} {_n(-sin)} {_n(cos)} {_n(x0 * POINT)} {_n(y0 * POINT)} Tm "
         ).encode("ascii") + _chaine(texte) + b" Tj ET"
         self._operations.append(operation)
+        xs, ys = _n(x0), _n(A3_MM[1] - y0)
+        attributs = f'x="{xs}" y="{ys}" font-size="{_n(taille)}"'
+        if gras:
+            attributs += ' font-weight="bold"'
+        if _n(rotation) != "0":
+            attributs += f' transform="rotate({_n(-rotation)} {xs} {ys})"'
+        self._svg.append(f"<text {attributs}>{escape(texte)}</text>")
+
+    def svg(self) -> str:
+        """La page en SVG, en millimètres : l’aperçu de la planche."""
+        largeur, hauteur = A3_MM
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largeur} {hauteur}" '
+            f'width="{largeur}mm" height="{hauteur}mm">\n'
+            f'<rect width="{largeur}" height="{hauteur}" fill="#ffffff"/>\n'
+            '<g fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">\n'
+            + "".join(f"{e}\n" for e in self._svg if e.startswith("<path"))
+            + '</g>\n<g font-family="Helvetica, Arial, sans-serif" fill="#000000">\n'
+            + "".join(f"{e}\n" for e in self._svg if e.startswith("<text"))
+            + "</g>\n</svg>\n"
+        )
 
     def contenu(self) -> bytes:
         return b"0 g 0 G 1 J 1 j\n" + b"\n".join(self._operations) + b"\n"
