@@ -1,58 +1,36 @@
 import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 
-import BugsConnusAccueil from '../components/BugsConnusAccueil';
-import ChangelogListe from '../components/ChangelogListe';
-import FeuilleDeRouteAccueil from '../components/FeuilleDeRouteAccueil';
+import {AnimationPoulailler, VuePoulailler} from '../components/AccueilPoulailler';
 import styles from './accueil.module.css';
 
+const MODELE = '/plans/abri-preau.glb';
+
 export default function Home(): ReactNode {
-  const {siteConfig} = useDocusaurusContext();
   return (
-    <Layout title="Documentation" description={siteConfig.tagline}>
-      <main className={`container margin-vert--xl ${styles.page}`}>
-        <div className={styles.colonnes}>
-          <div className={styles.colonneGauche}>
-            <Heading as="h1">{siteConfig.title}</Heading>
-            <p>{siteConfig.tagline}</p>
-            <p className={styles.actions}>
-              <Link className="button button--primary button--lg" to="/docs/features/">
-                Features
-              </Link>
-              <Link className="button button--secondary button--lg" to="/docs/glossaire">
-                Glossaire
-              </Link>
-            </p>
-
-            <Heading as="h2" className={styles.sousTitre}>
-              Dernières versions
-            </Heading>
-            <ChangelogListe limite={3} />
-            <p className="margin-top--md">
-              <Link to="/docs/changelog/">Tout le changelog →</Link>
-            </p>
-
-            {/* data-readme : repères des captures README (capturer-*.mjs). */}
-            <section data-readme="bugs">
-              <Heading as="h2" className={styles.sousTitre}>
-                Bugs connus
-              </Heading>
-              <BugsConnusAccueil />
-              <p className="margin-top--md" data-readme="bugs-lien-sommaire">
-                <Link to="/docs/bugs/">Tous les bugs →</Link>
-              </p>
-            </section>
-          </div>
-
-          <aside className={styles.colonneDroite}>
-            <Heading as="h2">Feuille de route</Heading>
-            <p className={styles.intro}>Prochaines versions prévues.</p>
-            <FeuilleDeRouteAccueil />
-          </aside>
+    <Layout
+      title="Accueil"
+      description="Alektor, un poulailler surélevé à construire soi-même : plans, liste des pièces et guides de montage.">
+      <main className={`container margin-vert--lg ${styles.page}`}>
+        <AnimationPoulailler src={MODELE} />
+        <div className={styles.titre}>
+          <Heading as="h1">Alektor</Heading>
+          <p className={styles.chapeau}>
+            Un poulailler pour 30 poules, à construire soi-même : un abri isolé sur pieux, un préau
+            grillagé, et un nettoyage par tapis et jets d’eau, dessinés pièce par pièce.
+          </p>
         </div>
+
+        <section className={styles.bloc}>
+          <Heading as="h2">Faites-le tourner</Heading>
+          <VuePoulailler src={MODELE} />
+          <p className={styles.note}>
+            Les pièces une à une, les étapes de montage et l’animation du nettoyage sont sur la page{' '}
+            <Link to="/docs/features/plans-abri-preau">Plans</Link>.
+          </p>
+        </section>
       </main>
     </Layout>
   );

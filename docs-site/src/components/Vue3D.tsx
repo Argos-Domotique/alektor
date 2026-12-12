@@ -345,7 +345,9 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
         setEtat(null);
         ajuster();
         if (scenarioLu && animer) setAnimation(departAnimation);
-      } catch {
+      } catch (erreur) {
+        // La cause reste lisible dans la console du navigateur.
+        console.error('Vue 3D :', erreur);
         if (!abandon) setEtat('La vue 3D n’a pas pu être chargée.');
       }
     })();

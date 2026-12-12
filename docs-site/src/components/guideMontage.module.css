@@ -1,38 +1,30 @@
+/* Le format de la notice « Monter la porte » de Thyra. */
 .guide {
   margin-bottom: 2rem;
 }
 
-.repere {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.6rem;
-  height: 1.6rem;
-  padding: 0 0.3rem;
-  border: 2px solid #b5532a;
-  border-radius: 999px;
-  color: #b5532a;
-  font-weight: 700;
-  font-size: 0.85rem;
-  line-height: 1;
-  text-decoration: none;
-  background: #fff;
-}
-
-.repere:hover {
-  text-decoration: none;
-  color: #fff;
-  background: #b5532a;
-}
-
-.liste td {
-  vertical-align: top;
+/* Comme les titres de la page, hors du composant. */
+.guide h2 {
+  margin-top: 2rem;
+  font-size: 2rem;
 }
 
 .etape {
-  margin: 2rem 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--ifm-color-emphasis-300);
+  margin: 1rem 0 2.5rem;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1000px;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.position {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .titre {
@@ -43,81 +35,123 @@
 
 .numero {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #d9480f;
   color: #fff;
-  background: var(--ifm-color-primary);
-  font-size: 1.1rem;
+  font-weight: 700;
 }
 
-.corps {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
+/* Même hauteur pour toutes les étapes : certaines vues sont hautes et
+   étroites, d’autres larges ; rien ne saute quand on passe à la suivante. */
+.image {
+  display: block;
+  height: clamp(18rem, 56vh, 32rem);
+  max-width: 1000px;
+  margin: 0.5rem 0 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: #fff;
 }
 
-.vue {
-  flex: 0 0 46%;
-  max-width: 46%;
-  padding: 0.4rem;
-  border-radius: var(--ifm-global-radius);
-  /* Le trait du dessin est sombre : fond clair aussi en thème sombre. */
-  background: #f4f7fa;
-}
-
-.vue img {
+.image img {
   display: block;
   width: 100%;
-  height: auto;
-}
-
-.texte {
-  flex: 1;
-  min-width: 0;
-}
-
-.besoins dt {
-  font-weight: 700;
-  margin-top: 0.4rem;
-}
-
-.besoins dd {
-  margin: 0 0 0.4rem;
-}
-
-.besoins ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.besoins li {
-  margin-bottom: 0.25rem;
-}
-
-.besoins p {
-  margin: 0;
-}
-
-.reference {
-  margin-left: 0.4rem;
-  font-size: 0.75rem;
+  height: 100%;
+  object-fit: contain;
 }
 
 .consignes li {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
-@media (max-width: 900px) {
-  .corps {
-    flex-direction: column;
+.titreListe {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  max-width: 1000px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartes > .carte {
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+}
+
+.legende {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.quantite {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.section {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9em;
+}
+
+.repere {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.3rem;
+  border: 2px solid #7048e8;
+  border-radius: 999px;
+  color: #7048e8;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* Sur un téléphone, le tableau défile dans son cadre, pas la page. */
+.defile {
+  overflow-x: auto;
+}
+
+.liste td {
+  vertical-align: top;
+}
+
+.versEtape {
+  margin-right: 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ifm-link-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.versEtape:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .navigation {
+    gap: 0.4rem;
   }
 
-  .vue {
-    max-width: 100%;
-    width: 100%;
+  .navigation :global(.button) {
+    padding-inline: 0.8rem;
   }
 }

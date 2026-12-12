@@ -16,6 +16,7 @@ from alektor import guides, nettoyage
 from alektor.chiffrage import chiffrer
 from alektor.modele import construire
 from alektor.prix import table_versionnee
+from lecture_glb import lire
 from parametres import Parametres
 
 DEPOT = Path(__file__).resolve().parents[2]
@@ -207,6 +208,19 @@ def test_chaque_sous_etape_a_sa_vue_et_ses_reperes(donnees, vues):
 def test_chaque_piece_du_bloc_a_un_repere_dans_au_moins_une_vue(donnees):
     vus = {r for s in donnees["sous_etapes"] for r in s["reperes"]}
     assert vus == {p["repere"] for p in donnees["pieces"]}
+
+
+def test_chaque_piece_d_une_sous_etape_a_sa_vue_3d(donnees):
+    """La carte d’une pièce la cherche dans le .glb par sa désignation, celle
+    d’une quincaillerie dans le catalogue par sa référence."""
+    def extras(nom):
+        document = lire((STATIQUE / "plans" / nom).read_bytes())[0]
+        return [n.get("extras", {}) for n in document["nodes"] if "mesh" in n]
+    designations = {e.get("designation") for e in extras("abri-preau.glb")}
+    references = {e.get("reference") for e in extras("catalogue.glb")}
+    for s in donnees["sous_etapes"]:
+        assert {p["designation"] for p in s["pieces"]} <= designations
+        assert {q["reference"] for q in s["quincaillerie"] if q["reference"]} <= references
 
 
 def test_les_vues_sont_deterministes(modele, guide, vues):

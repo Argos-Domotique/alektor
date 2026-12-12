@@ -54,7 +54,9 @@ export function preparerAnimation(
   // Les maillages de chaque pièce du Nettoyage (les enfants de ses trois
   // groupes, ou de leurs éléments pour le Lavage), par nom glTF.
   const blocs = GROUPES_NETTOYAGE.flatMap((nom) => racines.get(nom) ?? []);
-  const elements = [...racines.values()].flatMap((r) => r.children.filter(estUnElement));
+  // Array.from, pas [...iterateur] : Docusaurus compile en mode « loose », où
+  // [...x] devient [].concat(x), qui ne déplie ni un itérateur ni un Set.
+  const elements = Array.from(racines.values()).flatMap((r) => r.children.filter(estUnElement));
   const pieces = new Map<string, Mesh[]>();
   for (const n of blocs
     .flatMap((b) => b.children)
@@ -155,7 +157,7 @@ export function preparerAnimation(
   const afficher = (instant: Instant) => {
     const actives = new Set(instant.piecesActives);
     // Seulement quand la phase (ou la semaine) change.
-    if (!allumees || allumees.size !== actives.size || [...actives].some((n) => !allumees?.has(n))) {
+    if (!allumees || allumees.size !== actives.size || Array.from(actives).some((n) => !allumees?.has(n))) {
       for (const [nom, maillages] of pieces) {
         for (const m of maillages) {
           if (Array.isArray(m.material)) continue;

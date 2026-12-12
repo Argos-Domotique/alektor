@@ -88,24 +88,6 @@ const config: Config = {
           label: 'Features',
         },
         {
-          type: 'docSidebar',
-          sidebarId: 'changelogSidebar',
-          position: 'left',
-          label: 'Changelog',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'bugsSidebar',
-          position: 'left',
-          label: 'Bugs',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'adrSidebar',
-          position: 'left',
-          label: 'ADR',
-        },
-        {
           type: 'doc',
           docId: 'glossaire',
           position: 'left',

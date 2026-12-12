@@ -15,8 +15,8 @@ sous-étape dit :
   quand c’est bon ;
 - une **vue** : l’axonométrie zoomée sur l’assemblage (pièces découpées dans
   un cadre), lignes cachées retirées par TechDraw comme les planches ; ce que
-  la sous-étape pose en trait fort, ce qui est déjà posé en trait léger, et un
-  repère numéroté relié à chaque pièce posée.
+  la sous-étape pose en orange, ce qui est déjà posé en gris, et un repère
+  numéroté relié à chaque pièce posée.
 
 Ce format est celui des trois blocs du nettoyage : le Tapis et les bacs de
 rétention (TAPIS), les Bacs à fientes et le filtre de la console (BACS, ticket
@@ -59,9 +59,9 @@ RAYON = 11  # d’un repère
 ECART = 6  # entre deux repères
 DIAGONALE = 2000.0  # mm : les formes sont agrandies jusque-là (voir illustrations)
 TOLERANCE = 2.5  # mm : un trait de l’ensemble sur un trait de la pièce seule
-TRAIT_POSE = "#2f3b45"
+TRAIT_POSE = "#d9480f"  # les couleurs de la notice de Thyra : orange, ce qu’on pose
 TRAIT_DEJA = "#aab5bf"
-COULEUR_REPERE = "#b5532a"
+COULEUR_REPERE = "#7048e8"
 
 Compte = Callable[[list[Piece]], float]
 
@@ -70,8 +70,8 @@ Compte = Callable[[list[Piece]], float]
 class Vue:
     """La vue d’une sous-étape. Un nom qui finit par une espace est un préfixe
     (toutes les pièces dont le nom commence ainsi), sinon le nom exact d’une
-    pièce. `montrees` sont dessinées en trait fort et repérées, `contexte` en
-    trait léger ; tout est découpé dans la boîte des pièces du `cadre`,
+    pièce. `montrees` sont dessinées en orange et repérées, `contexte` en
+    gris ; tout est découpé dans la boîte des pièces du `cadre`,
     agrandie de `marge` mm (le zoom)."""
 
     montrees: tuple[str, ...]
