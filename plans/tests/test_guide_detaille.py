@@ -1,5 +1,5 @@
 """Les guides détaillés du Tapis et des bacs de rétention (ticket #50), des Bacs
-à fientes et du filtre (ticket #51) : une opération par sous-étape, des cotes et
+à fientes et du filtre (ticket #51), du Lavage (ticket #52) : une opération par sous-étape, des cotes et
 des trous lus sur le modèle, chaque vis dessinée à sa place et comptée, des
 images dont aucun texte n’en couvre un autre."""
 
@@ -9,7 +9,7 @@ from collections import Counter
 
 import pytest
 
-from alektor import fixations, guides, nettoyage
+from alektor import abri, fixations, guides, nettoyage
 from alektor.chiffrage import chiffrer
 from alektor.image_guide import HAUTEUR, LARGEUR, image
 from alektor.modele import construire
@@ -17,7 +17,7 @@ from alektor.notice import OPERATIONS, mm, pieces
 from alektor.prix import table_versionnee
 from parametres import Parametres
 
-DETAILLES = (guides.TAPIS, guides.BACS)
+DETAILLES = (guides.TAPIS, guides.BACS, guides.LAVAGE)
 JEUX = {
     "par défaut": Parametres(),
     "20 poules": Parametres(nombre_poules=20),
@@ -103,6 +103,15 @@ def test_chaque_geste_qui_fabrique_ou_pose_est_cote(details, guide, titre):
             assert _cotes(d), titre(i)
 
 
+def _centre_du_cercle(arete):
+    """Le centre d’une arête ronde ; `None` pour toute autre."""
+    try:
+        courbe = arete.Curve
+    except TypeError:  # FreeCAD ne sait pas nommer cette courbe (un raccord de formes)
+        return None
+    return tuple(courbe.Center) if courbe.TypeId == "Part::GeomCircle" else None
+
+
 def _sommets(formes):
     return [(v.Point.x, v.Point.y, v.Point.z) for f in formes for v in f.Vertexes]
 
@@ -116,6 +125,9 @@ def test_les_cotes_mesurent_le_modele(modele, details, guide, titre):
     boites = [p.forme.BoundBox for p in modele.pieces]
     boites += [e.forme.BoundBox for lot in lots.values() for e in lot if e.forme is not None]
     tous = _sommets([p.forme for p in modele.pieces if p.groupe == guide.bloc]) + points_vis
+    # L’axe de chaque trou rond percé dans une pièce du bloc.
+    tous += [c for p in modele.pieces if p.groupe == guide.bloc for a in p.forme.Edges
+             if (c := _centre_du_cercle(a))]
     for i, (s, d) in enumerate(zip(guide.sous_etapes, details)):
         retouchees = [d.retouches[p.designation](p) for p in pieces(modele, s.vue.montrees)
                       if p.designation in d.retouches]
@@ -177,7 +189,7 @@ def test_chaque_trou_dit_son_diametre_sa_place_et_son_entraxe(details, images, d
             assert texte in [e.texte for e in im.etiquettes if e.genre == "trou"], (titre(i), texte)
         assert [(t["diametre_mm"], t["nombre"], len(t["positions"])) for t in s["trous"]] \
             == [(t.diametre, len(t.centres), 2) for t in d.trous]
-    assert vus >= {guides.TAPIS: 12, guides.BACS: 7}[guide]
+    assert vus >= {guides.TAPIS: 12, guides.BACS: 7, guides.LAVAGE: 12}[guide]
 
 
 @pytest.mark.parametrize("guide", [guides.TAPIS], ids=["guide-tapis"], indirect=True)
@@ -364,3 +376,147 @@ def test_le_bloc_de_la_console_se_cote_depuis_un_repere_visible(modele, guide, d
     assert pente == pytest.approx(nettoyage.PENTE_GRILLE, abs=1)
     for s in guide.sous_etapes:
         assert "PHE" not in " ".join(s.consignes) + s.reglage, s.titre
+
+
+# --- Le Lavage : le coffret ouvert, et les longueurs à couper ------------------------------------------
+
+LAVAGE = pytest.mark.parametrize("guide", [guides.LAVAGE], ids=["guide-lavage"], indirect=True)
+ORGANES = {"Réducteur de pression", "Nourrice", "Manomètre", "Robinet de purge", "Vanne à bille motorisée",
+           "Raccord de la vanne"}
+
+
+def _par_titre(guide, details):
+    return {s.titre: (s, d) for s, d in zip(guide.sous_etapes, details)}
+
+
+def _mesures(detail):
+    """Les cotes d’une sous-étape : (quoi, axe, valeur)."""
+    sortie = []
+    for c in _cotes(detail):
+        ecarts = [abs(u - v) for u, v in zip(c.a, c.b)]
+        sortie.append((c.quoi, "xyz"[ecarts.index(max(ecarts))], c.valeur))
+    return sortie
+
+
+@LAVAGE
+def test_ce_qui_se_passe_dans_le_coffret_le_montre_ouvert(modele, guide, details, images, titre):
+    """De la nourrice à la purge, chaque organe est dessiné dans le coffret ouvert,
+    sa plaque de montage visible autour de lui, et la vignette situe le coffret sur
+    le mur du pignon technique."""
+    (coffret,) = pieces(modele, ("Coffret de la nourrice ",))
+    b = coffret.forme.BoundBox
+    plaque = [b.XMin + nettoyage.COFFRET_PAROI, b.XMax - nettoyage.COFFRET_PAROI,
+              b.ZMin + nettoyage.COFFRET_PAROI, b.ZMax - nettoyage.COFFRET_PAROI]
+    face = b.YMin + nettoyage.COFFRET_PAROI + nettoyage.COFFRET_PLAQUE
+    concernees = 0
+    for i, (s, d, im) in enumerate(zip(guide.sous_etapes, details, images)):
+        dedans = [p for p in pieces(modele, s.vue.montrees) if p.designation in ORGANES
+                  or p.nom == "Arrivée de la nourrice 3"]
+        if not dedans or s.titre == "Couper les tubes de l’arrivée":
+            continue
+        concernees += 1
+        assert "Coffret de la nourrice " in s.vue.contexte, titre(i)
+        assert "Coffret de la nourrice " in s.vue.cadre, titre(i)
+        assert s.vue.direction == (0.0, 1.0, 0.0), (titre(i), "par la porte")
+        ouvert = d.retouches["Coffret de la nourrice"](coffret).BoundBox
+        assert ouvert.YMax < b.YMax - nettoyage.COFFRET_PORTE, (titre(i), "la porte cache les organes")
+        # La plaque, derrière tout organe : sa face est une face du coffret dessiné.
+        faces = [f.BoundBox for f in d.retouches["Coffret de la nourrice"](coffret).Faces]
+        assert any(abs(f.YMin - face) < 0.01 and f.YLength < 0.01
+                   and [f.XMin, f.XMax, f.ZMin, f.ZMax] == pytest.approx(plaque, abs=0.01) for f in faces), titre(i)
+        assert im.svg.count('class="vignette"') == 1 and "Coffret de la nourrice " in d.vignette_montre, titre(i)
+    assert concernees >= 14
+    assert "Lame de bardage gauche " in guide.situe
+
+
+@LAVAGE
+def test_chaque_organe_est_cote_depuis_un_bord_de_la_plaque(modele, guide, details):
+    """Le réducteur, le manomètre, la purge, les vannes et les raccords, dans les deux
+    directions ; les deux lignes de cote partent des bords de la plaque."""
+    (coffret,) = pieces(modele, ("Coffret de la nourrice ",))
+    b, e = coffret.forme.BoundBox, nettoyage.COFFRET_PAROI
+    par_titre = _par_titre(guide, details)
+    for nom in ("Visser le réducteur sur son raccord", "Visser les deux tés réduits", "Visser le té égal",
+                "Visser le second départ", "Visser le manomètre", "Visser le robinet de purge",
+                "Visser les corps des vannes", "Loger la nourrice dans ses colliers",
+                "Visser les raccords des lignes sur les vannes", "Boulonner les colliers de la nourrice"):
+        cotes = _cotes(par_titre[nom][1])
+        assert any(abs(c.a[0] - (b.XMax - e)) < 0.01 and abs(c.a[0] - c.b[0]) > 1
+                   and "bord de la plaque" in c.quoi for c in cotes), nom
+        assert any(abs(c.a[2] - (b.ZMin + e)) < 0.01 and abs(c.a[2] - c.b[2]) > 1
+                   and "bas de la plaque" in c.quoi for c in cotes), nom
+
+
+@LAVAGE
+def test_le_coffret_ses_trous_et_ses_passages_sont_cotes(modele, guide, details):
+    (coffret,) = pieces(modele, ("Coffret de la nourrice ",))
+    b = coffret.forme.BoundBox
+    par_titre = _par_titre(guide, details)
+    coin = abri.Implantation(modele.parametres).P + abri.EXT
+    for nom in ("Tracer la place du coffret sur le mur", "Visser le coffret au mur"):
+        valeurs = [v for _, _, v in _mesures(par_titre[nom][1])]
+        for attendue in (b.ZMin, coin - b.YMin):  # depuis le sol, depuis l’angle
+            assert min(abs(v - attendue) for v in valeurs) < 0.01, (nom, attendue)
+    # Les passages de tube sont percés dans le modèle : leur diamètre et leur axe.
+    perces = [c.Curve for a in coffret.forme.Edges for c in [a] if a.Curve.TypeId == "Part::GeomCircle"
+              and abs(2 * a.Curve.Radius - nettoyage.PRESSE_ETOUPE) < 0.01]
+    centres = {(round(c.Center.x, 1), round(c.Center.y, 1)) for c in perces}
+    du_guide = {(round(x, 1), round(y, 1))
+                for nom in ("Percer le dessous pour l’arrivée et les câbles", "Percer le dessus pour les deux lignes")
+                for t in par_titre[nom][1].trous if t.diametre == nettoyage.PRESSE_ETOUPE for x, y, _ in t.centres}
+    assert centres == du_guide and len(centres) == 2  # la façade est à l’aplomb de l’arrivée
+
+
+@LAVAGE
+def test_chaque_tube_a_sa_longueur_de_coupe(modele, guide, details, donnees):
+    """Une cote « longueur à couper » par tube, celle de la pièce du modèle, sur l’image
+    et dans le tableau."""
+    attendues = Counter(round(p.longueur_mm, 1) for p in modele.groupe(guide.bloc)
+                        if p.designation in ("Ligne de lavage", "Arrivée de la nourrice"))
+    cotees, au_tableau = Counter(), 0
+    for s, d, j in zip(guide.sous_etapes, details, donnees):
+        a_couper = [c for c in d.cotes if c.quoi == "longueur à couper"]
+        assert not a_couper or s.operation == "couper"
+        cotees.update(round(c.valeur, 1) for c in a_couper)
+        au_tableau += sum(l["quoi"] == "longueur à couper" for l in j["cotes"])
+    assert sum(cotees.values()) == sum(attendues.values()) == au_tableau
+    assert sorted(cotees.elements()) == pytest.approx(sorted(attendues.elements()), abs=0.6)
+
+
+@LAVAGE
+def test_chaque_coude_collier_te_et_buse_a_sa_place(modele, guide, details):
+    """Le centre de chacun se retrouve, par les cotes mises bout à bout, depuis un mur,
+    le sol ou l’abri, dans les deux directions du mur qui le porte."""
+    par_titre = _par_titre(guide, details)
+    lots = fixations.lavage(modele)
+
+    def atteints(noms, axe):
+        """Les positions que donnent les cotes de ces sous-étapes le long d’un axe."""
+        return [bout[axe] for nom in noms for c in _cotes(par_titre[nom][1]) for bout in (c.a, c.b)
+                if max(range(3), key=lambda k: abs(c.a[k] - c.b[k])) == axe]
+
+    def verifier(quoi, centre, axes, noms):
+        for axe in axes:
+            assert min(abs(v - centre[axe]) for v in atteints(noms, axe)) < 0.6, (quoi, "xyz"[axe], noms)
+
+    for mur, zone in (("arrière", "de l’arrière"), ("façade", "de la façade")):
+        dehors, dedans = f"Monter la ligne {zone} dehors", f"Monter la ligne {zone} le long du pignon"
+        tracer, long_du_mur = f"Tracer la ligne {zone} sur le pignon", f"Monter la ligne et les tés du mur {zone}"
+        ligne = fixations.nourrice(modele).vannes()[mur]
+        chemin = nettoyage.Ligne.depuis(abri.Implantation(modele.parametres), mur, ligne).chemin
+        for coin in chemin[1:3]:
+            verifier("coude", coin, (1, 2), (dehors,))
+        for coin in chemin[3:-1]:
+            verifier("coude", coin, (1, 2), (tracer, dedans))
+        for te in pieces(modele, (f"Té de la buse zone {mur} ",)):
+            verifier("té", (te.forme.BoundBox.Center.x, 0, chemin[-1][2]), (0, 2), (long_du_mur,))
+        for e in lots[f"colliers {mur}"]:
+            if e.reference == "COLLIER-PE-25":
+                verifier("collier", e.point, (0,) if e.sens[1] else (1,), (f"Visser les colliers de la ligne {zone}",))
+        buses = pieces(modele, (f"Buse 8 VAN zone {mur} ",))
+        verifier("buse", (0, 0, buses[0].forme.BoundBox.ZMin), (2,), ("Visser les buses",))
+    for e in lots["colliers des montées"]:
+        if e.reference == "COLLIER-PE-25":
+            verifier("collier", e.point, (1, 2), ("Visser le collier de la montée",))
+    x = pieces(modele, ("Buse 8 VAN zone arrière 1",))[0].forme.BoundBox.Center.x
+    verifier("buse", (x, 0, 0), (0,), ("Régler le demi-cercle des buses",))

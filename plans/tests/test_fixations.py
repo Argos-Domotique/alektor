@@ -1,7 +1,8 @@
 """Où va chaque vis, boulon et écrou du Tapis et des bacs de rétention (ticket
-#50), des Bacs à fientes et du filtre (ticket #51) : un emplacement chacun, calculé depuis le modèle, autant que la liste
-chiffrée en compte, et aucun qui touche ce qu’il ne doit pas toucher."""
+#50), des Bacs à fientes et du filtre (ticket #51), du Lavage (ticket #52) : un
+emplacement chacun, calculé depuis le modèle, autant que la liste chiffrée en compte, et aucun qui touche ce qu’il ne doit pas toucher."""
 
+import math
 from collections import Counter
 
 import FreeCAD
@@ -38,8 +39,14 @@ def console(modele):
     return fixations.bacs(modele)
 
 
+@pytest.fixture(scope="module")
+def lavage(modele):
+    return fixations.lavage(modele)
+
+
 @pytest.mark.parametrize("groupe, placer", [(nettoyage.GROUPE_TAPIS, fixations.tapis),
-                                            (nettoyage.GROUPE_BACS, fixations.bacs)])
+                                            (nettoyage.GROUPE_BACS, fixations.bacs),
+                                            (nettoyage.GROUPE_LAVAGE, fixations.lavage)])
 def test_chaque_fixation_chiffree_a_son_emplacement(modele, groupe, placer):
     places = Counter(e.reference for lot in placer(modele).values() for e in lot
                      if e.reference not in fixations.FOURNIES)
@@ -66,18 +73,24 @@ def _corps(e):
     return Part.makeCylinder(diametre / 2, longueur, V(*e.point), V(*e.sens))
 
 
-def test_chaque_fixation_est_sur_la_piece_qu_elle_nomme(modele, lots, console):
+def test_chaque_fixation_est_sur_la_piece_qu_elle_nomme(modele, lots, console, lavage):
     par_nom = {p.nom: p for p in modele.pieces}
-    places = [e for lot in [*lots.values(), *console.values()] for e in lot]
+    places = [e for lot in [*lots.values(), *console.values(), *lavage.values()] for e in lot]
     # Les pattes soudées d’une pièce en font partie : la vis du capot les traverse.
-    pattes = [(e.sur, e.forme.BoundBox) for e in places if e.reference in fixations.FOURNIES and e.forme]
-    for lot in [*lots.values(), *console.values()]:
+    # De même l’équerre boulonnée sur le coffret, ou sur un support : sa vis passe par elle.
+    pattes = [(e.sur, e.forme.BoundBox) for e in places if e.forme
+              and (e.reference in fixations.FOURNIES or e in lavage["équerres du coffret"] + lavage["équerres des supports"])]
+    des_lignes = [e for lot, es in lavage.items() for e in es
+                  if lot in ("colliers dehors", "colliers arrière", "colliers façade", "colliers des montées")]
+    for lot in [*lots.values(), *console.values(), *lavage.values()]:
         for e in lot:
             boite = par_nom[e.sur].forme.BoundBox
             for sur, patte in pattes:
                 if sur == e.sur:
                     boite.add(patte)
-            boite.enlarge(20)
+            # Un collier des lignes et sa vis sont de part et d’autre des 40 mm qui
+            # séparent le tube du mur.
+            boite.enlarge(nettoyage.LIGNE_RECUL if e in des_lignes else 20)
             assert boite.isInside(V(*e.point)), (e.reference, e.sur, e.point)
 
 
@@ -201,3 +214,76 @@ def test_un_boulon_de_bras_serre_les_deux_equerres_qui_se_font_face(modele, cons
     boulons = [e for e in console["boulons des bras"] if e.reference == "INOX-TH-M8x80"]
     assert len(boulons) == 2 * len(bras)
     assert len(traverses) == 2 * (len(bras) - 1)
+
+
+# --- Le Lavage (ticket #52) ----------------------------------------------------------------
+
+# La pièce du modèle où chaque fixation dessinée s’emboîte, ou qu’elle représente.
+EMBOITE_LAVAGE = {
+    "charnières": (), "grenouillères": (), "équerres du coffret": (), "équerres des supports": (),
+    "joint": ("Coffret de la nourrice",),  # le coffret fermé est dessiné d’un bloc
+    "presse-étoupes": (),
+    "raccord du coffret technique": ("Arrivée de la nourrice",),
+    "raccord du réducteur": ("Arrivée de la nourrice",),
+    "attaches": ("Plateau de console",),  # elles passent entre ses barreaux
+    "tés réduits": ("Nourrice",), "second départ": ("Nourrice",),
+    "réduction": ("Manomètre", "Nourrice"),
+    "servomoteurs": ("Vanne à bille motorisée",),
+    "câbles": (),
+    "colliers de la nourrice": (),
+    "colliers dehors": (),
+    "colliers arrière": ("Panne",),  # elle affleure le mur à 1 mm près : le pied s’y pose
+    "colliers façade": (), "colliers des montées": (),
+}
+
+
+def test_aucune_fixation_du_lavage_n_entre_dans_une_piece(modele, lavage):
+    """Charnières, grenouillères, presse-étoupes, colliers : la place est libre sur le
+    vrai bloc, jusque dans les 8 mm entre le coffret et le bardage."""
+    avec_forme = {lot for lot, es in lavage.items() if any(e.forme is not None for e in es)}
+    assert avec_forme == set(EMBOITE_LAVAGE)
+    for lot, permises in EMBOITE_LAVAGE.items():
+        for e in lavage[lot]:
+            if e.forme is None:
+                continue
+            for p in modele.pieces:
+                if p.designation in permises or not p.forme.BoundBox.intersect(e.forme.BoundBox):
+                    continue
+                assert p.forme.common(e.forme).Volume < 1, (lot, e.reference, p.nom)
+
+
+def test_les_vis_du_coffret_et_des_supports_tiennent_dans_l_ossature(modele, lavage):
+    """La vis de 100 traverse le bardage et son vide : il lui faut au moins 40 mm de bois
+    d’ossature au bout, et jamais le bord de la pièce."""
+    bois = [p for p in modele.groupe("Ossature") if p.designation in ("Montant", "Lisse basse", "Lisse haute")]
+    vis = [e for lot in ("vis du coffret", "vis des supports") for e in lavage[lot]]
+    assert len(vis) == 10
+    for e in vis:
+        prise = sum(_corps(e).common(p.forme).Volume for p in bois) / (math.pi * 3 ** 2)
+        assert prise >= 40, (e.reference, e.point, prise)
+
+
+def test_aucun_boulon_du_coffret_ne_touche_un_organe(modele, lavage):
+    """Les vis M4 ressortent de 13 mm dans le coffret."""
+    organes = [p for p in modele.groupe(nettoyage.GROUPE_LAVAGE)
+               if p.designation not in ("Coffret de la nourrice", "Support des lignes")]
+    for lot in ("charnières", "grenouillères", "équerres du coffret", "équerres des supports"):
+        for e in lavage[lot]:
+            if e.reference != fixations.M4:
+                continue
+            corps = Part.makeCylinder(3.5, 25, V(*e.point), V(*e.sens))
+            for p in organes:
+                if corps.BoundBox.intersect(p.forme.BoundBox):
+                    assert corps.common(p.forme).Volume < 1e-3, (lot, e.point, p.nom)
+
+
+def test_un_collier_tient_chaque_tube_entre_deux_raccords(modele, lavage):
+    """Dedans, chaque tube visible sur plus de 60 mm a un collier au moins, et jamais
+    plus de 60 cm entre deux appuis."""
+    for p in modele.groupe(nettoyage.GROUPE_LAVAGE):
+        b = p.forme.BoundBox
+        if p.designation != "Ligne de lavage" or b.XMin < 0:
+            continue
+        siens = [e for lot in lavage.values() for e in lot if e.reference == "COLLIER-PE-25" and e.sur == p.nom]
+        visible = p.longueur_mm - 2 * nettoyage.EMBOITEMENT
+        assert len(siens) >= visible / nettoyage.COLLIER_PAS or visible < nettoyage.COLLIER_MINIMUM, p.nom

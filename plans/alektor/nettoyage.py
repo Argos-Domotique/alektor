@@ -336,12 +336,40 @@ RACCORDS_DRAIN = _raccords_drain()
 COFFRET_NOURRICE = (190, 220, 520)  # largeur (x), profondeur (y, du fond à la porte), hauteur
 COFFRET_PAROI = 10
 COFFRET_PLAQUE = 10  # doublage du fond, qui porte les colliers
-COFFRET_MUR = 5  # du bardage du Pignon technique au coffret (fixé par une équerre)
+COFFRET_MUR = 8  # du bardage du Pignon technique au coffret : la tête des vis des charnières y tient
 COFFRET_JEU = 10  # du bord arrière du dernier Bac de rétention au fond du coffret
-COFFRET_DESSOUS = 320  # au-dessus de la PHE : 2 cm au-dessus du plancher et du grillage
+# Au-dessus de la PHE, 7 cm au-dessus du plancher : l’équerre du dessous se visse
+# dans l’ossature (ticket #52 ; à 2 cm, il n’y avait plus de mur derrière elle), et
+# le coude de l’arrivée tient sous le presse-étoupe.
+COFFRET_DESSOUS = 370
+# La porte est un couvercle : une plaque et son retour collé, dans le prolongement
+# des flancs, pour que charnières et grenouillères se vissent à plat des deux côtés
+# du joint (ticket #52 ; une porte plate n’offrait que sa tranche de 10 mm).
+COFFRET_PORTE = 35  # profondeur du couvercle, plaque comprise
+COFFRET_JOINT = 5  # la mousse, entre le corps et le couvercle
+CHARNIERE_Z = (40, 480)  # du dessous du coffret au milieu de chaque charnière : hors des servomoteurs
+CHARNIERE_PERCAGE = 4.5  # pour une vis M4
+# Une grenouillère dessus, une dessous : du côté opposé au pignon, elles
+# dépasseraient de la face du Préau.
+GRENOUILLERE = (90, 13.5, 12)  # longueur, largeur, hauteur (à mesurer)
+GRENOUILLERE_X = 40  # du flanc opposé au pignon à son axe
+GRENOUILLERE_TROUS = (-45, -20, 10, 20)  # du milieu du joint à ses trous (à mesurer)
 PRESSE_ETOUPE = 40  # filetage des presse-étoupes : le trou dans le coffret
-NOURRICE_AXE = 45  # de la face de la plaque à l’axe de la nourrice
+PRESSE_ETOUPE_CORPS = (48, 28, 12)  # Ø, hauteur dehors, contre-écrou dedans (à mesurer)
+# Les câbles des servomoteurs sortent par le dessous, où la pluie n’entre pas.
+COFFRET_CABLES = (16, 35, 30, 60)  # Ø ; du flanc opposé au pignon au premier ; pas ; du dos
+# Les équerres du coffret : l’une dessus, l’autre dessous, une aile au mur.
+COFFRET_EQUERRE = (40, 60, 3)  # largeur, ailes, épaisseur (à mesurer)
+COFFRET_EQUERRE_MUR = (20, 45)  # de l’aile du coffret aux deux vis du mur
+COFFRET_EQUERRE_COFFRET = (25, 45)  # de l’aile du mur aux deux vis du coffret
+COFFRET_EQUERRE_Y = (20, 30)  # du dos du coffret : les vis du mur, celles du coffret
+NOURRICE_COLLIERS = (246.5, 297.5)  # sur les jonctions des tés, au-dessus du dessous du coffret
+COLLIER_PERCAGE = 9  # pour un boulon M8
+# De la face de la plaque à l’axe de la nourrice : la place du collier et de son
+# boulon M8×50, qui sort de 27 mm de la plaque (ticket #52 ; ~~45~~).
+NOURRICE_AXE = 54
 NOURRICE_TUBE = 33  # diamètre des raccords en laiton 3/4″
+MAMELON_TUBE = 26.4  # diamètre d’un filetage 3/4″
 # Les organes, de bas en haut dans le sens de l’eau, au-dessus du dessous du
 # coffret. La colonne : le raccord de l’arrivée, le réducteur (94 entre bouts, sa
 # vis vers la porte), un té 3/4″×1/2″ pour le manomètre, un autre pour la purge,
@@ -357,8 +385,11 @@ NOURRICE_Z = 330.5  # axe du té égal et du coude : l’axe de la nourrice
 NOURRICE_DEPART = 31.5  # de cet axe au bout d’un départ
 NOURRICE_ENTRAXE = 91  # 31,5 + (60 − 2 × 16) + 31,5, filets vissés à fond
 # De l’arrivée, sous le coffret : elle quitte le coffret technique au-dessus de
-# son plateau, rehaussé au ticket #37 (dessus à PHE + 230, voir pignon.py).
-ARRIVEE_SOUS = 40
+# son plateau, rehaussé au ticket #37 (dessus à PHE + 230, voir pignon.py), assez
+# bas pour qu’un coude tienne sous le presse-étoupe, assez haut pour que l’autre
+# passe au-dessus du plateau (ticket #52).
+ARRIVEE_SOUS = 105
+ATTACHE_PAS = 500  # au plus, entre deux attaches de l’arrivée sur le plateau
 # Les vannes de zone sur les deux départs : x depuis le milieu du coffret. La
 # façade, plus près du Pignon technique, entre plus bas : les lignes ne se
 # croisent pas.
@@ -379,7 +410,20 @@ BUSES_PAR_MUR = 4  # la zone façade, puis la zone arrière
 BUSES_DESSOUS = {"façade": 2050, "arrière": 1815}  # dessous des buses, au-dessus du Sol
 LIGNE = abri.LIGNE_LAVAGE  # diamètre du tube
 LIGNE_RECUL = 40  # de la face intérieure du mur longé à l’axe de la ligne
-LIGNE_PIGNON = {"arrière": 40, "façade": 100}  # de la face du Pignon technique à la montée
+# De la face du Pignon technique à la montée : la distance des colliers au mur, pour
+# les deux lignes (ticket #52 ; ~~100~~ pour la façade, où aucun collier n’atteignait le mur).
+LIGNE_PIGNON = {"arrière": LIGNE_RECUL, "façade": LIGNE_RECUL}
+COLLIER_PAS = 600  # au plus, entre deux colliers d’un même tube
+COLLIER_MINIMUM = 60  # entre deux raccords plus proches, pas la place d’un collier
+COLLIER = (20, 31)  # largeur, diamètre (à mesurer)
+# Dehors, les deux lignes passent à 61 et 152 mm du bardage : des supports en
+# contreplaqué, debout contre lui, portent leurs colliers (ticket #52).
+SUPPORT = (175, 15, 100)  # largeur (x), épaisseur (y), hauteur
+SUPPORT_Z = (450, 900, 1350)  # du dessus du coffret au milieu de chaque support
+SUPPORT_COLLIER = 30  # au-dessus du milieu du support
+SUPPORT_EQUERRE = -25  # du milieu du support à celui de son équerre
+SUPPORT_VIS_MUR = (13, 12)  # du dos de l’équerre ; de part et d’autre de son milieu
+SUPPORT_VIS = (20, 12)  # les deux boulons : du mur ; de part et d’autre du milieu
 
 # Le réglage du réducteur (spec : exigence d’installation).
 PRESSION_BUSES = 2.1  # bar, optimum Rain Bird 8 VAN
@@ -392,6 +436,9 @@ RACCORD = (56, 68)  # sur la sortie de la vanne : Ø, hauteur (81 dont 13 vissé
 COUDE = (56, 69)  # Ø, longueur de chaque bras depuis le coin (à mesurer à réception)
 BOUCHON = (56, 65)  # Ø, longueur
 BOUCHON_DEPASSE = 100  # de l’axe de la dernière buse au bouchon
+# Ce qui entre d’un tube dans un raccord à compression, jusqu’à sa butée : aucune
+# fiche ne le donne, à mesurer à réception avant de couper.
+EMBOITEMENT = 50
 
 
 @dataclass(frozen=True)
@@ -749,12 +796,12 @@ SUR_LA_CONSOLE = frozenset({
 # Les désignations posées à l’étape « Lavage » (etapes.py) : la nourrice dans
 # son coffret sur le Pignon technique, puis les lignes et les buses.
 NOURRICE = frozenset({
-    "Coffret de la nourrice", "Arrivée de la nourrice", "Réducteur de pression",
-    "Manomètre", "Nourrice", "Vanne à bille motorisée", "Robinet de purge",
+    "Coffret de la nourrice", "Arrivée de la nourrice", "Coude de l’arrivée",
+    "Réducteur de pression", "Manomètre", "Nourrice", "Vanne à bille motorisée", "Robinet de purge",
 })
 LAVAGE = frozenset({
-    "Raccord de la vanne", "Ligne de lavage", "Coude de la ligne", "Té de la buse",
-    "Adaptateur PA-8S", "Buse 8 VAN", "Bouchon de la ligne",
+    "Raccord de la vanne", "Support des lignes", "Ligne de lavage", "Coude de la ligne",
+    "Té de la buse", "Adaptateur PA-8S", "Buse 8 VAN", "Bouchon de la ligne",
 })
 # Les éléments du Lavage (ticket #41) : chacun s’affiche seul sous la case
 # « Lavage » de la vue 3D (un nœud du .glb chacun, export.py). Le coffret est
@@ -1094,25 +1141,127 @@ class Nourrice:
         return {mur: (self.x + dx, self.y, self.z + VANNE_SORTIE)
                 for mur, dx in VANNES_X.items()}
 
+    def cables(self) -> list[tuple[float, float]]:
+        """(x, y) des deux trous du dessous où passent les câbles."""
+        _, flanc, pas, dos = COFFRET_CABLES
+        return [(self.coffret[0] + flanc + k * pas, self.coffret[2] + dos) for k in range(2)]
+
     def arrivee(self) -> list[tuple[float, float, float]]:
         """Le chemin de l’arrivée : du dos du coffret technique, au-dessus de son
         plateau et des bras, jusque sous le coffret de la nourrice, puis par son
-        fond jusqu’au réducteur."""
+        fond jusqu’au réducteur ; un coude à chaque angle."""
         xt, yt, za = self.technique
         xc = self.x_colonne
         return [(xt, yt, za), (xt, self.y, za), (xc, self.y, za),
                 (xc, self.y, self.dessous + REDUCTEUR_Z[0])]
 
 
-def _tube(chemin, diametre) -> Part.Shape:
-    """Un tube le long d’une polyligne, coudes arrondis (une sphère à chaque coin)."""
-    morceaux = [_cylindre(a, b, diametre) for a, b in zip(chemin, chemin[1:])]
-    morceaux += [Part.makeSphere(diametre / 2, V(*c)) for c in chemin[1:-1]]
-    return morceaux[0].fuse(morceaux[1:]).removeSplitter()
+def troncons(chemin, depart: float, arrivee: float) -> list[tuple]:
+    """Les tubes à couper le long d’un chemin, d’une butée à l’autre : à chaque angle,
+    celle d’un coude ; aux deux bouts, à `depart` et `arrivee` mm du point (vers
+    l’intérieur du chemin ; négatif, au-delà)."""
+    coude = COUDE[1] - EMBOITEMENT
+    fin = len(chemin) - 2
+    return [(_vers(a, b, depart if k == 0 else coude), _vers(b, a, arrivee if k == fin else coude))
+            for k, (a, b) in enumerate(zip(chemin, chemin[1:]))]
+
+
+def _coudes(chemin, designation: str, zone: str, pieces: Collecte) -> None:
+    diametre, bras = COUDE
+    for avant, coin, apres in zip(chemin, chemin[1:], chemin[2:]):
+        coude = Part.makeSphere(diametre / 2, V(*coin)).fuse(
+            [_cylindre(coin, _vers(coin, avant, bras), diametre),
+             _cylindre(coin, _vers(coin, apres, bras), diametre)]).removeSplitter()
+        pieces.ajouter(GROUPE_LAVAGE, designation, RACCORD_PE, "Coude à compression PE 25",
+                       2 * bras, coude, zone)
+
+
+def _places(visible: float, pas: float) -> list[float]:
+    """Des appuis à égale distance, au plus `pas`, sur la longueur visible d’un tube."""
+    if visible < COLLIER_MINIMUM:
+        return []
+    combien = math.ceil(visible / pas - 1e-9)
+    return [visible * (k + 0.5) / combien for k in range(combien)]
+
+
+def attaches(pieces: list[Piece]) -> list[tuple]:
+    """(point de l’axe, nom du tube) de chaque attache de l’arrivée, là où elle passe
+    sur le plateau de la console."""
+    places = []
+    for p in pieces:
+        if p.designation != "Arrivée de la nourrice":
+            continue
+        b = p.forme.BoundBox
+        if b.YLength > b.XLength and b.YLength > b.ZLength:
+            places += [((b.Center.x, b.YMin + EMBOITEMENT + s, b.Center.z), p.nom)
+                       for s in _places(b.YLength - 2 * EMBOITEMENT, ATTACHE_PAS)]
+        elif b.XLength > b.ZLength:  # du premier coude au bord du plateau
+            debut, bord = b.XMin + EMBOITEMENT, pignon.PLATEAU_LARGEUR - pignon.PORTEE
+            places.append((((debut + bord) / 2, b.Center.y, b.Center.z), p.nom))
+    return places
+
+
+def colliers(pieces: list[Piece]) -> list[tuple]:
+    """(point de l’axe, sens vers le mur, nom du tube ou du support) de chaque collier
+    des lignes : dedans, contre le mur que le tube longe ; dehors, sur les supports."""
+    places = []
+    for p in pieces:
+        b = p.forme.BoundBox
+        if p.designation == "Support des lignes":
+            places += [((x, b.YMax + LIGNE_RECUL, b.Center.z + SUPPORT_COLLIER), (0.0, -1.0, 0.0), p.nom)
+                       for x in _x_des_lignes(b.XMin)]
+        if p.designation != "Ligne de lavage" or b.XMin < 0:
+            continue
+        axe = max(range(3), key=lambda k: (b.XLength, b.YLength, b.ZLength)[k])
+        long_ = (b.XLength, b.YLength, b.ZLength)[axe]
+        if axe == 0:
+            vers = (0.0, -1.0, 0.0) if " façade " in p.nom else (0.0, 1.0, 0.0)
+        else:
+            vers = (-1.0, 0.0, 0.0)
+        for s in _places(long_ - 2 * EMBOITEMENT, COLLIER_PAS):
+            point = [b.Center.x, b.Center.y, b.Center.z]
+            point[axe] = (b.XMin, b.YMin, b.ZMin)[axe] + EMBOITEMENT + s
+            places.append((tuple(point), vers, p.nom))
+    return places
+
+
+def _x_des_lignes(x_support: float) -> list[float]:
+    """x des deux montées, depuis le bout d’un support : ils sont au milieu du coffret."""
+    milieu = x_support + SUPPORT[0] - COFFRET_MUR - COFFRET_NOURRICE[0] / 2
+    return [milieu + dx for dx in VANNES_X.values()]
 
 
 def _longueur(chemin) -> float:
     return sum((V(*b) - V(*a)).Length for a, b in zip(chemin, chemin[1:]))
+
+
+def parties_de_la_nourrice(nr: Nourrice) -> dict[str, Part.Shape]:
+    """Les raccords vissés l’un dans l’autre, dans l’ordre du montage : la colonne de
+    tés, 3 mm de mamelon entre deux, puis le tube de 60 et le coude du second départ."""
+    xc, y, z = nr.x_colonne, nr.y, nr.z
+    x2 = nr.x + VANNES_X["arrière"]
+    z0, rayon, depart = nr.dessous, NOURRICE_TUBE / 2, NOURRICE_DEPART
+    demi, branche = TE_REDUIT[0] / 2, TE_REDUIT[1]
+
+    def debout(r, za, zb, x=xc):
+        return Part.makeCylinder(r, zb - za, V(x, y, za))
+
+    def vers_le_second(r, xa, xb):
+        return Part.makeCylinder(r, xa - xb, V(xa, y, z), V(-1, 0, 0))
+
+    zm, zp, filet = z0 + MANOMETRE_Z, z0 + PURGE_Z, MAMELON_TUBE / 2
+    return {
+        "té du manomètre": debout(rayon, zm - demi, zm + demi).fuse(
+            Part.makeCylinder(13, branche, V(xc, y, zm), V(0, 1, 0))),
+        "té de la purge": debout(rayon, zp - demi, zp + demi).fuse(
+            Part.makeCylinder(13, branche, V(xc, y, zp), V(-1, 0, 0))),
+        "té égal": debout(rayon, z - depart, z + depart).fuse(vers_le_second(rayon, xc, xc - depart)),
+        "mamelons": Part.makeCompound([debout(filet, h - MAMELON, h) for h in
+                                       (zm - demi, zp - demi, z - depart)]),
+        "tube de 60": vers_le_second(filet, xc - depart, x2 + depart),
+        "coude": debout(rayon, z, z + depart, x2).fuse(
+            [vers_le_second(rayon, x2 + depart, x2), Part.makeSphere(rayon, V(x2, y, z))]),
+    }
 
 
 def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
@@ -1128,6 +1277,7 @@ def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
     trous = [Part.makeCylinder(PRESSE_ETOUPE / 2, 3 * e, V(xv, yv, z1 - 2 * e))
              for xv, yv, _ in nr.vannes().values()]
     trous.append(Part.makeCylinder(PRESSE_ETOUPE / 2, 3 * e, V(xc, y, z0 - e)))
+    trous += [Part.makeCylinder(COFFRET_CABLES[0] / 2, 3 * e, V(xt, yt, z0 - e)) for xt, yt in nr.cables()]
     coffret = caisse.fuse(plaque).removeSplitter().cut(trous)
     pieces.ajouter(GROUPE_LAVAGE, "Coffret de la nourrice", COFFRET_MATIERE,
                    f"Plaques de PVC 10 mm, {haut}×{larg}×{prof} hors tout", haut, coffret)
@@ -1140,9 +1290,13 @@ def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
 
     # L’arrivée vient du coffret technique (vanne générale et compteur :
     # choix-coffret) et entre par le fond du coffret.
+    # Un raccord à chaque bout (fixations.py), un coude à chaque angle.
     chemin = nr.arrivee()
-    pieces.ajouter(GROUPE_LAVAGE, "Arrivée de la nourrice", PE, "Tube PE 25",
-                   _longueur(chemin), _tube(chemin, LIGNE))
+    butee = RACCORD[1] - EMBOITEMENT
+    for a, b in troncons(chemin, butee, butee):
+        pieces.ajouter(GROUPE_LAVAGE, "Arrivée de la nourrice", PE, "Tube PE 25",
+                       _longueur((a, b)), _cylindre(a, b, LIGNE))
+    _coudes(chemin, "Coude de l’arrivée", "", pieces)
     za, zb = (z0 + h for h in REDUCTEUR_Z)
     bouton, encombrement = REDUCTEUR_CORPS
     reducteur = debout(40, za, zb).fuse(
@@ -1151,16 +1305,10 @@ def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
                    f"3/4″, réglé à {reglage:.1f} bar".replace(".", ","), zb - za, reducteur)
     # La nourrice : la colonne de tés sur le réducteur, puis le mamelon et le
     # coude du second départ.
-    d, depart = NOURRICE_TUBE, NOURRICE_DEPART
-    _, branche = TE_REDUIT
-    zm, zp = z0 + MANOMETRE_Z, z0 + PURGE_Z
-    x2 = nr.x + VANNES_X["arrière"]
-    raccords = debout(d, zb, z + depart).fuse([
-        Part.makeCylinder(d / 2, xc - x2, V(x2, y, z), V(1, 0, 0)), debout(d, z, z + depart, x2),
-        Part.makeSphere(d / 2, V(x2, y, z)), vers_la_porte(26, 0, branche, zm),
-        Part.makeCylinder(13, branche, V(xc, y, zp), V(-1, 0, 0))])
+    branche, zm, zp = TE_REDUIT[1], z0 + MANOMETRE_Z, z0 + PURGE_Z
+    parties = list(parties_de_la_nourrice(nr).values())
     pieces.ajouter(GROUPE_LAVAGE, "Nourrice", LAITON, "Raccords laiton 3/4″, 2 départs",
-                   z + depart - zb + NOURRICE_ENTRAXE, raccords.removeSplitter())
+                   z + NOURRICE_DEPART - zb + NOURRICE_ENTRAXE, parties[0].fuse(parties[1:]).removeSplitter())
     pieces.ajouter(GROUPE_LAVAGE, "Manomètre", MANOMETRE, "0–6 bar, Ø63", 63,
                    vers_la_porte(14, branche, 60, zm).fuse(
                        vers_la_porte(63, 60, 90, zm)).removeSplitter())
@@ -1195,6 +1343,32 @@ def _vers(a, b, longueur):
     d.normalize()
     p = V(*a) + d * longueur
     return p.x, p.y, p.z
+
+
+def _boite_coffret(nr: Nourrice, porte: bool) -> Part.Shape:
+    """Où est le couvercle (porte), ou tout ce qui est devant le corps du coffret."""
+    x0, x1, _, y1, z0, z1 = nr.coffret
+    recul = COFFRET_PORTE + (0 if porte else COFFRET_JOINT)
+    return _boite(x0 - 1, x1 + 1, y1 - recul, y1 + 1, z0 - 1, z1 + 1)
+
+
+def corps_du_coffret(nr: Nourrice, coffret: Part.Shape) -> Part.Shape:
+    """Le coffret sans sa porte : on voit ses organes et sa plaque de montage."""
+    return coffret.cut(_boite_coffret(nr, False))
+
+
+def broche_des_charnieres(nr: Nourrice) -> tuple[float, float]:
+    """(x, y) de l’axe des charnières : au milieu du joint, flanc côté pignon."""
+    return nr.coffret[1], nr.coffret[3] - COFFRET_PORTE - COFFRET_JOINT / 2
+
+
+def porte_du_coffret(nr: Nourrice, coffret: Part.Shape, ouverte: bool = False) -> Part.Shape:
+    """Le couvercle, fermé, ou ouvert d’un quart de tour vers l’arrière."""
+    porte = coffret.common(_boite_coffret(nr, True))
+    if ouverte:
+        x, y = broche_des_charnieres(nr)
+        porte.rotate(V(x, y, 0), V(0, 0, 1), -90)
+    return porte
 
 
 @dataclass(frozen=True)
@@ -1232,6 +1406,24 @@ class Ligne:
         chemin.append((xs[-1] + BOUCHON_DEPASSE, y_mur, z_mur))
         return Ligne(tuple(chemin), xs, y_mur, z_mur)
 
+    def tubes(self) -> list[tuple]:
+        """Chaque tube à couper, de butée à butée : un entre deux coudes, puis, le
+        long du mur, un entre deux tés (ils coupent la ligne, ticket #52)."""
+        *avant, (a, b) = troncons(self.chemin, -EMBOITEMENT, -EMBOITEMENT)
+        te = TE_BUSE[1] / 2 - EMBOITEMENT
+        bouts = [a[0], *(x + s * te for x in self.buses for s in (-1, 1)), b[0]]
+        return avant + [((x0, a[1], a[2]), (x1, a[1], a[2])) for x0, x1 in zip(bouts[::2], bouts[1::2])]
+
+
+def _supports(nr: Nourrice, pieces: Collecte) -> None:
+    """Dehors, derrière les deux montées, de quoi poser leurs colliers."""
+    largeur, epaisseur, hauteur = SUPPORT
+    y1 = nr.y - LIGNE_RECUL
+    for dz in SUPPORT_Z:
+        z = nr.coffret[5] + dz
+        pieces.ajouter(GROUPE_LAVAGE, "Support des lignes", CONTREPLAQUE, f"15 mm, largeur {hauteur}", largeur,
+                       _boite(-abri.EXT - largeur, -abri.EXT, y1 - epaisseur, y1, z - hauteur / 2, z + hauteur / 2))
+
 
 def _ligne(ligne: Ligne, mur: str, vanne, pieces: Collecte) -> None:
     zone = f"zone {mur}"
@@ -1243,16 +1435,10 @@ def _ligne(ligne: Ligne, mur: str, vanne, pieces: Collecte) -> None:
     pieces.ajouter(GROUPE_LAVAGE, "Raccord de la vanne", RACCORD_PE,
                    "Raccord à compression PE 25 × ¾″ mâle", RACCORD[1],
                    Part.makeCylinder(RACCORD[0] / 2, RACCORD[1], V(x_v, y_v, z_v)), zone)
-    for a, b in zip(chemin, chemin[1:]):
+    for a, b in ligne.tubes():
         pieces.ajouter(GROUPE_LAVAGE, "Ligne de lavage", PE, "Tube PE 25", (V(*b) - V(*a)).Length,
                        _cylindre(a, b, LIGNE), zone)
-    diametre, bras = COUDE
-    for avant, coin, apres in zip(chemin, chemin[1:], chemin[2:]):
-        coude = Part.makeSphere(diametre / 2, V(*coin)).fuse(
-            [_cylindre(coin, _vers(coin, avant, bras), diametre),
-             _cylindre(coin, _vers(coin, apres, bras), diametre)]).removeSplitter()
-        pieces.ajouter(GROUPE_LAVAGE, "Coude de la ligne", RACCORD_PE, "Coude à compression PE 25",
-                       2 * bras, coude, zone)
+    _coudes(chemin, "Coude de la ligne", zone, pieces)
     pieces.ajouter(GROUPE_LAVAGE, "Bouchon de la ligne", RACCORD_PE, "Bouchon à compression PE 25",
                    BOUCHON[1], _cylindre((x_fin, y_mur, z_mur),
                                          (x_fin + BOUCHON[1], y_mur, z_mur), BOUCHON[0]), zone)
@@ -1293,6 +1479,7 @@ def nettoyage(p: Parametres) -> list[Piece]:
     _filtre(co, pieces)
     nr = Nourrice.depuis(p, co)
     _nourrice(nr, hydraulique(p).reglage, pieces)
+    _supports(nr, pieces)
     imp = abri.Implantation(p)
     for mur, vanne in nr.vannes().items():
         _ligne(Ligne.depuis(imp, mur, vanne), mur, vanne, pieces)

@@ -1,6 +1,7 @@
 """Où va chaque fixation du Tapis et des bacs de rétention (`tapis`, ticket #50),
-des Bacs à fientes et du filtre (`bacs`, ticket #51) : un emplacement par vis,
-boulon, écrou, rondelle, équerre, charnière, ressort, raccord…, calculé depuis
+des Bacs à fientes et du filtre (`bacs`, ticket #51), du Lavage (`lavage`, ticket
+#52) : un emplacement par vis, boulon, écrou, rondelle, équerre, charnière, ressort,
+raccord, collier…, calculé depuis
 les cotes du modèle (alektor/nettoyage.py).
 
 Le modèle ne dessine pas la visserie du nettoyage, et la liste chiffrée la
@@ -22,7 +23,7 @@ from dataclasses import dataclass
 import FreeCAD
 import Part
 
-from alektor import nettoyage as n, pignon
+from alektor import abri, nettoyage as n, pignon
 from alektor.modele import Modele
 from alektor.notice import Point
 
@@ -417,3 +418,234 @@ def _grille(poser, co, k, b) -> None:
             _boite(x1, xb + 1.5, ya, yb, haut - 1.5, haut)).removeSplitter()
         poser("appuis des grilles", PATTE_GRILLE, (x1, yp, haut), BAS, sur, patte)
         poser("boulons des grilles", BOULON_GRILLE, (xb + 1.5, yp, bord - sous), VERS_PIGNON, sur)
+
+
+# --- Le Lavage --------------------------------------------------------------------------
+
+M4, ECROU_M4 = "INOX-TH-M4x25", "INOX-ECROU-FREIN-M4"
+RACCORD_PE = "RACCORD-PE-25-M34"
+COFFRET = "Coffret de la nourrice 1"
+
+
+def _cylindre(centre, rayon, longueur, axe, creux=0.0) -> Part.Shape:
+    """Un cylindre, ou une bague, posé sur `centre` et tourné vers `axe`."""
+    forme = Part.makeCylinder(rayon, longueur, V(*centre), V(*axe))
+    return forme.cut(Part.makeCylinder(creux, longueur, V(*centre), V(*axe))) if creux else forme
+
+
+def nourrice(modele: Modele) -> n.Nourrice:
+    p = modele.parametres
+    return n.Nourrice.depuis(p, n.Console.depuis(p, n.Plenum.depuis(p)))
+
+
+def lavage(modele: Modele) -> dict[str, tuple[Emplacement, ...]]:
+    """Les emplacements du bloc « Lavage », par lot."""
+    nr = nourrice(modele)
+    bloc = modele.groupe(n.GROUPE_LAVAGE)
+    lots, poser = _collecte({x.nom for x in modele.pieces})
+    _coffret(poser, nr)
+    _arrivee(poser, nr, bloc)
+    _organes(poser, nr)
+    _supports(poser, bloc)
+    for lot, places in colliers_des_lignes(bloc).items():
+        for point, vers, axe, sur in places:
+            poser(lot, "COLLIER-PE-25", point, vers, sur, _collier_de_tube(point, vers, axe))
+            pied = tuple(c + v * (n.LIGNE_RECUL - 4) for c, v in zip(point, vers))
+            poser(lot, VIS_30, pied, vers, sur)
+    return {lot: tuple(places) for lot, places in lots.items()}
+
+
+def colliers_des_lignes(bloc) -> dict[str, list]:
+    """Les colliers des lignes, par lot : (point de l’axe, sens vers le mur, sens du
+    tube, pièce qui le porte). Dehors, sur les supports ; dedans, une montée à part."""
+    boites = {p.nom: p.forme.BoundBox for p in bloc}
+    lots: dict[str, list] = {}
+    for point, vers, sur in n.colliers(bloc):
+        b = boites[sur]
+        if sur.startswith("Support"):
+            lot, axe = "colliers dehors", HAUT
+        elif b.ZLength > max(b.XLength, b.YLength):
+            lot, axe = "colliers des montées", HAUT
+        else:
+            lot = "colliers façade" if " façade " in sur else "colliers arrière"
+            axe = VERS_ARRIERE if vers[0] else VERS_FOND
+        lots.setdefault(lot, []).append((point, vers, axe, sur))
+    return lots
+
+
+def _collier_de_tube(point, vers, axe) -> Part.Shape:
+    """Un collier clip : sa bague autour du tube, son pied jusqu’au mur."""
+    largeur, diametre = n.COLLIER
+    depart = tuple(c - a * largeur / 2 for c, a in zip(point, axe))
+    bague = _cylindre(depart, diametre / 2, largeur, axe, n.LIGNE / 2)
+    coins = []
+    for c, v, a in zip(point, vers, axe):
+        if v:
+            coins.append(sorted((c + v * diametre / 2, c + v * n.LIGNE_RECUL)))
+        else:
+            coins.append((c - largeur / 2, c + largeur / 2))
+    (x0, x1), (y0, y1), (z0, z1) = coins
+    return bague.fuse(_boite(x0, x1, y0, y1, z0, z1)).removeSplitter()
+
+
+def _coffret(poser, nr) -> None:
+    x0, x1, y0, y1, z0, z1 = nr.coffret
+    e = n.COFFRET_PAROI
+
+    def boulon(lot, dehors, dedans, sens, sur=COFFRET):
+        poser(lot, M4, dehors, sens, sur)
+        poser(lot, ECROU_M4, dedans, tuple(-c for c in sens), sur)
+
+    # Les charnières, sur le flanc côté pignon : une aile sur le corps, l’autre sur
+    # le retour de la porte, la broche au milieu du joint.
+    ouverte, ep = n.CHARNIERE
+    le_long, travers = n.CHARNIERE_TROUS
+    xb, yb = n.broche_des_charnieres(nr)
+    for h in n.CHARNIERE_Z:
+        z = z0 + h
+        forme = _boite(xb, xb + ep, yb - ouverte / 2, yb + ouverte / 2, z - ouverte / 2, z + ouverte / 2).fuse(
+            Part.makeCylinder(1.5, ouverte, V(xb + ep, yb, z - ouverte / 2)))
+        poser("charnières", "CHARNIERE-INOX-40", (xb + ep, yb, z), VERS_PIGNON, COFFRET, forme)
+        for y in (yb - travers / 2, yb + travers / 2):
+            for dz in (-le_long / 2, le_long / 2):
+                boulon("charnières", (xb + ep, y, z + dz), (xb - e, y, z + dz), VERS_PIGNON)
+    # Les grenouillères, dessus et dessous.
+    longueur, largeur, haut = n.GRENOUILLERE
+    xg = x0 + n.GRENOUILLERE_X
+    for z, dehors in ((z1, 1), (z0, -1)):
+        forme = _boite(xg - largeur / 2, xg + largeur / 2, yb - 57, yb - 57 + longueur, z, z + dehors * haut)
+        sens = (0.0, 0.0, float(-dehors))
+        poser("grenouillères", "GRENOUILLERE-INOX-90", (xg, yb, z), sens, COFFRET, forme)
+        for s in n.GRENOUILLERE_TROUS:
+            boulon("grenouillères", (xg, yb + s, z + dehors * ep), (xg, yb + s, z - dehors * e), sens)
+    # Le joint, sur la tranche du corps.
+    yj = y1 - n.COFFRET_PORTE - n.COFFRET_JOINT
+    joint = _boite(x0, x1, yj, yj + n.COFFRET_JOINT, z0, z1).cut(
+        _boite(x0 + e, x1 - e, yj, yj + n.COFFRET_JOINT, z0 + e, z1 - e))
+    poser("joint", "JOINT-EPDM-15x5", (x0, yj, (z0 + z1) / 2), VERS_FACADE, COFFRET, joint)
+    # Les presse-étoupes : le corps dehors, le contre-écrou dedans.
+    diametre, dehors_h, ecrou = n.PRESSE_ETOUPE_CORPS
+    passages = [(xv, z1, 1) for xv, _, _ in nr.vannes().values()] + [(nr.x_colonne, z0, -1)]
+    for x, z, dehors in passages:
+        forme = _cylindre((x, nr.y, z), diametre / 2, dehors_h, (0, 0, dehors), n.LIGNE / 2 + 0.5).fuse(
+            _cylindre((x, nr.y, z - dehors * e), diametre / 2, ecrou, (0, 0, -dehors), n.LIGNE / 2 + 0.5))
+        poser("presse-étoupes", "PRESSE-ETOUPE-M40", (x, nr.y, z), (0.0, 0.0, float(-dehors)), COFFRET, forme)
+    # Les deux équerres : une aile au mur, l’autre dessus, ou dessous.
+    for z, dehors in ((z1, 1), (z0, -1)):
+        _equerre_du_coffret(poser, nr, z, dehors)
+
+
+def equerre_du_coffret(nr, z: float, dehors: int) -> Part.Shape:
+    largeur, aile, ep = n.COFFRET_EQUERRE
+    mur, y0 = -abri.EXT, nr.coffret[2]
+    return _boite(mur - aile, mur, y0, y0 + largeur, z, z + dehors * ep).fuse(
+        _boite(mur - ep, mur, y0, y0 + largeur, z, z + dehors * aile)).removeSplitter()
+
+
+def _equerre_du_coffret(poser, nr, z, dehors) -> None:
+    ep = n.COFFRET_EQUERRE[2]
+    mur, y0 = -abri.EXT, nr.coffret[2]
+    y_mur, y_coffret = (y0 + s for s in n.COFFRET_EQUERRE_Y)
+    poser("équerres du coffret", EQUERRE, (mur, y_mur, z + dehors * 15), VERS_FOND, COFFRET,
+          equerre_du_coffret(nr, z, dehors))
+    for s in n.COFFRET_EQUERRE_MUR:
+        poser("vis du coffret", VIS_100, (mur - ep, y_mur, z + dehors * s), VERS_FOND, COFFRET)
+    sens = (0.0, 0.0, float(-dehors))
+    for s in n.COFFRET_EQUERRE_COFFRET:
+        poser("équerres du coffret", M4, (mur - s, y_coffret, z + dehors * ep), sens, COFFRET)
+        poser("équerres du coffret", ECROU_M4, (mur - s, y_coffret, z - dehors * n.COFFRET_PAROI),
+              (0.0, 0.0, float(dehors)), COFFRET)
+
+
+def _arrivee(poser, nr, bloc) -> None:
+    diametre, longueur = n.RACCORD
+    xt, yt, za = nr.technique
+    poser("raccord du coffret technique", RACCORD_PE, (xt, yt, za), VERS_FACADE, "Arrivée de la nourrice 1",
+          _cylindre((xt, yt, za), diametre / 2, longueur, VERS_ARRIERE))
+    bas = nr.dessous + n.REDUCTEUR_Z[0]
+    poser("raccord du réducteur", RACCORD_PE, (nr.x_colonne, nr.y, bas), HAUT, "Réducteur de pression 1",
+          _cylindre((nr.x_colonne, nr.y, bas), diametre / 2, longueur, BAS))
+    # Une attache fait le tour du tube et d’une barre de liaison du caillebotis.
+    plateau = nr.dessous - n.COFFRET_DESSOUS + pignon.MARGE + pignon.BRAS[1] + pignon.REHAUSSE[1] + pignon.PLATEAU
+    for (x, y, z), sur in n.attaches(bloc):
+        r, bas_z = n.LIGNE / 2, plateau - 10
+        if y > yt and abs(y - nr.y) > 1:  # le tube va vers l’arrière
+            forme = _boite(x - r - 1.5, x + r + 1.5, y - 4.5, y + 4.5, bas_z, z + r + 1.5).cut(
+                _boite(x - r, x + r, y - 4.5, y + 4.5, bas_z + 1.5, z + r))
+        else:
+            forme = _boite(x - 4.5, x + 4.5, y - r - 1.5, y + r + 1.5, bas_z, z + r + 1.5).cut(
+                _boite(x - 4.5, x + 4.5, y - r, y + r, bas_z + 1.5, z + r))
+        poser("attaches", "ATTACHE-UV-9x185", (x, y, z + r), BAS, sur, forme)
+
+
+def _organes(poser, nr) -> None:
+    xc, y, z, z0 = nr.x_colonne, nr.y, nr.z, nr.dessous
+    parties = n.parties_de_la_nourrice(nr)
+    demi = n.TE_REDUIT[0] / 2
+    zm, zp = z0 + n.MANOMETRE_Z, z0 + n.PURGE_Z
+    sur = "Nourrice 1"
+    for nom, zt in (("té du manomètre", zm), ("té de la purge", zp)):
+        poser("tés réduits", "TE-LAITON-34-12", (xc, y, zt), BAS, sur, parties[nom])
+        poser("tés réduits", "MAMELON-LAITON-34", (xc, y, zt - demi - n.MAMELON / 2), HAUT, sur)
+    poser("té égal", "MAMELON-LAITON-34", (xc, y, z - n.NOURRICE_DEPART - n.MAMELON / 2), HAUT, sur)
+    x2 = nr.x + n.VANNES_X["arrière"]
+    poser("second départ", "MAMELON-LAITON-34x60", (nr.x, y, z), VERS_PIGNON, sur, parties["tube de 60"])
+    poser("second départ", "COUDE-LAITON-34", (x2, y, z), VERS_PIGNON, sur, parties["coude"])
+    branche = n.TE_REDUIT[1]
+    poser("réduction", "REDUCTION-LAITON-12-14", (xc, y + branche, zm), VERS_FACADE, sur,
+          _cylindre((xc, y + branche, zm), 11.5, 10, VERS_ARRIERE))
+    largeur, longueur, hauteur = n.VANNE_CORPS
+    mx, mz, my = n.VANNE_MOTEUR
+    for mur, (xv, yv, zv) in nr.vannes().items():
+        vanne = f"Vanne à bille motorisée zone {mur} 1"
+        poser("mamelons des vannes", "MAMELON-LAITON-34", (xv, yv, zv - longueur - n.MAMELON / 2), HAUT, vanne)
+        milieu, ym = zv - longueur / 2, yv - n.VANNE_PIED + hauteur
+        poser("servomoteurs", "SERVOMOTEUR-24V-S90", (xv, ym, milieu), VERS_FACADE, vanne,
+              _boite(xv - mx / 2, xv + mx / 2, ym, ym + my, milieu - mz / 2, milieu + mz / 2))
+        bas = milieu - mz / 2
+        poser("câbles", "CABLE-M12-5", (xv, ym + my / 2, bas), HAUT, vanne,
+              _cylindre((xv, ym + my / 2, bas - 40), 7.5, 40, HAUT))
+    # Les colliers : la tête du boulon derrière le dos du coffret, l’écrou contre la
+    # plaque, l’embase du collier au bout.
+    d, e = n.RONDELLE_M8
+    dos, face = nr.coffret[2], nr.coffret[2] + n.COFFRET_PAROI + n.COFFRET_PLAQUE
+    lot = "colliers de la nourrice"
+    for h in n.NOURRICE_COLLIERS:
+        zc = z0 + h
+        rayon = n.NOURRICE_TUBE / 2
+        forme = _cylindre((xc, y, zc - 10), rayon + 6, 20, HAUT, rayon).fuse(
+            _cylindre((xc, y - rayon - 18, zc), 7, 13, VERS_ARRIERE))
+        poser(lot, "COLLIER-ISO-33", (xc, y, zc), VERS_FACADE, sur, forme)
+        poser(lot, "INOX-TH-M8x50", (xc, dos - e, zc), VERS_ARRIERE, COFFRET)
+        for yr, sens in ((dos, VERS_FACADE), (face, VERS_ARRIERE)):
+            poser(lot, "INOX-RONDELLE-M8", (xc, yr, zc), tuple(-c for c in sens), COFFRET,
+                  _cylindre((xc, yr, zc), d / 2, e, sens))
+        poser(lot, "INOX-ECROU-FREIN-M8", (xc, face + e, zc), VERS_FACADE, COFFRET)
+
+
+def equerre_de_support(support) -> Part.Shape:
+    """Derrière le support : une aile contre son dos, l’autre au mur, vers la façade.
+    `support` : la boîte de la planche."""
+    largeur, aile, ep = n.COFFRET_EQUERRE
+    mur, dos = support.XMax, support.YMin
+    z = support.Center.z + n.SUPPORT_EQUERRE
+    return _boite(mur - aile, mur, dos - ep, dos, z - largeur / 2, z + largeur / 2).fuse(
+        _boite(mur - ep, mur, dos - aile, dos, z - largeur / 2, z + largeur / 2)).removeSplitter()
+
+
+def _supports(poser, bloc) -> None:
+    ep = n.COFFRET_EQUERRE[2]
+    du_dos, ecart = n.SUPPORT_VIS_MUR
+    du_mur, demi = n.SUPPORT_VIS
+    for p in bloc:
+        if p.designation != "Support des lignes":
+            continue
+        b = p.forme.BoundBox
+        z = b.Center.z + n.SUPPORT_EQUERRE
+        poser("équerres des supports", EQUERRE, (b.XMax, b.YMin - 30, z), VERS_FOND, p.nom,
+              equerre_de_support(b))
+        for dz in (-ecart, ecart):
+            poser("vis des supports", VIS_100, (b.XMax - ep, b.YMin - du_dos, z + dz), VERS_FOND, p.nom)
+        for dz in (-demi, demi):
+            poser("équerres des supports", M4, (b.XMax - du_mur, b.YMax, z + dz), VERS_FACADE, p.nom)
+            poser("équerres des supports", ECROU_M4, (b.XMax - du_mur, b.YMin - ep, z + dz), VERS_ARRIERE, p.nom)

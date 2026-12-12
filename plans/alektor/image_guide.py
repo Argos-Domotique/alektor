@@ -372,11 +372,18 @@ def _tracer_cotes(feuille: Feuille, cadrage: Cadrage, cotes) -> None:
 
 
 def _renvoi(feuille, genre, lignes, corps, couleur, centres, cibles) -> None:
-    """Une étiquette d’une ou deux lignes, reliée à sa cible la plus proche."""
+    """Une étiquette d’une ou deux lignes, reliée à sa cible la plus proche, ou à la
+    suivante si un repère la couvre déjà."""
     largeur = max(largeur_texte(t, corps, True) for t in lignes) + 8
     hauteur = len(lignes) * (corps + 2)
-    meilleur = min(cibles, key=lambda c: (round(min(math.dist(c, p) for p in centres), 1), c))
-    x, y = feuille.placer(genre, " ".join(lignes), largeur, hauteur, centres, meilleur)
+    cibles = sorted(cibles, key=lambda c: (round(min(math.dist(c, p) for p in centres), 1), c))
+    for meilleur in cibles:
+        try:
+            x, y = feuille.placer(genre, " ".join(lignes), largeur, hauteur, centres, meilleur)
+            break
+        except ImageIllisible:
+            if meilleur is cibles[-1]:
+                raise
     # La ligne part du bord du texte.
     dx, dy = meilleur[0] - x, meilleur[1] - y
     t = min((largeur / 2 / abs(dx)) if dx else 9.0, (hauteur / 2 / abs(dy)) if dy else 9.0, 1.0)
@@ -425,7 +432,7 @@ def _symbole(cadrage: Cadrage, e, pleine=False) -> str:
     x, y = cadrage.ecran(e.point)
     u, v, w = axes(cadrage.direction)
     sens = V(*e.sens)
-    if e.reference.startswith(("AXE", "TIGE")):  # dessinés avec leur pièce : un point le désigne
+    if e.reference.startswith(("AXE", "TIGE", "MAMELON")):  # dessinés avec leur pièce : un point le désigne
         return f'<circle class="visserie" cx="{nombre(x)}" cy="{nombre(y)}" r="3" fill="{COULEUR_VISSERIE}"/>'
     if "ECROU" in e.reference:
         coins = " ".join(f"{nombre(x + 5 * math.cos(math.radians(60 * k)))},"
@@ -629,8 +636,9 @@ def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) ->
         feuille = Feuille((BORD, BORD, LARGEUR - BORD, HAUTEUR - BORD), interdites=[VIGNETTE])
     feuille.dessin += _segments(cadrage, plan.poses + plan.deja)
     svg = _dessin(plan, cadrage)
-    if vue.direction in COTES_DU_PLAN:
-        gauche, droite, bas = (t.format(*guide.bouts) for t in COTES_DU_PLAN[vue.direction])
+    bouts = guide.bouts if vue.bouts is None else vue.bouts
+    if vue.direction in COTES_DU_PLAN and bouts:
+        gauche, droite, bas = (t.format(*bouts) for t in COTES_DU_PLAN[vue.direction])
         _legende(feuille, gauche, BORD, 18, "start")
         _legende(feuille, droite, LARGEUR - BORD, 18, "end")
         if detail.loupe:
@@ -658,7 +666,7 @@ def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) ->
         feuille.svg += [_symbole(cadrage, e) for e in posees
                         if e.reference in dans_la_loupe and e.forme is None]
 
-    vignette, etiquette_vignette = _vignette(modele, guide, numero, detail.vignette)
+    vignette, etiquette_vignette = _vignette(modele, guide, numero, detail)
     etiquettes = feuille.etiquettes + [etiquette_vignette] + (gros_plan[0].etiquettes if gros_plan else [])
     cotes = feuille.cotes + (gros_plan[0].cotes if gros_plan else [])
     corps = svg + feuille.svg + (gros_plan[2] if gros_plan else []) + vignette
@@ -743,14 +751,14 @@ def _tracer_loupe(modele, guide, numero, detail, vue, posees, avant, cadrage, fe
 _VIGNETTES: dict[tuple, tuple[list, list]] = {}
 
 
-def _vignette(modele, guide, numero, direction):
+def _vignette(modele, guide, numero, detail):
     """« Déjà monté » : le bloc entier à ce moment du montage, en gris, ce que
     travaille la sous-étape, à sa place définitive, en orange."""
-    etapes = guide.sous_etapes
-    en_cours = {p.nom for p in pieces(modele, etapes[numero - 1].pieces)}
+    etapes, direction = guide.sous_etapes, detail.vignette
+    orange = pieces(modele, etapes[numero - 1].pieces + detail.vignette_montre)
+    en_cours = {p.nom for p in orange}
     avant = [p for s in etapes[:numero - 1] if s.pose for p in pieces(modele, s.pieces)]
     gris = pieces(modele, guide.situe) + [p for p in avant if p.nom not in en_cours]
-    orange = [p for p in pieces(modele, etapes[numero - 1].pieces)]
     cle = (id(modele), tuple(p.nom for p in gris), tuple(p.nom for p in orange), direction)
     if cle not in _VIGNETTES:
         _VIGNETTES.clear()  # les sous-étapes qui se suivent partagent souvent la leur

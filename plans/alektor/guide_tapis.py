@@ -940,6 +940,9 @@ def _cotes_tapis(modele: Modele) -> dict[str, object]:
         cale_fond_pose = "Pas de cale au fond : ébavurer l’entaille au papier de verre."
         cale_fond_percage = "Pas de cale au fond : rien à percer, passer à l’étape suivante."
     vis_courtes = sum(1 for _, r in n.vis_du_fond(b.longueur) if r == _VIS_30)
+    fond_decoupe = " et ".join(f"{largeur} × {m} mm" for m in morceaux)
+    if len(morceaux) > 1:
+        fond_decoupe += ", la seconde dans la chute ou dans l’autre panneau"
     return {
         "bandes": len(pieces(modele, ("Bande du tapis ",))),
         "tasseaux": len(pieces(modele, ("Tasseau de bac " + _B1,))),
@@ -952,8 +955,8 @@ def _cotes_tapis(modele: Modele) -> dict[str, object]:
         "porte_a_faux": mm(b.boite("Poutre y1").XMin - b.x0),
         "fond_largeur": largeur,
         "fond_long": fond.longueur_mm,
-        "fond_decoupe": " et ".join(f"{largeur} × {m} mm" for m in morceaux)
-        + (", la seconde dans la chute ou dans l’autre panneau" if len(morceaux) > 1 else ""),
+        "fond_decoupe": fond_decoupe,
+        "ctbx_decoupe": f"par bande, {fond_decoupe}, bout à bout sur les tasseaux",
         "evacuation": n.EVACUATION,
         "ev_percage": n.EVACUATION_PERCAGE,
         "ev_collerette": n.EVACUATION_COLLERETTE[0],

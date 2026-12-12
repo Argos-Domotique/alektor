@@ -156,7 +156,9 @@ def test_le_lavage_se_monte_dans_le_sens_de_l_eau(modele):
     assert [premiere[d] for d in ordre] == sorted(premiere[d] for d in ordre)
     assert premiere["Nourrice"] < premiere["Manomètre"] < premiere["Raccord de la vanne"]
     assert premiere["Nourrice"] < premiere["Robinet de purge"] < premiere["Raccord de la vanne"]
-    assert premiere["Coude de la ligne"] == premiere["Ligne de lavage"]
+    # On coupe les tubes d’une ligne, puis on les monte avec leurs coudes.
+    assert premiere["Coude de la ligne"] == premiere["Ligne de lavage"] + 1
+    assert premiere["Support des lignes"] < premiere["Ligne de lavage"]
     reglages = [s["numero"] for s in donnees["sous_etapes"] if not s["pose"]]
     assert reglages[0] < premiere["Ligne de lavage"]
     assert reglages[-1] == len(donnees["sous_etapes"])

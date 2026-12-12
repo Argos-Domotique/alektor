@@ -61,6 +61,9 @@ class Vue:
     cadre: tuple[str, ...] = ()
     marge: float = 300.0
     direction: tuple[float, float, float] = COTE_PIGNON
+    # Les deux bouts le long de x de cette vue, si ce ne sont pas ceux du guide ; ()
+    # pour ce qui se fait à l’établi, hors de sa place : aucun côté à nommer.
+    bouts: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -158,6 +161,9 @@ class Detail:
     decor: tuple = ()  # de même, en gris
     axes: tuple[tuple[Point, Point], ...] = ()  # lignes tracées au crayon, en tirets
     vignette: tuple[float, float, float] = COTE_PIGNON  # d’où l’on voit « Déjà monté »
+    # Ce que la vignette montre en orange de plus que les pièces de la sous-étape : le
+    # coffret fermé qui les cache.
+    vignette_montre: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
