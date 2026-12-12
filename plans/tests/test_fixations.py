@@ -1,5 +1,5 @@
 """Où va chaque vis, boulon et écrou du Tapis et des bacs de rétention (ticket
-#50) : un emplacement chacun, calculé depuis le modèle, autant que la liste
+#50), des Bacs à fientes et du filtre (ticket #51) : un emplacement chacun, calculé depuis le modèle, autant que la liste
 chiffrée en compte, et aucun qui touche ce qu’il ne doit pas toucher."""
 
 from collections import Counter
@@ -33,12 +33,20 @@ def lots(modele):
     return fixations.tapis(modele)
 
 
-def test_chaque_fixation_chiffree_a_son_emplacement(modele, lots):
-    places = Counter(e.reference for lot in lots.values() for e in lot)
+@pytest.fixture(scope="module")
+def console(modele):
+    return fixations.bacs(modele)
+
+
+@pytest.mark.parametrize("groupe, placer", [(nettoyage.GROUPE_TAPIS, fixations.tapis),
+                                            (nettoyage.GROUPE_BACS, fixations.bacs)])
+def test_chaque_fixation_chiffree_a_son_emplacement(modele, groupe, placer):
+    places = Counter(e.reference for lot in placer(modele).values() for e in lot
+                     if e.reference not in fixations.FOURNIES)
     chiffrees = Counter()
     for ligne in chiffrer(modele, table_versionnee()).lignes:
-        if (ligne.groupe == nettoyage.GROUPE_TAPIS and ligne.categorie == "Quincaillerie"
-                and ligne.mesure == "u"):
+        if (ligne.groupe == groupe and ligne.categorie == "Quincaillerie" and ligne.mesure == "u"
+                and ligne.reference not in fixations.CONSOMMABLES):
             chiffrees[ligne.reference] += round(ligne.quantite)
     assert places == chiffrees
 
@@ -58,11 +66,17 @@ def _corps(e):
     return Part.makeCylinder(diametre / 2, longueur, V(*e.point), V(*e.sens))
 
 
-def test_chaque_fixation_est_sur_la_piece_qu_elle_nomme(modele, lots):
+def test_chaque_fixation_est_sur_la_piece_qu_elle_nomme(modele, lots, console):
     par_nom = {p.nom: p for p in modele.pieces}
-    for lot in lots.values():
+    places = [e for lot in [*lots.values(), *console.values()] for e in lot]
+    # Les pattes soudées d’une pièce en font partie : la vis du capot les traverse.
+    pattes = [(e.sur, e.forme.BoundBox) for e in places if e.reference in fixations.FOURNIES and e.forme]
+    for lot in [*lots.values(), *console.values()]:
         for e in lot:
             boite = par_nom[e.sur].forme.BoundBox
+            for sur, patte in pattes:
+                if sur == e.sur:
+                    boite.add(patte)
             boite.enlarge(20)
             assert boite.isInside(V(*e.point)), (e.reference, e.sur, e.point)
 
@@ -105,3 +119,85 @@ def test_les_vis_du_fond_ne_ressortent_pas_sous_les_tasseaux(modele, lots):
     chassis = modele.parametres.hauteur_plancher * 1000
     for e in lots["fond"]:
         assert _corps(e).BoundBox.ZMin > chassis - 5, (e.reference, e.point)
+
+
+# --- Les Bacs à fientes et le filtre (ticket #51) ------------------------------------
+
+# Tête (sur angles) et corps hors tout, de la face serrée : ce que la vis occupe.
+BOULONS = {"INOX-TH-M8x50": (15, 5.3, 8, 50), "INOX-TH-M8x80": (15, 5.3, 8, 80)}
+ECROU_M8 = (15, 8.5)
+
+
+def _volume(e):
+    """Ce qu’occupe une fixation de la console."""
+    p, sens = V(*e.point), V(*e.sens)
+    if e.forme is not None:
+        return e.forme
+    if e.reference in BOULONS:
+        tete, haut, corps, longueur = BOULONS[e.reference]
+        return Part.makeCylinder(tete / 2, haut, p - sens * haut, sens).fuse(
+            Part.makeCylinder(corps / 2, longueur, p, sens))
+    if "ECROU" in e.reference:
+        return Part.makeCylinder(ECROU_M8[0] / 2, ECROU_M8[1], p - sens * ECROU_M8[1], sens)
+    if e.reference == "VIS-AUTOFOREUSE-4.8x19":
+        return Part.makeCylinder(2.4, 19, p, sens)
+    return None
+
+
+def test_les_boulons_du_berceau_ne_se_touchent_pas_et_laissent_passer_les_bacs(modele, console):
+    """Les deux boulons d’une équerre ne se gênent pas, et rien du berceau
+    n’entre dans la course d’un bac, qui se tire jusqu’au-delà des bras."""
+    equerres = [(e, _volume(e)) for e in console["équerres des traverses"] if e.forme is None]
+    bras = [(e, _volume(e)) for e in console["boulons des bras"] if e.forme is None]
+    assert equerres and bras
+    for e, a in equerres:
+        for f, b in bras:
+            if a.BoundBox.intersect(b.BoundBox):
+                assert a.common(b).Volume < 1e-3, (e, f)
+    courses = []
+    for p in modele.groupe(nettoyage.GROUPE_BACS):
+        if p.designation == "Bac à fientes":
+            b = p.forme.BoundBox
+            courses.append(Part.makeBox(1000, b.YLength, b.ZLength, V(b.XMax - 1000, b.YMin, b.ZMin)))
+    for lot in ("équerres des traverses", "boulons des bras", "pattes du capot", "vis des glissières"):
+        for e in console[lot]:
+            for course in courses:
+                volume = _volume(e)
+                if volume.BoundBox.intersect(course.BoundBox):
+                    assert volume.common(course).Volume < 1e-3, (lot, e.sur, e.point)
+
+
+# Ce que chaque lot dessiné peut toucher ou pénétrer : la pièce où il s’emboîte.
+EMBOITE = {
+    "équerres des traverses": (),
+    "boulons des bras": (),
+    "pattes du capot": ("Capot des bacs à fientes",),
+    "embouts": (), "tronçons": (), "réductions": (),
+    "manchons": ("Drain d’épandage",),
+    "colliers": ("Chaussette filtrante",),
+    "appuis des grilles": ("Grille filtrante",),
+}
+
+
+def test_aucune_fixation_dessinee_n_entre_dans_une_piece(modele, console):
+    """Le guide dit où poser chaque équerre, patte et raccord : il faut que la
+    place soit libre sur le vrai bloc."""
+    autour = modele.groupe(nettoyage.GROUPE_BACS) + modele.groupe("Console du pignon technique")
+    avec_forme = {lot for lot, es in console.items() if any(e.forme is not None for e in es)}
+    assert avec_forme == set(EMBOITE)
+    for lot, permises in EMBOITE.items():
+        for e in console[lot]:
+            if e.forme is None:
+                continue
+            for p in autour:
+                if p.designation in permises or not p.forme.BoundBox.intersect(e.forme.BoundBox):
+                    continue
+                assert p.forme.common(e.forme).Volume < 1, (lot, e.reference, p.nom)
+
+
+def test_un_boulon_de_bras_serre_les_deux_equerres_qui_se_font_face(modele, console):
+    bras = [p for p in modele.pieces if p.designation == "Bras de console"]
+    traverses = [p for p in modele.pieces if p.designation == "Traverse de berceau"]
+    boulons = [e for e in console["boulons des bras"] if e.reference == "INOX-TH-M8x80"]
+    assert len(boulons) == 2 * len(bras)
+    assert len(traverses) == 2 * (len(bras) - 1)

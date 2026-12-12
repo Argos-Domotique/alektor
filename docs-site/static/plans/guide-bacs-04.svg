@@ -1,9 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 579 400" width="579" height="400" role="img">
-<title>Bacs à fientes et filtre, sous-étape 4 : Poser le capot, vue tirée du modèle</title>
-<path class="deja" d="M51.1 188.5L51.1 175.7M51.1 175.7L51.9 175.4M51.9 187.9L51.9 176.3M51.9 187.9L51.9 139.2M51.9 176.3L51.1 175.7M59.7 194.6L51.1 188.5M59.7 194.6L59.7 193.3M59.7 194.6L60.9 194.2M59.7 193.3L51.9 187.9M159.4 264.8L159.4 263.5M167.2 268.9L51.9 187.9M167.2 268.9L159.4 263.5M167.2 268.9L167.2 257.4M167.2 268.9L167.2 220.3M167.2 257.4L173 255.3M168.1 270.8L159.4 264.8M168.1 270.8L168.1 258M168.1 270.8L172.1 269.4M168.1 258L167.2 257.4M168.1 258L173 256.2M172.1 273.7L172.1 260.8M172.1 260.8L173 260.5M173 273L173 261.4M173 273L173 224.4M173 261.4L172.1 260.8M180.8 279.8L172.1 273.7M180.8 279.8L180.8 278.5M180.8 279.8L182 279.3M180.8 278.5L173 273M268.4 58.7L292 50.3M280.5 349.9L280.5 348.6M288.2 354.1L173 273M288.2 354.1L280.5 348.6M288.2 354.1L288.2 342.5M288.2 354.1L288.2 329.1M288.2 342.5L530.3 255.7M289.1 356L280.5 349.9M289.1 356L289.1 343.1M289.1 356L531.2 269.1M289.1 343.1L288.2 342.5M289.1 343.1L531.2 256.3M292.3 54.8L272.7 61.8M383.6 139.8L407.3 131.4M389.4 143.9L413 135.4M398.9 129.8L292.3 54.8M398.9 129.8L379.3 136.8M409.3 136.8L409.3 132.8M413.3 160.7L413.3 139.9M413.3 139.9L393.7 146.9M519.9 214.9L413.3 139.9M519.9 214.9L500.4 221.9M530.3 255.7L530.3 242.2M531.2 269.1L531.2 256.3M531.2 256.3L530.3 255.7" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="pose" d="M44 158.7L44 133M44 133L291.9 44M44.4 159L44 158.7M44.4 159L44.4 133.9M44.4 159L51.9 156.3M286.5 329.3L286.5 304.2M286.5 304.2L44.4 133.9M286.9 329.6L286.5 329.3M286.9 329.6L286.9 303.9M286.9 329.6L534.8 240.6M286.9 303.9L44 133M286.9 303.9L534.8 214.9M290 48.9L266.4 57.3M290 48.9L290 48.2M290 48.2L265.8 56.9M292.3 75.6L292.3 54.8M502 223.1L265.8 56.9M525.7 214.7L290 48.9M526.3 214.4L290 48.2M526.3 214.4L502 223.1M534.8 240.6L534.8 214.9M534.8 214.9L291.9 44" fill="none" stroke="#d9480f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="293.4" y1="26" x2="292.3" y2="75.6" stroke="#7048e8" stroke-width="1"/>
-<circle cx="292.3" cy="75.6" r="2" fill="#7048e8"/>
-<circle cx="293.6" cy="15" r="11" fill="#ffffff" stroke="#7048e8" stroke-width="1.5"/>
-<text x="293.6" y="15" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7048e8">4</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" role="img">
+<title>Bacs à fientes et filtre, étape 4 : Tracer les trous sur les bras, vue cotée tirée du modèle, en mm</title>
+<rect width="720" height="620" fill="#ffffff"/>
+<path class="deja" d="" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M96 209.3L96 186.7M96 209.3L624 209.3M96 186.7L624 186.7M624 209.3L624 186.7" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="11.3" width="105.6" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="22.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">← bout des bras</text>
+<rect x="586.6" y="11.3" width="127.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="22.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">pignon technique →</text>
+<rect x="589.4" y="395.3" width="124.6" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="406.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">vu depuis la façade</text>
+<line x1="228" y1="209.3" x2="228" y2="186.7" stroke="#5f3dc4" stroke-width="0.9" stroke-dasharray="7 4"/>
+<line x1="435.4" y1="209.3" x2="435.4" y2="186.7" stroke="#5f3dc4" stroke-width="0.9" stroke-dasharray="7 4"/>
+<line x1="222.3" y1="199.9" x2="233.6" y2="199.9" stroke="#5f3dc4" stroke-width="0.9" stroke-dasharray="7 4"/>
+<line x1="429.8" y1="199.9" x2="441.1" y2="199.9" stroke="#5f3dc4" stroke-width="0.9" stroke-dasharray="7 4"/>
+<circle cx="228" cy="198" r="35.8" fill="none" stroke="#1864ab" stroke-width="1.4"/>
+<line x1="228" y1="233.8" x2="228" y2="422" stroke="#1864ab" stroke-width="1.2"/>
+<line x1="96" y1="186.7" x2="96" y2="152.7" stroke="#5f3dc4" stroke-width="0.7"/>
+<line x1="228" y1="186.7" x2="228" y2="152.7" stroke="#5f3dc4" stroke-width="0.7"/>
+<line x1="96" y1="152.7" x2="228" y2="152.7" stroke="#5f3dc4" stroke-width="1.4"/>
+<line x1="92" y1="156.7" x2="100" y2="148.7" stroke="#5f3dc4" stroke-width="1.8"/>
+<line x1="224" y1="156.7" x2="232" y2="148.7" stroke="#5f3dc4" stroke-width="1.8"/>
+<line x1="96" y1="186.7" x2="96" y2="110.7" stroke="#5f3dc4" stroke-width="0.7"/>
+<line x1="435.4" y1="186.7" x2="435.4" y2="110.7" stroke="#5f3dc4" stroke-width="0.7"/>
+<line x1="96" y1="110.7" x2="435.4" y2="110.7" stroke="#5f3dc4" stroke-width="1.4"/>
+<line x1="92" y1="114.7" x2="100" y2="106.7" stroke="#5f3dc4" stroke-width="1.8"/>
+<line x1="431.4" y1="114.7" x2="439.4" y2="106.7" stroke="#5f3dc4" stroke-width="1.8"/>
+<rect x="143.2" y="143.6" width="37.6" height="18.2" fill="#ffffff" fill-opacity="0.9"/><text x="162" y="159.3" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#5f3dc4">350</text>
+<rect x="246.9" y="101.6" width="37.6" height="18.2" fill="#ffffff" fill-opacity="0.9"/><text x="265.7" y="117.3" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#5f3dc4">900</text>
+<clipPath id="gros-plan-guide-bacs-4"><rect x="8" y="422" width="458" height="190" rx="8"/></clipPath>
+<g class="gros-plan"><rect x="8" y="422" width="458" height="190" rx="8" fill="#ffffff" stroke="#1864ab" stroke-width="1.6"/>
+<g clip-path="url(#gros-plan-guide-bacs-4)">
+<path class="deja" d="" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M-606.7 597.3L-606.7 452.7M-606.7 597.3L2768.1 597.3M-606.7 452.7L2768.1 452.7M2768.1 597.3L2768.1 452.7" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="430.3" width="64.7" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="16" y="441.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">Gros plan</text>
+<line x1="237" y1="597.3" x2="237" y2="452.7" stroke="#5f3dc4" stroke-width="0.9" stroke-dasharray="7 4"/>
+<line x1="1562.8" y1="597.3" x2="1562.8" y2="452.7" stroke="#5f3dc4" stroke-width="0.9" stroke-dasharray="7 4"/>
+<line x1="200.8" y1="537.1" x2="273.2" y2="537.1" stroke="#5f3dc4" stroke-width="0.9" stroke-dasharray="7 4"/>
+<line x1="1526.6" y1="537.1" x2="1598.9" y2="537.1" stroke="#5f3dc4" stroke-width="0.9" stroke-dasharray="7 4"/>
+<line x1="237" y1="597.3" x2="167" y2="597.3" stroke="#5f3dc4" stroke-width="0.7"/>
+<line x1="237" y1="537.1" x2="167" y2="537.1" stroke="#5f3dc4" stroke-width="0.7"/>
+<line x1="167" y1="597.3" x2="167" y2="537.1" stroke="#5f3dc4" stroke-width="1.4"/>
+<line x1="163" y1="601.3" x2="171" y2="593.3" stroke="#5f3dc4" stroke-width="1.8"/>
+<line x1="163" y1="541.1" x2="171" y2="533.1" stroke="#5f3dc4" stroke-width="1.8"/>
+<rect x="153.8" y="558.1" width="26.4" height="18.2" fill="#ffffff" fill-opacity="0.9"/><text x="167" y="573.8" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#5f3dc4">25</text>
+</g></g>
+<g class="vignette"><rect x="478" y="422" width="234" height="190" rx="8" fill="#f8f9fa" stroke="#9aa5af" stroke-width="1.2"/>
+<path d="M486 525.8L486 524.7M486 524.7L495.7 521.2M486.2 532.3L486.2 530.2M486.2 530.2L490.2 528.8M487.7 533.3L486.2 532.3M487.7 533.3L487.7 531.2M487.7 533.3L493.7 531.2M487.7 531.2L486.2 530.2M487.7 531.2L491.7 529.8M500.9 524.9L532.9 513.4M502.3 525.9L534.4 514.4M504.3 527.3L517.3 522.7M518.5 522.3L534.4 516.6M521 556.8L521 554.7M521 554.7L525 553.2M522.5 557.8L521 556.8M522.5 557.8L522.5 555.7M522.5 557.8L528.5 555.7M522.5 555.7L521 554.7M522.5 555.7L526.5 554.2M532.9 509.9L532.9 505.6M532.9 505.6L633 469.7M534.4 516.6L534.4 514.4M534.4 514.4L532.9 513.4M534.4 510.9L532.9 509.9M534.4 510.9L534.4 506.6M534.4 510.9L634.4 475M534.4 506.6L532.9 505.6M534.4 506.6L634.4 470.7M535.7 549.4L567.7 537.9M537.1 550.4L569.1 538.9M539.1 551.8L552 547.2M553.3 546.7L569.1 541M555.8 581.3L555.8 579.1M555.8 579.1L602.5 562.4M557.2 582.3L555.8 581.3M557.2 582.3L557.2 580.2M557.2 582.3L603.9 565.5M557.2 580.2L555.8 579.1M557.2 580.2L603.9 563.4M557.5 576.1L486 525.8M557.5 576.1L557.5 575M557.5 576.1L567.1 572.6M557.5 575L486 524.7M557.5 575L567.1 571.5M567.1 572.6L567.1 571.5M567.1 571.5L495.7 521.2M567.7 534.4L567.7 530.1M567.7 530.1L667.8 494.2M569.1 541L569.1 538.9M569.1 538.9L567.7 537.9M569.1 535.4L567.7 534.4M569.1 535.4L569.1 531.1M569.1 535.4L669.2 499.5M569.1 531.1L567.7 530.1M569.1 531.1L669.2 495.2M602.5 558.8L602.5 554.6M602.5 554.6L702.6 518.7M603.9 565.5L603.9 563.4M603.9 563.4L602.5 562.4M603.9 559.8L602.5 558.8M603.9 559.8L603.9 555.6M603.9 559.8L704 523.9M603.9 555.6L602.5 554.6M603.9 555.6L704 519.7M634.4 475L634.4 470.7M634.4 470.7L633 469.7M669.2 499.5L669.2 495.2M669.2 495.2L667.8 494.2M704 523.9L704 519.7M704 519.7L702.6 518.7" fill="none" stroke="#9aa5af" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M517.3 523.5L517.3 522.4M517.3 522.4L518.3 522.1M547.9 545L517.3 523.5M548.9 544.7L517.3 522.4M549.9 544.3L518.3 522.1M552 548L552 546.9M552 546.9L553 546.5M564.3 576.1L562 574.4M565.3 575.7L563 574.1M566.3 575.4L564 573.7M582.7 569.5L552 548M583.7 569.1L552 546.9M584.7 568.8L553 546.5" fill="none" stroke="#d9480f" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="484" y="430.3" width="75.6" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="486" y="441.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">Déjà monté</text>
+</g>
 </svg>

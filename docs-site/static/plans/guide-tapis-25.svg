@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" role="img">
 <title>Tapis et bacs de rétention, étape 25 : Visser les cales du fond, vue cotée tirée du modèle, en mm</title>
 <rect width="720" height="620" fill="#ffffff"/>
-<path class="deja" d="M96 309.9L96 301.5M96 301.5L96 253.6M96 301.5L624 290.9M96 249.9L96 122M96 249.9L624 239.3M624 309.9L96 309.9M624 309.9L624 290.9M624 290.9L96 301.5M624 290.9L624 243M624 243L96 253.6M624 239.3L624 111.4" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="pose" d="M275 118.4L562.8 112.7M275 86.1L275 118.4M562.8 112.7L562.8 86.1M562.8 86.1L275 86.1M624 111.4L96 122" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="deja" d="M96 309.9L96 301.5M96 301.5L96 253.6M96 301.5L624 290.9M96 249.9L96 122M96 249.9L624 239.3M624 309.9L96 309.9M624 309.9L624 290.9M624 290.9L96 301.5M624 290.9L624 243M624 243L96 253.6M624 239.3L624 111.4M624 111.4L96 122" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M275 118.4L562.8 112.7M275 86.1L275 118.4M562.8 112.7L562.8 86.1M562.8 86.1L275 86.1" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="6" y="11.3" width="127.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="22.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">← pignon technique</text>
 <rect x="613.6" y="11.3" width="100.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="22.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">fond de l’abri →</text>
 <rect x="6" y="595.3" width="124.6" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="606.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">vu depuis la façade</text>

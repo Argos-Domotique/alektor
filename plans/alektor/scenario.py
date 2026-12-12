@@ -136,6 +136,7 @@ class _Pieces:
     def __init__(self, modele: Modele):
         self.toutes = nettoyage.pieces(modele)
         self.plenum = nettoyage.Plenum.depuis(modele.parametres)
+        self.console = nettoyage.Console.depuis(modele.parametres, self.plenum)
         self.caillebotis = max(x.forme.BoundBox.ZMax for x in modele.groupe(abri.PLANCHER)
                                if x.designation == "Panneau de caillebotis")
         self.lambourdes = sorted((x.forme.BoundBox.XMin, x.forme.BoundBox.XMax)
@@ -295,8 +296,10 @@ def _eau_filtree(pc: _Pieces) -> tuple[list[str], dict]:
     selon = {}
     for semaine, parc in SEMAINES.items():
         drain = drains[parc]
-        xd, yd = _centre(drain)
         d = drain.forme.BoundBox
+        # Son départ, dans le manchon, de son côté de la vanne.
+        yd = min(d.YMin, d.YMax, key=lambda y: abs(y - yv))
+        zd = pc.console.z_drain
         trajets = []
         for bande in pc.bandes():
             chaussette = pc.une("Chaussette filtrante", bande)
@@ -304,8 +307,7 @@ def _eau_filtree(pc: _Pieces) -> tuple[list[str], dict]:
             c = chaussette.forme.BoundBox
             trajets.append(_trajet("eau", pc.une("Grille filtrante", bande), drain, [
                 _chute(pc, bande), (xc, yc, c.ZMax), (xc, yc, c.ZMin),
-                (xc, yc, z_collecteur), (xv, yv, z_collecteur), (xv, yv, zv), (xd, yd, zv),
-                (xd, yd, d.ZMax)]))
+                (xc, yc, z_collecteur), (xv, yv, z_collecteur), (xv, yv, zv), (xv, yd, zd)]))
         selon[semaine] = {"parc_au_repos": parc, "pieces": [drain.nom], "trajets": trajets}
     pieces = pc.noms({"Chaussette filtrante", "Collecteur d’eau filtrée",
                       "Vanne 3 voies motorisée"})

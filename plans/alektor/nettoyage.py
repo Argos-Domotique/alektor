@@ -58,9 +58,11 @@ Sur la console (ticket #28), tout au-dessus de la PHE :
   sort comme un tiroir vers le bout des bras, sans démonter le capot, ouvert
   de ce côté ; le plateau du coffret technique est rehaussé pour qu’il passe
   dessous (pignon.py) ;
-- sous le collecteur, la **vanne 3 voies motorisée** envoie l’eau dans le
-  **drain d’épandage** du Parc au repos (un par Parc, longueur en paramètre,
-  dessiné jusqu’à la console seulement).
+- sous le collecteur, entre deux bras, la **vanne 3 voies motorisée** envoie
+  l’eau dans le **drain d’épandage** du Parc au repos (un par Parc, de chaque
+  côté de la vanne, longueur en paramètre, dessiné à son départ seulement) ;
+  l’embout, le tube, la réduction et le manchon qui les relient sont placés par
+  fixations.py (ticket #51).
 
 La nourrice n’est ni sur la console (ticket #35) ni sur le Préau (ticket
 #47) : elle est dans un **coffret** étanche étroit et debout, fixé sur le mur
@@ -250,18 +252,34 @@ BAC_RECUL = 75  # du bout du fond au bout des bacs : le collecteur est entre
 BAC_PAROI = (15, 5)  # côtés (rebord compris : intérieur 570×370), fond
 BAC_JEU = 20  # entre deux bacs
 BAC_DESSOUS = 30  # au-dessus de la PHE : le dessus des traverses
-JEU_BRAS = 10  # entre un bac (ou la vanne) et un bras de la console
+# Entre un bac et un bras de la console : le boulon de la traverse et le pied du
+# capot (ticket #51 ; 10 mm n’y laissaient pas la place d’une tête de boulon).
+JEU_BRAS = 65
 TRAVERSE = 30  # tube carré, sous les bacs, d’un bras à l’autre
 TRAVERSE_SECTION = "Tube carré 30×30×2"
 TRAVERSE_RETRAIT = 10  # du bout d’un bac à sa traverse
+# Ses attaches (ticket #51) : à chaque bout, une équerre dont une aile passe sous
+# la traverse et l’autre monte contre le flanc du bras. Sur un bras du milieu, un
+# même boulon serre les deux équerres qui se font face.
+BERCEAU_EQUERRE = (60, 40, 3)  # aile, largeur, épaisseur (à mesurer à réception)
+BERCEAU_PERCAGE = 9  # pour un boulon M8
+BERCEAU_BOULON_TRAVERSE = 16  # du bout de la traverse
+BERCEAU_BOULON_BRAS = 25  # au-dessus du dessous du bras
+RONDELLE_M8 = (22, 1.5)  # diamètre, épaisseur
 # Les glissières (ticket #37) : sous chaque grand côté d’un bac, une cornière
 # posée sur les traverses ; le bac glisse sur l’aile à plat, l’aile montante le
 # guide de l’extérieur. Il se sort vers le bout des bras.
 GLISSIERE = (30, 30, 3)  # aile à plat (sous le bac), aile montante, épaisseur
 GLISSIERE_SECTION = "Cornière aluminium 30×30×3"
+GLISSIERE_VIS = 15  # du bord extérieur de la glissière à ses vis, sur l’axe des traverses
+GLISSIERE_PERCAGE = (5, 10)  # trou, fraisure (la tête, à mesurer à réception)
 CAPOT = 1.5
 CAPOT_JEU = (5, 10)  # au-dessus du bord des bacs, autour d’eux
 CAPOT_JUPE = 60
+# Ses quatre pattes, pliées vers l’extérieur : un pied posé sur chaque traverse.
+# Vissées aux glissières, leurs vis dépasseraient dans la course des bacs.
+CAPOT_PATTE = (30, 18, 1.5)  # largeur, pied (au-delà de la jupe), épaisseur
+CAPOT_PATTE_VIS = 10  # de la jupe à la vis
 FENTE = (-40, 20)  # du bout bas de la grille : la fente où tombent les solides
 # La grille : pentue de 30 à 35° (ticket #36 ; à confirmer au banc d’essai).
 PENTE_GRILLE = 32.0  # degrés
@@ -276,12 +294,38 @@ COLLECTEUR_RECUL = 5  # du bout des bacs (vers l’Abri) à la paroi du collecte
 COLLECTEUR_HAUT = 5  # au-delà du bout haut de la grille
 COLLECTEUR_PAROI = 3
 COLLECTEUR_JEU = 3  # sous la grille
+COLLECTEUR_PATTE = (40, 20)  # largeur ; au-delà de l’axe du bras où elle est vissée
+# Les appuis de la grille sur les bords du collecteur : deux crochets à cheval
+# sur celui des bacs, deux pattes boulonnées sur celui du pignon technique.
+GRILLE_PATTE = (20, 100)  # largeur ; du côté de la grille à leur axe
+GRILLE_PATTE_VIS = (5, 15)  # trou ; sous le bord du collecteur
 VANNE_3V = (60, 120, 8)  # diamètre et longueur du corps, tubulure jusqu’au collecteur
 VANNE_3V_MOTEUR = (80, 70)  # le long de x, de y
 VANNE_3V_ENTREE = 20  # rayon de la tubulure, et de la bonde du collecteur
 DRAIN_DIAMETRE = 80
-DRAIN_DESSIN = 300  # ce que les plans dessinent du drain, sous la vanne
-DRAIN_ECART = 45  # de l’axe de la vanne à l’axe de chaque drain
+DRAIN_DESSIN = 300  # ce que les plans dessinent de chaque drain
+DRAIN_COURBE = 240  # le rayon de sa descente, à la sortie du manchon
+# De chaque sortie de la vanne à son drain (ticket #51), dans l’axe de la vanne :
+# un embout, un tronçon de tube, une réduction excentrée vers le bas, un manchon.
+# Longueurs du dessin, à mesurer à réception (sauf le tronçon, qu’on coupe).
+EMBOUT = (50, 33, 26)  # diamètre, longueur hors du filetage, emboîtement du tube
+TRONCON = (40, 200)  # diamètre, longueur
+REDUCTION = (47, 85, 45, 25, 14)  # Ø du petit bout, longueur, bout Ø 80, emboîtement, excentrement
+MANCHON = (86, 100, 48)  # diamètre, longueur, emboîtement de chaque côté
+
+
+def _raccords_drain() -> tuple[float, ...]:
+    """Depuis l’axe de la vanne : le bout de l’embout, le départ du tronçon, de
+    la réduction, du manchon et du drain, enfin le bout du manchon."""
+    embout = VANNE_3V[1] / 2 + EMBOUT[1]
+    tube = embout - EMBOUT[2]
+    reduction = tube + TRONCON[1] - REDUCTION[3]
+    manchon = reduction + REDUCTION[1] - MANCHON[2]
+    bout = manchon + MANCHON[1]
+    return embout, tube, reduction, manchon, bout - MANCHON[2], bout
+
+
+RACCORDS_DRAIN = _raccords_drain()
 
 # La nourrice (ticket #47) : dans un coffret étanche étroit et debout, sur le
 # mur du Pignon technique, dans son angle arrière ; sa porte s’ouvre vers
@@ -801,6 +845,49 @@ class Console:
         """Sous toute la grille hors des bacs : de leur bout au bout haut."""
         return self.x_bacs[1] + COLLECTEUR_RECUL, self.x_grille[1] + COLLECTEUR_HAUT
 
+    @property
+    def y_collecteur(self) -> tuple[float, float]:
+        """L’auge, sans ses pattes : 10 mm au-delà des grilles."""
+        return self.racleurs[0][0] - 10, self.racleurs[-1][1] + 10
+
+    @property
+    def z_collecteur(self) -> tuple[float, float]:
+        return self.dessus_bras, self.dessous_grille(self.x_collecteur[0]) - COLLECTEUR_JEU
+
+    @property
+    def bras_du_collecteur(self) -> tuple[float, float]:
+        """L’axe des deux bras où se vissent ses pattes : le premier au-delà de
+        chaque bout."""
+        axes = [(a + b) / 2 for a, b in self.bras]
+        y0, y1 = self.y_collecteur
+        return max(y for y in axes if y < y0), min(y for y in axes if y > y1)
+
+    @property
+    def vanne(self) -> tuple[float, float]:
+        """(x, y) de la vanne 3 voies sous le collecteur : au milieu de
+        l’intervalle entre deux bras le plus proche du milieu du collecteur (ses
+        raccords et ses drains partent de part et d’autre, ticket #51), et assez
+        loin des bacs pour que les drains ne les touchent pas."""
+        y0, y1 = self.y_collecteur
+        milieux = [(a1 + b0) / 2 for (_, a1), (b0, _) in zip(self.bras, self.bras[1:])
+                   if b0 - a1 >= 2 * RACCORDS_DRAIN[-1] and y0 < (a1 + b0) / 2 < y1]
+        if not milieux:
+            raise ValueError("la vanne 3 voies et ses raccords ne tiennent entre aucun des bras "
+                             "de la console")
+        return (self.x_collecteur[0] + DRAIN_DIAMETRE / 2 + 5,
+                min(milieux, key=lambda y: (round(abs(y - (y0 + y1) / 2), 3), y)))
+
+    @property
+    def z_vanne(self) -> float:
+        """L’axe de ses deux sorties."""
+        return self.dessus_bras - VANNE_3V[2] - VANNE_3V[0] / 2
+
+    @property
+    def z_drain(self) -> float:
+        """L’axe des drains à leur départ, sous celui de la vanne : la réduction
+        est excentrée vers le bas, aucune eau n’y reste."""
+        return self.z_vanne - REDUCTION[4]
+
 
 def _places_des_bacs(r0: float, r1: float,
                      bras: tuple[tuple[float, float], ...]) -> tuple[tuple[float, float], ...]:
@@ -853,8 +940,10 @@ def _bacs_a_fientes(co: Console, pieces: Collecte) -> None:
                       for bande in co.bacs for y0, y1 in bande})
     for ya, yb in portees:
         for xt in (x0 + TRAVERSE_RETRAIT, x1 - TRAVERSE_RETRAIT - TRAVERSE):
-            pieces.ajouter(GROUPE_BACS, "Traverse de berceau", ACIER, TRAVERSE_SECTION, yb - ya,
-                           _boite(xt, xt + TRAVERSE, ya, yb, zt - TRAVERSE, zt))
+            retrait = BERCEAU_EQUERRE[2]
+            pieces.ajouter(GROUPE_BACS, "Traverse de berceau", ACIER, TRAVERSE_SECTION,
+                           yb - ya - 2 * retrait,
+                           _boite(xt, xt + TRAVERSE, ya + retrait, yb - retrait, zt - TRAVERSE, zt))
     jeu_z, jeu = CAPOT_JEU
     for k, bande in enumerate(co.bacs, 1):
         lieu = f"bande {k}"
@@ -904,15 +993,14 @@ def _filtre(co: Console, pieces: Collecte) -> None:
     # chaque grille, sous la chute du racleur, au droit de l’évacuation.
     xc0, xc1 = co.x_collecteur
     paroi = COLLECTEUR_PAROI
-    ys = [co.grille(k)[2:] for k in range(len(co.bacs))]
-    yc0, yc1 = min(y for y, _ in ys) - 10, max(y for _, y in ys) + 10
-    zc0 = co.dessus_bras
-    zc1 = co.dessous_grille(xc0) - COLLECTEUR_JEU
-    xv, yv = _place_de_la_vanne(co, (xc0, yc0, yc1))
+    yc0, yc1 = co.y_collecteur
+    zc0, zc1 = co.z_collecteur
+    xv, yv = co.vanne
     bonde = Part.makeCylinder(VANNE_3V_ENTREE, paroi + 2, V(xv, yv, zc0 - 1))
     pieces.ajouter(GROUPE_BACS, "Collecteur d’eau filtrée", PEHD,
                    f"Auge PEHD {round(xc1 - xc0)}×{round(zc1 - zc0)}, sortie Ø40", yc1 - yc0,
-                   _bac_ouvert(xc0, xc1, yc0, yc1, zc0, zc1, paroi).cut(bonde))
+                   _bac_ouvert(xc0, xc1, yc0, yc1, zc0, zc1, paroi).cut(bonde)
+                   .fuse(_pattes_du_collecteur(co)).removeSplitter())
     diametre, longueur = CHAUSSETTE
     xs = co.x_bas - CHAUSSETTE_DEPUIS
     for k in range(len(co.bacs)):
@@ -924,19 +1012,13 @@ def _filtre(co: Console, pieces: Collecte) -> None:
     _vanne_3_voies(co, (xv, yv, zc0), pieces)
 
 
-def _place_de_la_vanne(co: Console, collecteur) -> tuple[float, float]:
-    """(x, y) de la vanne 3 voies sous le collecteur (xc0, yc0, yc1) : au plus
-    près de son milieu, entre deux bras."""
-    xc0, yc0, yc1 = collecteur
-    diametre, longueur, _ = VANNE_3V
-    demi = longueur / 2 + JEU_BRAS
-    milieu = (yc0 + yc1) / 2
-    candidats = [milieu] + [y for a, b in co.bras for y in (a - demi, b + demi)]
-    y = min((y for y in candidats
-             if yc0 + demi <= y <= yc1 - demi
-             and all(y + demi <= a or y - demi >= b for a, b in co.bras)),
-            key=lambda y: abs(y - milieu))
-    return xc0 + diametre / 2 + 3, y
+def _pattes_du_collecteur(co: Console) -> list[Part.Shape]:
+    """Le fond prolongé, à chaque bout, jusque sur le bras voisin."""
+    xc = sum(co.x_collecteur) / 2
+    demi, depasse = COLLECTEUR_PATTE[0] / 2, COLLECTEUR_PATTE[1]
+    (y0, y1), (a, b) = co.y_collecteur, co.bras_du_collecteur
+    return [_boite(xc - demi, xc + demi, ya, yb, co.dessus_bras, co.dessus_bras + COLLECTEUR_PAROI)
+            for ya, yb in ((a - depasse, y0 + 1), (y1 - 1, b + depasse))]
 
 
 def _vanne_3_voies(co: Console, place, pieces: Collecte) -> None:
@@ -951,11 +1033,22 @@ def _vanne_3_voies(co: Console, place, pieces: Collecte) -> None:
     moteur = _boite(x + diametre / 2, x + diametre / 2 + mx, y - my / 2, y + my / 2, z0, z1)
     pieces.ajouter(GROUPE_BACS, "Vanne 3 voies motorisée", VANNE, "DN32, 24 V, 3 voies en L",
                    longueur, corps.fuse([entree, moteur]).removeSplitter())
-    for parc, dy in (("Parc A", -DRAIN_ECART), ("Parc B", DRAIN_ECART)):
+    for parc, sens in (("Parc A", -1), ("Parc B", 1)):
         pieces.ajouter(GROUPE_BACS, "Drain d’épandage", DRAIN, f"Drain annelé perforé Ø{DRAIN_DIAMETRE}",
-                       co.longueur_drain_mm,
-                       Part.makeCylinder(DRAIN_DIAMETRE / 2, DRAIN_DESSIN,
-                                         V(x, y + dy, z0 - DRAIN_DESSIN)), parc)
+                       co.longueur_drain_mm, _depart_de_drain(x, y, sens, co.z_drain), parc)
+
+
+def _depart_de_drain(x, y, sens, z) -> Part.Shape:
+    """Le début d’un drain : droit dans son manchon, puis il descend en courbe et
+    passe sous le bras suivant."""
+    debut, bout = RACCORDS_DRAIN[-2:]
+    rayon, droit = DRAIN_DIAMETRE / 2, bout - debut
+    vers = V(0, sens, 0)
+    tube = Part.makeCylinder(rayon, droit, V(x, y + sens * debut, z), vers)
+    cercle = Part.Face(Part.Wire(Part.makeCircle(rayon, V(x, y + sens * bout, z), vers)))
+    angle = math.degrees((DRAIN_DESSIN - droit) / DRAIN_COURBE)
+    courbe = cercle.revolve(V(x, y + sens * bout, z - DRAIN_COURBE), V(-sens, 0, 0), angle)
+    return tube.fuse(courbe).removeSplitter()
 
 
 @dataclass(frozen=True)

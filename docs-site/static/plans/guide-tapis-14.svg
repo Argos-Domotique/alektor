@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" role="img">
 <title>Tapis et bacs de rétention, étape 14 : Serrer l’évacuation sur la membrane, vue cotée tirée du modèle, en mm</title>
 <rect width="720" height="620" fill="#ffffff"/>
-<path class="deja" d="M260.5 330L260.5 66M459.5 330L260.5 330M459.5 330L459.5 66M459.5 66L260.5 66" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="pose" d="M277.4 156.5L276.4 154.2L274 153.2L271.6 154.2L270.6 156.5L271.6 158.9L274 159.9L276.4 158.9L277.4 156.5M281.9 156.5L280.6 152.3L277.3 149.4L272.9 148.7L268.8 150.6L266.4 154.3L266.4 158.8L268.8 162.5L272.9 164.4L277.3 163.7L280.6 160.8L281.9 156.5M281.9 156.5L281.1 153.1L278.9 150.4L275.8 148.9L272.2 148.9L269.1 150.4L266.9 153.1L266.1 156.5L266.9 160L269.1 162.7L272.2 164.3L275.8 164.3L278.9 162.7L281.1 160L281.9 156.5" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="deja" d="M211.1 330L211.1 66M508.9 330L211.1 330M508.9 330L508.9 66M508.9 66L211.1 66" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M228 156.5L226.7 153.9L223.9 153.3L221.6 155.1L221.6 158L223.9 159.8L226.7 159.2L228 156.5M232.5 156.5L231 151.9L227.1 149L222.2 149L218.3 151.9L216.8 156.5L218.3 161.2L222.2 164.1L227.1 164.1L231 161.2L232.5 156.5M232.5 156.5L231.8 153.1L229.6 150.4L226.4 148.9L222.9 148.9L219.7 150.4L217.5 153.1L216.8 156.5L217.5 160L219.7 162.7L222.9 164.2L226.4 164.2L229.6 162.7L231.8 160L232.5 156.5" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="6" y="11.3" width="127.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="22.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">← pignon technique</text>
 <rect x="613.6" y="11.3" width="100.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="22.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">fond de l’abri →</text>
 <rect x="517" y="395.3" width="197" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="406.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">vu de dessus, la façade en bas</text>
-<circle cx="276" cy="156.6" r="22.7" fill="none" stroke="#1864ab" stroke-width="1.4"/>
-<line x1="276" y1="179.3" x2="276" y2="422" stroke="#1864ab" stroke-width="1.2"/>
-<line x1="274" y1="330" x2="214" y2="330" stroke="#5f3dc4" stroke-width="0.7"/>
-<line x1="274" y1="156.6" x2="214" y2="156.6" stroke="#5f3dc4" stroke-width="0.7"/>
-<line x1="214" y1="330" x2="214" y2="156.6" stroke="#5f3dc4" stroke-width="1.4"/>
-<line x1="210" y1="334" x2="218" y2="326" stroke="#5f3dc4" stroke-width="1.8"/>
-<line x1="210" y1="160.6" x2="218" y2="152.6" stroke="#5f3dc4" stroke-width="1.8"/>
-<rect x="195.2" y="234.2" width="37.6" height="18.2" fill="#ffffff" fill-opacity="0.9"/><text x="214" y="249.9" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#5f3dc4">879</text>
-<line x1="289.4" y1="179.4" x2="276.9" y2="157.7" stroke="#7048e8" stroke-width="1"/>
-<circle cx="276.9" cy="157.7" r="2.2" fill="#7048e8"/>
-<circle cx="295.9" cy="190.6" r="13" fill="#ffffff" stroke="#7048e8" stroke-width="1.8"/>
-<text x="295.9" y="195.6" class="repere" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">3</text>
+<circle cx="226.6" cy="156.5" r="22.7" fill="none" stroke="#1864ab" stroke-width="1.4"/>
+<line x1="226.6" y1="179.2" x2="226.6" y2="422" stroke="#1864ab" stroke-width="1.2"/>
+<line x1="224.7" y1="330" x2="164.7" y2="330" stroke="#5f3dc4" stroke-width="0.7"/>
+<line x1="224.7" y1="156.5" x2="164.7" y2="156.5" stroke="#5f3dc4" stroke-width="0.7"/>
+<line x1="164.7" y1="330" x2="164.7" y2="156.5" stroke="#5f3dc4" stroke-width="1.4"/>
+<line x1="160.7" y1="334" x2="168.7" y2="326" stroke="#5f3dc4" stroke-width="1.8"/>
+<line x1="160.7" y1="160.5" x2="168.7" y2="152.5" stroke="#5f3dc4" stroke-width="1.8"/>
+<rect x="145.9" y="234.2" width="37.6" height="18.2" fill="#ffffff" fill-opacity="0.9"/><text x="164.7" y="249.9" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#5f3dc4">879</text>
+<line x1="260.6" y1="156.5" x2="221.6" y2="156.5" stroke="#7048e8" stroke-width="1"/>
+<circle cx="221.6" cy="156.5" r="2.2" fill="#7048e8"/>
+<circle cx="273.6" cy="156.5" r="13" fill="#ffffff" stroke="#7048e8" stroke-width="1.8"/>
+<text x="273.6" y="161.5" class="repere" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">3</text>
 <clipPath id="gros-plan-guide-tapis-14"><rect x="8" y="422" width="458" height="190" rx="8"/></clipPath>
 <g class="gros-plan"><rect x="8" y="422" width="458" height="190" rx="8" fill="#ffffff" stroke="#1864ab" stroke-width="1.6"/>
 <g clip-path="url(#gros-plan-guide-tapis-14)">

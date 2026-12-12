@@ -32,6 +32,7 @@ COTE_FOND = (1.0, -1.4, 1.0)
 # À plat : de dessus, depuis la façade, depuis le pignon technique, depuis le
 # fond de l’abri et depuis l’arrière.
 DESSUS = (0.0, 0.0, 1.0)
+DESSOUS = (0.0, 0.0, -1.0)
 FACADE = (0.0, -1.0, 0.0)
 PIGNON = (-1.0, 0.0, 0.0)
 FOND = (1.0, 0.0, 0.0)
@@ -39,6 +40,12 @@ ARRIERE = (0.0, 1.0, 0.0)
 
 Compte = Callable[[list[Piece]], float]
 Point = tuple[float, float, float]
+
+# Vers où tirer une ligne de cote : le pignon technique, le fond de l’abri, la
+# façade, l’arrière, le bas, le haut.
+GAUCHE, DROITE = (-1.0, 0.0, 0.0), (1.0, 0.0, 0.0)
+AVANT, DERRIERE = (0.0, -1.0, 0.0), (0.0, 1.0, 0.0)
+SOUS, SUR = (0.0, 0.0, -1.0), (0.0, 0.0, 1.0)
 
 
 @dataclass(frozen=True)
@@ -93,6 +100,22 @@ class Cote:
         return math.dist(self.a, self.b)
 
 
+def avec(point, axe: int, valeur: float) -> Point:
+    """Le point, une de ses coordonnées (0 x, 1 y, 2 z) remplacée."""
+    p = list(point)
+    p[axe] = valeur
+    return tuple(p)
+
+
+def depuis(objet, quoi, point, axe, bord, vers=(0.0, 0.0, 0.0), recul=26.0, loupe=False) -> Cote:
+    """La cote d’un point depuis un bord, le long d’un axe."""
+    return Cote(objet, quoi, avec(point, axe, bord), tuple(point), vers, recul, loupe)
+
+
+def entraxe(objet, quoi, a, b, axe, vers=(0.0, 0.0, 0.0), recul=26.0, loupe=False) -> Cote:
+    return Cote(objet, quoi, tuple(a), avec(a, axe, b[axe]), vers, recul, loupe)
+
+
 @dataclass(frozen=True)
 class Trou:
     """Un trou à percer, ou une série de trous pareils dans une même pièce."""
@@ -134,6 +157,7 @@ class Detail:
     formes: tuple = ()  # ce qu’on travaille sans que ce soit une pièce du modèle, en orange
     decor: tuple = ()  # de même, en gris
     axes: tuple[tuple[Point, Point], ...] = ()  # lignes tracées au crayon, en tirets
+    vignette: tuple[float, float, float] = COTE_PIGNON  # d’où l’on voit « Déjà monté »
 
 
 @dataclass(frozen=True)
@@ -163,6 +187,12 @@ class Guide:
     introduction: str  # gabarit, comme les consignes ; {etape} est le nom de l’étape
     sous_etapes: tuple[SousEtape, ...]
     cotes: Callable[[Modele], dict[str, object]]  # les cotes que citent les gabarits
+    # Les fixations du bloc, par lot (alektor/fixations.py), pour un guide détaillé.
+    lots: Callable[[Modele], dict[str, tuple]] = lambda modele: {}
+    # Ce qui situe le bloc dans la vignette quand rien n’en est encore monté.
+    situe: tuple[str, ...] = ("Poutre ", "Traverse x?", "Lisse d’appui ")
+    # Les deux bouts d’une vue à plat le long de x, que nomment les cotes.
+    bouts: tuple[str, str] = ("pignon technique", "fond de l’abri")
 
 
 def pieces(modele: Modele, noms: tuple[str, ...]) -> list[Piece]:

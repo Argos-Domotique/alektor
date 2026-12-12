@@ -17,9 +17,9 @@ from alektor.chiffrage import (BOULONS_CHARNIERES, BOULONS_LAMES, VIS_RIVES, _me
                                vis_du_fond)
 from alektor.illustrations import _n as _nombre
 from alektor.modele import Modele
-from alektor.notice import (ARRIERE, COTE_PIGNON, DESSUS, FACADE, FOND, PIGNON, Cote, Detail,
-                            Guide, Loupe, Quincaillerie, SousEtape, Trou, Vue, fois, mm, pieces, prefixe,
-                            section_largeur)
+from alektor.notice import (ARRIERE, AVANT, COTE_PIGNON, DERRIERE, DESSUS, DROITE, FACADE, FOND, GAUCHE,
+                            PIGNON, SOUS, SUR, Cote, Detail, Guide, Loupe, Quincaillerie, SousEtape, Trou,
+                            Vue, avec, depuis, entraxe, fois, mm, pieces, prefixe, section_largeur)
 
 V = FreeCAD.Vector
 
@@ -29,10 +29,6 @@ _RIVE_LONGUE, _RIVE_BOUT = "Rive de bac bande 1 1", "Rive de bac bande 1 3"
 _RIVE_FOND = "Rive de bac bande 1 4"
 _VIS_60, _VIS_100, _VIS_30 = fixations.VIS_60, fixations.VIS_100, fixations.VIS_30
 _LISSES = ("Lisse basse façade 1", "Lisse d’appui 1")
-
-GAUCHE, DROITE = (-1.0, 0.0, 0.0), (1.0, 0.0, 0.0)  # vers le pignon, vers le fond de l’abri
-AVANT, DERRIERE = (0.0, -1.0, 0.0), (0.0, 1.0, 0.0)  # vers la façade, vers l’arrière
-SOUS, SUR = (0.0, 0.0, -1.0), (0.0, 0.0, 1.0)
 
 BORD_FACADE = "depuis le bord côté façade"
 BOUT_PIGNON = "depuis le bout côté pignon technique"
@@ -61,21 +57,6 @@ class _Bande1:
 
     def points(self, lot: str, reference: str, sur: str) -> tuple:
         return tuple(e.point for e in self.lots[lot] if e.reference == reference and e.sur == sur)
-
-
-def _avec(point, axe: int, valeur: float):
-    p = list(point)
-    p[axe] = valeur
-    return tuple(p)
-
-
-def _depuis(objet, quoi, point, axe, bord, vers=(0.0, 0.0, 0.0), recul=26.0, loupe=False) -> Cote:
-    """La cote d’un point depuis un bord, le long d’un axe (0 x, 1 y, 2 z)."""
-    return Cote(objet, quoi, _avec(point, axe, bord), tuple(point), vers, recul, loupe)
-
-
-def _entraxe(objet, quoi, a, b, axe, vers=(0.0, 0.0, 0.0), recul=26.0, loupe=False) -> Cote:
-    return Cote(objet, quoi, tuple(a), _avec(a, axe, b[axe]), vers, recul, loupe)
 
 
 # --- Les états d’une pièce pendant le montage -------------------------------------
@@ -218,8 +199,8 @@ def _panneaux(b, vers=AVANT, recul=30):
 def _trou_evacuation(b, objet, diametre, profondeur, loupe, vers_bout=DERRIERE, recul=34):
     centre = (b.ev.x, b.ev.y, b.dessus_fond(b.ev.x))
     return Trou(objet, "Fond de bac " + _B1 + "1", diametre, (centre,), SOUS, (
-        _depuis(objet, "centre, " + BOUT_PIGNON, centre, 0, b.x0, vers_bout, recul, loupe),
-        _depuis(objet, "centre, " + BORD_FACADE, centre, 1, b.y0, GAUCHE, 40)), profondeur=profondeur, loupe=loupe)
+        depuis(objet, "centre, " + BOUT_PIGNON, centre, 0, b.x0, vers_bout, recul, loupe),
+        depuis(objet, "centre, " + BORD_FACADE, centre, 1, b.y0, GAUCHE, 40)), profondeur=profondeur, loupe=loupe)
 
 
 def _d_couper_fond(modele):
@@ -269,11 +250,11 @@ def _d_visser_fond(modele):
     ev = _trou_evacuation(b, "Trou de l’évacuation", n.EVACUATION_PERCAGE, "déjà percé", False)
     return Detail(
         cotes=(*_dimensions_fond(b),
-               _depuis("Ligne de vissage", "la première, " + BORD_FACADE, ligne[0], 1, b.y0, GAUCHE, 30, True),
-               _entraxe("Lignes de vissage", "de l’une à l’autre, sur l’axe des tasseaux",
+               depuis("Ligne de vissage", "la première, " + BORD_FACADE, ligne[0], 1, b.y0, GAUCHE, 30, True),
+               entraxe("Lignes de vissage", "de l’une à l’autre, sur l’axe des tasseaux",
                         (b.x1, lignes[2], b.dessus_fond(b.x1)), (b.x1, lignes[3], 0), 1, GAUCHE, 60),
-               _depuis("Vis", "la première, " + BOUT_PIGNON, ligne[0], 0, b.x0, AVANT, 40, True),
-               _entraxe("Vis", "de l’une à la suivante, sur chaque ligne", derniere[3], derniere[4], 0, DERRIERE, 30)),
+               depuis("Vis", "la première, " + BOUT_PIGNON, ligne[0], 0, b.x0, AVANT, 40, True),
+               entraxe("Vis", "de l’une à la suivante, sur chaque ligne", derniere[3], derniere[4], 0, DERRIERE, 30)),
         trous=(ev,), lots=("fond",), retouches=_fond(modele),
         axes=tuple(((b.x0, y, b.dessus_fond(b.x0)), (b.x1, y, b.dessus_fond(b.x1))) for y in lignes),
         loupe=Loupe((b.x0 + 130, b.y0 + 45, b.dessus_fond(b.x0)), 420))
@@ -322,8 +303,8 @@ def _d_inciser_membrane(modele):
     k = rayon * 0.7071
     centre = (b.ev.x, b.ev.y, z)
     return Detail(cotes=(
-        _depuis("Croix", "son centre, " + BOUT_PIGNON + " du fond", centre, 0, b.x0, DERRIERE, 95),
-        _depuis("Croix", "son centre, " + BORD_FACADE + " du fond", centre, 1, b.y0),
+        depuis("Croix", "son centre, " + BOUT_PIGNON + " du fond", centre, 0, b.x0, DERRIERE, 95),
+        depuis("Croix", "son centre, " + BORD_FACADE + " du fond", centre, 1, b.y0),
         Cote("Croix", "longueur de chaque entaille", (b.ev.x - k, b.ev.y - k, z), (b.ev.x + k, b.ev.y + k, z),
              loupe=True)),
         axes=(((b.ev.x - k, b.ev.y - k, z), (b.ev.x + k, b.ev.y + k, z)),
@@ -342,7 +323,7 @@ def _d_serrer_evacuation(modele):
              DROITE, 130, True),
         Cote("Évacuation", "son axe, " + BOUT_PIGNON + " du fond", (b.x0, b.ev.y, e.ZMin),
              (b.ev.x, b.ev.y, e.ZMin), SOUS, 24, True),
-        _depuis("Évacuation", "son axe, " + BORD_FACADE + " du fond", (b.ev.x, b.ev.y, e.ZMax), 1, b.y0, GAUCHE, 60)),
+        depuis("Évacuation", "son axe, " + BORD_FACADE + " du fond", (b.ev.x, b.ev.y, e.ZMax), 1, b.y0, GAUCHE, 60)),
         loupe=Loupe((b.ev.x + 10, b.ev.y, b.dessus_fond(b.ev.x) - 14), 230, FACADE, "Gros plan, vu de la façade"),
         retouches=_fond(modele))
 
@@ -364,17 +345,17 @@ def _trous_rives(b, diametre, fait):
     bout = b.points("rives", _VIS_60, _RIVE_BOUT)
     return (
         Trou("Trous d’une rive longue", _RIVE_LONGUE, diametre, longue, SOUS, (
-            _depuis("Trous d’une rive longue", "le premier, " + BOUT_PIGNON, longue[0], 0, b.x0, AVANT, 30, True),
-            _depuis("Trous d’une rive longue", "leur ligne, depuis le bord extérieur de la rive", longue[0], 1,
+            depuis("Trous d’une rive longue", "le premier, " + BOUT_PIGNON, longue[0], 0, b.x0, AVANT, 30, True),
+            depuis("Trous d’une rive longue", "leur ligne, depuis le bord extérieur de la rive", longue[0], 1,
                     b.y0, DROITE, 50, True)),
-            (_entraxe("Trous d’une rive longue", "du premier au suivant, et ainsi de suite", longue[2], longue[3],
+            (entraxe("Trous d’une rive longue", "du premier au suivant, et ainsi de suite", longue[2], longue[3],
                       0, AVANT, 34),), fait),
         Trou("Trous d’une rive de bout", _RIVE_BOUT, diametre, bout, SOUS, (
-            _depuis("Trous d’une rive de bout", "le premier, depuis le bout de la rive", bout[0], 1, b.y0 + b.r,
+            depuis("Trous d’une rive de bout", "le premier, depuis le bout de la rive", bout[0], 1, b.y0 + b.r,
                     DROITE, 120, True),
-            _depuis("Trous d’une rive de bout", "leur ligne, depuis le bord extérieur de la rive", bout[0], 0,
+            depuis("Trous d’une rive de bout", "leur ligne, depuis le bord extérieur de la rive", bout[0], 0,
                     b.x0, DERRIERE, 26, True)),
-            (_entraxe("Trous d’une rive de bout", "du premier au suivant, et ainsi de suite", bout[1], bout[2],
+            (entraxe("Trous d’une rive de bout", "du premier au suivant, et ainsi de suite", bout[1], bout[2],
                       1, GAUCHE, 34),), fait))
 
 
@@ -389,9 +370,9 @@ def _d_visser_rives(modele):
     longue = b.points("rives", _VIS_60, _RIVE_LONGUE)
     bout = b.points("rives", _VIS_60, _RIVE_BOUT)
     return Detail(cotes=(
-        _depuis("Rives longues", "la première vis, " + BOUT_PIGNON, longue[0], 0, b.x0, AVANT, 34),
-        _entraxe("Rives longues", "d’une vis à la suivante", longue[2], longue[3], 0, AVANT, 34),
-        _entraxe("Rives de bout", "d’une vis à la suivante", bout[1], bout[2], 1, GAUCHE, 34),
+        depuis("Rives longues", "la première vis, " + BOUT_PIGNON, longue[0], 0, b.x0, AVANT, 34),
+        entraxe("Rives longues", "d’une vis à la suivante", longue[2], longue[3], 0, AVANT, 34),
+        entraxe("Rives de bout", "d’une vis à la suivante", bout[1], bout[2], 1, GAUCHE, 34),
         Cote("Rives de bout", "longueur, entre les deux rives longues", (b.x1, b.y0 + b.r, b.pl.dessus_rive(b.x1)),
              (b.x1, b.y1 - b.r, b.pl.dessus_rive(b.x1)), DROITE, 34)), lots=("rives",))
 
@@ -408,7 +389,7 @@ def _d_essai_eau(modele):
     b = _Bande1(modele)
     centre = (b.ev.x, b.ev.y, b.pl.dessus_membrane(b.ev.x))
     return Detail(cotes=(
-        _depuis("Évacuation", "son centre, " + BORD_FACADE + " du bac", centre, 1, b.y0, GAUCHE, 70),))
+        depuis("Évacuation", "son centre, " + BORD_FACADE + " du bac", centre, 1, b.y0, GAUCHE, 70),))
 
 
 # --- Les cales des paliers ----------------------------------------------------------------
@@ -438,20 +419,20 @@ def _d_couper_cales_ext(modele):
 def _d_percer_cales_ext(modele):
     b = _Bande1(modele)
     vis = b.points("cales extérieur", _VIS_100, _CALE_EXT)
-    paliers = tuple(_avec(p, 2, b.pl.assise_palier) for p in b.points("paliers extérieurs", _VIS_100,
+    paliers = tuple(avec(p, 2, b.pl.assise_palier) for p in b.points("paliers extérieurs", _VIS_100,
                                                                       "Palier extérieur 1"))
-    vis = tuple(_avec(p, 2, b.pl.assise_palier) for p in vis)
+    vis = tuple(avec(p, 2, b.pl.assise_palier) for p in vis)
     logement, avant_trou = "Logements des têtes", "Avant-trous du palier"
     return Detail(trous=(
         Trou(logement, _CALE_EXT, 14, vis, SOUS, (
-            _depuis(logement, "le premier, " + BOUT_PIGNON, vis[0], 0, b.x0, AVANT, 100),
-            _depuis(logement, "leur ligne, depuis le bord extérieur", vis[0], 1, b.y0, GAUCHE, 180)),
-            (_entraxe(logement, "du premier au second", vis[0], vis[1], 0, AVANT, 100),),
+            depuis(logement, "le premier, " + BOUT_PIGNON, vis[0], 0, b.x0, AVANT, 100),
+            depuis(logement, "leur ligne, depuis le bord extérieur", vis[0], 1, b.y0, GAUCHE, 180)),
+            (entraxe(logement, "du premier au second", vis[0], vis[1], 0, AVANT, 100),),
             f"{n.CALE_VIS_NOYEE['extérieur']} mm de profondeur, puis Ø 4 de part en part"),
         Trou(avant_trou, _CALE_EXT, 4, paliers, SOUS, (
-            _depuis(avant_trou, "le premier, " + BOUT_PIGNON, paliers[0], 0, b.x0, DERRIERE, 95),
-            _depuis(avant_trou, "leur ligne, depuis le bord extérieur", paliers[1], 1, b.y0, DROITE, 180)),
-            (_entraxe(avant_trou, "du premier au second", paliers[0], paliers[1], 0, DERRIERE, 95),),
+            depuis(avant_trou, "le premier, " + BOUT_PIGNON, paliers[0], 0, b.x0, DERRIERE, 95),
+            depuis(avant_trou, "leur ligne, depuis le bord extérieur", paliers[1], 1, b.y0, DROITE, 180)),
+            (entraxe(avant_trou, "du premier au second", paliers[0], paliers[1], 0, DERRIERE, 95),),
             "de part en part")))
 
 
@@ -459,11 +440,11 @@ def _d_visser_cales_ext(modele):
     b = _Bande1(modele)
     xb = b.x0 + n.CALE_PALIER["extérieur"]
     z = b.pl.assise_palier
-    vis = [_avec(p, 2, z) for p in b.points("cales extérieur", _VIS_100, _CALE_EXT)]
+    vis = [avec(p, 2, z) for p in b.points("cales extérieur", _VIS_100, _CALE_EXT)]
     return Detail(cotes=(
         Cote("Cale", "longueur, son bout au ras de celui de la rive", (b.x0, b.y0, z), (xb, b.y0, z), SOUS, 190),
-        _depuis("Vis", "la première, " + BOUT_PIGNON, vis[0], 0, b.x0, SUR, 40),
-        _entraxe("Vis", "de la première à la seconde", vis[0], vis[1], 0, SUR, 40)), lots=("cales extérieur",))
+        depuis("Vis", "la première, " + BOUT_PIGNON, vis[0], 0, b.x0, SUR, 40),
+        entraxe("Vis", "de la première à la seconde", vis[0], vis[1], 0, SUR, 40)), lots=("cales extérieur",))
 
 
 def _bouts_cale_fond(b):
@@ -490,8 +471,8 @@ def _d_percer_cales_fond(modele):
     vis = b.points("cales fond", _VIS_100, _CALE_FOND)
     objet = "Avant-trou de la cale"
     return Detail(trous=(Trou(objet, _CALE_FOND, 4, vis, SOUS, (
-        _depuis(objet, BOUT_PIGNON, vis[0], 0, xa, AVANT, 90),
-        _depuis(objet, "depuis le bord extérieur", vis[0], 1, b.y0, DROITE, 60))),))
+        depuis(objet, BOUT_PIGNON, vis[0], 0, xa, AVANT, 90),
+        depuis(objet, "depuis le bord extérieur", vis[0], 1, b.y0, DROITE, 60))),))
 
 
 def _d_visser_cales_fond(modele):
@@ -523,7 +504,7 @@ def _d_rouleau_fond(modele):
     t = b.boite("Bande du tapis " + _B1 + "1")
     bouts = b.points("axes du fond", "AXE-INOX-20", "Rouleau du fond " + _B1 + "1")
     x, z = b.pl.x_fond, b.pl.axe
-    dehors = _avec(bouts[0], 1, bouts[0][1] - n.AXE_DEPASSE)
+    dehors = avec(bouts[0], 1, bouts[0][1] - n.AXE_DEPASSE)
     return Detail(cotes=(
         Cote("Rouleau du fond", "longueur du tube", bouts[0], bouts[1], DROITE, 44),
         Cote("Rouleau du fond", "ce que son axe dépasse du tube", dehors, bouts[0], DROITE, 110, True),
@@ -566,13 +547,13 @@ def _d_percer_cale_capteur(modele):
     o1, o2 = "Trous de la tige et du capteur", "Avant-trous des vis"
     return Detail(trous=(
         Trou(o1, _CALE_CAPTEUR, 12, gros, DROITE, (
-            _depuis(o1, "le premier, " + BORD_FACADE, gros[0], 1, c.YMin, SUR, 130),
-            _depuis(o1, "leur ligne, depuis le bas de la cale", gros[1], 2, c.ZMin, DERRIERE, 70)),
-            (_entraxe(o1, "du premier au second", gros[0], gros[1], 1, SUR, 130),)),
+            depuis(o1, "le premier, " + BORD_FACADE, gros[0], 1, c.YMin, SUR, 130),
+            depuis(o1, "leur ligne, depuis le bas de la cale", gros[1], 2, c.ZMin, DERRIERE, 70)),
+            (entraxe(o1, "du premier au second", gros[0], gros[1], 1, SUR, 130),)),
         Trou(o2, _CALE_CAPTEUR, 3, vis, DROITE, (
-            _depuis(o2, "le premier, " + BORD_FACADE, vis[0], 1, c.YMin, SOUS, 135),
-            _depuis(o2, "leur ligne, depuis le bas de la cale", vis[0], 2, c.ZMin, AVANT, 60)),
-            (_entraxe(o2, "du premier au second", vis[0], vis[1], 1, SOUS, 135),),
+            depuis(o2, "le premier, " + BORD_FACADE, vis[0], 1, c.YMin, SOUS, 135),
+            depuis(o2, "leur ligne, depuis le bas de la cale", vis[0], 2, c.ZMin, AVANT, 60)),
+            (entraxe(o2, "du premier au second", vis[0], vis[1], 1, SOUS, 135),),
             "en biais, à 45° vers le bas, de part en part")))
 
 
@@ -584,7 +565,7 @@ def _d_visser_cale_capteur(modele):
     return Detail(cotes=(
         Cote("Cale du capteur", "de sa face côté fond au bout de la rive", (c.XMax, b.y0, z), (b.x1, b.y0, z),
              SOUS, 90),
-        _depuis("Vis", "leur hauteur au-dessus de la rive", vis, 2, b.pl.dessus_rive(c.XMax), GAUCHE, 60)),
+        depuis("Vis", "leur hauteur au-dessus de la rive", vis, 2, b.pl.dessus_rive(c.XMax), GAUCHE, 60)),
         lots=("cale du capteur",))
 
 
@@ -614,12 +595,12 @@ def _d_percer_equerres(modele):
     o1, o2 = "Trou de la tige", "Trous des vis"
     return Detail(trous=(
         Trou(o2, _TENDEUR, 5.5, vis, SOUS, (
-            _depuis(o2, "le premier, depuis le pli", vis[0], 0, pli, DERRIERE, 130),
-            _depuis(o2, "leur ligne, depuis le bord extérieur", vis[1], 1, y, GAUCHE, 60)),
-            (_entraxe(o2, "du premier au second", vis[0], vis[1], 0, DERRIERE, 130),), "de part en part"),
+            depuis(o2, "le premier, depuis le pli", vis[0], 0, pli, DERRIERE, 130),
+            depuis(o2, "leur ligne, depuis le bord extérieur", vis[1], 1, y, GAUCHE, 60)),
+            (entraxe(o2, "du premier au second", vis[0], vis[1], 0, DERRIERE, 130),), "de part en part"),
         Trou(o1, _TENDEUR, 11, tige, DROITE, (
-            _depuis(o1, "son centre, depuis le dessous de l’équerre", tige[0], 2, z, AVANT, 80, True),
-            _depuis(o1, "son centre, depuis le bord extérieur", tige[0], 1, y, SUR, 70, True)), loupe=True)),
+            depuis(o1, "son centre, depuis le dessous de l’équerre", tige[0], 2, z, AVANT, 80, True),
+            depuis(o1, "son centre, depuis le bord extérieur", tige[0], 1, y, SUR, 50, True)), loupe=True)),
         retouches=_seulement(0),
         loupe=Loupe((pli, y + 20, z + 25), 165, PIGNON, "L’aile debout, vue du pignon"))
 
@@ -664,7 +645,7 @@ def _d_rouleau_ext(modele):
     return Detail(cotes=(
         Cote("Rouleau extérieur", "longueur du tube", bouts[0], bouts[1], GAUCHE, 50),
         Cote("Rouleau extérieur", "long bout d’axe, côté arrière, pour le moteur", bouts[1], arriere, GAUCHE, 50),
-        _depuis("Rouleau extérieur", "son axe, depuis le bout des rives", (b.pl.x_exterieur, b.y0, b.pl.axe), 0,
+        depuis("Rouleau extérieur", "son axe, depuis le bout des rives", (b.pl.x_exterieur, b.y0, b.pl.axe), 0,
                 b.x0, AVANT, 30, True)), lots=("axes du rouleau extérieur",),
         loupe=Loupe((b.pl.x_exterieur + 40, b.y0 + 25, b.pl.axe), 260))
 
@@ -676,7 +657,7 @@ def _d_visser_paliers_ext(modele):
     z = p.ZMax
     return Detail(cotes=(
         Cote("Palier", "son axe, depuis le bout de la rive", (b.x0, b.y0, z), (b.pl.x_exterieur, b.y0, z), AVANT, 60),
-        _entraxe("Vis", "d’un trou du palier à l’autre", vis[0], vis[1], 0, DERRIERE, 90),
+        entraxe("Vis", "d’un trou du palier à l’autre", vis[0], vis[1], 0, DERRIERE, 90),
         Cote("Palier", "de son bord à celui de la rive, des deux côtés", (p.XMax, b.y0, z), (p.XMax, p.YMin, z),
              DROITE, 90)), lots=("paliers extérieurs",))
 
@@ -698,9 +679,9 @@ def _d_percer_paliers_fond(modele):
     vis = b.points("paliers du fond", _VIS_100, _PALIER_FOND)
     o = "Avant-trous du palier"
     return Detail(trous=(Trou(o, _PALIER_FOND, 4, vis, SOUS, (
-        _depuis(o, "le premier, depuis le bout de la rive", vis[1], 0, b.x1, AVANT, 50),
-        _depuis(o, "leur ligne, depuis le bord extérieur de la rive", vis[1], 1, b.y0, DROITE, 130)),
-        (_entraxe(o, "du premier au second, par les trous du palier", vis[1], vis[0], 0, AVANT, 50),),
+        depuis(o, "le premier, depuis le bout de la rive", vis[1], 0, b.x1, AVANT, 50),
+        depuis(o, "leur ligne, depuis le bord extérieur de la rive", vis[1], 1, b.y0, DROITE, 130)),
+        (entraxe(o, "du premier au second, par les trous du palier", vis[1], vis[0], 0, AVANT, 50),),
         "jusqu’au tasseau, 90 mm"),), lots_poses=("tiges",))
 
 
@@ -708,7 +689,7 @@ def _d_visser_paliers_fond(modele):
     b = _Bande1(modele)
     vis = b.points("paliers du fond", _VIS_100, _PALIER_FOND)
     return Detail(cotes=(
-        _entraxe("Vis", "d’un trou du palier à l’autre", vis[0], vis[1], 0, SUR, 130),
+        entraxe("Vis", "d’un trou du palier à l’autre", vis[0], vis[1], 0, SUR, 130),
         Cote("Palier", "son axe, depuis le bout du fond (avant la tension)", (b.x1, b.y0, b.pl.assise_palier),
              (b.pl.x_fond, b.y0, b.pl.assise_palier), SOUS, 140)), lots=("paliers du fond",), lots_poses=("tiges",))
 
@@ -727,19 +708,19 @@ def _d_percer_equerres_moteur(modele):
     e = _equerres_moteur(b)[0]
     f = e.forme.BoundBox
     patte = next(p for p in b.points("pattes du moteur", "INOX-TH-M6x20", _MOTEUR))
-    patte = _avec(patte, 2, f.ZMax)
+    patte = avec(patte, 2, f.ZMax)
     vis = [p for p in b.points("équerres du moteur", _VIS_30, "Cale de palier extérieur 2")
            if f.XMin < p[0] < f.XMax]
     o1, o2 = "Trou de la patte", "Trous des vis"
     return Detail(
         trous=(
             Trou(o1, "Équerre du moteur", 6.5, (patte,), SUR, (
-                _depuis(o1, "son centre, depuis un bord de l’équerre", patte, 0, f.XMin, DERRIERE, 190),
-                _depuis(o1, "son centre, depuis le pli", patte, 1, f.YMin, GAUCHE, 60))),
+                depuis(o1, "son centre, depuis un bord de l’équerre", patte, 0, f.XMin, DERRIERE, 190),
+                depuis(o1, "son centre, depuis le pli", patte, 1, f.YMin, GAUCHE, 60))),
             Trou(o2, "Équerre du moteur", 4.5, tuple(vis), AVANT, (
-                _depuis(o2, "leur ligne, depuis l’autre bord de l’équerre", vis[1], 0, f.XMax, SOUS, 60, True),
-                _depuis(o2, "le premier, depuis le pli", vis[0], 2, f.ZMax, GAUCHE, 60, True)),
-                (_entraxe(o2, "du premier au second", vis[0], vis[1], 2, GAUCHE, 60, True),), loupe=True)),
+                depuis(o2, "leur ligne, depuis l’autre bord de l’équerre", vis[1], 0, f.XMax, SOUS, 60, True),
+                depuis(o2, "le premier, depuis le pli", vis[0], 2, f.ZMax, GAUCHE, 60, True)),
+                (entraxe(o2, "du premier au second", vis[0], vis[1], 2, GAUCHE, 60, True),), loupe=True)),
         formes=(e.forme,), loupe=Loupe((f.Center.x, f.YMin, f.ZMax - 30), 190, ARRIERE,
                                        "L’autre aile, vue de l’arrière"))
 
@@ -751,7 +732,7 @@ def _d_equerres_sous_moteur(modele):
     b = _Bande1(modele)
     boulons = b.points("pattes du moteur", "INOX-TH-M6x20", _MOTEUR)
     return Detail(cotes=(
-        _entraxe("Boulons", "d’une patte du réducteur à l’autre", boulons[0], boulons[1], 0, DERRIERE, 80),),
+        entraxe("Boulons", "d’une patte du réducteur à l’autre", boulons[0], boulons[1], 0, DERRIERE, 80),),
         lots=("pattes du moteur",))
 
 
@@ -772,10 +753,10 @@ def _d_visser_equerres_moteur(modele):
     vis = b.points("équerres du moteur", _VIS_30, "Cale de palier extérieur 2")
     z = b.pl.assise_palier
     return Detail(cotes=(
-        _depuis("Vis", "la première ligne, " + BOUT_PIGNON + " de la cale", vis[0], 0, b.x0, SOUS, 120),
-        _entraxe("Vis", "d’une équerre à l’autre", vis[0], vis[2], 0, SOUS, 120),
-        _depuis("Vis", "la première, sous le dessus de la cale", vis[2], 2, z, GAUCHE, 150),
-        _entraxe("Vis", "de la première à la seconde", vis[2], vis[3], 2, GAUCHE, 150)),
+        depuis("Vis", "la première ligne, " + BOUT_PIGNON + " de la cale", vis[0], 0, b.x0, SOUS, 120),
+        entraxe("Vis", "d’une équerre à l’autre", vis[0], vis[2], 0, SOUS, 120),
+        depuis("Vis", "la première, sous le dessus de la cale", vis[2], 2, z, GAUCHE, 150),
+        entraxe("Vis", "de la première à la seconde", vis[2], vis[3], 2, GAUCHE, 150)),
         lots=("équerres du moteur",), lots_poses=("pattes du moteur",))
 
 
@@ -811,13 +792,13 @@ def _trous_lame(b, fait, loupe=True):
     o1, o2 = "Trous de la lame et de la cornière", "Trous des charnières"
     return (
         Trou(o1, sur, 4.5, lames, DROITE, (
-            _depuis(o1, "le premier, depuis le bout", lames[0], 1, r.YMin, SUR, 50, loupe),
-            _depuis(o1, "leur ligne, depuis le bas", lames[0], 2, r.ZMin, AVANT, 120, loupe)),
-            (_entraxe(o1, "d’un trou au suivant", lames[2], lames[3], 1, SUR, 50),), fait),
+            depuis(o1, "le premier, depuis le bout", lames[0], 1, r.YMin, SUR, 50, loupe),
+            depuis(o1, "leur ligne, depuis le bas", lames[0], 2, r.ZMin, AVANT, 120, loupe)),
+            (entraxe(o1, "d’un trou au suivant", lames[2], lames[3], 1, SUR, 50),), fait),
         Trou(o2, sur, 4.5, charnieres, DROITE, (
-            _depuis(o2, "le premier, depuis le bout", charnieres[0], 1, r.YMin, SOUS, 60, loupe),
-            _depuis(o2, "leur ligne, depuis le bas", charnieres[1], 2, r.ZMin, DERRIERE, 60, loupe)),
-            (_entraxe(o2, "entre les deux trous d’une charnière", charnieres[0], charnieres[1], 1, SOUS, 60, loupe),),
+            depuis(o2, "le premier, depuis le bout", charnieres[0], 1, r.YMin, SOUS, 60, loupe),
+            depuis(o2, "leur ligne, depuis le bas", charnieres[1], 2, r.ZMin, DERRIERE, 60, loupe)),
+            (entraxe(o2, "entre les deux trous d’une charnière", charnieres[0], charnieres[1], 1, SOUS, 60, loupe),),
             fait))
 
 
@@ -834,8 +815,8 @@ def _d_boulonner_lame(modele):
     ecrous = b.points("lames", "INOX-ECROU-FREIN-M4", _RACLEUR)
     return Detail(cotes=(
         Cote("Racleur", "longueur", (r.XMin, r.YMin, r.ZMin), (r.XMin, r.YMax, r.ZMin), SOUS, 40),
-        _depuis("Boulons", "le premier, depuis le bout", ecrous[0], 1, r.YMin, SUR, 60),
-        _entraxe("Boulons", "d’un boulon au suivant", ecrous[2], ecrous[3], 1, SUR, 60)), lots=("lames",))
+        depuis("Boulons", "le premier, depuis le bout", ecrous[0], 1, r.YMin, SUR, 60),
+        entraxe("Boulons", "d’un boulon au suivant", ecrous[2], ecrous[3], 1, SUR, 60)), lots=("lames",))
 
 
 def _d_boulonner_charnieres(modele):
@@ -845,7 +826,7 @@ def _d_boulonner_charnieres(modele):
     p = c[0].point
     demi = n.CHARNIERE[0] / 2
     return Detail(cotes=(
-        _depuis("Charnière", "son milieu, depuis le bout du racleur", (p[0], p[1], r.ZMin), 1, r.YMin, SUR, 130),
+        depuis("Charnière", "son milieu, depuis le bout du racleur", (p[0], p[1], r.ZMin), 1, r.YMin, SUR, 130),
         Cote("Charnière", "de sa broche au bas de la lame", (p[0], p[1] + demi, r.ZMin),
              (p[0], p[1] + demi, p[2]), DERRIERE, 60, True)),
         lots=("charnières",), lots_poses=(), loupe=Loupe((p[0], p[1] + 10, p[2] + 12), 210))
@@ -857,9 +838,9 @@ def _d_visser_racleur(modele):
     rive = b.boite(_RIVE_BOUT)
     haut = b.pl.dessus_rive(b.x0)
     return Detail(cotes=(
-        _depuis("Racleur", "le milieu de la charnière, depuis le bout de la rive de bout",
+        depuis("Racleur", "le milieu de la charnière, depuis le bout de la rive de bout",
                 (b.x0, (vis[0][1] + vis[1][1]) / 2, rive.ZMin), 1, rive.YMin, SOUS, 60),
-        _depuis("Vis", "leur ligne, sous le dessus de la rive de bout", (b.x0, b.y0 + b.r, vis[0][2]), 2, haut,
+        depuis("Vis", "leur ligne, sous le dessus de la rive de bout", (b.x0, b.y0 + b.r, vis[0][2]), 2, haut,
                 DROITE, 90, True)),
         lots=("articulation",), lots_poses=("charnières", "lames"),
         loupe=Loupe((b.x0 - 5, b.y0 + b.r, haut), 190, FACADE, "La charnière, vue de côté"))
@@ -869,12 +850,12 @@ def _d_accrocher_ressorts(modele):
     b = _Bande1(modele)
     vis = b.points("ressorts", _VIS_30, _RIVE_LONGUE)[0]
     ressort = next(e for e in b.lots["ressorts"] if e.forme is not None and e.sur == _RACLEUR)
-    flanc = _avec(vis, 1, b.y0 + b.r)
+    flanc = avec(vis, 1, b.y0 + b.r)
     haut = b.pl.dessus_rive(vis[0])
     return Detail(cotes=(
-        _depuis("Vis du ressort", "depuis le bout de la rive longue", flanc, 0, b.x0, AVANT, 70),
+        depuis("Vis du ressort", "depuis le bout de la rive longue", flanc, 0, b.x0, AVANT, 70),
         Cote("Ressort", "longueur tendue, d’un crochet à l’autre", ressort.point, vis, DERRIERE, 70),
-        _depuis("Vis du ressort", "sous le dessus de la rive longue", flanc, 2, haut, DROITE, 60, True)),
+        depuis("Vis du ressort", "sous le dessus de la rive longue", flanc, 2, haut, DROITE, 60, True)),
         lots=("ressorts",), lots_poses=("charnières",),
         loupe=Loupe((vis[0] - 40, b.y0 + b.r, haut), 260, ARRIERE, "La rive longue, vue de l’intérieur"))
 
@@ -897,8 +878,8 @@ def _d_coller_aimant(modele):
     a = b.points("aimant", "AIMANT-10x3", "Rouleau du fond " + _B1 + "1")[0]
     bout = b.points("axes du fond", "AXE-INOX-20", "Rouleau du fond " + _B1 + "1")[0]
     return Detail(cotes=(
-        _depuis("Aimant", "son centre, depuis le bord extérieur de la rive", a, 1, b.y0, GAUCHE, 100),
-        _depuis("Aimant", "son centre, depuis le bout du tube", (b.pl.x_fond + 30, a[1], a[2]), 1, bout[1],
+        depuis("Aimant", "son centre, depuis le bord extérieur de la rive", a, 1, b.y0, GAUCHE, 100),
+        depuis("Aimant", "son centre, depuis le bout du tube", (b.pl.x_fond + 30, a[1], a[2]), 1, bout[1],
                 DROITE, 70)), lots=("aimant",), lots_poses=("tiges",))
 
 
@@ -909,7 +890,7 @@ def _d_serrer_capteur(modele):
     y, z = c.Center.y, c.Center.z
     return Detail(cotes=(
         Cote("Capteur", "de son bout à l’aimant", (c.XMax, y, z), (a[0] - n.AIMANT[1], y, z), DERRIERE, 60),
-        _depuis("Capteur", "son axe, depuis le bord extérieur de la rive", (c.XMin, y, z), 1, b.y0, GAUCHE, 60)),
+        depuis("Capteur", "son axe, depuis le bord extérieur de la rive", (c.XMin, y, z), 1, b.y0, GAUCHE, 60)),
         lots_poses=("aimant", "tiges"))
 
 
@@ -1289,7 +1270,7 @@ TAPIS = Guide(
                 "n’accroche rien. L’eau ne pourra rester nulle part."
             ),
             vue=Vue(montrees=_EVACUATION_B1, contexte=_FOND_B1 + _TASSEAUX_B1, direction=DESSUS,
-                    cadre=_EVACUATION_B1, marge=900),
+                    cadre=_EVACUATION_B1, marge=1400),
             detail=_d_serrer_evacuation,
         ),
         # --- Les rives
@@ -2005,4 +1986,5 @@ TAPIS = Guide(
         ),
     ),
     cotes=_cotes_tapis,
+    lots=fixations.tapis,
 )

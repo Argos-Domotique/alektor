@@ -26,11 +26,10 @@ from dataclasses import dataclass, field
 import FreeCAD
 import Part
 
-from alektor import fixations
 from alektor.dessin import axes, projeter
 from alektor.modele import Modele
-from alektor.notice import (ARRIERE, COTE_PIGNON, DESSUS, FACADE, FOND, PIGNON, Cote, Detail, Guide,
-                            Loupe, mm, pieces)
+from alektor.notice import (ARRIERE, COTE_PIGNON, DESSOUS, DESSUS, FACADE, FOND, PIGNON, Cote, Detail,
+                            Guide, Loupe, mm, pieces)
 from alektor.pdf import largeur_texte
 
 V = FreeCAD.Vector
@@ -58,9 +57,6 @@ COULEUR_COTE = "#5f3dc4"
 COULEUR_REPERE = "#7048e8"
 COULEUR_VISSERIE = "#1864ab"
 COULEUR_LEGENDE = "#495057"
-
-# Ce qui situe le bloc dans la vignette quand rien n’est encore monté.
-CHASSIS = ("Poutre ", "Traverse x?", "Lisse d’appui ")
 
 
 # --- Traits --------------------------------------------------------------------
@@ -174,8 +170,11 @@ def planifier(montrees, contexte, direction, diagonale=DIAGONALE) -> Plan:
     poses, deja = [], []
     par_groupe: dict[str, list] = {d: [] for d in seules}
     for trait in ensemble.traits:
-        m = milieu(trait)
-        trouvee = next((d for d in grilles if grilles[d].touche(m)), None)
+        # À trois endroits : la longue arête d’une pièce grise contre laquelle la
+        # pièce orange s’appuie en son milieu reste grise.
+        a, b = trait[0], trait[1]
+        points = [(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])) for t in (0.5, 0.2, 0.8)]
+        trouvee = next((d for d in grilles if all(grilles[d].touche(p) for p in points)), None)
         if trouvee is None:
             deja.append(reduit(trait))
         else:
@@ -326,7 +325,10 @@ def _geometrie(cote: Cote, cadrage: Cadrage):
 def _tracer_cotes(feuille: Feuille, cadrage: Cadrage, cotes) -> None:
     """Les lignes d’abord, toutes ; puis les nombres, à l’écart des lignes."""
     traces = [(c, *_geometrie(c, cadrage)) for c in cotes]
+    x0, y0, x1, y1 = feuille.zone
     for cote, a, b, p, q in traces:
+        if not all(x0 <= x <= x1 and y0 <= y <= y1 for x, y in (p, q)):
+            raise ImageIllisible(f"la ligne de cote « {cote.objet}, {cote.quoi} » sort de son cadre")
         feuille.cotes.append((cote, math.dist(p, q)))
         feuille.lignes.append((p, q))
         for bout, pied in ((a, p), (b, q)):
@@ -571,13 +573,15 @@ def _legende(feuille, texte, x, y, ancre="middle") -> None:
     feuille.svg.append(_texte(x, y, texte, "legende", CORPS_LEGENDE, COULEUR_LEGENDE, False, ancre))
 
 
-# Où l’on est, sur une vue à plat : les bords que nomment les cotes.
+# Où l’on est, sur une vue à plat : les bords que nomment les cotes. {0} et {1}
+# sont les deux bouts du bloc le long de x (Guide.bouts).
 COTES_DU_PLAN = {
-    DESSUS: ("← pignon technique", "fond de l’abri →", "vu de dessus, la façade en bas"),
-    FACADE: ("← pignon technique", "fond de l’abri →", "vu depuis la façade"),
-    ARRIERE: ("← fond de l’abri", "pignon technique →", "vu depuis l’arrière"),
-    PIGNON: ("← arrière", "façade →", "vu depuis le pignon technique"),
-    FOND: ("← façade", "arrière →", "vu depuis le fond de l’abri"),
+    DESSUS: ("← {0}", "{1} →", "vu de dessus, la façade en bas"),
+    DESSOUS: ("← {0}", "{1} →", "vu de dessous, la façade en haut"),
+    FACADE: ("← {0}", "{1} →", "vu depuis la façade"),
+    ARRIERE: ("← {1}", "{0} →", "vu depuis l’arrière"),
+    PIGNON: ("← arrière", "façade →", "vu depuis le {0}"),
+    FOND: ("← façade", "arrière →", "vu depuis le {1}"),
 }
 
 
@@ -593,7 +597,7 @@ def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) ->
     sous_etape = guide.sous_etapes[numero - 1]
     detail: Detail = sous_etape.detail(modele)
     vue = sous_etape.vue
-    lots = fixations.tapis(modele)
+    lots = guide.lots(modele)
     cadre = _cadre(modele, vue)
     visibles = {p.nom for p in pieces(modele, vue.montrees + vue.contexte + vue.cadre)}
 
@@ -626,7 +630,7 @@ def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) ->
     feuille.dessin += _segments(cadrage, plan.poses + plan.deja)
     svg = _dessin(plan, cadrage)
     if vue.direction in COTES_DU_PLAN:
-        gauche, droite, bas = COTES_DU_PLAN[vue.direction]
+        gauche, droite, bas = (t.format(*guide.bouts) for t in COTES_DU_PLAN[vue.direction])
         _legende(feuille, gauche, BORD, 18, "start")
         _legende(feuille, droite, LARGEUR - BORD, 18, "end")
         if detail.loupe:
@@ -654,7 +658,7 @@ def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) ->
         feuille.svg += [_symbole(cadrage, e) for e in posees
                         if e.reference in dans_la_loupe and e.forme is None]
 
-    vignette, etiquette_vignette = _vignette(modele, guide, numero)
+    vignette, etiquette_vignette = _vignette(modele, guide, numero, detail.vignette)
     etiquettes = feuille.etiquettes + [etiquette_vignette] + (gros_plan[0].etiquettes if gros_plan else [])
     cotes = feuille.cotes + (gros_plan[0].cotes if gros_plan else [])
     corps = svg + feuille.svg + (gros_plan[2] if gros_plan else []) + vignette
@@ -739,22 +743,22 @@ def _tracer_loupe(modele, guide, numero, detail, vue, posees, avant, cadrage, fe
 _VIGNETTES: dict[tuple, tuple[list, list]] = {}
 
 
-def _vignette(modele, guide, numero):
+def _vignette(modele, guide, numero, direction):
     """« Déjà monté » : le bloc entier à ce moment du montage, en gris, ce que
     travaille la sous-étape, à sa place définitive, en orange."""
     etapes = guide.sous_etapes
     en_cours = {p.nom for p in pieces(modele, etapes[numero - 1].pieces)}
     avant = [p for s in etapes[:numero - 1] if s.pose for p in pieces(modele, s.pieces)]
-    gris = pieces(modele, CHASSIS) + [p for p in avant if p.nom not in en_cours]
+    gris = pieces(modele, guide.situe) + [p for p in avant if p.nom not in en_cours]
     orange = [p for p in pieces(modele, etapes[numero - 1].pieces)]
-    cle = (id(modele), tuple(p.nom for p in gris), tuple(p.nom for p in orange))
+    cle = (id(modele), tuple(p.nom for p in gris), tuple(p.nom for p in orange), direction)
     if cle not in _VIGNETTES:
         _VIGNETTES.clear()  # les sous-étapes qui se suivent partagent souvent la leur
-        plan = planifier([("pose", p.forme) for p in orange], [p.forme for p in gris], COTE_PIGNON)
+        plan = planifier([("pose", p.forme) for p in orange], [p.forme for p in gris], direction)
         _VIGNETTES[cle] = plan
     plan = _VIGNETTES[cle]
     x0, y0, x1, y1 = VIGNETTE
-    cadrage = Cadrage.dans(plan.boite(), COTE_PIGNON, (x0 + 8, y0 + 26, x1 - 8, y1 - 8))
+    cadrage = Cadrage.dans(plan.boite(), direction, (x0 + 8, y0 + 26, x1 - 8, y1 - 8))
     texte = "Déjà monté"
     etiquette = Etiquette("legende", texte, (x0 + 8, y0 + 6, x0 + 12 + largeur_texte(texte, 14), y0 + 24))
     return [

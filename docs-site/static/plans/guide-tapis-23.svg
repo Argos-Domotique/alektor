@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" role="img">
 <title>Tapis et bacs de rétention, étape 23 : Scier les cales du fond, vue cotée tirée du modèle, en mm</title>
 <rect width="720" height="620" fill="#ffffff"/>
-<path class="deja" d="M96 282.8L96 153.7M624 282.8L96 282.8M624 282.8L624 143.1" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="pose" d="M212.8 151.3L551.9 144.6M212.8 113.2L212.8 151.3M551.9 144.6L551.9 113.2M551.9 113.2L212.8 113.2M624 143.1L96 153.7" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="deja" d="M96 282.8L96 153.7M624 282.8L96 282.8M624 282.8L624 143.1M624 143.1L96 153.7" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M212.8 151.3L551.9 144.6M212.8 113.2L212.8 151.3M551.9 144.6L551.9 113.2M551.9 113.2L212.8 113.2" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="6" y="11.3" width="127.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="22.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">← pignon technique</text>
 <rect x="613.6" y="11.3" width="100.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="22.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">fond de l’abri →</text>
 <rect x="6" y="595.3" width="124.6" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="606.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">vu depuis la façade</text>

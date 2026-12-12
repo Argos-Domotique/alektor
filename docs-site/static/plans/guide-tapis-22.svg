@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" role="img">
 <title>Tapis et bacs de rétention, étape 22 : Visser les cales extérieures, vue cotée tirée du modèle, en mm</title>
 <rect width="720" height="620" fill="#ffffff"/>
-<path class="deja" d="M187.7 321.4L187.7 330M187.7 318.9L532.3 312M187.7 229.9L187.7 318.9M532.3 330L187.7 330M532.3 330L532.3 314.5M532.3 314.5L187.7 321.4M532.3 312L532.3 223" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="pose" d="M187.7 229.9L432.3 225M187.7 66L187.7 229.9M432.3 225L432.3 66M432.3 66L187.7 66M532.3 223L187.7 229.9" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="deja" d="M187.7 321.4L187.7 330M187.7 318.9L532.3 312M187.7 229.9L187.7 318.9M532.3 330L187.7 330M532.3 330L532.3 314.5M532.3 314.5L187.7 321.4M532.3 312L532.3 223M532.3 223L187.7 229.9" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M187.7 229.9L432.3 225M187.7 66L187.7 229.9M432.3 225L432.3 66M432.3 66L187.7 66" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="6" y="11.3" width="127.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="22.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">← pignon technique</text>
 <rect x="613.6" y="11.3" width="100.4" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="22.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">fond de l’abri →</text>
 <rect x="6" y="595.3" width="124.6" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="606.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">vu depuis la façade</text>

@@ -5,7 +5,7 @@
     "numero": 4,
     "nom": "Nettoyage sur la console"
   },
-  "introduction": "Ce bloc se monte à l’étape « Nettoyage sur la console », juste après la console : les bras sont posés et le plateau rehaussé ; le plénum, lui, n’est pas encore monté. Sur la console, sous la sortie future du tapis, on monte d’abord le berceau des bacs à fientes (traverses, glissières, bacs, capot), puis le chemin de l’eau filtrée (collecteur, vanne 3 voies, drains), enfin les chaussettes et les grilles. Les consignes valent pour chacune des 2 bandes ; les vues montrent la bande 1, côté façade.",
+  "introduction": "Ce bloc se monte à l’étape « Nettoyage sur la console », juste après la console : les bras sont posés et le plateau rehaussé ; le plénum, lui, n’est pas encore monté. On monte d’abord ce qui reçoit les fientes (berceau, glissières, bacs, capot), puis le chemin de l’eau filtrée (collecteur, vanne 3 voies, drains), enfin la chaussette et la grille. Faire chaque geste pour chacune des 2 bandes ; les images montrent la bande 1, côté façade.",
   "pieces": [
     {
       "repere": 1,
@@ -14,7 +14,7 @@
       "dimensions": [
         {
           "section": "Tube carré 30×30×2",
-          "longueur_mm": 1400,
+          "longueur_mm": 1394,
           "quantite": 4
         }
       ],
@@ -29,7 +29,7 @@
           "longueur de 3 m au plus"
         ],
         "a_mesurer": [],
-        "fabrication": "4 longueurs de 1400 mm",
+        "fabrication": "4 longueurs de 1394 mm",
         "prix": {
           "montant_eur": 13.41,
           "unite": "m",
@@ -129,7 +129,7 @@
         "a_mesurer": [
           "hauteur réelle du bord des bacs, avant de commander : à mesurer à réception"
         ],
-        "fabrication": "2 capots en tôle galvanisée de 1,5 mm : dessus de 843 × 614 mm, une jupe pliée de 60 mm sur chaque grand côté, une fente de 60 × 820 mm à 13 mm du bout ouvert côté Abri ; quatre pattes pour les glissières, avec leurs vis",
+        "fabrication": "2 capots en tôle galvanisée de 1,5 mm : dessus de 843 × 614 mm, une jupe pliée de 60 mm sur chaque grand côté, une fente de 60 × 820 mm à 13 mm du bout ouvert côté Abri ; quatre pattes en même tôle de 30 mm de large, soudées au bas des jupes à 28 et 578 mm du bout ouvert côté abri, qui descendent de 69,5 mm sous la jupe et finissent par un pied de 18 mm plié vers l’extérieur, percé à Ø 5 à 10 mm de la jupe ; leurs quatre vis autoperceuses",
         "prix": {
           "montant_eur": 60.0,
           "unite": "pièce",
@@ -163,7 +163,7 @@
         "a_mesurer": [
           "filetage de l’entrée de la vanne 3 voies, avant de commander : à mesurer à réception"
         ],
-        "fabrication": "une auge ouverte dessus en PEHD de 3 mm soudé, 2686 × 169 × 103 mm hors tout ; sous le fond, une sortie filetée 33×42 (1″¼) mâle, axe à 1243 mm du bout côté façade et à 33 mm du grand côté des bacs ; une patte à chaque bout et sa vis inox pour le bras de la console",
+        "fabrication": "une auge ouverte dessus en PEHD de 3 mm soudé, 2686 × 169 × 103 mm hors tout ; sous le fond, une sortie filetée 33×42 (1″¼) mâle, axe à 613 mm du bout côté façade et à 45 mm du grand côté des bacs ; à chaque bout, une patte de 40 mm de large qui prolonge le fond de 137 mm, percée à Ø 5,5 à 117 mm de l’auge ; deux vis inox autoperceuses pour les bras de la console",
         "prix": {
           "montant_eur": 120.0,
           "unite": "pièce",
@@ -298,9 +298,9 @@
           "pente 32°"
         ],
         "a_mesurer": [
-          "bord du collecteur et dessus du capot, avant de faire souder les pattes : à mesurer à réception"
+          "hauteur et épaisseur du bord du collecteur, avant de faire souder les appuis : à mesurer à réception"
         ],
-        "fabrication": "2 grilles en inox 304 perforé, trous Ø 1 mm au pas de 2 mm, épaisseur 1 mm (0,8 à défaut), 1284 × 234 mm, bords ébavurés ; dessous, une virole inox Ø 98 × 20 mm soudée, son axe à 852 mm du bord côté façade et à 128 mm du bout haut, mesurés sur la tôle ; quatre pattes inox percées à Ø 5 pour une pente de 32°, avec leurs vis",
+        "fabrication": "2 grilles en inox 304 perforé, trous Ø 1 mm au pas de 2 mm, épaisseur 1 mm (0,8 à défaut), 1284 × 234 mm, bords ébavurés ; dessous, une virole inox Ø 98 × 20 mm soudée, son axe à 128 mm du bout haut et, depuis le bord côté façade, à 852 mm (bande 1) et 432 mm (bande 2), mesurés sur la tôle ; à 100 mm de chaque bord, deux crochets inox à cheval sur le bord du collecteur côté bacs et deux pattes inox de 135 mm percées à Ø 5 pour son bord côté abri, qui donnent une pente de 32° ; leurs boulons M5 et écrous",
         "prix": {
           "montant_eur": 80.0,
           "unite": "pièce",
@@ -341,30 +341,6 @@
     },
     {
       "repere": "B",
-      "reference": "INOX-TH-M8x80",
-      "article": "Boulon M8×80 inox A2, tête hexagonale, sans écrou",
-      "quantite": 8,
-      "fiche": {
-        "nature": "acheté",
-        "produit": "Vis à métaux M8×80 inox A2, tête hexagonale, DIN 931, réf. 8409808018",
-        "vendeur": "Vis Express",
-        "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18788-2599286-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x80.html",
-        "cotes": [
-          "M8, longueur sous tête 80 mm",
-          "clé de 13"
-        ],
-        "a_mesurer": [],
-        "fabrication": "",
-        "prix": {
-          "montant_eur": 4.44,
-          "unite": "lot de 10",
-          "date": "2026-12-12",
-          "sur_devis": false
-        }
-      }
-    },
-    {
-      "repere": "C",
       "reference": "INOX-TH-M8x50",
       "article": "Boulon M8×50 inox A2, tête hexagonale, sans écrou",
       "quantite": 8,
@@ -388,10 +364,35 @@
       }
     },
     {
+      "repere": "C",
+      "reference": "INOX-RONDELLE-M8",
+      "article": "Rondelle large M8×22×1,5 inox A2",
+      "quantite": 28,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Rondelle large M8×22×1,5 inox A2",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/36945-2538174-rondelle-plate-m8x22x15-l-inox-a2.html",
+        "cotes": [
+          "pour M8",
+          "Ø extérieur 22 mm",
+          "épaisseur 1,5 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.44,
+          "unite": "lot de 30",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
       "repere": "D",
       "reference": "INOX-ECROU-FREIN-M8",
       "article": "Écrou frein M8 inox A2",
-      "quantite": 16,
+      "quantite": 14,
       "fiche": {
         "nature": "acheté",
         "produit": "Écrou frein M8 inox A2, DIN 985",
@@ -413,24 +414,23 @@
     },
     {
       "repere": "E",
-      "reference": "INOX-RONDELLE-M8",
-      "article": "Rondelle large M8×22×1,5 inox A2",
-      "quantite": 32,
+      "reference": "INOX-TH-M8x80",
+      "article": "Boulon M8×80 inox A2, tête hexagonale, sans écrou",
+      "quantite": 6,
       "fiche": {
         "nature": "acheté",
-        "produit": "Rondelle large M8×22×1,5 inox A2",
+        "produit": "Vis à métaux M8×80 inox A2, tête hexagonale, DIN 931, réf. 8409808018",
         "vendeur": "Vis Express",
-        "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/36945-2538174-rondelle-plate-m8x22x15-l-inox-a2.html",
+        "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18788-2599286-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x80.html",
         "cotes": [
-          "pour M8",
-          "Ø extérieur 22 mm",
-          "épaisseur 1,5 mm"
+          "M8, longueur sous tête 80 mm",
+          "clé de 13"
         ],
         "a_mesurer": [],
         "fabrication": "",
         "prix": {
-          "montant_eur": 1.44,
-          "unite": "lot de 30",
+          "montant_eur": 4.44,
+          "unite": "lot de 10",
           "date": "2026-12-12",
           "sur_devis": false
         }
@@ -500,7 +500,9 @@
           "tube Ø 40 mm à coller",
           "filetage 33×42 (1″¼) mâle"
         ],
-        "a_mesurer": [],
+        "a_mesurer": [
+          "longueur hors du filetage et profondeur d’emboîtement : à mesurer à réception"
+        ],
         "fabrication": "",
         "prix": {
           "montant_eur": 5.4,
@@ -536,6 +538,31 @@
     },
     {
       "repere": "J",
+      "reference": "COLLE-PVC-RIGIDE",
+      "article": "Colle gel pour PVC rigide (Griffon WDF-05)",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Colle gel PVC rigide Griffon WDF-05",
+        "vendeur": "Bricozor",
+        "url": "https://www.bricozor.com/0ac08colle-gel-pvc-rigide-wdf-05.html",
+        "cotes": [
+          "pour PVC rigide, tube et plaque"
+        ],
+        "a_mesurer": [
+          "temps de prise, sur le pot : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 12.2,
+          "unite": "pot",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "K",
       "reference": "REDUCTION-PVC-80-40",
       "article": "Réduction excentrée PVC 80×40 M/F",
       "quantite": 2,
@@ -560,7 +587,7 @@
       }
     },
     {
-      "repere": "K",
+      "repere": "L",
       "reference": "MANCHON-PVC-80",
       "article": "Manchon PVC Ø80 F/F",
       "quantite": 2,
@@ -580,31 +607,6 @@
         "prix": {
           "montant_eur": 2.49,
           "unite": "pièce",
-          "date": "2026-12-12",
-          "sur_devis": false
-        }
-      }
-    },
-    {
-      "repere": "L",
-      "reference": "COLLE-PVC-RIGIDE",
-      "article": "Colle gel pour PVC rigide (Griffon WDF-05)",
-      "quantite": 1,
-      "fiche": {
-        "nature": "acheté",
-        "produit": "Colle gel PVC rigide Griffon WDF-05",
-        "vendeur": "Bricozor",
-        "url": "https://www.bricozor.com/0ac08colle-gel-pvc-rigide-wdf-05.html",
-        "cotes": [
-          "pour PVC rigide, tube et plaque"
-        ],
-        "a_mesurer": [
-          "temps de prise, sur le pot : à mesurer à réception"
-        ],
-        "fabrication": "",
-        "prix": {
-          "montant_eur": 12.2,
-          "unite": "pot",
           "date": "2026-12-12",
           "sur_devis": false
         }
@@ -638,8 +640,338 @@
   "sous_etapes": [
     {
       "numero": 1,
-      "titre": "Fixer les traverses du berceau",
-      "pose": true,
+      "titre": "Couper les traverses",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Traverse de berceau",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Scie à métaux ou meuleuse, disque à métaux",
+        "Lime",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Les bacs à fientes pendent entre les bras de la console, sur 4 traverses en tube carré 30×30. Mesurer l’intervalle entre deux bras (1400 mm) et l’épaisseur d’une équerre (3 mm).",
+        "Couper chaque traverse à la longueur de l’intervalle moins deux épaisseurs d’équerre : 1394 mm. Limer les arêtes."
+      ],
+      "reglage": "Une équerre tenue à chaque bout, la traverse entre à la main entre les deux bras, sans forcer.",
+      "vue": "/plans/guide-bacs-01.svg",
+      "reperes": [
+        1
+      ],
+      "partie": "Le berceau",
+      "operation": "couper",
+      "cotes": [
+        {
+          "objet": "Traverse",
+          "quoi": "longueur",
+          "valeur": "1394 mm"
+        },
+        {
+          "objet": "Traverse",
+          "quoi": "côté du tube",
+          "valeur": "30 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 2,
+      "titre": "Percer les bouts des traverses",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Traverse de berceau",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Perceuse et foret à métaux Ø 9",
+        "Pointeau",
+        "Huile de coupe",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "À chaque bout, sur la même face, marquer au pointeau le milieu de la largeur, à 16 mm du bout.",
+        "Percer à Ø 9 de part en part, les deux parois du tube, bien d’aplomb."
+      ],
+      "reglage": "Une vis M8 entre dans chaque trou et en ressort dessous, sans forcer.",
+      "vue": "/plans/guide-bacs-02.svg",
+      "reperes": [
+        1
+      ],
+      "partie": "Le berceau",
+      "operation": "percer",
+      "cotes": [
+        {
+          "objet": "Trous de la traverse",
+          "quoi": "diamètre et profondeur",
+          "valeur": "2 trous, Ø 9 mm, de part en part, les deux parois du tube"
+        },
+        {
+          "objet": "Trous de la traverse",
+          "quoi": "chacun, depuis le bout de la traverse",
+          "valeur": "16 mm"
+        },
+        {
+          "objet": "Trous de la traverse",
+          "quoi": "chacun, depuis le bord de la traverse",
+          "valeur": "15 mm"
+        },
+        {
+          "objet": "Trous de la traverse",
+          "quoi": "d’un trou à l’autre",
+          "valeur": "1362 mm"
+        }
+      ],
+      "trous": [
+        {
+          "objet": "Trous de la traverse",
+          "piece": "Traverse de berceau 1",
+          "diametre_mm": 9,
+          "nombre": 2,
+          "profondeur": "de part en part, les deux parois du tube",
+          "positions": [
+            {
+              "depuis": "chacun, depuis le bout de la traverse",
+              "valeur": "16 mm"
+            },
+            {
+              "depuis": "chacun, depuis le bord de la traverse",
+              "valeur": "15 mm"
+            }
+          ],
+          "entraxes": [
+            "1362 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Percer les équerres",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Traverse de berceau",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Perceuse et foret à métaux Ø 9",
+        "Pointeau",
+        "Étau",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Une équerre par bout de traverse, 8 en tout, toutes pareilles. Dans l’aile à plat, marquer un trou à 19 mm du dos de l’aile debout ; dans l’aile debout, un trou à 48 mm du dessous de l’aile à plat ; tous deux au milieu de la largeur.",
+        "Percer à Ø 9. Si un trou Ø 9 de l’équerre tombe déjà à cette place, s’en servir."
+      ],
+      "reglage": "Posées l’une sur l’autre, les équerres ont leurs trous en face.",
+      "vue": "/plans/guide-bacs-03.svg",
+      "reperes": [],
+      "partie": "Le berceau",
+      "operation": "percer",
+      "cotes": [
+        {
+          "objet": "Trou de l’aile à plat",
+          "quoi": "diamètre et profondeur",
+          "valeur": "Ø 9 mm, de part en part"
+        },
+        {
+          "objet": "Trou de l’aile à plat",
+          "quoi": "depuis le dos de l’aile debout",
+          "valeur": "19 mm"
+        },
+        {
+          "objet": "Trou de l’aile à plat",
+          "quoi": "depuis le bord de l’équerre",
+          "valeur": "20 mm"
+        },
+        {
+          "objet": "Trou de l’aile debout",
+          "quoi": "diamètre et profondeur",
+          "valeur": "Ø 9 mm, de part en part"
+        },
+        {
+          "objet": "Trou de l’aile debout",
+          "quoi": "depuis le dessous de l’aile à plat",
+          "valeur": "48 mm"
+        },
+        {
+          "objet": "Trou de l’aile debout",
+          "quoi": "depuis le bord de l’équerre",
+          "valeur": "20 mm"
+        }
+      ],
+      "trous": [
+        {
+          "objet": "Trou de l’aile à plat",
+          "piece": "Équerre",
+          "diametre_mm": 9,
+          "nombre": 1,
+          "profondeur": "de part en part",
+          "positions": [
+            {
+              "depuis": "depuis le dos de l’aile debout",
+              "valeur": "19 mm"
+            },
+            {
+              "depuis": "depuis le bord de l’équerre",
+              "valeur": "20 mm"
+            }
+          ],
+          "entraxes": []
+        },
+        {
+          "objet": "Trou de l’aile debout",
+          "piece": "Équerre",
+          "diametre_mm": 9,
+          "nombre": 1,
+          "profondeur": "de part en part",
+          "positions": [
+            {
+              "depuis": "depuis le dessous de l’aile à plat",
+              "valeur": "48 mm"
+            },
+            {
+              "depuis": "depuis le bord de l’équerre",
+              "valeur": "20 mm"
+            }
+          ],
+          "entraxes": []
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Tracer les trous sur les bras",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Traverse de berceau",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Mètre ruban et crayon",
+        "Équerre",
+        "Pointeau"
+      ],
+      "consignes": [
+        "Sur le flanc de chacun des 3 bras, tracer deux traits verticaux, à 350 mm et à 900 mm du bout du bras.",
+        "Sur chaque trait, marquer une croix à 25 mm du dessous du bras. Reporter les mêmes croix sur l’autre flanc."
+      ],
+      "reglage": "Une règle posée en travers des bras, contre les traits, les touche tous : ils sont alignés.",
+      "vue": "/plans/guide-bacs-04.svg",
+      "reperes": [],
+      "partie": "Le berceau",
+      "operation": "tracer",
+      "cotes": [
+        {
+          "objet": "Trait",
+          "quoi": "le premier, depuis le bout des bras",
+          "valeur": "350 mm"
+        },
+        {
+          "objet": "Trait",
+          "quoi": "le second, depuis le bout des bras",
+          "valeur": "900 mm"
+        },
+        {
+          "objet": "Croix",
+          "quoi": "sur chaque trait, depuis le dessous du bras",
+          "valeur": "25 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 5,
+      "titre": "Percer les bras",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Traverse de berceau",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Perceuse et foret à métaux Ø 9",
+        "Huile de coupe",
+        "Lime"
+      ],
+      "consignes": [
+        "Percer à Ø 9 sur chaque croix, d’abord un flanc, puis l’autre : le foret ne dévie pas en traversant le tube.",
+        "Ébavurer, et enlever les copeaux : ils rouillent."
+      ],
+      "reglage": "Une vis M8×80 traverse le bras à la main et en sort d’aplomb.",
+      "vue": "/plans/guide-bacs-05.svg",
+      "reperes": [],
+      "partie": "Le berceau",
+      "operation": "percer",
+      "cotes": [
+        {
+          "objet": "Trous d’un bras",
+          "quoi": "diamètre et profondeur",
+          "valeur": "2 trous, Ø 9 mm, de part en part, les deux flancs du tube"
+        },
+        {
+          "objet": "Trous d’un bras",
+          "quoi": "le premier, depuis le bout des bras",
+          "valeur": "350 mm"
+        },
+        {
+          "objet": "Trous d’un bras",
+          "quoi": "leur ligne, depuis le dessous du bras",
+          "valeur": "25 mm"
+        },
+        {
+          "objet": "Trous d’un bras",
+          "quoi": "d’un trou à l’autre",
+          "valeur": "550 mm"
+        }
+      ],
+      "trous": [
+        {
+          "objet": "Trous d’un bras",
+          "piece": "Bras de console 1",
+          "diametre_mm": 9,
+          "nombre": 2,
+          "profondeur": "de part en part, les deux flancs du tube",
+          "positions": [
+            {
+              "depuis": "le premier, depuis le bout des bras",
+              "valeur": "350 mm"
+            },
+            {
+              "depuis": "leur ligne, depuis le dessous du bras",
+              "valeur": "25 mm"
+            }
+          ],
+          "entraxes": [
+            "550 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Boulonner les équerres sous les traverses",
+      "pose": false,
       "pieces": [
         {
           "repere": 1,
@@ -649,7 +981,7 @@
       ],
       "quincaillerie": [
         {
-          "article": "Équerre galvanisée, une à chaque bout de traverse",
+          "article": "Équerre galvanisée, une par bout de traverse",
           "reference": "EQUERRE-40x60x60",
           "repere": "A",
           "fournie_avec": "",
@@ -678,34 +1010,9 @@
           }
         },
         {
-          "article": "Vis M8×80, une par équerre, à travers le bras",
-          "reference": "INOX-TH-M8x80",
-          "repere": "B",
-          "fournie_avec": "",
-          "quantite": 8,
-          "fiche": {
-            "nature": "acheté",
-            "produit": "Vis à métaux M8×80 inox A2, tête hexagonale, DIN 931, réf. 8409808018",
-            "vendeur": "Vis Express",
-            "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18788-2599286-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x80.html",
-            "cotes": [
-              "M8, longueur sous tête 80 mm",
-              "clé de 13"
-            ],
-            "a_mesurer": [],
-            "fabrication": "",
-            "prix": {
-              "montant_eur": 4.44,
-              "unite": "lot de 10",
-              "date": "2026-12-12",
-              "sur_devis": false
-            }
-          }
-        },
-        {
-          "article": "Vis M8×50, une par équerre, à travers la traverse",
+          "article": "Vis M8×50, une par équerre",
           "reference": "INOX-TH-M8x50",
-          "repere": "C",
+          "repere": "B",
           "fournie_avec": "",
           "quantite": 8,
           "fiche": {
@@ -728,36 +1035,11 @@
           }
         },
         {
-          "article": "Écrou frein M8, un par vis",
-          "reference": "INOX-ECROU-FREIN-M8",
-          "repere": "D",
-          "fournie_avec": "",
-          "quantite": 16,
-          "fiche": {
-            "nature": "acheté",
-            "produit": "Écrou frein M8 inox A2, DIN 985",
-            "vendeur": "Vis Express",
-            "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36858-2551148-ecrou-frein-inox-a2-m8-wax-lubrifie.html",
-            "cotes": [
-              "M8",
-              "hauteur de 8 à 8,5 mm"
-            ],
-            "a_mesurer": [],
-            "fabrication": "",
-            "prix": {
-              "montant_eur": 1.44,
-              "unite": "lot de 30",
-              "date": "2026-12-12",
-              "sur_devis": false
-            }
-          }
-        },
-        {
           "article": "Rondelle M8, deux par vis",
           "reference": "INOX-RONDELLE-M8",
-          "repere": "E",
+          "repere": "C",
           "fournie_avec": "",
-          "quantite": 32,
+          "quantite": 16,
           "fiche": {
             "nature": "acheté",
             "produit": "Rondelle large M8×22×1,5 inox A2",
@@ -777,27 +1059,436 @@
               "sur_devis": false
             }
           }
+        },
+        {
+          "article": "Écrou frein M8, un par vis",
+          "reference": "INOX-ECROU-FREIN-M8",
+          "repere": "D",
+          "fournie_avec": "",
+          "quantite": 8,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Écrou frein M8 inox A2, DIN 985",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36858-2551148-ecrou-frein-inox-a2-m8-wax-lubrifie.html",
+            "cotes": [
+              "M8",
+              "hauteur de 8 à 8,5 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
-        "Perceuse et foret métal Ø 9",
-        "Clés plates de 13",
-        "Niveau à bulle",
+        "Deux clés plates de 13"
+      ],
+      "consignes": [
+        "Poser l’aile percée de l’équerre sous le bout de la traverse, l’aile debout contre le bout du tube, vers le haut.",
+        "Passer la vis M8×50 par le dessus, une rondelle sous sa tête ; dessous, une rondelle et l’écrou frein. Serrer à la main seulement."
+      ],
+      "reglage": "L’aile debout touche le bout du tube. Les deux équerres d’une traverse montent du même côté.",
+      "vue": "/plans/guide-bacs-06.svg",
+      "reperes": [
+        1
+      ],
+      "partie": "Le berceau",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Traverse et ses équerres",
+          "quoi": "d’un dos d’équerre à l’autre",
+          "valeur": "1400 mm"
+        },
+        {
+          "objet": "Boulon",
+          "quoi": "son axe, depuis le bout de la traverse",
+          "valeur": "16 mm"
+        },
+        {
+          "objet": "Équerre",
+          "quoi": "du bout de la traverse au dos de l’aile debout",
+          "valeur": "3 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 7,
+      "titre": "Boulonner les traverses entre les bras",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Traverse de berceau",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Vis M8×80, une par bras et par file de traverses",
+          "reference": "INOX-TH-M8x80",
+          "repere": "E",
+          "fournie_avec": "",
+          "quantite": 6,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à métaux M8×80 inox A2, tête hexagonale, DIN 931, réf. 8409808018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18788-2599286-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x80.html",
+            "cotes": [
+              "M8, longueur sous tête 80 mm",
+              "clé de 13"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 4.44,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Rondelle M8, deux par vis",
+          "reference": "INOX-RONDELLE-M8",
+          "repere": "C",
+          "fournie_avec": "",
+          "quantite": 12,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Rondelle large M8×22×1,5 inox A2",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/36945-2538174-rondelle-plate-m8x22x15-l-inox-a2.html",
+            "cotes": [
+              "pour M8",
+              "Ø extérieur 22 mm",
+              "épaisseur 1,5 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Écrou frein M8, un par vis",
+          "reference": "INOX-ECROU-FREIN-M8",
+          "repere": "D",
+          "fournie_avec": "",
+          "quantite": 6,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Écrou frein M8 inox A2, DIN 985",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36858-2551148-ecrou-frein-inox-a2-m8-wax-lubrifie.html",
+            "cotes": [
+              "M8",
+              "hauteur de 8 à 8,5 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        }
+      ],
+      "outils": [
+        "Deux clés plates de 13",
+        "Niveau à bulle"
+      ],
+      "consignes": [
+        "Monter chaque traverse entre deux bras, les équerres contre leurs flancs, leurs trous en face de ceux des bras.",
+        "Passer une vis M8×80 à travers le bras, une rondelle sous la tête ; de l’autre côté, une rondelle et l’écrou frein. Sur un bras du milieu, la même vis serre les deux équerres qui se font face.",
+        "Serrer tous les boulons, ceux des bras puis ceux des équerres."
+      ],
+      "reglage": "Le dessus des traverses est à 10 mm au-dessus du dessous des bras. Le niveau posé en travers des deux traverses, puis sur chacune, a sa bulle au milieu.",
+      "vue": "/plans/guide-bacs-07.svg",
+      "reperes": [
+        1
+      ],
+      "partie": "Le berceau",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Première traverse",
+          "quoi": "son axe, depuis le bout des bras",
+          "valeur": "350 mm"
+        },
+        {
+          "objet": "Traverses",
+          "quoi": "d’axe en axe",
+          "valeur": "550 mm"
+        },
+        {
+          "objet": "Traverse",
+          "quoi": "du dessous du bras au dessus de la traverse",
+          "valeur": "10 mm"
+        },
+        {
+          "objet": "Boulon",
+          "quoi": "du dessous du bras à son axe",
+          "valeur": "25 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 8,
+      "titre": "Couper les glissières",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 2,
+          "designation": "Glissière de bac à fientes",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Scie à métaux",
+        "Lime",
         "Mètre ruban et crayon"
       ],
       "consignes": [
-        "Les bacs à fientes pendent entre les bras de la console, sur un berceau : deux traverses en tube carré 30×30 dans chaque intervalle entre deux bras qui porte un bac, 4 en tout, chacune de 1400 mm, d’un bras à l’autre.",
-        "Tracer leur place sur les bras, en mesurant depuis le bout des bras : le bord de la première à 335 mm, celui de la seconde à 885 mm.",
-        "Boulonner une équerre sur le flanc de chaque bras, à chaque bout de traverse (le boulon M8×80 traverse le bras), et y boulonner la traverse (le M8×50 la traverse) : son dessus à 30 mm au-dessus de la PHE, soit 10 mm au-dessus du dessous des bras."
+        "Chaque bac glisse sur deux cornières d’aluminium 30×30×3. En couper 8, de 600 mm, la longueur d’un bac.",
+        "Limer les bouts : une bavure rayerait les bacs."
       ],
-      "reglage": "Les traverses sont de niveau (la bulle au milieu, le niveau posé dessus), parallèles (même écart aux deux bouts, à 2 mm près) et toutes à la même hauteur : une règle posée en travers de deux traverses touche les deux.",
-      "vue": "/plans/guide-bacs-01.svg",
+      "reglage": "Toutes les glissières côte à côte sont de la même longueur, à 1 mm près.",
+      "vue": "/plans/guide-bacs-08.svg",
       "reperes": [
-        1
+        2
+      ],
+      "partie": "Les glissières",
+      "operation": "couper",
+      "cotes": [
+        {
+          "objet": "Glissière",
+          "quoi": "longueur",
+          "valeur": "600 mm"
+        },
+        {
+          "objet": "Glissière",
+          "quoi": "aile",
+          "valeur": "30 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 9,
+      "titre": "Percer les glissières",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 2,
+          "designation": "Glissière de bac à fientes",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Perceuse et foret à métaux Ø 5",
+        "Pointeau",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Dans une aile, marquer deux trous : à 25 mm de chaque bout et à 15 mm du dos de l’autre aile. Ils tombent sur l’axe des traverses.",
+        "Percer à Ø 5 de part en part."
+      ],
+      "reglage": "Posée sur les deux traverses, la glissière a ses trous au milieu de chacune.",
+      "vue": "/plans/guide-bacs-09.svg",
+      "reperes": [
+        2
+      ],
+      "partie": "Les glissières",
+      "operation": "percer",
+      "cotes": [
+        {
+          "objet": "Trous de l’aile à plat",
+          "quoi": "diamètre et profondeur",
+          "valeur": "2 trous, Ø 5 mm, de part en part"
+        },
+        {
+          "objet": "Trous de l’aile à plat",
+          "quoi": "chacun, depuis le bout de la glissière",
+          "valeur": "25 mm"
+        },
+        {
+          "objet": "Trous de l’aile à plat",
+          "quoi": "leur ligne, depuis le dos de l’aile debout",
+          "valeur": "15 mm"
+        },
+        {
+          "objet": "Trous de l’aile à plat",
+          "quoi": "d’un trou à l’autre",
+          "valeur": "550 mm"
+        }
+      ],
+      "trous": [
+        {
+          "objet": "Trous de l’aile à plat",
+          "piece": "Glissière de bac à fientes bande 1 1",
+          "diametre_mm": 5,
+          "nombre": 2,
+          "profondeur": "de part en part",
+          "positions": [
+            {
+              "depuis": "chacun, depuis le bout de la glissière",
+              "valeur": "25 mm"
+            },
+            {
+              "depuis": "leur ligne, depuis le dos de l’aile debout",
+              "valeur": "15 mm"
+            }
+          ],
+          "entraxes": [
+            "550 mm"
+          ]
+        }
       ]
     },
     {
-      "numero": 2,
+      "numero": 10,
+      "titre": "Fraiser les trous des glissières",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 2,
+          "designation": "Glissière de bac à fientes",
+          "quantite": 8
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Perceuse et fraise conique à métaux 90°, au moins Ø 10",
+        "Pied à coulisse"
+      ],
+      "consignes": [
+        "Du côté de l’aile debout, élargir l’entrée de chaque trou à la fraise conique, jusqu’au diamètre de la tête de la vis (Ø 10 environ : mesurer celle de la vis reçue).",
+        "Essayer la vis à la main après chaque tour de fraise."
+      ],
+      "reglage": "La tête de la vis ne dépasse pas de l’aile : un doigt passé dessus n’accroche rien.",
+      "vue": "/plans/guide-bacs-10.svg",
+      "reperes": [
+        2
+      ],
+      "partie": "Les glissières",
+      "operation": "percer",
+      "cotes": [
+        {
+          "objet": "Fraisures de l’aile à plat",
+          "quoi": "diamètre et profondeur",
+          "valeur": "2 trous, Ø 10 mm, jusqu’à ce que la tête de la vis affleure"
+        },
+        {
+          "objet": "Fraisures de l’aile à plat",
+          "quoi": "chacun, depuis le bout de la glissière",
+          "valeur": "25 mm"
+        },
+        {
+          "objet": "Fraisures de l’aile à plat",
+          "quoi": "leur ligne, depuis le dos de l’aile debout",
+          "valeur": "15 mm"
+        },
+        {
+          "objet": "Fraisures de l’aile à plat",
+          "quoi": "d’un trou à l’autre",
+          "valeur": "550 mm"
+        }
+      ],
+      "trous": [
+        {
+          "objet": "Fraisures de l’aile à plat",
+          "piece": "Glissière de bac à fientes bande 1 1",
+          "diametre_mm": 10,
+          "nombre": 2,
+          "profondeur": "jusqu’à ce que la tête de la vis affleure",
+          "positions": [
+            {
+              "depuis": "chacun, depuis le bout de la glissière",
+              "valeur": "25 mm"
+            },
+            {
+              "depuis": "leur ligne, depuis le dos de l’aile debout",
+              "valeur": "15 mm"
+            }
+          ],
+          "entraxes": [
+            "550 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "titre": "Tracer la place des glissières",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Traverse de berceau",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Mètre ruban et crayon",
+        "Règle de 1 m"
+      ],
+      "consignes": [
+        "Sur les deux traverses, marquer le dos de chaque glissière, en mesurant depuis le flanc du bras côté façade : les cotes sont sur l’image.",
+        "Pour l’autre bande, la première glissière de chaque bac est à une autre distance du bras qui la précède côté façade : bande 2, 248 mm et 668 mm ; la seconde est toujours à la même distance de la première.",
+        "Tirer chaque trait d’une traverse à l’autre, à la règle."
+      ],
+      "reglage": "Chaque trait est à la même distance du bras sur les deux traverses, à 1 mm près.",
+      "vue": "/plans/guide-bacs-11.svg",
+      "reperes": [
+        1
+      ],
+      "partie": "Les glissières",
+      "operation": "tracer",
+      "cotes": [
+        {
+          "objet": "Bac 1",
+          "quoi": "dos de sa première glissière, depuis le flanc du bras côté façade",
+          "valeur": "326 mm"
+        },
+        {
+          "objet": "Bac 1",
+          "quoi": "du dos d’une glissière au dos de l’autre",
+          "valeur": "406 mm"
+        },
+        {
+          "objet": "Bac 2",
+          "quoi": "dos de sa première glissière, depuis le flanc du bras côté façade",
+          "valeur": "746 mm"
+        },
+        {
+          "objet": "Bac 2",
+          "quoi": "du dos d’une glissière au dos de l’autre",
+          "valeur": "406 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 12,
       "titre": "Visser les glissières",
       "pose": true,
       "pieces": [
@@ -809,7 +1500,7 @@
       ],
       "quincaillerie": [
         {
-          "article": "Vis autoforeuse tête fraisée 4,8×19, une à chaque croisement d’une glissière et d’une traverse",
+          "article": "Vis autoforeuse tête fraisée 4,8×19, deux par glissière",
           "reference": "VIS-AUTOFOREUSE-4.8x19",
           "repere": "F",
           "fournie_avec": "",
@@ -837,24 +1528,51 @@
         }
       ],
       "outils": [
-        "Visseuse",
-        "Fraise à métaux",
-        "Mètre ruban",
-        "Équerre"
+        "Visseuse, embout TX25",
+        "Mètre ruban et crayon"
       ],
       "consignes": [
-        "Chaque bac glisse sur deux glissières en cornière d’aluminium 30×30×3 de 600 mm, posées en travers des deux traverses : l’aile à plat dessous, sur les traverses, l’aile montante à l’extérieur du bac.",
-        "Poser les deux glissières d’un bac à 400 mm l’une de l’autre, entre les faces intérieures des ailes montantes, chaque bout dépassant de 10 mm au-delà de sa traverse.",
-        "Fraiser l’aile à plat à chaque croisement avec une traverse et y visser une vis autoforeuse à tête fraisée : le bac glissera sur l’aile."
+        "Poser chaque glissière sur son trait : l’aile percée à plat sur les traverses, l’aile debout contre le trait, à l’extérieur du bac. Chaque bout dépasse la traverse de 10 mm.",
+        "Visser une vis autoforeuse dans chaque trou : elle perce elle-même la traverse."
       ],
-      "reglage": "Les deux glissières d’un bac sont parallèles : 400 mm entre leurs ailes montantes aux deux bouts, à 1 mm près. Aucune tête de vis ne dépasse de l’aile à plat : un doigt passé dessus n’accroche rien.",
-      "vue": "/plans/guide-bacs-02.svg",
+      "reglage": "400 mm entre les deux ailes debout d’un bac, aux deux bouts, à 1 mm près. Aucune tête ne dépasse : le bac glissera dessus.",
+      "vue": "/plans/guide-bacs-12.svg",
       "reperes": [
         2
-      ]
+      ],
+      "partie": "Les glissières",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Bac 1",
+          "quoi": "dos de sa première glissière, depuis le flanc du bras côté façade",
+          "valeur": "326 mm"
+        },
+        {
+          "objet": "Bac 2",
+          "quoi": "dos de sa première glissière, depuis le flanc du bras côté façade",
+          "valeur": "746 mm"
+        },
+        {
+          "objet": "Glissières d’un bac",
+          "quoi": "entre leurs ailes debout, à chaque bout",
+          "valeur": "400 mm"
+        },
+        {
+          "objet": "Glissière",
+          "quoi": "ce que son bout dépasse de la traverse",
+          "valeur": "10 mm"
+        },
+        {
+          "objet": "Vis",
+          "quoi": "son axe, depuis le bout de la glissière",
+          "valeur": "25 mm"
+        }
+      ],
+      "trous": []
     },
     {
-      "numero": 3,
+      "numero": 13,
       "titre": "Glisser les bacs à fientes",
       "pose": true,
       "pieces": [
@@ -866,22 +1584,126 @@
       ],
       "quincaillerie": [],
       "outils": [
-        "Mètre ruban"
+        "Mètre ruban et crayon"
       ],
       "consignes": [
-        "Deux bacs norme Europe 600 × 400 × 120 mm par bande, 4 en tout, le grand côté le long des bras.",
-        "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser jusqu’au bout des glissières, côté Abri.",
-        "Les poignées de ces bacs sont ouvertes sur les petits côtés : les vider avant que les fientes n’arrivent au bas des poignées."
+        "Deux bacs 600 × 400 × 120 mm par bande, 4 en tout, le grand côté le long des bras.",
+        "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser jusqu’au bout des glissières, côté pignon technique."
       ],
-      "reglage": "Glissement : le bac se tire jusqu’au-delà du bout des bras sans toucher le plateau ni ses rehausses, et revient en butée sans forcer ni se mettre de travers. Son bord est à 15 cm au-dessus de la PHE.",
-      "vue": "/plans/guide-bacs-03.svg",
+      "reglage": "Le bout du bac est au ras de celui des glissières, à 325 mm du bout des bras.",
+      "vue": "/plans/guide-bacs-13.svg",
       "reperes": [
         3
-      ]
+      ],
+      "partie": "Les bacs et leur capot",
+      "operation": "poser",
+      "cotes": [
+        {
+          "objet": "Bac",
+          "quoi": "son bout, depuis le bout des bras",
+          "valeur": "325 mm"
+        },
+        {
+          "objet": "Bac",
+          "quoi": "longueur, celle des glissières",
+          "valeur": "600 mm"
+        },
+        {
+          "objet": "Bac",
+          "quoi": "largeur",
+          "valeur": "400 mm"
+        }
+      ],
+      "trous": []
     },
     {
-      "numero": 4,
-      "titre": "Poser le capot",
+      "numero": 14,
+      "titre": "Vérifier que les bacs coulissent",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 3,
+          "designation": "Bac à fientes",
+          "quantite": 4
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Tirer chaque bac vers le bout des bras, sous le plateau, jusqu’à l’avoir en main ; le remettre.",
+        "Les poignées de ces bacs sont ouvertes sur les petits côtés : les vider avant que les fientes n’arrivent au bas des poignées."
+      ],
+      "reglage": "Le bac sort et revient sans forcer ; il passe à 47 mm sous le plateau.",
+      "vue": "/plans/guide-bacs-14.svg",
+      "reperes": [
+        3
+      ],
+      "partie": "Les bacs et leur capot",
+      "operation": "vérifier",
+      "cotes": [
+        {
+          "objet": "Bac",
+          "quoi": "du bord du bac au dessous du plateau",
+          "valeur": "47 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 15,
+      "titre": "Présenter le capot",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 4,
+          "designation": "Capot des bacs à fientes",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Le capot couvre les deux bacs d’une bande. Le descendre par-dessus, sa fente du côté du pignon technique : le bout bas de la grille viendra au-dessus.",
+        "Poser le pied de ses quatre pattes sur les traverses, une jupe de chaque côté des bacs."
+      ],
+      "reglage": "Les quatre pieds portent sur les traverses, et les deux jupes laissent le même jour le long des bacs.",
+      "vue": "/plans/guide-bacs-15.svg",
+      "reperes": [
+        4
+      ],
+      "partie": "Les bacs et leur capot",
+      "operation": "présenter",
+      "cotes": [
+        {
+          "objet": "Capot",
+          "quoi": "sa jupe, depuis le flanc du bras côté façade",
+          "valeur": "317 mm"
+        },
+        {
+          "objet": "Fente",
+          "quoi": "largeur",
+          "valeur": "60 mm"
+        },
+        {
+          "objet": "Capot",
+          "quoi": "ce qu’il dépasse du bout des bacs",
+          "valeur": "11,5 mm"
+        },
+        {
+          "objet": "Capot",
+          "quoi": "du flanc des bacs au dehors de sa jupe",
+          "valeur": "11,5 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 16,
+      "titre": "Visser le capot sur les traverses",
       "pose": true,
       "pieces": [
         {
@@ -892,31 +1714,108 @@
       ],
       "quincaillerie": [
         {
-          "article": "Pattes et vis du capot",
+          "article": "Patte du capot, déjà soudée, quatre par capot",
           "reference": "",
           "repere": "",
           "fournie_avec": "Capot des bacs à fientes",
-          "quantite": 2,
+          "quantite": 8,
+          "fiche": null
+        },
+        {
+          "article": "Vis du capot, une par patte",
+          "reference": "",
+          "repere": "",
+          "fournie_avec": "Capot des bacs à fientes",
+          "quantite": 8,
           "fiche": null
         }
       ],
       "outils": [
-        "Visseuse",
-        "Mètre ruban"
+        "Visseuse et l’embout des vis fournies"
       ],
       "consignes": [
-        "Le capot couvre les deux bacs d’une bande : un dessus en tôle galvanisée fendu sur 60 mm, sous le bout bas de la future grille, et une jupe de chaque côté. Il est ouvert côté Abri, contre le collecteur, et vers le bout des bras, d’où les bacs se sortent.",
-        "Le poser au-dessus des deux bacs de la bande, la fente côté Abri, et visser ses pattes sur les ailes montantes des deux glissières extérieures."
+        "Visser une vis autoperceuse dans le pied de chaque patte, droit dans la traverse. Ne jamais visser dans une glissière : la pointe arrêterait le bac."
       ],
-      "reglage": "5 mm entre le bord des bacs et le dessous du capot : chaque bac se tire jusqu’au bout et revient sans toucher le capot. Le capot ne bouge pas quand on tire un bac.",
-      "vue": "/plans/guide-bacs-04.svg",
+      "reglage": "5 mm entre le bord des bacs et le dessous du capot. Chaque bac se tire et revient sans toucher le capot, et le capot ne bouge pas.",
+      "vue": "/plans/guide-bacs-16.svg",
       "reperes": [
         4
-      ]
+      ],
+      "partie": "Les bacs et leur capot",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Pattes",
+          "quoi": "d’axe en axe, au droit des traverses",
+          "valeur": "550 mm"
+        },
+        {
+          "objet": "Vis",
+          "quoi": "son axe, depuis la jupe",
+          "valeur": "10 mm"
+        },
+        {
+          "objet": "Capot",
+          "quoi": "jeu au-dessus du bord des bacs",
+          "valeur": "5 mm"
+        }
+      ],
+      "trous": []
     },
     {
-      "numero": 5,
-      "titre": "Poser le collecteur d’eau filtrée",
+      "numero": 17,
+      "titre": "Poser le collecteur sur les bras",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 5,
+          "designation": "Collecteur d’eau filtrée",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Mètre ruban et crayon",
+        "Niveau à bulle"
+      ],
+      "consignes": [
+        "Le collecteur est une auge de 2686 mm, commune aux 2 bandes : il reçoit l’eau qui traverse les grilles. Le poser à plat sur les bras, sa sortie filetée vers le bas.",
+        "Le placer à 301,5 mm du mur du pignon technique, ses deux pattes sur les bras de ses bouts. Son bord reste à 5 mm du bout des bacs."
+      ],
+      "reglage": "L’auge est de niveau, et un bac se tire sans l’accrocher.",
+      "vue": "/plans/guide-bacs-17.svg",
+      "reperes": [
+        5
+      ],
+      "partie": "Le collecteur",
+      "operation": "poser",
+      "cotes": [
+        {
+          "objet": "Auge",
+          "quoi": "longueur",
+          "valeur": "2686 mm"
+        },
+        {
+          "objet": "Auge",
+          "quoi": "son bout, depuis le flanc du bras côté façade",
+          "valeur": "87 mm"
+        },
+        {
+          "objet": "Auge",
+          "quoi": "du mur du pignon technique à son bord",
+          "valeur": "301,5 mm"
+        },
+        {
+          "objet": "Auge",
+          "quoi": "du bout des bacs à son bord",
+          "valeur": "5 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 18,
+      "titre": "Visser les pattes du collecteur",
       "pose": true,
       "pieces": [
         {
@@ -927,7 +1826,7 @@
       ],
       "quincaillerie": [
         {
-          "article": "Pattes et vis du collecteur, une à chaque bout",
+          "article": "Vis du collecteur, une à chaque bout",
           "reference": "",
           "repere": "",
           "fournie_avec": "Collecteur d’eau filtrée",
@@ -936,24 +1835,35 @@
         }
       ],
       "outils": [
-        "Visseuse",
-        "Niveau à bulle",
-        "Mètre ruban"
+        "Visseuse et l’embout des vis fournies"
       ],
       "consignes": [
-        "Le collecteur est une auge en PEHD de 2686 mm, commune aux bandes : il recueille l’eau qui traverse les grilles et la chaussette.",
-        "Le poser à plat sur les bras qu’il croise, entre les bacs et le pignon technique, sa sortie filetée 33×42 vers le bas, entre deux bras.",
-        "À chaque bout, visser sa patte sur le bras voisin : il ne doit ni glisser ni basculer, et se dévisse pour être lavé."
+        "À chaque bout, visser la vis fournie par le trou de la patte, dans le dessus du bras : elle perce elle-même l’acier."
       ],
-      "reglage": "Le collecteur est de niveau et son bord côté bacs est à 5 mm du bout des bacs, sans les toucher : un bac se tire sans accrocher.",
-      "vue": "/plans/guide-bacs-05.svg",
+      "reglage": "L’auge ne glisse ni ne bascule quand on appuie sur un bord. Elle se dévisse pour être lavée.",
+      "vue": "/plans/guide-bacs-18.svg",
       "reperes": [
         5
-      ]
+      ],
+      "partie": "Le collecteur",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Vis",
+          "quoi": "son axe, depuis le flanc du bras",
+          "valeur": "30 mm"
+        },
+        {
+          "objet": "Vis",
+          "quoi": "son axe, depuis le bout de l’auge",
+          "valeur": "117 mm"
+        }
+      ],
+      "trous": []
     },
     {
-      "numero": 6,
-      "titre": "Monter la vanne 3 voies sous le collecteur",
+      "numero": 19,
+      "titre": "Visser la vanne 3 voies sous le collecteur",
       "pose": true,
       "pieces": [
         {
@@ -993,26 +1903,109 @@
         "Pince multiprise"
       ],
       "consignes": [
-        "La vanne 3 voies motorisée aiguille l’eau filtrée vers le drain du parc au repos. Elle se monte sous le collecteur, son entrée vers le haut, entre deux bras.",
-        "À réception, relever le filetage de ses voies et laquelle est l’entrée (celle du milieu, en principe) : sa page ne le dit pas, et le collecteur se commande après elle.",
-        "Garnir de ruban PTFE la sortie filetée 33×42 du collecteur et y visser l’entrée de la vanne, à la main puis d’un quart de tour.",
-        "Elle se branche en 24 V au coffret technique, jamais sur le secteur."
+        "À réception, relever le filetage des voies de la vanne et laquelle est l’entrée (celle du milieu, en principe) : sa page ne le dit pas, et le collecteur se commande après elle.",
+        "Enrouler huit tours de ruban PTFE sur la sortie filetée 33×42 du collecteur, dans le sens du vissage.",
+        "Visser l’entrée de la vanne à la main, puis d’un quart de tour à la pince, ses deux sorties dans l’axe de l’auge : une vers la façade (Parc A), l’autre vers l’arrière (Parc B)."
       ],
-      "reglage": "Aucune fuite au raccord : un seau versé dans le collecteur sort tout par la vanne. Sens : en semaine paire, le Parc A est ouvert et la vanne envoie l’eau au drain du Parc B ; en semaine impaire, au drain du Parc A.",
-      "vue": "/plans/guide-bacs-06.svg",
+      "reglage": "La vanne est au milieu de l’intervalle entre deux bras et ne tourne plus à la main.",
+      "vue": "/plans/guide-bacs-19.svg",
       "reperes": [
         6
-      ]
+      ],
+      "partie": "La vanne et les drains",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Vanne",
+          "quoi": "son axe, depuis le flanc du bras côté façade",
+          "valeur": "700 mm"
+        },
+        {
+          "objet": "Vanne",
+          "quoi": "son axe, depuis le bord de l’auge côté bacs",
+          "valeur": "45 mm"
+        }
+      ],
+      "trous": []
     },
     {
-      "numero": 7,
-      "titre": "Raccorder les drains d’épandage",
-      "pose": true,
+      "numero": 20,
+      "titre": "Vérifier le sens de la vanne",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Vanne 3 voies motorisée",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Deux seaux d’eau"
+      ],
+      "consignes": [
+        "Brancher la vanne en 24 V au coffret technique, jamais sur le secteur.",
+        "Un seau dessous, verser de l’eau dans le collecteur ; commander la vanne et recommencer."
+      ],
+      "reglage": "Aucune goutte au raccord : l’eau sort toute par la vanne. En semaine paire, le Parc A est ouvert et l’eau sort du côté du Parc B ; en semaine impaire, du côté du Parc A.",
+      "vue": "/plans/guide-bacs-20.svg",
+      "reperes": [
+        6
+      ],
+      "partie": "La vanne et les drains",
+      "operation": "vérifier",
+      "cotes": [],
+      "trous": []
+    },
+    {
+      "numero": 21,
+      "titre": "Couper les tronçons de tube",
+      "pose": false,
       "pieces": [
         {
           "repere": 7,
           "designation": "Drain d’épandage",
           "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Scie à métaux",
+        "Cutter",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Dans le tube PVC Ø 40, couper 2 tronçons de 200 mm, un par drain, bien d’équerre.",
+        "Ébavurer les bouts au cutter : une bavure racle la colle."
+      ],
+      "reglage": "Debout sur la table, chaque tronçon ne penche pas.",
+      "vue": "/plans/guide-bacs-21.svg",
+      "reperes": [],
+      "partie": "La vanne et les drains",
+      "operation": "couper",
+      "cotes": [
+        {
+          "objet": "Tronçon",
+          "quoi": "longueur",
+          "valeur": "200 mm"
+        },
+        {
+          "objet": "Tronçon",
+          "quoi": "diamètre du tube",
+          "valeur": "40 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 22,
+      "titre": "Visser un embout sur chaque sortie",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Vanne 3 voies motorisée",
+          "quantite": 1
         }
       ],
       "quincaillerie": [
@@ -1031,7 +2024,9 @@
               "tube Ø 40 mm à coller",
               "filetage 33×42 (1″¼) mâle"
             ],
-            "a_mesurer": [],
+            "a_mesurer": [
+              "longueur hors du filetage et profondeur d’emboîtement : à mesurer à réception"
+            ],
             "fabrication": "",
             "prix": {
               "montant_eur": 5.4,
@@ -1040,7 +2035,44 @@
               "sur_devis": false
             }
           }
-        },
+        }
+      ],
+      "outils": [
+        "Pince multiprise",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Enrouler huit tours de ruban PTFE sur le filetage 33×42 de chaque embout.",
+        "Visser un embout dans chaque sortie de la vanne, à la main, puis d’un quart de tour, en tenant la vanne."
+      ],
+      "reglage": "Les deux embouts sont dans le même axe, et la vanne n’a pas tourné.",
+      "vue": "/plans/guide-bacs-22.svg",
+      "reperes": [
+        6
+      ],
+      "partie": "La vanne et les drains",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Embout",
+          "quoi": "ce qui reste dehors, une fois vissé",
+          "valeur": "33 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 23,
+      "titre": "Coller les tronçons dans les embouts",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Vanne 3 voies motorisée",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
         {
           "article": "Tronçon de tube PVC Ø 40 de 20 cm, un par drain",
           "reference": "TUBE-PVC-40",
@@ -1067,62 +2099,9 @@
           }
         },
         {
-          "article": "Réduction PVC 80×40, une par drain",
-          "reference": "REDUCTION-PVC-80-40",
-          "repere": "J",
-          "fournie_avec": "",
-          "quantite": 2,
-          "fiche": {
-            "nature": "acheté",
-            "produit": "Réduction excentrée PVC M/F 80×40",
-            "vendeur": "Brico Dépôt",
-            "url": "https://www.bricodepot.fr/p/3396047480842/reduction-excentree-pvc-pour-l-evacuation-gravitaire-des-eaux-usees-et-pluviales-m-f-80x40-mm",
-            "cotes": [
-              "Ø 80 mâle, Ø 40 femelle"
-            ],
-            "a_mesurer": [
-              "longueur et profondeur d’emboîtement : à mesurer à réception"
-            ],
-            "fabrication": "",
-            "prix": {
-              "montant_eur": 3.59,
-              "unite": "pièce",
-              "date": "2026-12-12",
-              "sur_devis": false
-            }
-          }
-        },
-        {
-          "article": "Manchon PVC Ø 80, un par drain",
-          "reference": "MANCHON-PVC-80",
-          "repere": "K",
-          "fournie_avec": "",
-          "quantite": 2,
-          "fiche": {
-            "nature": "acheté",
-            "produit": "Manchon PVC F/F Ø80, FITT",
-            "vendeur": "Brico Dépôt",
-            "url": "https://www.bricodepot.fr/p/3396047440082/manchon-pvc-f-f-o-80-mm",
-            "cotes": [
-              "Ø 80 mm, deux bouts femelles"
-            ],
-            "a_mesurer": [
-              "tenue sur le drain annelé : à mesurer à réception",
-              "longueur : à mesurer à réception"
-            ],
-            "fabrication": "",
-            "prix": {
-              "montant_eur": 2.49,
-              "unite": "pièce",
-              "date": "2026-12-12",
-              "sur_devis": false
-            }
-          }
-        },
-        {
-          "article": "Colle pour PVC rigide",
+          "article": "Colle pour PVC rigide, pour tous les collages",
           "reference": "COLLE-PVC-RIGIDE",
-          "repere": "L",
+          "repere": "J",
           "fournie_avec": "",
           "quantite": 1,
           "fiche": {
@@ -1147,25 +2126,295 @@
         }
       ],
       "outils": [
-        "Scie à métaux",
-        "Cutter",
-        "Mètre ruban",
-        "Niveau à bulle et règle de 1 m"
+        "Papier de verre fin",
+        "Chiffon",
+        "Feutre"
       ],
       "consignes": [
-        "Un drain annelé perforé Ø 80 par parc, de 25 m : il épand l’eau filtrée dans le parc au repos.",
-        "Sur chaque sortie de la vanne, Parc A d’un côté, Parc B de l’autre : visser un embout (ruban PTFE), puis coller un tronçon de tube Ø 40 de 20 cm, une réduction 80×40 et un manchon Ø 80.",
-        "Emmancher le drain dans son manchon, sans colle, puis le dérouler jusque dans son parc. S’il glisse hors du manchon, le bloquer par une vis."
+        "Marquer au feutre, sur un bout de chaque tronçon, la profondeur de l’embout (26 mm, à mesurer).",
+        "Encoller le bout du tube et l’intérieur de l’embout, emboîter jusqu’au trait d’un seul geste, sans tourner, et tenir une minute."
       ],
-      "reglage": "Chaque drain descend depuis la vanne sur toute sa longueur, sans point haut ni contre-pente : de l’eau versée dans le collecteur, la vanne tournée vers ce parc, sort par ses perforations, et rien ne revient vers la vanne.",
-      "vue": "/plans/guide-bacs-07.svg",
+      "reglage": "Le trait touche le bord de l’embout.",
+      "vue": "/plans/guide-bacs-23.svg",
       "reperes": [
-        7
-      ]
+        6
+      ],
+      "partie": "La vanne et les drains",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Tronçon",
+          "quoi": "de la vanne à son bout",
+          "valeur": "207 mm"
+        },
+        {
+          "objet": "Tronçon",
+          "quoi": "ce qui entre dans l’embout",
+          "valeur": "26 mm"
+        }
+      ],
+      "trous": []
     },
     {
-      "numero": 8,
-      "titre": "Fixer les chaussettes sous les grilles",
+      "numero": 24,
+      "titre": "Coller les réductions",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Vanne 3 voies motorisée",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Réduction PVC 80×40, une par drain",
+          "reference": "REDUCTION-PVC-80-40",
+          "repere": "K",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Réduction excentrée PVC M/F 80×40",
+            "vendeur": "Brico Dépôt",
+            "url": "https://www.bricodepot.fr/p/3396047480842/reduction-excentree-pvc-pour-l-evacuation-gravitaire-des-eaux-usees-et-pluviales-m-f-80x40-mm",
+            "cotes": [
+              "Ø 80 mâle, Ø 40 femelle"
+            ],
+            "a_mesurer": [
+              "longueur et profondeur d’emboîtement : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 3.59,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        }
+      ],
+      "outils": [
+        "Papier de verre fin",
+        "Chiffon",
+        "Niveau à bulle"
+      ],
+      "consignes": [
+        "Encoller, puis emboîter le petit bout de chaque réduction sur le tronçon.",
+        "Avant que la colle ne prenne, la tourner pour que son gros bout soit décalé vers le bas : l’eau n’y restera pas."
+      ],
+      "reglage": "L’axe du gros bout est à 14 mm environ sous celui du tube.",
+      "vue": "/plans/guide-bacs-24.svg",
+      "reperes": [
+        6
+      ],
+      "partie": "La vanne et les drains",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Réduction",
+          "quoi": "de la vanne à son bout",
+          "valeur": "267 mm"
+        },
+        {
+          "objet": "Réduction",
+          "quoi": "du tube, ce qui y entre",
+          "valeur": "25 mm"
+        },
+        {
+          "objet": "Réduction",
+          "quoi": "son gros bout, plus bas que le tube",
+          "valeur": "14 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 25,
+      "titre": "Coller les manchons",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 6,
+          "designation": "Vanne 3 voies motorisée",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Manchon PVC Ø 80, un par drain",
+          "reference": "MANCHON-PVC-80",
+          "repere": "L",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Manchon PVC F/F Ø80, FITT",
+            "vendeur": "Brico Dépôt",
+            "url": "https://www.bricodepot.fr/p/3396047440082/manchon-pvc-f-f-o-80-mm",
+            "cotes": [
+              "Ø 80 mm, deux bouts femelles"
+            ],
+            "a_mesurer": [
+              "tenue sur le drain annelé : à mesurer à réception",
+              "longueur : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 2.49,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        }
+      ],
+      "outils": [
+        "Papier de verre fin",
+        "Chiffon"
+      ],
+      "consignes": [
+        "Encoller, puis emboîter un manchon Ø 80 sur le gros bout de chaque réduction, jusqu’à sa butée.",
+        "Laisser sécher le temps écrit sur le pot avant d’y verser de l’eau."
+      ],
+      "reglage": "Le manchon ne tourne plus. Il s’arrête avant le bras de la console, sans le toucher.",
+      "vue": "/plans/guide-bacs-25.svg",
+      "reperes": [
+        6
+      ],
+      "partie": "La vanne et les drains",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Manchon",
+          "quoi": "de la vanne à son bout",
+          "valeur": "319 mm"
+        },
+        {
+          "objet": "Manchon",
+          "quoi": "de la réduction, ce qui y entre",
+          "valeur": "48 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 26,
+      "titre": "Emmancher les drains",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 7,
+          "designation": "Drain d’épandage",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Feutre",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Enfoncer le drain annelé Ø 80 dans son manchon, sans colle, jusqu’à la butée (48 mm).",
+        "Le courber doucement vers le bas, sous le bras de la console, et le dérouler jusque dans son parc : 25 m, vers la façade pour le Parc A, vers l’arrière pour le Parc B. S’il glisse hors du manchon, le bloquer par une vis."
+      ],
+      "reglage": "Tiré à la main, le drain ne sort pas du manchon. Il passe sous le bras sans s’écraser.",
+      "vue": "/plans/guide-bacs-26.svg",
+      "reperes": [
+        7
+      ],
+      "partie": "La vanne et les drains",
+      "operation": "poser",
+      "cotes": [
+        {
+          "objet": "Drain",
+          "quoi": "ce qui entre dans le manchon",
+          "valeur": "48 mm"
+        },
+        {
+          "objet": "Drain",
+          "quoi": "de la vanne à son départ",
+          "valeur": "271 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 27,
+      "titre": "Vérifier la pente des drains",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 7,
+          "designation": "Drain d’épandage",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Niveau à bulle et règle de 1 m",
+        "Seau d’eau"
+      ],
+      "consignes": [
+        "Poser le niveau sur la règle, la règle sur le drain, tous les mètres.",
+        "Verser un seau d’eau dans le collecteur, la vanne tournée vers ce parc, puis vers l’autre."
+      ],
+      "reglage": "Chaque drain descend sur toute sa longueur, sans point haut : l’eau sort par ses perforations, et rien ne revient vers la vanne.",
+      "vue": "/plans/guide-bacs-27.svg",
+      "reperes": [
+        6,
+        7
+      ],
+      "partie": "La vanne et les drains",
+      "operation": "vérifier",
+      "cotes": [],
+      "trous": []
+    },
+    {
+      "numero": 28,
+      "titre": "Raccourcir les chaussettes",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 8,
+          "designation": "Chaussette filtrante",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Ciseaux",
+        "Aiguille et fil nylon",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "La chaussette filtrante, en nylon 200 µm, retient ce que la grille laisse passer.",
+        "La mesurer. Si elle dépasse 90 mm, la couper en gardant 10 mm de plus, replier ces 10 mm vers l’intérieur et les coudre."
+      ],
+      "reglage": "La chaussette à plat mesure 90 mm, ourlet replié.",
+      "vue": "/plans/guide-bacs-28.svg",
+      "reperes": [
+        8
+      ],
+      "partie": "La chaussette et la grille",
+      "operation": "couper",
+      "cotes": [
+        {
+          "objet": "Chaussette",
+          "quoi": "hauteur, ourlet replié",
+          "valeur": "90 mm"
+        },
+        {
+          "objet": "Chaussette",
+          "quoi": "diamètre",
+          "valeur": "100 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 29,
+      "titre": "Serrer la chaussette sous la grille",
       "pose": true,
       "pieces": [
         {
@@ -1202,24 +2451,41 @@
         }
       ],
       "outils": [
-        "Tournevis",
-        "Mètre ruban",
-        "Feutre"
+        "Tournevis plat"
       ],
       "consignes": [
-        "La chaussette filtrante, en nylon 200 µm (Ø 100, 90 mm de long), retient ce que la grille laisse passer. Elle pend sous la grille, dans le collecteur, sous la chute du racleur.",
-        "La raccourcir si besoin à 90 mm, l’ourlet replié.",
-        "Avant de poser la grille, la retourner sur l’établi, enfiler la chaussette sur la virole soudée dessous et la serrer avec son collier : son centre à 109 mm du bout haut de la grille et à 852 mm de son bord côté façade."
+        "Retourner la grille sur l’établi, la virole en l’air. Enfiler la chaussette sur la virole, jusqu’à la tôle.",
+        "Passer le collier par-dessus, sa vis tournée vers le bout haut de la grille, et le serrer au tournevis."
       ],
-      "reglage": "Le collier serre la chaussette tout autour, sans pli où l’eau passerait à côté. Une fois la grille posée, son fond reste à 16 mm au-dessus du fond du collecteur.",
-      "vue": "/plans/guide-bacs-08.svg",
+      "reglage": "Tirée à la main, la chaussette ne glisse pas. Aucun pli sous le collier : l’eau y passerait à côté.",
+      "vue": "/plans/guide-bacs-29.svg",
       "reperes": [
         8
-      ]
+      ],
+      "partie": "La chaussette et la grille",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Virole",
+          "quoi": "son axe, depuis le bord de la grille côté façade",
+          "valeur": "852 mm"
+        },
+        {
+          "objet": "Virole",
+          "quoi": "son axe, depuis le bout haut, mesuré sur la tôle",
+          "valeur": "128 mm"
+        },
+        {
+          "objet": "Collier",
+          "quoi": "du haut de la chaussette au bas du collier",
+          "valeur": "14 mm"
+        }
+      ],
+      "trous": []
     },
     {
-      "numero": 9,
-      "titre": "Poser les grilles filtrantes",
+      "numero": 30,
+      "titre": "Accrocher les grilles au collecteur",
       "pose": true,
       "pieces": [
         {
@@ -1230,31 +2496,228 @@
       ],
       "quincaillerie": [
         {
-          "article": "Pattes de la grille et leurs vis",
+          "article": "Crochet de la grille, déjà soudé, deux par grille",
           "reference": "",
           "repere": "",
           "fournie_avec": "Grille filtrante",
-          "quantite": 2,
+          "quantite": 4,
+          "fiche": null
+        },
+        {
+          "article": "Patte de la grille, déjà soudée, deux par grille",
+          "reference": "",
+          "repere": "",
+          "fournie_avec": "Grille filtrante",
+          "quantite": 4,
           "fiche": null
         }
       ],
       "outils": [
-        "Visseuse",
-        "Rapporteur d’angle ou niveau numérique",
-        "Mètre ruban"
+        "Mètre ruban et crayon"
       ],
       "consignes": [
-        "Une grille en inox perforé par bande, de la largeur du racleur (1284 mm) : l’eau la traverse, les solides glissent jusqu’à son bout bas et tombent par la fente du capot dans les bacs.",
-        "La poser, chaussette dessous, le bout haut côté pignon technique au-dessus du collecteur, le bout bas au-dessus de la fente du capot ; visser ses pattes sur le bord du collecteur et sur le capot."
+        "Présenter la grille au-dessus du collecteur, la chaussette dedans, le bout bas au-dessus de la fente du capot.",
+        "Poser ses deux crochets à cheval sur le bord de l’auge côté bacs, puis rabattre ses deux pattes contre l’autre bord, par dehors."
       ],
-      "reglage": "Pente de 32° (de 30 à 35°, à confirmer au banc d’essai) : sur 10 cm mesurés à l’horizontale, la grille descend de 62 mm. Son bout haut est à 11 mm sous le dessus du châssis (le niveau posé sur une règle qui part du châssis) : l’évacuation du bac de rétention, posée avec le plénum, passera 3 mm au-dessus. Elle reste à 3 mm au-dessus du collecteur, sans le toucher.",
-      "vue": "/plans/guide-bacs-09.svg",
+      "reglage": "La grille passe à 3 mm au-dessus du bord de l’auge, sans le toucher ; le fond de la chaussette reste à 16 mm au-dessus du fond.",
+      "vue": "/plans/guide-bacs-30.svg",
       "reperes": [
         9
+      ],
+      "partie": "La chaussette et la grille",
+      "operation": "poser",
+      "cotes": [
+        {
+          "objet": "Grille",
+          "quoi": "son bout haut, au-dessus des bras",
+          "valeur": "209 mm"
+        },
+        {
+          "objet": "Grille",
+          "quoi": "son bout bas, au-dessus des bras",
+          "valeur": "84 mm"
+        },
+        {
+          "objet": "Grille",
+          "quoi": "son bout bas, au-delà du bord de l’auge",
+          "valeur": "35 mm"
+        },
+        {
+          "objet": "Grille",
+          "quoi": "jeu au-dessus du bord de l’auge",
+          "valeur": "3 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 31,
+      "titre": "Percer le bord du collecteur",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 5,
+          "designation": "Collecteur d’eau filtrée",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Perceuse et foret à métaux Ø 5",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Pousser la grille à 10 mm du bout de l’auge de son côté (la façade pour la bande 1, l’arrière pour l’autre) : son premier trou tombe à 110 mm de ce bout, à 15 mm sous le bord.",
+        "Percer le bord de l’auge à Ø 5, par le trou de chaque patte."
+      ],
+      "reglage": "Les copeaux sont sortis de l’auge : ils boucheraient la vanne.",
+      "vue": "/plans/guide-bacs-31.svg",
+      "reperes": [
+        5
+      ],
+      "partie": "La chaussette et la grille",
+      "operation": "percer",
+      "cotes": [
+        {
+          "objet": "Trous du bord de l’auge",
+          "quoi": "diamètre et profondeur",
+          "valeur": "2 trous, Ø 5 mm, à travers le bord, par le trou de la patte"
+        },
+        {
+          "objet": "Trous du bord de l’auge",
+          "quoi": "le premier, depuis le bout de l’auge côté façade",
+          "valeur": "110 mm"
+        },
+        {
+          "objet": "Trous du bord de l’auge",
+          "quoi": "leur ligne, depuis le dessus du bord",
+          "valeur": "15 mm"
+        },
+        {
+          "objet": "Trous du bord de l’auge",
+          "quoi": "d’un trou à l’autre",
+          "valeur": "1084 mm"
+        }
+      ],
+      "trous": [
+        {
+          "objet": "Trous du bord de l’auge",
+          "piece": "Collecteur d’eau filtrée 1",
+          "diametre_mm": 5,
+          "nombre": 2,
+          "profondeur": "à travers le bord, par le trou de la patte",
+          "positions": [
+            {
+              "depuis": "le premier, depuis le bout de l’auge côté façade",
+              "valeur": "110 mm"
+            },
+            {
+              "depuis": "leur ligne, depuis le dessus du bord",
+              "valeur": "15 mm"
+            }
+          ],
+          "entraxes": [
+            "1084 mm"
+          ]
+        }
       ]
     },
     {
-      "numero": 10,
+      "numero": 32,
+      "titre": "Boulonner les grilles",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 9,
+          "designation": "Grille filtrante",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Boulon de la grille M5 et son écrou, deux par grille",
+          "reference": "",
+          "repere": "",
+          "fournie_avec": "Grille filtrante",
+          "quantite": 4,
+          "fiche": null
+        }
+      ],
+      "outils": [
+        "Deux clés plates de 8"
+      ],
+      "consignes": [
+        "Passer un boulon M5 dans chaque patte, la tête dehors, et serrer son écrou dans l’auge.",
+        "Pour laver le filtre, on retire ces deux boulons et on soulève la grille."
+      ],
+      "reglage": "La grille ne bouge plus, et ses crochets portent toujours sur le bord de l’auge.",
+      "vue": "/plans/guide-bacs-32.svg",
+      "reperes": [
+        9
+      ],
+      "partie": "La chaussette et la grille",
+      "operation": "fixer",
+      "cotes": [
+        {
+          "objet": "Grille",
+          "quoi": "son bord, depuis le bout de l’auge côté façade",
+          "valeur": "10 mm"
+        },
+        {
+          "objet": "Boulon",
+          "quoi": "son axe, depuis le bord de la grille",
+          "valeur": "100 mm"
+        },
+        {
+          "objet": "Boulons",
+          "quoi": "d’un boulon à l’autre",
+          "valeur": "1084 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 33,
+      "titre": "Vérifier la pente des grilles",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 9,
+          "designation": "Grille filtrante",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [],
+      "outils": [
+        "Niveau numérique ou rapporteur d’angle",
+        "Mètre ruban et crayon"
+      ],
+      "consignes": [
+        "Poser le niveau numérique ou le rapporteur d’angle sur la grille, dans le sens de la pente, à chaque bout."
+      ],
+      "reglage": "Pente de 32° (de 30 à 35°, à confirmer au banc d’essai) : 62 mm plus bas pour 10 cm mesurés à l’horizontale. Le bout haut est à 11 mm sous le dessus du châssis : l’évacuation du bac de rétention passera 3 mm au-dessus.",
+      "vue": "/plans/guide-bacs-33.svg",
+      "reperes": [
+        9
+      ],
+      "partie": "La chaussette et la grille",
+      "operation": "vérifier",
+      "cotes": [
+        {
+          "objet": "Grille",
+          "quoi": "longueur à l’horizontale",
+          "valeur": "198,5 mm"
+        },
+        {
+          "objet": "Grille",
+          "quoi": "ce qu’elle descend sur cette longueur",
+          "valeur": "125 mm"
+        }
+      ],
+      "trous": []
+    },
+    {
+      "numero": 34,
       "titre": "Essayer le filtre",
       "pose": false,
       "pieces": [
@@ -1288,13 +2751,17 @@
         "Verser un seau d’eau mêlée d’une poignée de sciure humide sur le haut de chaque grille.",
         "Regarder où tout va : la sciure dans les bacs, l’eau dans le drain."
       ],
-      "reglage": "La sciure glisse jusqu’au bout bas de la grille et tombe par la fente dans un bac à fientes. L’eau traverse la grille, la chaussette et le collecteur, et sort toute par le drain du parc au repos : rien ne déborde du collecteur, rien ne coule à côté des bacs.",
-      "vue": "/plans/guide-bacs-10.svg",
+      "reglage": "La sciure glisse jusqu’au bout bas de la grille et tombe par la fente dans un bac. L’eau traverse la grille, la chaussette et le collecteur, et sort toute par le drain du parc au repos : rien ne déborde, rien ne coule à côté des bacs.",
+      "vue": "/plans/guide-bacs-34.svg",
       "reperes": [
         5,
         6,
         9
-      ]
+      ],
+      "partie": "La chaussette et la grille",
+      "operation": "vérifier",
+      "cotes": [],
+      "trous": []
     }
   ]
 }

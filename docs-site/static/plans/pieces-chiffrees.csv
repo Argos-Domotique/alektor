@@ -287,7 +287,7 @@ Nettoyage;Bacs à fientes et filtre;Collecteur d’eau filtrée;Auge PEHD 169×1
 Nettoyage;Bacs à fientes et filtre;Drain d’épandage;Drain annelé perforé Ø80;Drain agricole PVC annelé perforé;25000;2;m;50;DRAIN-ANNELE-80;Drain agricole PVC annelé Ø 80, au mètre (estimation, d’après une couronne de 25 m à 53,90 €);55;m;2,16;118,80;2026-12-12;sur devis
 Nettoyage;Bacs à fientes et filtre;Glissière de bac à fientes;Cornière aluminium 30×30×3;Aluminium, cornière de glissière;600;8;m;4,80;ALU-CORNIERE-30x30x3;Cornière aluminium 30×30×3, coupée à 600 mm;5,28;m;15,87;83,79;2026-12-12;métaux à la découpe
 Nettoyage;Bacs à fientes et filtre;Grille filtrante;Inox perforé, largeur 1284;Inox perforé 1 mm, trous Ø1 mm;234;2;u;2;GRILLE-INOX-PERFOREE;Grille inox 304 perforée, trous Ø1 mm, découpée et à pattes soudées (estimation);2;pièces;80,00;160,00;2026-12-12;sur devis
-Nettoyage;Bacs à fientes et filtre;Traverse de berceau;Tube carré 30×30×2;Acier S235 galvanisé à chaud;1400;4;m;5,60;ACIER-TC-30x30x2;Tube carré 30×30×2 galvanisé, coupé à longueur;6,16;m;13,41;82,61;2026-12-12;métaux à la découpe
+Nettoyage;Bacs à fientes et filtre;Traverse de berceau;Tube carré 30×30×2;Acier S235 galvanisé à chaud;1394;4;m;5,58;ACIER-TC-30x30x2;Tube carré 30×30×2 galvanisé, coupé à longueur;6,14;m;13,41;82,34;2026-12-12;métaux à la découpe
 Nettoyage;Bacs à fientes et filtre;Vanne 3 voies motorisée;DN32, 24 V, 3 voies en L;Vanne motorisée : corps laiton, servomoteur 24 V;120;1;u;1;VANNE-3V-MOTORISEE-DN32;Vanne à bille 3 voies motorisée DN32 en L, laiton, 24 V;1;pièce;65,99;65,99;2026-12-11;vente en ligne
 Nettoyage;Lavage;Adaptateur PA-8S;Rain Bird PA-8S, ½″ femelle;Plastique noir, adaptateur Rain Bird;104;8;u;8;ADAPTATEUR-RAINBIRD-PA8S;Adaptateur Rain Bird PA-8S, ½″ femelle;8;pièces;3,19;25,52;2026-12-12;arrosage
 Nettoyage;Lavage;Arrivée de la nourrice;Tube PE 25;Polyéthylène noir PE 25;2446;1;m;2,45;TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);2,70;m;1,68;4,54;2026-12-11;GSB
@@ -331,10 +331,10 @@ Nettoyage;Tapis et bacs de rétention;Écrous des cornières et des charnières;
 Nettoyage;Tapis et bacs de rétention;Vis du fond (bout bas des tasseaux), des charnières et des ressorts (6 par racleur), des équerres du moteur (4);;;;88;u;88;VIS-INOX-4x30;Vis inox A2 4×30, tête fraisée TX20;1;boîte de 200;6,74;6,74;2026-12-12;négoce bois
 Nettoyage;Tapis et bacs de rétention;Aimant du capteur;;;;1;u;1;AIMANT-10x3;Aimant néodyme Ø10×3 (S-10-03-N);1;lot de 10;5,10;5,10;2026-12-12;électronique
 Nettoyage;Bacs à fientes et filtre;Équerres des traverses (une par bout);;;;8;u;8;EQUERRE-40x60x60;Équerre de fixation galvanisée 40×60×60, trous jusqu’à Ø11 (Wovar WV003589);8;pièces;0,69;5,52;2026-12-12;quincaillerie
-Nettoyage;Bacs à fientes et filtre;Boulons des équerres à travers les bras;;;;8;u;8;INOX-TH-M8x80;Boulon M8×80 inox A2, tête hexagonale, sans écrou;1;lot de 10;4,44;4,44;2026-12-12;visserie en ligne
+Nettoyage;Bacs à fientes et filtre;Boulons des équerres à travers les bras (un par bras et par file de traverses);;;;6;u;6;INOX-TH-M8x80;Boulon M8×80 inox A2, tête hexagonale, sans écrou;1;lot de 10;4,44;4,44;2026-12-12;visserie en ligne
 Nettoyage;Bacs à fientes et filtre;Boulons des équerres à travers les traverses;;;;8;u;8;INOX-TH-M8x50;Boulon M8×50 inox A2, tête hexagonale, sans écrou;1;lot de 10;4,44;4,44;2026-12-12;visserie en ligne
-Nettoyage;Bacs à fientes et filtre;Écrous des équerres;;;;16;u;16;INOX-ECROU-FREIN-M8;Écrou frein M8 inox A2;1;lot de 30;1,44;1,44;2026-12-12;visserie en ligne
-Nettoyage;Bacs à fientes et filtre;Rondelles des équerres (2 par boulon);;;;32;u;32;INOX-RONDELLE-M8;Rondelle large M8×22×1,5 inox A2;2;lots de 30;1,44;2,88;2026-12-12;visserie en ligne
+Nettoyage;Bacs à fientes et filtre;Écrous des équerres;;;;14;u;14;INOX-ECROU-FREIN-M8;Écrou frein M8 inox A2;1;lot de 30;1,44;1,44;2026-12-12;visserie en ligne
+Nettoyage;Bacs à fientes et filtre;Rondelles des équerres (2 par boulon);;;;28;u;28;INOX-RONDELLE-M8;Rondelle large M8×22×1,5 inox A2;1;lot de 30;1,44;1,44;2026-12-12;visserie en ligne
 Nettoyage;Bacs à fientes et filtre;Vis des glissières sur les traverses;;;;16;u;16;VIS-AUTOFOREUSE-4.8x19;Vis autoperceuse 4,8×19 inox 410, tête fraisée T25;1;boîte de 100;7,08;7,08;2026-12-12;visserie en ligne
 Nettoyage;Bacs à fientes et filtre;Rubans des filetages de la vanne 3 voies;;;;1;u;1;RUBAN-PTFE;Ruban PTFE 12 mm × 12 m;1;rouleau;1,00;1,00;2026-12-12;GSB
 Nettoyage;Bacs à fientes et filtre;Embouts des sorties de la vanne 3 voies;;;;2;u;2;EMBOUT-PVC-40-M33x42;Embout PVC pression Ø40 à coller × 33×42 mâle (Nicoll E4040F);2;pièces;5,40;10,80;2026-12-12;plomberie
@@ -389,6 +389,6 @@ Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de
 Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB
 Sous-total;;Débit;;;;;;;;;;;;9711,55;;
 Sous-total;;Quincaillerie;;;;;;;;;;;;1290,46;;
-Sous-total;;Nettoyage;;;;;;;;;;;;3398,25;;
+Sous-total;;Nettoyage;;;;;;;;;;;;3396,54;;
 Sous-total;;Outils;;;;;;;;;;;;1255,00;;
-Total;;Total;;;;;;;;;;;;15655,26;2026-12-10;
+Total;;Total;;;;;;;;;;;;15653,55;2026-12-10;

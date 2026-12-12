@@ -38,7 +38,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Callable, Iterable
 
-from alektor import nettoyage, reservations
+from alektor import nettoyage, pignon, reservations
 from alektor.chassis import ACIER
 from alektor.modele import Modele
 from alektor.piece import Piece
@@ -342,6 +342,18 @@ def vis_des_cales(pieces: list[Piece]) -> int:
     return sum(vis[p.longueur_mm] for p in pieces if p.designation == "Cale de palier")
 
 
+def boulons_des_bras(pieces: list[Piece]) -> int:
+    """Un boulon par bras et par file de traverses : sur un bras du milieu, le
+    même serre les équerres des deux traverses qui s’y font face."""
+    au_bras = nettoyage.BERCEAU_EQUERRE[2] + pignon.BRAS[0] / 2
+    places = set()
+    for p in pieces:
+        if p.designation == "Traverse de berceau":
+            b = p.forme.BoundBox
+            places |= {(round(b.XMin), round(y)) for y in (b.YMin - au_bras, b.YMax + au_bras)}
+    return len(places)
+
+
 def _places(reference: str) -> Compte:
     """Le nombre d’objets de cette référence dessinés pour le sous-ensemble."""
     return lambda pieces: sum(1 for p in pieces if p.fixation is not None
@@ -453,14 +465,14 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     Q(nettoyage.GROUPE_TAPIS, "Aimant du capteur", "AIMANT-10x3", _n("Capteur de rotation")),
     Q(nettoyage.GROUPE_BACS, "Équerres des traverses (une par bout)",
       "EQUERRE-40x60x60", _fois(2, _n("Traverse de berceau"))),
-    Q(nettoyage.GROUPE_BACS, "Boulons des équerres à travers les bras",
-      "INOX-TH-M8x80", _fois(2, _n("Traverse de berceau"))),
+    Q(nettoyage.GROUPE_BACS, "Boulons des équerres à travers les bras (un par bras et par file de traverses)",
+      "INOX-TH-M8x80", boulons_des_bras),
     Q(nettoyage.GROUPE_BACS, "Boulons des équerres à travers les traverses",
       "INOX-TH-M8x50", _fois(2, _n("Traverse de berceau"))),
     Q(nettoyage.GROUPE_BACS, "Écrous des équerres",
-      "INOX-ECROU-FREIN-M8", _fois(4, _n("Traverse de berceau"))),
+      "INOX-ECROU-FREIN-M8", _somme(_fois(2, _n("Traverse de berceau")), boulons_des_bras)),
     Q(nettoyage.GROUPE_BACS, "Rondelles des équerres (2 par boulon)",
-      "INOX-RONDELLE-M8", _fois(8, _n("Traverse de berceau"))),
+      "INOX-RONDELLE-M8", _fois(2, _somme(_fois(2, _n("Traverse de berceau")), boulons_des_bras))),
     Q(nettoyage.GROUPE_BACS, "Vis des glissières sur les traverses",
       "VIS-AUTOFOREUSE-4.8x19", _fois(2, _n("Glissière de bac à fientes"))),
     Q(nettoyage.GROUPE_BACS, "Rubans des filetages de la vanne 3 voies",

@@ -219,6 +219,9 @@ def test_la_chaussette_est_sous_la_grille_dans_le_collecteur(jeu):
 
 
 def test_l_eau_filtree_descend_du_collecteur_a_la_vanne_puis_aux_drains(jeu):
+    """Un drain de chaque côté de la vanne, dans l’axe de ses sorties (ticket
+    #51), à la place que lui laissent l’embout, le tube, la réduction et le
+    manchon ; il part plus bas que la sortie et descend."""
     _, modele = jeu
     (collecteur,) = _de(modele, "Collecteur d’eau filtrée")
     (vanne,) = _de(modele, "Vanne 3 voies motorisée")
@@ -228,10 +231,66 @@ def test_l_eau_filtree_descend_du_collecteur_a_la_vanne_puis_aux_drains(jeu):
     drains = _de(modele, "Drain d’épandage")
     assert sorted(d.nom for d in drains) == ["Drain d’épandage Parc A 1",
                                              "Drain d’épandage Parc B 1"]
-    for drain in drains:
-        d = drain.forme.BoundBox
-        assert d.ZMax <= v.ZMin + TOL and d.ZMin < v.ZMin, drain.nom
-        assert v.XMin <= d.Center.x <= v.XMax and v.YMin <= d.Center.y <= v.YMax, drain.nom
+    # La boîte exacte : celle d’OCC déborde autour d’un tube courbé.
+    a, b = (d.forme.optimalBoundingBox(False) for d in sorted(drains, key=lambda d: d.nom))
+    assert a.YMax < v.YMin and v.YMax < b.YMin
+    assert v.YMin - a.YMax == pytest.approx(b.YMin - v.YMax, abs=0.01)
+    axe = v.ZMin + nettoyage.VANNE_3V[0] / 2
+    for d in (a, b):
+        assert v.XMin <= d.Center.x <= v.XMax
+        assert d.ZMax - nettoyage.DRAIN_DIAMETRE / 2 <= axe and d.ZMin < v.ZMin
+
+
+def test_la_vanne_et_ses_raccords_tiennent_entre_deux_bras(jeu):
+    """De la vanne au drain, tout est droit : embout, tube, réduction et manchon
+    tiennent entre deux bras ; seul le drain, souple, passe dessous."""
+    _, modele = jeu
+    (vanne,) = _de(modele, "Vanne 3 voies motorisée")
+    y = vanne.forme.BoundBox.Center.y
+    bras = _bras(modele)
+    portee = nettoyage.RACCORDS_DRAIN[-1]
+    assert all(b1 <= y - portee or y + portee <= b0 for b0, b1 in bras)
+    assert any(b1 < y < b0 for (_, b1), (b0, _) in zip(bras, bras[1:]))
+
+
+def _bras(modele):
+    return sorted((x.forme.BoundBox.YMin, x.forme.BoundBox.YMax) for x in modele.groupe(pignon.GROUPE)
+                  if x.designation == "Bras de console")
+
+
+def test_le_pied_du_capot_laisse_la_place_des_boulons_du_berceau(jeu):
+    """Entre un bras et le pied du capot : l’équerre de la traverse et la
+    rondelle de son boulon."""
+    _, modele = jeu
+    place = nettoyage.BERCEAU_EQUERRE[2] + nettoyage.BERCEAU_BOULON_TRAVERSE + nettoyage.RONDELLE_M8[0] / 2
+    pied = nettoyage.CAPOT_PATTE[1]
+    for capot in _de(modele, "Capot des bacs à fientes"):
+        c = capot.forme.BoundBox
+        for b0, b1 in _bras(modele):
+            for ya, yb in ((c.YMin - pied, c.YMin), (c.YMax, c.YMax + pied)):
+                assert yb <= b0 - place or ya >= b1 + place, capot.nom
+
+
+def test_une_traverse_laisse_l_epaisseur_de_ses_deux_equerres(jeu):
+    _, modele = jeu
+    bras = _bras(modele)
+    ep = nettoyage.BERCEAU_EQUERRE[2]
+    for t in _de(modele, "Traverse de berceau"):
+        b = t.forme.BoundBox
+        assert any(abs(b.YMin - b1 - ep) < 0.01 and abs(b0 - ep - b.YMax) < 0.01
+                   for (_, b1), (b0, _) in zip(bras, bras[1:])), t.nom
+        assert t.longueur_mm == round(b.YLength)
+
+
+def test_le_collecteur_se_visse_sur_un_bras_a_chaque_bout(jeu):
+    """Ses deux pattes posent sur le bras voisin et en dépassent l’axe, où
+    entre la vis."""
+    _, modele = jeu
+    (collecteur,) = _de(modele, "Collecteur d’eau filtrée")
+    k = collecteur.forme.BoundBox
+    axes = [(b0 + b1) / 2 for b0, b1 in _bras(modele)]
+    assert any(k.YMin < y < k.YMin + 60 for y in axes)
+    assert any(k.YMax - 60 < y < k.YMax for y in axes)
 
 
 def test_ce_qui_craint_l_eau_est_au_dessus_de_la_phe(jeu):
