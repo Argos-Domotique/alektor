@@ -314,8 +314,8 @@ Nettoyage;Lavage;Robinet de purge;1/2″, à boisseau sphérique;Laiton;45;1;u;1
 Nettoyage;Lavage;Réducteur de pression;3/4″, réglé à 2,4 bar;Laiton;94;1;u;1;REDUCTEUR-PRESSION-20;Réducteur de pression 3/4″ F/F réglable (Pronorm 104010212);1;pièce;49,06;49,06;2026-12-12;plomberie
 Nettoyage;Lavage;Té de la buse;Té à compression PE 25 × ½″ mâle;Polypropylène noir, raccord à compression;160;8;u;8;TE-PE-25-M12;Té à compression PE 25 × ½″ mâle × 25, PN16;8;pièces;4,00;32,00;2026-12-12;arrosage
 Nettoyage;Lavage;Vanne à bille motorisée;Corps 3/4″ et servomoteur 24 V;Vanne motorisée : corps laiton, servomoteur 24 V;58;2;u;2;VANNE-BILLE-34;Corps de vanne à bille 3/4″ laiton pour servomoteur (FSA BM-3_4-X-2W);2;pièces;36,90;73,80;2026-12-12;robinetterie
-Nettoyage;Tapis et bacs de rétention;Vis du fond et des rives (tous les 30 cm), des équerres (2 chacune) et de la cale du capteur (2);;;;230;u;230;VIS-INOX-5x60;Vis inox A2 5×60, tête fraisée TX25;2;boîtes de 200;19,24;38,48;2026-12-12;négoce bois
-Nettoyage;Tapis et bacs de rétention;Vis des paliers et de leurs cales (2 chacun);;;;24;u;24;VIS-INOX-6x100;Vis inox A2 6×100, tête fraisée T25;1;boîte de 100;18,00;18,00;2026-12-12;visserie en ligne
+Nettoyage;Tapis et bacs de rétention;Vis du fond (bout haut des tasseaux) et des rives, tous les 30 cm, des équerres des tendeurs et de la cale du capteur (2 chacune);;;;162;u;162;VIS-INOX-5x60;Vis inox A2 5×60, tête fraisée TX25;1;boîte de 200;19,24;19,24;2026-12-12;négoce bois
+Nettoyage;Tapis et bacs de rétention;Vis des paliers (2 chacun) et de leurs cales (2 dehors, 1 au fond);;;;20;u;20;VIS-INOX-6x100;Vis inox A2 6×100, tête fraisée T25;1;boîte de 100;18,00;18,00;2026-12-12;visserie en ligne
 Nettoyage;Tapis et bacs de rétention;Axes des rouleaux (2 par rouleau);;;;6;u;6;AXE-INOX-20;Rond plein inox 304L Ø20, 6 tronçons de 160 mm par mètre;1;barre de 1 m;39,05;39,05;2026-12-12;métaux à la découpe
 Nettoyage;Tapis et bacs de rétention;Tiges des tendeurs;;;;4;u;4;TIGE-FILETEE-M10;Tige filetée M10 inox A2, 8 tronçons de 120 mm par barre;1;barre de 1 m;3,78;3,78;2026-12-12;visserie en ligne
 Nettoyage;Tapis et bacs de rétention;Écrous des tendeurs (2 par tige);;;;8;u;8;INOX-ECROU-M10;Écrou M10 inox A2 (DIN 934);1;lot de 10;1,20;1,20;2026-12-12;visserie en ligne
@@ -326,9 +326,9 @@ Nettoyage;Tapis et bacs de rétention;Écrous des pattes du moteur;;;;2;u;2;INOX
 Nettoyage;Tapis et bacs de rétention;Cornières des racleurs;;;;3;m;2,57;CORNIERE-INOX-40x40x4;Cornière inox 304L 40×40×4, au mètre;3;m;35,85;107,55;2026-12-12;métaux à la découpe
 Nettoyage;Tapis et bacs de rétention;Charnières des racleurs (2 chacun);;;;4;u;4;CHARNIERE-INOX-40;Charnière carrée inox 304, 40×40, 4 trous Ø4,5;4;pièces;2,52;10,08;2026-12-12;accastillage
 Nettoyage;Tapis et bacs de rétention;Ressorts des racleurs (2 chacun);;;;4;u;4;RESSORT-TRACTION-10;Ressort de traction inox Ø10, 50 mm à vide (HPC ET4152);4;pièces;16,22;64,88;2026-12-12;composants de machines
-Nettoyage;Tapis et bacs de rétention;Vis des cornières (tous les 20 cm) et des charnières;;;;24;u;24;INOX-TH-M4x25;Vis à métaux M4×25 inox A2, tête hexagonale;1;lot de 30;12,24;12,24;2026-12-12;visserie en ligne
-Nettoyage;Tapis et bacs de rétention;Écrous des cornières et des charnières;;;;24;u;24;INOX-ECROU-FREIN-M4;Écrou frein M4 inox A2;1;lot de 30;1,44;1,44;2026-12-12;visserie en ligne
-Nettoyage;Tapis et bacs de rétention;Vis à bois des charnières et des ressorts (6 par racleur);;;;12;u;12;VIS-INOX-4x30;Vis inox A2 4×30, tête fraisée TX20;1;boîte de 200;6,74;6,74;2026-12-12;négoce bois
+Nettoyage;Tapis et bacs de rétention;Vis des cornières (tous les 20 cm) et des charnières;;;;22;u;22;INOX-TH-M4x25;Vis à métaux M4×25 inox A2, tête hexagonale;1;lot de 30;12,24;12,24;2026-12-12;visserie en ligne
+Nettoyage;Tapis et bacs de rétention;Écrous des cornières et des charnières;;;;22;u;22;INOX-ECROU-FREIN-M4;Écrou frein M4 inox A2;1;lot de 30;1,44;1,44;2026-12-12;visserie en ligne
+Nettoyage;Tapis et bacs de rétention;Vis du fond (bout bas des tasseaux), des charnières et des ressorts (6 par racleur), des équerres du moteur (4);;;;88;u;88;VIS-INOX-4x30;Vis inox A2 4×30, tête fraisée TX20;1;boîte de 200;6,74;6,74;2026-12-12;négoce bois
 Nettoyage;Tapis et bacs de rétention;Aimant du capteur;;;;1;u;1;AIMANT-10x3;Aimant néodyme Ø10×3 (S-10-03-N);1;lot de 10;5,10;5,10;2026-12-12;électronique
 Nettoyage;Bacs à fientes et filtre;Équerres des traverses (une par bout);;;;8;u;8;EQUERRE-40x60x60;Équerre de fixation galvanisée 40×60×60, trous jusqu’à Ø11 (Wovar WV003589);8;pièces;0,69;5,52;2026-12-12;quincaillerie
 Nettoyage;Bacs à fientes et filtre;Boulons des équerres à travers les bras;;;;8;u;8;INOX-TH-M8x80;Boulon M8×80 inox A2, tête hexagonale, sans écrou;1;lot de 10;4,44;4,44;2026-12-12;visserie en ligne
@@ -389,6 +389,6 @@ Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de
 Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB
 Sous-total;;Débit;;;;;;;;;;;;9711,55;;
 Sous-total;;Quincaillerie;;;;;;;;;;;;1290,46;;
-Sous-total;;Nettoyage;;;;;;;;;;;;3417,49;;
+Sous-total;;Nettoyage;;;;;;;;;;;;3398,25;;
 Sous-total;;Outils;;;;;;;;;;;;1255,00;;
-Total;;Total;;;;;;;;;;;;15674,50;2026-12-10;
+Total;;Total;;;;;;;;;;;;15655,26;2026-12-10;

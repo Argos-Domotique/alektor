@@ -196,7 +196,8 @@ def test_chaque_sous_etape_a_sa_vue_et_ses_reperes(donnees, vues):
         svg = vues[s["vue"].rsplit("/", 1)[1]]
         assert svg.startswith('<svg xmlns="http://www.w3.org/2000/svg"'), s["numero"]
         montres = sorted(int(n) for n in re.findall(r'<text [^>]*class="repere"[^>]*>(\d+)</text>', svg))
-        assert montres, s["numero"]
+        # Percer une équerre ne montre aucune pièce numérotée du bloc.
+        assert montres or s.get("operation") == "percer", s["numero"]
         assert montres == sorted(set(montres)), s["numero"]
         assert set(montres) <= liste
         assert set(montres) == set(s["reperes"]), s["numero"]

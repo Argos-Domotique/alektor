@@ -325,6 +325,23 @@ def _par(pas_mm: float, *designations: str, minimum: int = 0, plus: int = 0,
     return compte
 
 
+def _rangees(designation: str, retrait: float, pas: float) -> Compte:
+    """Une rangée de fixations (nettoyage.rangee) le long de chaque pièce."""
+    return lambda pieces: sum(len(nettoyage.rangee(p.longueur_mm, retrait, pas))
+                              for p in pieces if p.designation == designation)
+
+
+def vis_du_fond(reference: str) -> Compte:
+    """Les vis du fond des Bacs de rétention de cette référence."""
+    return lambda pieces: sum(1 for p in pieces if p.designation == "Tasseau de bac"
+                              for _, r in nettoyage.vis_du_fond(p.longueur_mm) if r == reference)
+
+
+def vis_des_cales(pieces: list[Piece]) -> int:
+    vis = {nettoyage.CALE_PALIER[bout]: len(places) for bout, places in nettoyage.CALE_VIS.items()}
+    return sum(vis[p.longueur_mm] for p in pieces if p.designation == "Cale de palier")
+
+
 def _places(reference: str) -> Compte:
     """Le nombre d’objets de cette référence dessinés pour le sous-ensemble."""
     return lambda pieces: sum(1 for p in pieces if p.fixation is not None
@@ -366,8 +383,12 @@ class RegleQuincaillerie:
 
 
 Q = RegleQuincaillerie
-# Par racleur : une vis tous les 20 cm entre lame et cornière, deux par charnière.
-BOULONS_RACLEUR = _somme(_par(200, "Racleur", plus=1), _fois(4, _n("Racleur")))
+# Les vis du Tapis et des bacs de rétention, que le guide de montage répartit
+# entre ses sous-étapes et qu’alektor/fixations.py place une à une.
+VIS_RIVES = _rangees("Rive de bac", nettoyage.VIS_RIVE_RETRAIT, nettoyage.VIS_PAS)
+BOULONS_LAMES = _rangees("Racleur", *nettoyage.LAME_VIS[:2])
+BOULONS_CHARNIERES = _fois(4, _n("Racleur"))
+BOULONS_RACLEUR = _somme(BOULONS_LAMES, BOULONS_CHARNIERES)
 OSSATURE_MONTANTS = ("Montant", "Potelet", "Appui", "Entretoise")
 
 REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
@@ -397,13 +418,12 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "BOULON-M10x160", _places("BOULON-M10x160")),
     # Le nettoyage : les mêmes comptes que les guides de montage (guides.py),
     # qu’un test compare référence par référence.
-    Q(nettoyage.GROUPE_TAPIS, "Vis du fond et des rives (tous les 30 cm), des équerres (2 chacune) "
-      "et de la cale du capteur (2)",
-      "VIS-INOX-5x60", _somme(_par(300, "Tasseau de bac", plus=1), _par(300, "Rive de bac", plus=1),
-                              _fois(2, _n("Tendeur à vis", "Cale du capteur")),
-                              _fois(4, _n("Motoréducteur du tapis")))),
-    Q(nettoyage.GROUPE_TAPIS, "Vis des paliers et de leurs cales (2 chacun)",
-      "VIS-INOX-6x100", _fois(2, _n("Palier", "Cale de palier"))),
+    Q(nettoyage.GROUPE_TAPIS, "Vis du fond (bout haut des tasseaux) et des rives, tous les 30 cm, "
+      "des équerres des tendeurs et de la cale du capteur (2 chacune)",
+      "VIS-INOX-5x60", _somme(vis_du_fond("VIS-INOX-5x60"), VIS_RIVES,
+                              _fois(2, _n("Tendeur à vis", "Cale du capteur")))),
+    Q(nettoyage.GROUPE_TAPIS, "Vis des paliers (2 chacun) et de leurs cales (2 dehors, 1 au fond)",
+      "VIS-INOX-6x100", _somme(_fois(2, _n("Palier")), vis_des_cales)),
     Q(nettoyage.GROUPE_TAPIS, "Axes des rouleaux (2 par rouleau)",
       "AXE-INOX-20", _fois(2, _n("Rouleau du fond", "Rouleau extérieur"))),
     Q(nettoyage.GROUPE_TAPIS, "Tiges des tendeurs", "TIGE-FILETEE-M10", _n("Tendeur à vis")),
@@ -426,8 +446,10 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "INOX-TH-M4x25", BOULONS_RACLEUR),
     Q(nettoyage.GROUPE_TAPIS, "Écrous des cornières et des charnières",
       "INOX-ECROU-FREIN-M4", BOULONS_RACLEUR),
-    Q(nettoyage.GROUPE_TAPIS, "Vis à bois des charnières et des ressorts (6 par racleur)",
-      "VIS-INOX-4x30", _fois(6, _n("Racleur"))),
+    Q(nettoyage.GROUPE_TAPIS, "Vis du fond (bout bas des tasseaux), des charnières et des ressorts "
+      "(6 par racleur), des équerres du moteur (4)",
+      "VIS-INOX-4x30", _somme(vis_du_fond("VIS-INOX-4x30"), _fois(6, _n("Racleur")),
+                              _fois(4, _n("Motoréducteur du tapis")))),
     Q(nettoyage.GROUPE_TAPIS, "Aimant du capteur", "AIMANT-10x3", _n("Capteur de rotation")),
     Q(nettoyage.GROUPE_BACS, "Équerres des traverses (une par bout)",
       "EQUERRE-40x60x60", _fois(2, _n("Traverse de berceau"))),

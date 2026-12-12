@@ -169,6 +169,14 @@ EVACUATION_PERCAGE = 54
 EVACUATION_COLLERETTE = (80, 5)  # diamètre ; épaisseur à mesurer à réception
 EVACUATION_ECROU = 12  # hauteur de l’écrou, sous le fond : à mesurer à réception
 EVACUATION_DESSOUS = 8  # sous le dessus du châssis (le filtre est 10 mm plus bas)
+# Ses vis (ticket #50) : une rangée sur l’axe de chaque tasseau. Tant que le
+# tasseau fait moins de 45 mm de haut, une vis de 60 ressortirait dessous et,
+# dans un Abri plus grand, buterait sur une traverse du châssis : une 4×30 y
+# suffit, le bac pèse dessus.
+PANNEAU_CTBX = 3100  # la longueur d’un panneau de contreplaqué : le fond se fait en deux
+VIS_PAS = 300
+VIS_FOND_RETRAIT = 50  # du bout de chaque panneau à sa première vis
+VIS_RIVE_RETRAIT = 100  # du bout d’une rive : décalée des vis du fond, qu’elle recouvre
 EVACUATION_JEU = 0.5  # du pied du relevé de la rive de bout à la collerette
 
 # Le tapis.
@@ -190,10 +198,15 @@ PALIER_HAUT = 40
 PALIER_TROUS = (46, 9, 14, 8.6)  # entraxe, diamètre, lamage : diamètre, profondeur
 # Les cales qui mettent les paliers à hauteur d’axe, sciées dans un 45×95.
 CALE_PALIER = {"extérieur": 110, "fond": 90}  # longueur, le long de x
+# Leurs vis, depuis le bout de la cale côté pignon ; au fond une seule, car les
+# deux vis du palier traversent aussi la cale. Celles des cales hautes sont noyées.
+CALE_VIS = {"extérieur": (30, 75), "fond": (45,)}
+CALE_VIS_NOYEE = {"extérieur": 30, "fond": 0}
 CALE_MINIMUM = 5  # plus mince, c’est la rive qu’on entaille
 # Le tendeur : une équerre vissée sur la rive, côté Pignon technique du palier,
 # et une tige filetée M10 qui pousse le palier vers le fond de l’Abri.
 TENDEUR_EQUERRE = (60, 40, 50, 3)  # pied, largeur, aile debout (60 recoupée), épaisseur (à mesurer)
+TENDEUR_VIS = (15, 45)  # du pli de l’équerre à ses deux vis
 TENDEUR_RECUL = 95  # de l’axe du rouleau à l’aile debout
 TENDEUR_TIGE = (10, 120)  # diamètre, longueur
 
@@ -201,6 +214,13 @@ TENDEUR_TIGE = (10, 120)  # diamètre, longueur
 # et ses ressorts, hors du dessin, sont comptés en quincaillerie.
 LAME = (10, 100)  # épaisseur, hauteur (le haut à l’axe, le bas devant la rive de bout)
 CORNIERE = (40, 4)
+LAME_VIS = (50, 200, 25)  # des boulons : du bout, pas, au-dessus du bas de la lame
+CHARNIERE = (40, 1.5)  # ouverte, épaisseur
+CHARNIERE_BOUT = 100  # du bout du racleur au milieu d’une charnière
+CHARNIERE_TROUS = (24, 20)  # entraxes, le long de la broche et en travers (à mesurer)
+CHARNIERE_SOUS = 1  # du dessus de la rive de bout à la broche, dessous
+RESSORT = 10  # diamètre
+RESSORT_VIS = (90, 10)  # sur le flanc de la rive longue : du bout, sous son dessus
 
 # Le motoréducteur CMRV040, enfilé sur l’axe du rouleau extérieur.
 MOTEUR_CARTER = (101, 78, 121.5)  # le long de x, de y (l’arbre creux), hauteur
@@ -209,12 +229,18 @@ MOTEUR_ARBRE = 18  # alésage de l’arbre creux
 MOTEUR_VIS = 40  # de l’axe de sortie à celui de la vis, donc du moteur
 MOTEUR_CORPS = (81, 155)  # diamètre, longueur du moteur à courant continu
 MOTEUR_JEU = 5
+MOTEUR_PATTES = (70, 60)  # entraxes de ses trous Ø6,5 : le long de x, de y
+# Les deux équerres qui l’empêchent de tourner : une aile sous une patte, l’autre
+# contre la cale. Des vis de 30 : plus longues, elles toucheraient le rouleau.
+MOTEUR_EQUERRE_BORD = 10  # du bord de l’équerre à ses trous
+MOTEUR_EQUERRE_VIS = (15, 32)  # sous le pli
 # Le capteur NJK-5002, couché face à l’aimant collé sur la bande nue du rouleau.
 CAPTEUR_CORPS = (12, 40)  # diamètre ; longueur à mesurer à réception
 CAPTEUR_Y = 36  # du bord du Bac à l’axe du capteur
 CAPTEUR_PORTEE = 4  # de l’aimant au bout du capteur (portée lue : environ 5)
 AIMANT = (10, 3)
 CAPTEUR_CALE = (22, 45, 15)  # épaisseur (x), largeur (y), au-dessus de l’axe
+CAPTEUR_CALE_VIS = (15, (7, 20))  # en biais à 45° : au-dessus de la rive ; du bord du Bac
 CAPTEUR_CALE_X = 48  # de l’axe du rouleau à la cale
 
 # Sur la console (ticket #28 ; chemin de l’eau du ticket #36). Hauteurs
@@ -396,6 +422,30 @@ class Plenum:
     def x_fond(self) -> float:
         """Axe du rouleau du fond, devant la rive de bout."""
         return self.x_haut - RIVE[0] - JEU_ROULEAU - ROULEAU / 2
+
+
+def rangee(longueur: float, retrait: float, pas: float) -> tuple[float, ...]:
+    """Une rangée de fixations telle qu’on la trace au mètre ruban : la première
+    à `retrait` du bout, puis tous les `pas`, la dernière à `retrait` de
+    l’autre bout. Le dernier intervalle prend le reste (de 0,1 à 1,1 pas)."""
+    utile = longueur - 2 * retrait
+    n = max(1, math.ceil(utile / pas - 0.1 - 1e-9))
+    return tuple(retrait + k * pas for k in range(n)) + (longueur - retrait,)
+
+
+def panneaux_du_fond(longueur: float) -> tuple[tuple[float, float], ...]:
+    """Où vont les pièces du fond, bout à bout, depuis le point bas."""
+    if longueur <= PANNEAU_CTBX:
+        return ((0, longueur),)
+    return ((0, PANNEAU_CTBX), (PANNEAU_CTBX, longueur))
+
+
+def vis_du_fond(longueur: float) -> tuple[tuple[float, str], ...]:
+    """Les vis du fond sur un tasseau : distance du point bas, référence."""
+    places = [a + s for a, b in panneaux_du_fond(longueur)
+              for s in rangee(b - a, VIS_FOND_RETRAIT, VIS_PAS)]
+    return tuple((s, "VIS-INOX-5x60" if TASSEAU_BAS + PENTE * s + FOND >= 60 else "VIS-INOX-4x30")
+                 for s in places)
 
 
 def _rampe(pl: Plenum, x0, x1, y0, y1, dessous, epaisseur) -> Part.Shape:

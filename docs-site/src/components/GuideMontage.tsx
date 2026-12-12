@@ -47,6 +47,8 @@ type QuincaillerieListe = {
   quantite: number;
   fiche: Fiche;
 };
+/** Une ligne du tableau sous l’image : ce qu’on mesure, d’où, combien. */
+type Cote = {objet: string; quoi: string; valeur: string};
 type SousEtape = {
   numero: number;
   titre: string;
@@ -58,6 +60,10 @@ type SousEtape = {
   reglage: string;
   vue: string;
   reperes: number[];
+  /** Les guides détaillés (ticket #50) : le chapitre, l’opération, les cotes. */
+  partie?: string;
+  operation?: string;
+  cotes?: Cote[];
 };
 export type Guide = {
   bloc: string;
@@ -130,11 +136,42 @@ function Produit({fiche}: {fiche: Fiche}): ReactNode {
   );
 }
 
+/** Ce qu’on fait des pièces de l’étape, d’après son opération. */
+const titrePieces = (s: SousEtape) => {
+  if (s.pose) return 'Pièces';
+  if (['tracer', 'couper', 'percer'].includes(s.operation ?? '')) return 'Pièces à préparer';
+  if (s.operation === 'fixer') return 'Pièces à fixer';
+  if (s.operation === 'vérifier') return 'Pièces à vérifier';
+  if (s.operation === 'poser' || s.operation === 'présenter') return 'Pièces à mettre en place';
+  return 'Pièces à régler';
+};
+
+/** Les cotes de l’image, une ligne chacune ; l’objet n’est nommé qu’une fois. */
+function Cotes({cotes}: {cotes: Cote[]}): ReactNode {
+  if (!cotes.length) return null;
+  return (
+    <div className={styles.defile}>
+      <table className={styles.cotes}>
+        <caption>Les cotes de l’image</caption>
+        <tbody>
+          {cotes.map((c, i) => (
+            <tr key={`${c.objet}-${c.quoi}`}>
+              <th scope="row">{cotes[i - 1]?.objet === c.objet ? '' : c.objet}</th>
+              <td>{c.quoi}</td>
+              <td className={styles.valeur}>{c.valeur}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** Une carte par pièce : sa vue 3D à tourner, son repère sur l’image, son nom. */
 function Pieces({guide, s}: {guide: Guide; s: SousEtape}): ReactNode {
   return (
     <>
-      <h4 className={styles.titreListe}>{s.pose ? 'Pièces' : 'Pièces à régler'}</h4>
+      <h4 className={styles.titreListe}>{titrePieces(s)}</h4>
       <ul className={styles.cartes}>
         {s.pieces.map((p) => {
           const piece = guide.pieces.find((x) => x.repere === p.repere);
@@ -232,15 +269,22 @@ function Etape({guide, s}: {guide: Guide; s: SousEtape}): ReactNode {
   const src = useBaseUrl(s.vue);
   return (
     <section className={styles.etape}>
+      {s.partie && <p className={styles.partie}>{s.partie}</p>}
       <h3 className={styles.titre}>
         <span className={styles.numero}>{s.numero}</span> {s.titre}
       </h3>
-      <a href={src} target="_blank" rel="noopener" className={styles.image} title="Ouvrir l’image en grand">
+      <a
+        href={src}
+        target="_blank"
+        rel="noopener"
+        className={s.cotes ? styles.imageCotee : styles.image}
+        title="Ouvrir l’image en grand">
         <img
           src={src}
           alt={`Étape ${s.numero}, ${s.titre} : vue tirée du modèle 3D, repères ${s.reperes.join(', ')}`}
         />
       </a>
+      {s.cotes && <Cotes cotes={s.cotes} />}
       <ol className={styles.consignes}>
         {s.consignes.map((c) => (
           <li key={c}>{c}</li>
