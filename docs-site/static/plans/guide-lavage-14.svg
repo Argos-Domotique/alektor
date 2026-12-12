@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 400" width="468" height="400" role="img">
-<title>Lavage, sous-étape 14 : Visser les adaptateurs PA-8S, vue tirée du modèle</title>
-<path class="deja" d="M49 82.6L45.6 79.4L44 72.4L45.6 61.7L50.9 50.9L55.9 45.7M55.9 45.7L59.5 44L62.7 44.2M155.2 120.7L49 82.6M163.1 136.6L158.6 132.9L155.7 125.5L155.5 113.9L159 99.5L166 86L169.9 81.2L174.1 77.6M169 82.3L62.7 44.2M174.1 77.6L181.4 74.6L185.2 75.1M207.8 197.9L207.8 152.6M207.8 197.9L209.7 202.8L215.7 207.3L226.5 210.5L240.2 210.6L252.2 207.2L258.7 202.1L260.1 197.9M208.3 152.8L163.1 136.6M208.3 152.8L209.3 153L213.8 153.5L215.4 153.9L218.7 154.9L222.5 156.5L224.8 157.5L231 160.5L237.5 163.3M260.1 197.9L260.1 171.4M282.7 179.5L237.5 163.3M282.7 179.5L278.1 175.8L275.3 168.4L275 156.9L278.5 142.5L285.6 129L289.6 124.1L293.7 120.5M293.7 120.5L301 117.5L304.8 118M298.9 172.3L290.7 178.7L282.7 179.5M304.8 118L185.2 75.1M304.8 118L309.3 121.6L312.7 133.9M405.1 210.4L274.8 163.6M405.1 210.4L401.7 207.2L400.1 200.2L401.7 189.6L407 178.7L412 173.5M412 173.5L415.6 171.8L418.9 172M418.9 172L288.6 125.2M418.9 172L422.3 175.2L423.8 182.2L422.3 192.8L417 203.7L410.5 209.8L407.6 210.7L405.1 210.4" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="pose" d="M211.1 344.7L211.1 204.2M211.1 344.7L213 349.3L219 353.4L229.7 356L242.5 355.3L252.4 351.5L255.7 348.3L256.8 344.7M256.8 344.7L256.8 204.2" fill="none" stroke="#d9480f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="25.8" y1="238.4" x2="211.1" y2="204.2" stroke="#7048e8" stroke-width="1"/>
-<circle cx="211.1" cy="204.2" r="2" fill="#7048e8"/>
-<circle cx="15" cy="240.4" r="11" fill="#ffffff" stroke="#7048e8" stroke-width="1.5"/>
-<text x="15" y="240.4" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7048e8">13</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 355" width="640" height="355" role="img">
+<title>Lavage, sous-étape 14 : Fermer les lignes par leur bouchon, vue tirée du modèle</title>
+<path class="deja" d="M193.8 176.4L189.3 172.3L186.9 163.6L188.1 150.3L194 135.4L203.6 124.2M203.6 124.2L208.7 121.8L213.3 122M569.6 311.2L193.8 176.4M569.6 311.2L565 307.1L562.7 298.5L563.9 285.1L569.8 270.3L579.3 259.1M579.3 259.1L584.4 256.7L589.1 256.9M589.1 256.9L213.3 122M589.1 256.9L593.6 261L596 269.6L594.8 283L588.9 297.8L580.3 308.3L574.7 311.3L569.6 311.2" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M59.6 166.2L52.3 161.1L46.8 151.5L44 136.7L45 117L50.9 94.3L61.1 72.6L73.8 55.9L81.4 49.4M81.4 49.4L93 44L103.3 44.5M181.7 210L59.6 166.2M181.7 210L174.4 204.9L168.9 195.4L166.1 180.6L167.2 160.8L173 138.1L183.2 116.5L196 99.8L203.6 93.3M203.6 93.3L215.2 87.8L225.4 88.3M221.2 186.2L208.2 201.4L195.9 209.3L188.5 211L181.7 210M225.4 88.3L103.3 44.5M225.4 88.3L232.7 93.4L238.1 103L241 117.8L240.7 131.8" fill="none" stroke="#d9480f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="25.6" y1="98.7" x2="173" y2="138.1" stroke="#7048e8" stroke-width="1"/>
+<circle cx="173" cy="138.1" r="2" fill="#7048e8"/>
+<circle cx="15" cy="95.8" r="11" fill="#ffffff" stroke="#7048e8" stroke-width="1.5"/>
+<text x="15" y="95.8" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7048e8">12</text>
 </svg>

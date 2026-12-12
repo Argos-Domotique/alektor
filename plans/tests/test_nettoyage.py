@@ -188,9 +188,30 @@ def test_le_moteur_est_sur_le_rouleau_exterieur_et_le_capteur_sur_un_rouleau_du_
     (capteur,) = _de(modele, "Capteur de rotation")
     r, m, c = rouleau.forme.BoundBox, moteur.forme.BoundBox, capteur.forme.BoundBox
     assert m.XMin <= r.Center.x <= m.XMax and m.ZMin <= r.Center.z <= m.ZMax
-    assert m.YMin >= r.YMax
+    # Son arbre creux est enfilé sur l’axe, au-delà de la dernière rive, sans
+    # recouvrir le rouleau (ticket #49).
+    rives = max(x.forme.BoundBox.YMax for x in _de(modele, "Rive de bac"))
+    assert m.YMin >= rives
+    assert m.YMin < r.YMax <= m.YMax
+    assert moteur.forme.common(rouleau.forme).Volume < 1.0
     fonds = [x.forme.BoundBox for x in _de(modele, "Rouleau du fond")]
-    assert any(abs(c.Center.x - f.Center.x) < 80 and c.YMax <= f.YMin + 30 for f in fonds)
+    # Couché face au flanc du rouleau, à portée de l’aimant, sur la bande de
+    # rouleau que le tapis laisse nue.
+    bande = min(x.forme.BoundBox.YMin for x in _de(modele, "Bande du tapis"))
+    assert c.YMax <= bande
+    jeux = [f.XMin + (f.XLength - nettoyage.ROULEAU) / 2 - c.XMax for f in fonds]
+    assert any(nettoyage.AIMANT[1] < j <= nettoyage.AIMANT[1] + 5 for j in jeux)
+
+
+def test_chaque_palier_porte_sur_une_cale_ou_sur_sa_rive_entaillee(jeu):
+    """Le palier du commerce a son axe à 20 mm de sa semelle (ticket #49) : une
+    cale le met à hauteur d’axe, ou la rive est entaillée si la place manque."""
+    _, modele = jeu
+    supports = _de(modele, "Cale de palier") + _de(modele, "Rive de bac")
+    for palier in _de(modele, "Palier"):
+        assert min(palier.forme.distToShape(s.forme)[0] for s in supports) < 0.01, palier.nom
+        for s in supports:
+            assert palier.forme.common(s.forme).Volume < 1.0, (palier.nom, s.nom)
 
 
 def _chevauche(a, b) -> bool:

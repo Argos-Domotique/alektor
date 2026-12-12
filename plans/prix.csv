@@ -51,9 +51,9 @@ GALVA-FROID;Bombe de galvanisation à froid 400 ml;u;1;bombe;15,00;2026-12-10;qu
 VIS-6x120;Vis bois tête fraisée 6×120 zinguée;u;100;boîte de 100;18,00;2026-12-10;quincaillerie
 VIS-6x80;Vis bois tête fraisée 6×80 zinguée;u;100;boîte de 100;13,00;2026-12-10;quincaillerie
 VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;u;250;boîte de 250;16,00;2026-12-10;quincaillerie
-VIS-INOX-4x30;Vis inox A2 4×30;u;200;boîte de 200;12,00;2026-12-10;quincaillerie
-VIS-INOX-5x60;Vis inox A2 5×60 pour terrasse;u;200;boîte de 200;22,00;2026-12-10;quincaillerie
-VIS-INOX-6x100;Vis inox A2 6×100;u;100;boîte de 100;25,00;2026-12-10;quincaillerie
+VIS-INOX-4x30;Vis inox A2 4×30, tête fraisée TX20;u;200;boîte de 200;6,74;2026-12-12;négoce bois
+VIS-INOX-5x60;Vis inox A2 5×60, tête fraisée TX25;u;200;boîte de 200;19,24;2026-12-12;négoce bois
+VIS-INOX-6x100;Vis inox A2 6×100, tête fraisée T25;u;100;boîte de 100;18,00;2026-12-12;visserie en ligne
 VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;u;500;boîte de 500;35,00;2026-12-10;quincaillerie
 VIS-SANDWICH-6x120;Vis autoforeuse 6,3×120 avec cavalier et rondelle étanche;u;100;boîte de 100;45,00;2026-12-10;couverture
 SABOT-45x95;Sabot de charpente pour 45×95, galvanisé;u;1;pièce;1,20;2026-12-10;quincaillerie
@@ -95,35 +95,74 @@ LOCATION-ECHAFAUDAGE;Location d’un échafaudage roulant;u;1;semaine;150,00;202
 PINCE-COUPANTE;Pince coupante;u;1;pièce;20,00;2026-12-10;GSB
 TENDEUR-GRILLAGE;Tendeur de grillage;u;1;pièce;20,00;2026-12-10;GSB
 PINCE-ANNEAUX;Pince à anneaux d’agrafage;u;1;pièce;25,00;2026-12-10;GSB
-CTBX-15;Contreplaqué extérieur CTBX 15 mm;m²;1;m²;28,00;2026-12-11;négoce bois
-MEMBRANE-EPDM-114;Membrane EPDM 1,14 mm, au mètre (rouleau de 4,57 m de large);m²;1;m²;10,00;2026-12-11;négoce de toiture
-BONDE-EVACUATION-40;Bonde PVC Ø40 à collerette et tube, posée au point bas du bac, sans seuil;u;1;pièce;9,00;2026-12-11;GSB
+CTBX-15;Contreplaqué CTBX okoumé 15 mm, au m² (panneau 3100×1530 à 192,62 €);m²;1;m²;40,61;2026-12-12;négoce bois
+MEMBRANE-EPDM-114;Membrane EPDM 1,14 mm, à la découpe en 3,05 m de large;m²;1;m²;11,70;2026-12-12;négoce de toiture
+PASSE-PAROI-PVC-40;Passe-paroi PVC Ø40 à coller, perçage 54 (VDL D-128266);u;1;pièce;17,30;2026-12-12;piscine et bassin
 BANDE-PP-1;Bande à fientes polypropylène 1 mm, départ usine (soudure, port et douane à confirmer);m²;1;m²;2,50;2026-12-11;sur devis
-TUBE-GALVA-60;Tube acier galvanisé Ø60,3×2,9 (EN 10255), usinage des axes à confirmer;m;1;m;14,70;2026-12-11;négoce d’acier
-PALIER-POLYMERE-20;Palier polymère à rotule, alésage 20 mm, applique 2 trous (à confirmer);u;1;pièce;21,60;2026-12-11;sur devis
-TENDEUR-VIS-M12;Tendeur à vis inox M12, tige filetée et patte;u;1;pièce;15,00;2026-12-11;quincaillerie
-RACLEUR-PU;Racleur : lame polyuréthane 1,3 m, cornière galvanisée articulée, 2 ressorts;u;1;pièce;80,00;2026-12-11;sur devis
-MOTOREDUCTEUR-DOGA-24V;Motoréducteur à vis sans fin DOGA 24 V, 25 N·m (vitesse à confirmer);u;1;pièce;244,15;2026-12-11;sur devis
-CAPTEUR-HALL;Capteur de rotation à effet Hall et aimant, 24 V (RS PRO 289-2079);u;1;pièce;22,79;2026-12-11;électronique
-ACIER-TC-30x30x2;Tube carré 30×30×2 galvanisé à chaud;m;1;m;6,50;2026-12-11;métallerie
-ALU-CORNIERE-30x30x3;Cornière aluminium 30×30×3, glissière des bacs à fientes (estimation, à relever);m;1;m;8,00;2026-12-11;métallerie
-BAC-EUROPE-600x400x120;Bac plastique norme Europe 600×400×120, polypropylène (Rolléco);u;1;pièce;22,80;2026-12-11;fournisseur de manutention
+TUBE-GALVA-60;Tube acier galvanisé Ø60,3×2,9 au mètre (barre de 6 m à 78,00 €), façon des rouleaux à confirmer par devis;m;1;m;13,00;2026-12-12;sur devis
+PALIER-POLYMERE-20;Palier à semelle igus ESTM-20, polymère à rotule, alésage 20 mm;u;1;pièce;9,70;2026-12-12;composants de machines
+EQUERRE-40x60x60;Équerre de fixation galvanisée 40×60×60, trous jusqu’à Ø11 (Wovar WV003589);u;1;pièce;0,69;2026-12-12;quincaillerie
+LAME-PU-100x10;Lame racleuse polyuréthane 100×10 mm, au mètre (diconfa Profiline, prix d’une section non précisée);m;1;m;35,72;2026-12-12;joints et caoutchouc
+MOTOREDUCTEUR-CMRV040-24V;Motoréducteur à vis sans fin SEVA-tec CMRV040 DC100-2, 24 V, 25 N·m, 30 tr/min;u;1;pièce;369,18;2026-12-12;motoréducteurs
+CAPTEUR-HALL;Capteur à effet Hall M12 NJK-5002 (Funduino);u;1;pièce;3,60;2026-12-12;électronique
+ACIER-TC-30x30x2;Tube carré 30×30×2 galvanisé, coupé à longueur;m;1;m;13,41;2026-12-12;métaux à la découpe
+ALU-CORNIERE-30x30x3;Cornière aluminium 30×30×3, coupée à 600 mm;m;1;m;15,87;2026-12-12;métaux à la découpe
+BAC-EUROPE-600x400x120;Bac plastique norme Europe 600×400×120, plein (Auer EG 64/12);u;1;pièce;12,54;2026-12-12;fournisseur de manutention
 CAPOT-BACS-FIENTES;Capot en tôle galvanisée 1,5 mm pliée, fente sous le bout bas de la grille, fabriqué sur mesure;u;1;pièce;60,00;2026-12-11;sur devis
-GRILLE-INOX-PERFOREE;Grille inox perforée 1,5 mm, trous Ø1 mm, découpée à la largeur du racleur (≈ 1,3 m × 0,23 m, estimation à relever);u;1;pièce;80,00;2026-12-11;sur devis
-CHAUSSETTE-NYLON-200;Chaussette filtrante nylon 200 µm, Ø 80;u;1;pièce;9,00;2026-12-11;fournitures de bassin
-COLLECTEUR-PEHD;Auge collectrice en PEHD soudé, sortie Ø40, fabriquée sur mesure sous les grilles des deux bandes (estimation, à relever);u;1;pièce;120,00;2026-12-11;sur devis
+GRILLE-INOX-PERFOREE;Grille inox 304 perforée, trous Ø1 mm, découpée et à pattes soudées (estimation);u;1;pièce;80,00;2026-12-12;sur devis
+CHAUSSETTE-NYLON-200;Chaussette filtrante nylon 200 µm, Ø 100 (DVH 23355);u;1;pièce;8,90;2026-12-12;aquariophilie
+COLLECTEUR-PEHD;Auge collectrice en PEHD soudé, sortie filetée 33×42, fabriquée sur mesure (estimation);u;1;pièce;120,00;2026-12-12;sur devis
 VANNE-3V-MOTORISEE-DN32;Vanne à bille 3 voies motorisée DN32 en L, laiton, 24 V;u;1;pièce;65,99;2026-12-11;vente en ligne
-DRAIN-ANNELE-80;Drain agricole PVC annelé perforé Ø 80, au mètre (couronne de 25 m à 53,90 €);m;1;m;2,16;2026-12-11;GSB
-COFFRET-NOURRICE-IP66;Coffret étanche polyester IP66 500×180×200 (h × l × p), plaque de montage, presse-étoupes (estimation, à relever);u;1;pièce;110,00;2026-12-11;matériel électrique
-REDUCTEUR-PRESSION-20;Réducteur de pression 3/4″ réglable 1 à 6 bar (Watts Precisio);u;1;pièce;98,14;2026-12-11;négoce de plomberie
-MANOMETRE-63;Manomètre 0–6 bar, Ø 63, raccord 1/4″ (estimation, à relever);u;1;pièce;9,00;2026-12-11;plomberie
-NOURRICE-LAITON-2;Collecteur laiton 1″, 2 départs 3/4″, tés compris (estimation, à relever);u;1;pièce;25,00;2026-12-11;plomberie
-VANNE-BILLE-MOTORISEE-24V;Vanne à bille motorisée DN20, 24 V, 5 fils (contacts de position), prix d’une 3 fils;u;1;pièce;64,00;2026-12-11;sur devis
-ROBINET-PURGE-15;Robinet de purge 1/2″ à boisseau sphérique (estimation, à relever);u;1;pièce;7,00;2026-12-11;GSB
-BUSE-RAINBIRD-8VAN;Buse Rain Bird 8 VAN, secteur réglable, réglée en demi-cercle (lot de 5 à 14,00 €);u;1;pièce;2,80;2026-12-11;vente en ligne
-ADAPTATEUR-RAINBIRD-PA8S;Adaptateur Rain Bird PA-8S, ½″ femelle;u;1;pièce;5,00;2026-12-11;vente en ligne
-TE-PE-25-M12;Té à compression PE 25 × ½″ mâle × 25, PN16;u;1;pièce;4,00;2026-12-11;vente en ligne
+DRAIN-ANNELE-80;Drain agricole PVC annelé Ø 80, au mètre (estimation, d’après une couronne de 25 m à 53,90 €);m;1;m;2,16;2026-12-12;sur devis
+PVC-EXPANSE-10;Plaque de PVC expansé blanc 10 mm, 1 m², pour faire le coffret;u;1;plaque de 1 m²;52,40;2026-12-12;plastiques à la découpe
+REDUCTEUR-PRESSION-20;Réducteur de pression 3/4″ F/F réglable (Pronorm 104010212);u;1;pièce;49,06;2026-12-12;plomberie
+MANOMETRE-63;Manomètre 0–6 bar, Ø 63, raccord arrière 1/4″;u;1;pièce;8,21;2026-12-12;plomberie
+TE-LAITON-34;Té laiton égal 3/4″ femelle;u;1;pièce;4,57;2026-12-12;plomberie
+VANNE-BILLE-34;Corps de vanne à bille 3/4″ laiton pour servomoteur (FSA BM-3_4-X-2W);u;1;pièce;36,90;2026-12-12;robinetterie
+ROBINET-PURGE-15;Mini-vanne à bille 1/2″ femelle × mâle;u;1;pièce;5,93;2026-12-12;plomberie
+BUSE-RAINBIRD-8VAN;Buse Rain Bird 8 VAN, secteur réglable, réglée en demi-cercle;u;1;pièce;4,10;2026-12-12;arrosage
+ADAPTATEUR-RAINBIRD-PA8S;Adaptateur Rain Bird PA-8S, ½″ femelle;u;1;pièce;3,19;2026-12-12;arrosage
+TE-PE-25-M12;Té à compression PE 25 × ½″ mâle × 25, PN16;u;1;pièce;4,00;2026-12-12;arrosage
 TUBE-PE-25;Tube polyéthylène PE 25 mm 16 bar, au mètre (couronne de 25 m à 41,90 €);m;1;m;1,68;2026-12-11;GSB
-COUDE-PE-25;Coude à compression PE 25 (estimation, à relever);u;1;pièce;3,50;2026-12-11;GSB
-RACCORD-PE-25-M34;Raccord à compression PE 25 × ¾″ mâle (estimation, à relever);u;1;pièce;3,00;2026-12-11;GSB
-BOUCHON-PE-25;Bouchon à compression PE 25 (estimation, à relever);u;1;pièce;2,50;2026-12-11;GSB
+COUDE-PE-25;Coude à compression PE 25, PN16;u;1;pièce;2,69;2026-12-12;arrosage
+RACCORD-PE-25-M34;Raccord à compression PE 25 × ¾″ mâle, PN16;u;1;pièce;2,35;2026-12-12;arrosage
+BOUCHON-PE-25;Bouchon à compression PE 25, PN16;u;1;pièce;2,35;2026-12-12;arrosage
+BOIS-C4-45x95;Pin du Nord traité classe 4, 45×95, au mètre (4,20 m à 15,02 €);m;1;m;3,58;2026-12-12;négoce bois
+BOIS-BAC-27x40;Tasseau résineux autoclave marron 27×40, classe 3-4;m;36;lot de 36 m (minimum de vente);33,12;2026-12-12;négoce bois
+TIGE-FILETEE-M10;Tige filetée M10 inox A2, 8 tronçons de 120 mm par barre;u;8;barre de 1 m;3,78;2026-12-12;visserie en ligne
+INOX-ECROU-M10;Écrou M10 inox A2 (DIN 934);u;10;lot de 10;1,20;2026-12-12;visserie en ligne
+INOX-RONDELLE-M10;Rondelle large M10×27×2 inox A2;u;10;lot de 10;1,20;2026-12-12;visserie en ligne
+AXE-INOX-20;Rond plein inox 304L Ø20, 6 tronçons de 160 mm par mètre;u;6;barre de 1 m;39,05;2026-12-12;métaux à la découpe
+INOX-TH-M6x20;Vis à métaux M6×20 inox A2, tête hexagonale;u;10;lot de 10;1,20;2026-12-12;visserie en ligne
+INOX-ECROU-FREIN-M6;Écrou frein M6 inox A2;u;10;lot de 10;1,20;2026-12-12;visserie en ligne
+CORNIERE-INOX-40x40x4;Cornière inox 304L 40×40×4, au mètre;m;1;m;35,85;2026-12-12;métaux à la découpe
+CHARNIERE-INOX-40;Charnière carrée inox 304, 40×40, 4 trous Ø4,5;u;1;pièce;2,52;2026-12-12;accastillage
+RESSORT-TRACTION-10;Ressort de traction inox Ø10, 50 mm à vide (HPC ET4152);u;1;pièce;16,22;2026-12-12;composants de machines
+INOX-TH-M4x25;Vis à métaux M4×25 inox A2, tête hexagonale;u;30;lot de 30;12,24;2026-12-12;visserie en ligne
+INOX-ECROU-FREIN-M4;Écrou frein M4 inox A2;u;30;lot de 30;1,44;2026-12-12;visserie en ligne
+AIMANT-10x3;Aimant néodyme Ø10×3 (S-10-03-N);u;10;lot de 10;5,10;2026-12-12;électronique
+INOX-TH-M8x50;Boulon M8×50 inox A2, tête hexagonale, sans écrou;u;10;lot de 10;4,44;2026-12-12;visserie en ligne
+INOX-TH-M8x80;Boulon M8×80 inox A2, tête hexagonale, sans écrou;u;10;lot de 10;4,44;2026-12-12;visserie en ligne
+INOX-ECROU-FREIN-M8;Écrou frein M8 inox A2;u;30;lot de 30;1,44;2026-12-12;visserie en ligne
+INOX-RONDELLE-M8;Rondelle large M8×22×1,5 inox A2;u;30;lot de 30;1,44;2026-12-12;visserie en ligne
+VIS-AUTOFOREUSE-4.8x19;Vis autoperceuse 4,8×19 inox 410, tête fraisée T25;u;100;boîte de 100;7,08;2026-12-12;visserie en ligne
+COLLIER-INOX-90-110;Collier de serrage inox 316, 90 à 110 mm;u;1;pièce;3,45;2026-12-12;accastillage
+EMBOUT-PVC-40-M33x42;Embout PVC pression Ø40 à coller × 33×42 mâle (Nicoll E4040F);u;1;pièce;5,40;2026-12-12;plomberie
+TUBE-PVC-40;Tube PVC évacuation Ø40, 10 tronçons de 200 mm par tube;u;10;tube de 2 m;4,29;2026-12-12;GSB
+REDUCTION-PVC-80-40;Réduction excentrée PVC 80×40 M/F;u;1;pièce;3,59;2026-12-12;GSB
+MANCHON-PVC-80;Manchon PVC Ø80 F/F;u;1;pièce;2,49;2026-12-12;GSB
+COLLE-PVC-RIGIDE;Colle gel pour PVC rigide (Griffon WDF-05);u;1;pot;12,20;2026-12-12;quincaillerie
+RUBAN-PTFE;Ruban PTFE 12 mm × 12 m;u;1;rouleau;1,00;2026-12-12;GSB
+JOINT-EPDM-15x5;Bande de mousse EPDM adhésive 15×5 mm;u;1;rouleau de 10 m;12,28;2026-12-12;joints et caoutchouc
+GRENOUILLERE-INOX-90;Grenouillère inox 304, 90 mm;u;1;pièce;4,86;2026-12-12;accastillage
+PRESSE-ETOUPE-M40;Presse-étoupe M40 polyamide IP68, contre-écrou compris, pour 24 à 32 mm;u;5;lot de 5;9,19;2026-12-12;matériel électrique
+COLLIER-PE-25;Collier clip à visser pour tube Ø25 (VDL);u;1;pièce;1,55;2026-12-12;arrosage
+ATTACHE-UV-9x185;Collier de serrage noir 9×185 mm résistant aux UV;u;100;lot de 100;13,90;2026-12-12;GSB
+TE-LAITON-34-12;Té laiton réduit 3/4″ × 1/2″ × 3/4″ femelle;u;1;pièce;4,55;2026-12-12;plomberie
+COUDE-LAITON-34;Coude laiton 3/4″ femelle;u;1;pièce;3,59;2026-12-12;plomberie
+MAMELON-LAITON-34x60;Tube fileté laiton 3/4″ mâle, 60 mm;u;1;pièce;7,76;2026-12-12;plomberie
+MAMELON-LAITON-34;Mamelon laiton 3/4″ mâle, 29 mm;u;1;pièce;1,76;2026-12-12;plomberie
+COLLIER-ISO-33;Collier isophonique 32 à 36 mm, embase M8;u;1;pièce;1,10;2026-12-12;plomberie
+REDUCTION-LAITON-12-14;Réduction laiton 1/2″ mâle × 1/4″ femelle;u;1;pièce;1,38;2026-12-12;plomberie
+SERVOMOTEUR-24V-S90;Servomoteur 24 V à retour de position pour vanne à bille (FSA B-HEAD-S90P-24LM5FS);u;1;pièce;74,90;2026-12-12;robinetterie
+CABLE-M12-5;Câble M12 5 pôles, 5 m (FSA K-M12G-5-SC-5.0);u;1;pièce;37,90;2026-12-12;robinetterie

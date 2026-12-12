@@ -136,7 +136,9 @@ def test_la_grille_est_sous_le_racleur_et_sous_l_evacuation(jeu):
         t = evacuation.forme.BoundBox
         grille = _grille_de(modele, evacuation)
         g = grille.forme.BoundBox
-        assert g.XMin <= t.XMin and t.XMax <= g.XMax, grille.nom
+        # L’eau tombe du tuyau ; la collerette, plus large, reste dans le fond.
+        rayon = nettoyage.EVACUATION / 2
+        assert g.XMin <= t.Center.x - rayon and t.Center.x + rayon <= g.XMax, grille.nom
         assert g.YMin <= t.YMin and t.YMax <= g.YMax, grille.nom
         assert g.ZMax <= t.ZMin, grille.nom
 

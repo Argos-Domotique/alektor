@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 348" width="640" height="348" role="img">
-<title>Lavage, sous-étape 13 : Fermer les lignes par leur bouchon, vue tirée du modèle</title>
-<path class="deja" d="M147 153.5L142.1 149.4L139.4 140.7L140.1 127.1L145.4 111.2L157.9 95.4M157.9 95.4L163.6 92.7L168.8 92.9M566.6 304.2L147 153.5M566.6 304.2L561.8 300L559 291.3L559.7 277.7L565 261.8L577.5 246M577.5 246L583.2 243.3L588.4 243.5M588.4 243.5L168.8 92.9M588.4 243.5L593.3 247.7L596 256.4L595.3 270L590 285.8L581.2 298.5L572.6 304.2L566.6 304.2" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="pose" d="M56.6 141.6L50.1 136.9L45.7 127.6L44 113.2L46.6 94.4L53.9 74.2L64.6 57.3L74 48.5M74 48.5L84.2 44L91.4 44.6M140.5 171.8L56.6 141.6M140.5 171.8L134.1 167L129.6 157.8L127.9 143.3L130.5 124.5L137.8 104.3L148.6 87.4L157.9 78.6M157.9 78.6L168.2 74.1L175.3 74.7M166 160.4L154.7 169.8L145 172.6L142.7 172.3L140.5 171.8M175.3 74.7L91.4 44.6M175.3 74.7L181.7 79.4L186.2 88.7L187.3 93.9L187.8 99.7" fill="none" stroke="#d9480f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="25.6" y1="97.1" x2="130.5" y2="124.5" stroke="#7048e8" stroke-width="1"/>
-<circle cx="130.5" cy="124.5" r="2" fill="#7048e8"/>
-<circle cx="15" cy="94.3" r="11" fill="#ffffff" stroke="#7048e8" stroke-width="1.5"/>
-<text x="15" y="94.3" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7048e8">12</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 315" width="640" height="315" role="img">
+<title>Lavage, sous-étape 13 : Poser les tés des buses, vue tirée du modèle</title>
+<path class="deja" d="M48.2 77.4L44.7 73.6L44 65.1L47.7 53.2L54.2 45.4M54.2 45.4L60.2 44M204.7 133.6L48.2 77.4M216.7 100.2L60.2 44M579.8 268.3L389.6 200M579.8 268.3L576.4 264.5L575.7 255.9L579.4 244.1L585.8 236.2M585.8 236.2L591.8 234.8M591.8 234.8L401.6 166.6M591.8 234.8L595.3 238.6L596 247.2L592.3 259L585.3 267.2L579.8 268.3" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M214.1 160.4L208.4 155.8L205 146.3L204.9 131.5L209.8 113.4L219 97L223.2 92.2L227.5 88.6M227.5 88.6L236.7 84.9L241 85.5M297.3 259.3L297.3 190.2M297.3 259.3L299.7 264.4L307.5 268.8L320.8 270.7L334.5 268.1L341.7 262.8L342.5 261L342.7 259.3M342.7 259.3L342.7 206.6M399 226.8L214.1 160.4M399 226.8L393.4 222.1L389.9 212.7L389.9 197.9L394.7 179.7L403.9 163.4L408.1 158.6L412.5 154.9M412.5 154.9L421.6 151.3L425.9 151.9M423.3 212.1L412.8 223.5L403.6 227.3L401.2 227.3L399 226.8M425.9 151.9L241 85.5M425.9 151.9L431.5 156.5L435 166L435.6 172L435.3 178.7" fill="none" stroke="#d9480f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="227.3" y1="291" x2="297.3" y2="190.2" stroke="#7048e8" stroke-width="1"/>
+<circle cx="297.3" cy="190.2" r="2" fill="#7048e8"/>
+<circle cx="221" cy="300" r="11" fill="#ffffff" stroke="#7048e8" stroke-width="1.5"/>
+<text x="221" y="300" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7048e8">11</text>
 </svg>

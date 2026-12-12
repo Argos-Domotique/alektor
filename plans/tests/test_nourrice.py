@@ -169,7 +169,8 @@ def test_l_arrivee_va_du_coffret_technique_au_coffret_de_la_nourrice(jeu):
     assert arrivee.forme.distToShape(technique.forme)[0] < 0.01
     assert arrivee.forme.distToShape(reducteur.forme)[0] < 0.01
     assert arrivee.forme.common(coffret.forme).Volume < 1.0  # il entre par un trou
-    assert arrivee.forme.BoundBox.ZMax <= _coffret(modele).ZMin + nettoyage.COFFRET_PAROI + 50
+    # Elle s’arrête sous le réducteur : le raccord qui les joint tient dessous.
+    assert arrivee.forme.BoundBox.ZMax <= reducteur.forme.BoundBox.ZMin + TOL
 
 
 def test_les_lignes_partent_du_coffret_de_la_nourrice(jeu):
@@ -181,7 +182,12 @@ def test_les_lignes_partent_du_coffret_de_la_nourrice(jeu):
         assert raccord.forme.distToShape(vanne.forme)[0] < 0.01, zone
         r = raccord.forme.BoundBox
         assert c.XMin < r.Center.x < c.XMax and c.YMin < r.Center.y < c.YMax, zone
-        assert r.ZMax > c.ZMax, zone  # il sort par le dessus
+        # Il tient dans le coffret ; le tube sort par le dessus, par un trou.
+        assert _dans(r, c), zone
+        premier = min(_de(modele, "Ligne de lavage", zone), key=lambda x: x.forme.BoundBox.ZMin)
+        (coffret,) = _de(modele, "Coffret de la nourrice")
+        assert premier.forme.BoundBox.ZMin < c.ZMax < premier.forme.BoundBox.ZMax, zone
+        assert premier.forme.common(coffret.forme).Volume < 1.0, zone
 
 
 def test_les_lignes_montent_du_coffret_et_entrent_au_plus_court(jeu):
@@ -195,7 +201,7 @@ def test_les_lignes_montent_du_coffret_et_entrent_au_plus_court(jeu):
         # Dehors, elles montent droit du coffret, contre le pignon : rien
         # au-dessus de la console ni de son coffret technique.
         for b in dehors:
-            assert b.ZMin >= c.ZMax - TOL, zone
+            assert b.ZMin >= c.ZMin and b.ZMax > c.ZMax, zone
             assert b.XMin >= c.XMin - TOL, zone
         # Plus court que depuis le Préau.
         vanne = {m: v for m, v in nettoyage.Nourrice.depuis(
@@ -231,8 +237,8 @@ def test_le_reglage_du_reducteur_est_recalcule_depuis_la_nouvelle_place(jeu):
     h = nettoyage.hydraulique(p)
     (nourrice,) = _de(modele, "Nourrice")
     buses = _de(modele, "Buse 8 VAN", f"zone {h.mur}")
-    # L’axe de la nourrice : sa barre du haut, qui porte les vannes.
-    axe = nourrice.forme.BoundBox.ZMax - nettoyage.NOURRICE_TUBE / 2
+    # L’axe de la nourrice : celui du té et du coude dont partent les vannes.
+    axe = nourrice.forme.BoundBox.ZMax - nettoyage.NOURRICE_DEPART
     denivele = buses[0].forme.BoundBox.ZMin - axe
     assert h.denivele == pytest.approx(denivele / 1000, abs=0.005)
     assert h.montee == pytest.approx(h.denivele * 0.0981, abs=0.001)

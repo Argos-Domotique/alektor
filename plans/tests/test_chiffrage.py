@@ -81,11 +81,7 @@ def test_quincaillerie_et_outils_par_sous_ensemble(modele, chiffrage):
     groupes = set(modele.groupes()) - {"Réservations", "Quincaillerie"}
     quincaillerie = _lignes(chiffrage, QUINCAILLERIE)
     outils = _lignes(chiffrage, OUTILS)
-    # La fixation des bacs à fientes, du filtre et du Lavage n’est pas encore
-    # chiffrée : le montage détaillé de chaque bloc du nettoyage est à
-    # `guide-montage` (ticket #37).
-    sans_quincaillerie = {nettoyage.GROUPE_BACS, nettoyage.GROUPE_LAVAGE}
-    assert {l.groupe for l in quincaillerie} == groupes - sans_quincaillerie
+    assert {l.groupe for l in quincaillerie} == groupes
     assert {l.groupe for l in outils} <= groupes
     assert {"Pieux", "Châssis", "Ossature", "Toit"} <= {l.groupe for l in outils}
     assert all(l.besoin > 0 for l in quincaillerie + outils)
@@ -235,9 +231,8 @@ def test_pluriel_d_une_unite_d_achat(unite, pluriel):
 
 # --- La section Nettoyage ----------------------------------------------------
 
-DEVIS = {"BANDE-PP-1", "PALIER-POLYMERE-20", "MOTOREDUCTEUR-DOGA-24V", "RACLEUR-PU",
-         "CAPOT-BACS-FIENTES", "GRILLE-INOX-PERFOREE", "COLLECTEUR-PEHD",
-         "VANNE-BILLE-MOTORISEE-24V"}
+DEVIS = {"BANDE-PP-1", "TUBE-GALVA-60", "CAPOT-BACS-FIENTES", "GRILLE-INOX-PERFOREE",
+         "COLLECTEUR-PEHD", "DRAIN-ANNELE-80"}
 
 
 def test_chaque_piece_du_nettoyage_est_dans_sa_section_avec_un_prix(modele, chiffrage):

@@ -26,14 +26,17 @@ Repère : celui de l’Abri (voir abri.py), le Pignon technique est le mur gauch
 - une **membrane** EPDM 1,14 mm sur le fond, relevée sur des **rives** en
   tasseau tout autour : c’est le Bac de rétention, une **sécurité** (gouttes
   des bords et du brin du retour de la bande, fuite) ; il se vide à son point
-  bas, contre la rive de bout, par l’**évacuation**, une bonde PVC à
-  collerette sans seuil, toujours ouverte, qui déverse sur la grille
+  bas, contre la rive de bout, par l’**évacuation**, un passe-paroi PVC dont
+  la collerette est noyée dans le fond, sans seuil, toujours ouvert, qui
+  déverse sur la grille
   filtrante : aucune eau n’y reste (ticket #40 ; le trop-plein d’avant
   laissait croupir l’eau sous son seuil) ;
 - la **bande**, une boucle sans fin en polypropylène 1 mm, tendue entre le
-  **rouleau du fond** (dans l’Abri, deux **tendeurs à vis**) et le **rouleau
-  extérieur**, commun aux bandes et entraîné par le **motoréducteur** 24 V posé
-  au bout ; les rouleaux tournent dans des **paliers** posés sur les rives ;
+  **rouleau du fond** (dans l’Abri, deux **tendeurs à vis**, une équerre et une
+  tige filetée qui poussent chaque palier vers le fond) et le **rouleau
+  extérieur**, commun aux bandes et entraîné par le **motoréducteur** 24 V
+  enfilé sur son axe ; les rouleaux tournent dans des **paliers** à semelle,
+  vissés sur les rives par des **cales** qui les mettent à hauteur d’axe ;
 - au bout, dehors, le **racleur** (lame plaquée par deux ressorts contre la
   bande sur le rouleau extérieur) fait tomber ce que porte la bande sur la
   grille filtrante de la console (ADR 0004) : les fientes chaque jour, l’eau
@@ -82,6 +85,11 @@ PA-8S**, lui-même vissé sous le té : elle arrose vers le bas, devant le mur.
 Les buses de la façade sont au-dessus du Couloir, celles de l’arrière sous le
 point bas du toit, toutes au-dessus de la hauteur de circulation.
 
+Les cotes des pièces du commerce sont celles de leurs fiches produit
+(plans/produits.csv, ticket #49) ; une cote que la fiche ne donne pas est
+dessinée au plus vraisemblable et dite « à mesurer à réception » dans les
+guides.
+
 Les hauteurs commandent : l’eau sort de l’évacuation à 8 mm sous le châssis,
 soit 29 cm au-dessus de la PHE, et la grille passe dessous. Pentue à 32° de
 l’évacuation jusqu’au-delà du racleur et du collecteur, elle descend de 12 cm :
@@ -121,16 +129,16 @@ EPDM = "Membrane EPDM 1,14 mm"
 PVC = "PVC gris d’évacuation"
 POLYPROPYLENE = "Polypropylène blanc 1 mm, boucle soudée en usine"
 POLYMERE = "Polymère sans graissage (palier igus)"
-INOX = "Inox A2"
-RACLEUR = "Lame polyuréthane sur cornière galvanisée, deux ressorts"
+RACLEUR = "Lame polyuréthane sur cornière inox"
 MOTEUR = "Motoréducteur à vis sans fin, carter aluminium"
-CAPTEUR = "Boîtier plastique étanche, aimant"
+CAPTEUR = "Capteur cylindrique fileté M12"
+TENDEUR = "Équerre galvanisée, tige filetée inox"
 BAC_PP = "Polypropylène gris, bac norme Europe"
 TOLE = "Tôle d’acier galvanisé 1,5 mm"
-INOX_PERFORE = "Inox perforé 1,5 mm, trous Ø1 mm"
+INOX_PERFORE = "Inox perforé 1 mm, trous Ø1 mm"
 NYLON = "Nylon filtrant 200 µm"
 PEHD = "PEHD noir soudé"
-COFFRET_MATIERE = "Polyester gris clair, coffret étanche IP66"
+COFFRET_MATIERE = "PVC expansé blanc 10 mm, plaques collées"
 LAITON = "Laiton"
 PE = "Polyéthylène noir PE 25"
 MANOMETRE = "Manomètre : boîtier inox, cadran Ø63"
@@ -144,46 +152,76 @@ GLISSIERE_MATIERE = "Aluminium, cornière de glissière"
 # Le Bac de rétention.
 PENTE = 0.02  # vers le Pignon technique
 SORTIE = 300  # du bord intérieur de la console au bout du fond (sous lui, le filtre)
-JEU = 10  # entre le fond et le mur opposé au Pignon technique
+# Entre le fond et le mur opposé au Pignon technique. Le fond se fait de deux
+# pièces d’un panneau de 3100×1530 : à 16 mm, le bout tient dans la chute.
+JEU = 16
 TASSEAU = 45  # largeur d’un tasseau taillé dans un 45×95
 TASSEAU_BAS = 10  # hauteur du tasseau au point bas
 TASSEAU_PAS = 300  # entraxe au plus, sous le fond
 FOND = 15
 MEMBRANE = 1.14
 RIVE = (27, 40)  # largeur, hauteur
-# L’évacuation (ticket #40) : une bonde à collerette sous la membrane, au point
-# bas, son entrée au ras du point le plus bas de la membrane : sans seuil.
-EVACUATION = 40  # diamètre
+# L’évacuation (ticket #40) : un passe-paroi PVC Ø40 au point bas, sa collerette
+# noyée dans le fond, son entrée au ras du point le plus bas de la membrane :
+# sans seuil.
+EVACUATION = 40  # diamètre du tuyau
+EVACUATION_PERCAGE = 54
+EVACUATION_COLLERETTE = (80, 5)  # diamètre ; épaisseur à mesurer à réception
+EVACUATION_ECROU = 12  # hauteur de l’écrou, sous le fond : à mesurer à réception
 EVACUATION_DESSOUS = 8  # sous le dessus du châssis (le filtre est 10 mm plus bas)
-EVACUATION_JEU = 0.5  # du pied du relevé de la rive de bout au bord du trou
+EVACUATION_JEU = 0.5  # du pied du relevé de la rive de bout à la collerette
 
 # Le tapis.
 ROULEAU = 60.3  # diamètre (tube galvanisé Ø60,3×2,9)
 ROULEAU_SECTION = "Tube Ø60,3×2,9, axes Ø20"
+PALIER_SECTION = "Palier à semelle ESTM-20, alésage 20"
 BANDE = 1
 BANDE_RETRAIT = 20  # de chaque bout du rouleau au bord de la bande
 JEU_HAUT = 4  # sous les lambourdes
 JEU_ROULEAU = 7  # entre un rouleau et la rive de bout
-PALIER = 50  # le long de x
-PALIER_DESSUS = 25  # au-dessus de l’axe
-TENDEUR_TIGE = 12  # diamètre
-TENDEUR_DESSUS = 15  # de la patte de tension, au-dessus de l’axe
+AXE = 20  # diamètre des axes soudés aux bouts des rouleaux
+ROULEAU_JEU = 3  # entre le rouleau du fond et la membrane relevée sur chaque rive
+AXE_DEPASSE = 22  # du bout du rouleau au bout de l’axe, passé le palier
+# Le palier à semelle igus ESTM-20 : posé sur la rive, un trou de chaque côté.
+PALIER = 62  # le long de x
+PALIER_LARGEUR = 16  # la semelle, sur une rive de 27
+PALIER_AXE = 20  # de la base à l’axe
+PALIER_HAUT = 40
+PALIER_TROUS = (46, 9, 14, 8.6)  # entraxe, diamètre, lamage : diamètre, profondeur
+# Les cales qui mettent les paliers à hauteur d’axe, sciées dans un 45×95.
+CALE_PALIER = {"extérieur": 110, "fond": 90}  # longueur, le long de x
+CALE_MINIMUM = 5  # plus mince, c’est la rive qu’on entaille
+# Le tendeur : une équerre vissée sur la rive, côté Pignon technique du palier,
+# et une tige filetée M10 qui pousse le palier vers le fond de l’Abri.
+TENDEUR_EQUERRE = (60, 40, 50, 3)  # pied, largeur, aile debout (60 recoupée), épaisseur (à mesurer)
+TENDEUR_RECUL = 95  # de l’axe du rouleau à l’aile debout
+TENDEUR_TIGE = (10, 120)  # diamètre, longueur
 
-# Le racleur : lame, cornière, ressorts, devant le rouleau extérieur.
-LAME = (8, 45)  # épaisseur, hauteur (le bas sous l’axe)
+# Le racleur : lame et cornière, devant le rouleau extérieur. Ses charnières
+# et ses ressorts, hors du dessin, sont comptés en quincaillerie.
+LAME = (10, 100)  # épaisseur, hauteur (le haut à l’axe, le bas devant la rive de bout)
 CORNIERE = (40, 4)
-RESSORT = (11, 16)  # longueur, diamètre
 
-# Le motoréducteur, au bout du rouleau extérieur, et le capteur.
-MOTEUR_CORPS = (120, 200, 80)  # le long de x, de y, hauteur
+# Le motoréducteur CMRV040, enfilé sur l’axe du rouleau extérieur.
+MOTEUR_CARTER = (101, 78, 121.5)  # le long de x, de y (l’arbre creux), hauteur
+MOTEUR_AXE = 50  # de la base du carter à l’axe de sortie
+MOTEUR_ARBRE = 18  # alésage de l’arbre creux
+MOTEUR_VIS = 40  # de l’axe de sortie à celui de la vis, donc du moteur
+MOTEUR_CORPS = (81, 155)  # diamètre, longueur du moteur à courant continu
 MOTEUR_JEU = 5
-CAPTEUR_CORPS = (28, 30)  # le long de x, hauteur
+# Le capteur NJK-5002, couché face à l’aimant collé sur la bande nue du rouleau.
+CAPTEUR_CORPS = (12, 40)  # diamètre ; longueur à mesurer à réception
+CAPTEUR_Y = 36  # du bord du Bac à l’axe du capteur
+CAPTEUR_PORTEE = 4  # de l’aimant au bout du capteur (portée lue : environ 5)
+AIMANT = (10, 3)
+CAPTEUR_CALE = (22, 45, 15)  # épaisseur (x), largeur (y), au-dessus de l’axe
+CAPTEUR_CALE_X = 48  # de l’axe du rouleau à la cale
 
 # Sur la console (ticket #28 ; chemin de l’eau du ticket #36). Hauteurs
 # au-dessus de la PHE.
 BAC_FIENTES = (600, 400, 120)  # le long de x, de y, hauteur (norme Europe)
 BAC_RECUL = 75  # du bout du fond au bout des bacs : le collecteur est entre
-BAC_PAROI = 4
+BAC_PAROI = (15, 5)  # côtés (rebord compris : intérieur 570×370), fond
 BAC_JEU = 20  # entre deux bacs
 BAC_DESSOUS = 30  # au-dessus de la PHE : le dessus des traverses
 JEU_BRAS = 10  # entre un bac (ou la vanne) et un bras de la console
@@ -201,13 +239,13 @@ CAPOT_JUPE = 60
 FENTE = (-40, 20)  # du bout bas de la grille : la fente où tombent les solides
 # La grille : pentue de 30 à 35° (ticket #36 ; à confirmer au banc d’essai).
 PENTE_GRILLE = 32.0  # degrés
-GRILLE_EPAISSEUR = 1.5
+GRILLE_EPAISSEUR = 1
 GRILLE_HAUT = 25  # de l’axe de l’évacuation au bout haut, vers l’Abri
 GRILLE_DEBORD = 30  # du bout des bacs au bout bas, au-dessus d’eux
 GRILLE_JEU = 3  # sous l’évacuation
 CHUTE_JEU = 3  # de la cornière du racleur à la chute de ce que porte la bande
-CHAUSSETTE = (80, 100)  # diamètre, longueur
-CHAUSSETTE_DEPUIS = 25  # de x_bas à son axe, vers l’extérieur : sous la chute
+CHAUSSETTE = (100, 90)  # diamètre, longueur une fois l’ourlet replié
+CHAUSSETTE_DEPUIS = 15  # de x_bas à son axe, vers l’extérieur : sous la chute
 COLLECTEUR_RECUL = 5  # du bout des bacs (vers l’Abri) à la paroi du collecteur
 COLLECTEUR_HAUT = 5  # au-delà du bout haut de la grille
 COLLECTEUR_PAROI = 3
@@ -223,43 +261,55 @@ DRAIN_ECART = 45  # de l’axe de la vanne à l’axe de chaque drain
 # mur du Pignon technique, dans son angle arrière ; sa porte s’ouvre vers
 # l’arrière de l’Abri. Étroit : il ne dépasse pas de la face gauche du Préau,
 # qui ne déborde l’Abri que de 25 cm au moins (parametres.PREAU_DEBORD_MIN).
-COFFRET_NOURRICE = (180, 200, 500)  # largeur (x), profondeur (y, du fond à la porte), hauteur
-COFFRET_PAROI = 3
-COFFRET_PLAQUE = 15  # plaque de montage contre le fond
+# Aucun coffret du commerce n’est à la fois aussi étroit et assez haut : il se
+# fait en plaques de PVC expansé collées (ticket #49).
+COFFRET_NOURRICE = (190, 220, 520)  # largeur (x), profondeur (y, du fond à la porte), hauteur
+COFFRET_PAROI = 10
+COFFRET_PLAQUE = 10  # doublage du fond, qui porte les colliers
 COFFRET_MUR = 5  # du bardage du Pignon technique au coffret (fixé par une équerre)
 COFFRET_JEU = 10  # du bord arrière du dernier Bac de rétention au fond du coffret
 COFFRET_DESSOUS = 320  # au-dessus de la PHE : 2 cm au-dessus du plancher et du grillage
-COFFRET_TROU = 4  # jeu d’un presse-étoupe autour de son tube
+PRESSE_ETOUPE = 40  # filetage des presse-étoupes : le trou dans le coffret
 NOURRICE_AXE = 45  # de la face de la plaque à l’axe de la nourrice
-NOURRICE_TUBE = 33  # diamètre du corps en laiton 1"
+NOURRICE_TUBE = 33  # diamètre des raccords en laiton 3/4″
 # Les organes, de bas en haut dans le sens de l’eau, au-dessus du dessous du
-# coffret : l’arrivée entre par le fond, le réducteur (sa vis de réglage vers
-# la porte), le manomètre (son cadran vers la porte), la purge au point bas de
-# la nourrice, puis la barre qui porte les deux vannes.
-REDUCTEUR_Z = (25, 115)  # corps
-MANOMETRE_Z = 150
-PURGE_Z = 200
-NOURRICE_BARRE = 280  # axe de la barre : l’axe de la nourrice
-NOURRICE_BARRE_LONGUEUR = 140
+# coffret. La colonne : le raccord de l’arrivée, le réducteur (94 entre bouts, sa
+# vis vers la porte), un té 3/4″×1/2″ pour le manomètre, un autre pour la purge,
+# un té 3/4″ égal ; 3 mm de mamelon entre deux. Le haut du té égal est le départ
+# de la façade ; sa branche, un mamelon de 60 et un coude font celui de l’arrière.
+REDUCTEUR_Z = (100, 194)  # corps
+REDUCTEUR_CORPS = (52, 129)  # diamètre du bouton, encombrement vers la porte
+TE_REDUIT = (48, 25)  # longueur, de l’axe au bout de la branche
+MANOMETRE_Z = 221
+PURGE_Z = 272
+PURGE = (45, 12, 24, 22)  # longueur, filetage vissé, corps, manette depuis l’axe
+NOURRICE_Z = 330.5  # axe du té égal et du coude : l’axe de la nourrice
+NOURRICE_DEPART = 31.5  # de cet axe au bout d’un départ
+NOURRICE_ENTRAXE = 91  # 31,5 + (60 − 2 × 16) + 31,5, filets vissés à fond
 # De l’arrivée, sous le coffret : elle quitte le coffret technique au-dessus de
 # son plateau, rehaussé au ticket #37 (dessus à PHE + 230, voir pignon.py).
 ARRIVEE_SOUS = 40
-# Les vannes de zone sur la barre : x depuis l’axe. La façade, plus près du
-# Pignon technique, entre plus bas : les lignes ne se croisent pas.
-VANNES_X = {"arrière": -45, "façade": 45}
-VANNE_SORTIE = 200  # haut de la sortie de la vanne, au-dessus de l’axe
+# Les vannes de zone sur les deux départs : x depuis le milieu du coffret. La
+# façade, plus près du Pignon technique, entre plus bas : les lignes ne se
+# croisent pas.
+VANNES_X = {"arrière": -NOURRICE_ENTRAXE / 2, "façade": NOURRICE_ENTRAXE / 2}
+MAMELON = 3  # ce qu’un mamelon 3/4″ laisse entre deux pièces
+VANNE_CORPS = (36, 58, 56)  # largeur, longueur dans le sens de l’eau, hauteur
+VANNE_PIED = 18  # de l’axe au dos du corps
+VANNE_MOTEUR = (65, 82, 85)  # servomoteur : largeur, long côté, hauteur (vers la porte)
+VANNE_SORTIE = NOURRICE_DEPART + MAMELON + VANNE_CORPS[1]  # au-dessus de l’axe
 
 # Le Lavage (ticket #29). Rain Bird : la fiche de la série PA (D42454) donne
 # 10,4 cm de haut et un taraudage ½″ ; la buse VAN (filetage 5/8″ UNC) fait
 # environ 23 mm de diamètre ; les raccords sont ceux du commerce.
 BUSE_8VAN = (23, 25)  # diamètre, hauteur sous l’adaptateur
 PA_8S = (28, 104)  # diamètre, hauteur
-TE_BUSE = (40, 90, 32, 50)  # corps : Ø, longueur ; dérivation ½″ mâle : Ø, sous l’axe
+TE_BUSE = (56, 160, 32, 84)  # corps : Ø, longueur ; dérivation ½″ mâle : Ø, sous l’axe
 BUSES_PAR_MUR = 4  # la zone façade, puis la zone arrière
-BUSES_DESSOUS = {"façade": 2050, "arrière": 1805}  # dessous des buses, au-dessus du Sol
+BUSES_DESSOUS = {"façade": 2050, "arrière": 1815}  # dessous des buses, au-dessus du Sol
 LIGNE = abri.LIGNE_LAVAGE  # diamètre du tube
 LIGNE_RECUL = 40  # de la face intérieure du mur longé à l’axe de la ligne
-LIGNE_PIGNON = {"arrière": 40, "façade": 90}  # de la face du Pignon technique à la montée
+LIGNE_PIGNON = {"arrière": 40, "façade": 100}  # de la face du Pignon technique à la montée
 
 # Le réglage du réducteur (spec : exigence d’installation).
 PRESSION_BUSES = 2.1  # bar, optimum Rain Bird 8 VAN
@@ -268,9 +318,9 @@ PE_INTERIEUR = 20.4  # mm, PE 25 PN16
 K_COUDE = 0.9  # perte d’un coude, en hauteurs dynamiques
 VISCOSITE = 1.0e-6  # m²/s, eau à 20 °C
 BAR_PAR_METRE = 0.0981  # colonne d’eau
-RACCORD = (40, 45)  # sur la sortie de la vanne : Ø, hauteur
-COUDE = (40, 30)  # Ø, longueur de chaque bras depuis le coin
-BOUCHON = (40, 40)  # Ø, longueur
+RACCORD = (56, 68)  # sur la sortie de la vanne : Ø, hauteur (81 dont 13 vissés)
+COUDE = (56, 69)  # Ø, longueur de chaque bras depuis le coin (à mesurer à réception)
+BOUCHON = (56, 65)  # Ø, longueur
 BOUCHON_DEPASSE = 100  # de l’axe de la dernière buse au bouchon
 
 
@@ -309,6 +359,18 @@ class Plenum:
         return self.dessus_membrane(x) + RIVE[1]
 
     @property
+    def assise_palier(self) -> float:
+        """Le dessous des paliers, donc le dessus de leurs cales."""
+        return self.axe - PALIER_AXE
+
+    @property
+    def cale_au_fond(self) -> bool:
+        """Y a-t-il la place d’une cale sous les paliers du fond ? Sinon (bandes
+        longues : la pente monte la rive), la rive est entaillée."""
+        x = self.x_fond + CALE_PALIER["fond"] / 2
+        return self.assise_palier - self.dessus_rive(x) >= CALE_MINIMUM
+
+    @property
     def x_exterieur(self) -> float:
         """Axe du rouleau extérieur, au-dessus du bout du fond."""
         return self.x_bas + ROULEAU / 2
@@ -322,7 +384,7 @@ class Plenum:
     @property
     def x_evacuation(self) -> float:
         """Axe de l’évacuation, au point bas, contre la rive de bout."""
-        return self.x_point_bas + EVACUATION_JEU + EVACUATION / 2
+        return self.x_point_bas + EVACUATION_JEU + EVACUATION_COLLERETTE[0] / 2
 
     @property
     def x_chute(self) -> float:
@@ -369,7 +431,7 @@ def _positions_tasseaux(y0: float, y1: float) -> list[float]:
 def y_evacuation(y0: float, y1: float, y_cible: float) -> float:
     """Le y de l’évacuation de la bande (y0, y1) : au plus près de y_cible (le
     milieu du bac à fientes sous sa grille), entre deux tasseaux."""
-    rayon = EVACUATION / 2 + 2
+    rayon = EVACUATION_COLLERETTE[0] / 2 + 2
     tasseaux = _positions_tasseaux(y0, y1)
     libres = [(a + TASSEAU + rayon, b - rayon) for a, b in zip(tasseaux, tasseaux[1:])]
     return round(min((min(max(y_cible, a), b) for a, b in libres),
@@ -385,12 +447,17 @@ def _bac(pl: Plenum, y0: float, y1: float, y_ev: float, lieu: str,
     # L’évacuation, au point bas, entre deux tasseaux, au-dessus d’une grille.
     x_ev = pl.x_evacuation
     z_ev = pl.z_chassis - EVACUATION_DESSOUS
-    trou = Part.makeCylinder(EVACUATION / 2, 500, V(x_ev, y_ev, z_ev))
+    collerette, ep_collerette = EVACUATION_COLLERETTE
+    # L’entrée au ras du point le plus bas de la membrane : rien ne reste
+    # dessous (ticket #40). La collerette se noie dans un lamage du fond.
+    z_entree = pl.dessus_membrane(pl.x_point_bas)
+    trou = Part.makeCylinder(EVACUATION_PERCAGE / 2, 500, V(x_ev, y_ev, z_ev))
+    lamage = Part.makeCylinder(collerette / 2, 500, V(x_ev, y_ev, z_entree - ep_collerette))
 
     def dessus_fond(x):
         return pl.dessous_fond(x) + FOND
 
-    fond = _rampe(pl, pl.x_bas, pl.x_haut, y0, y1, pl.dessous_fond, FOND).cut(trou)
+    fond = _rampe(pl, pl.x_bas, pl.x_haut, y0, y1, pl.dessous_fond, FOND).cut([trou, lamage])
     pieces.ajouter(GROUPE_TAPIS, "Fond de bac", CONTREPLAQUE,
                    f"CTBX 15 mm, largeur {round(y1 - y0)}", longueur, fond, lieu)
 
@@ -407,34 +474,72 @@ def _bac(pl: Plenum, y0: float, y1: float, y_ev: float, lieu: str,
         _rampe(pl, pl.x_haut - r - MEMBRANE, pl.x_haut - r, y0 + r, y1 - r,
                pl.dessus_membrane, h),
     ]
-    membrane = nappe.fuse(releves).removeSplitter().cut(trou)
+    membrane = nappe.fuse(releves).removeSplitter().cut(lamage)
     developpe = 2 * (r + h)
     pieces.ajouter(GROUPE_TAPIS, "Membrane de bac", EPDM,
                    f"EPDM 1,14 mm, largeur {round(y1 - y0 + developpe)}",
                    longueur + developpe, membrane, lieu)
 
-    # Les rives, posées sur la membrane : deux le long, deux en bout.
+    # Les rives, posées sur la membrane : deux le long, deux en bout. Là où la
+    # place manque sous un palier du fond, la rive est entaillée à sa hauteur.
+    entaille = _boite(pl.x_fond - CALE_PALIER["fond"] / 2, pl.x_fond + CALE_PALIER["fond"] / 2,
+                      y0, y1, pl.assise_palier, pl.z_lambourdes)
     for ya, yb in ((y0, y0 + r), (y1 - r, y1)):
-        pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", longueur,
-                       _rampe(pl, pl.x_bas, pl.x_haut, ya, yb, pl.dessus_membrane, h),
-                       lieu)
+        rive = _rampe(pl, pl.x_bas, pl.x_haut, ya, yb, pl.dessus_membrane, h)
+        if not pl.cale_au_fond:
+            rive = rive.cut(entaille)
+        pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", longueur, rive, lieu)
     for xa, xb in ((pl.x_bas, pl.x_bas + r), (pl.x_haut - r, pl.x_haut)):
         pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", y1 - y0 - 2 * r,
                        _rampe(pl, xa, xb, y0 + r, y1 - r, pl.dessus_membrane, h), lieu)
 
-    # Son entrée au ras du point le plus bas de la membrane : rien ne reste
-    # dessous (ticket #40).
-    hauteur = pl.dessus_membrane(pl.x_point_bas) - z_ev
+    # Le passe-paroi : collerette, corps fileté, écrou sous le fond, sortie Ø40.
+    z_fond = pl.dessous_fond(x_ev - collerette / 2)
+    hauteur = z_entree - z_ev
+
+    def rond(diametre, za, zb):
+        return Part.makeCylinder(diametre / 2, zb - za, V(x_ev, y_ev, za))
+
+    passe_paroi = rond(collerette, z_entree - ep_collerette, z_entree).fuse([
+        rond(EVACUATION_PERCAGE - 2, z_fond - EVACUATION_ECROU, z_entree),
+        rond(collerette, z_fond - EVACUATION_ECROU, z_fond),
+        rond(EVACUATION, z_ev, z_entree)]).removeSplitter().cut(rond(EVACUATION - 6, z_ev - 1, z_entree + 1))
     pieces.ajouter(GROUPE_TAPIS, "Évacuation de bac", PVC,
-                   "Bonde PVC Ø40 à collerette, sans seuil", hauteur,
-                   Part.makeCylinder(EVACUATION / 2, hauteur, V(x_ev, y_ev, z_ev)), lieu)
+                   "Passe-paroi PVC Ø40, collerette Ø80 noyée, au point bas, sans seuil", hauteur,
+                   passe_paroi, lieu)
+
+
+def _axe_de_rouleau(pl: Plenum, x: float, y0: float, y1: float) -> Part.Shape:
+    """Le rouleau de y0 à y1, et l’axe qui dépasse à chaque bout."""
+    return _cylindre_y(x, y0, y1, pl.axe, ROULEAU).fuse(
+        _cylindre_y(x, y0 - AXE_DEPASSE, y1 + AXE_DEPASSE, pl.axe, AXE)).removeSplitter()
 
 
 def _palier(pl: Plenum, x: float, ya: float, yb: float) -> Part.Shape:
-    """Un palier sur la rive (ya, yb), centré sur l’axe x : du dessus de la rive
-    à PALIER_DESSUS au-dessus de l’axe."""
-    x0, x1 = x - PALIER / 2, x + PALIER / 2
-    return _boite(x0, x1, ya, yb, pl.dessus_rive(x1), pl.axe + PALIER_DESSUS)
+    """Un palier à semelle, au milieu de la rive (ya, yb), centré sur l’axe x."""
+    y = (ya + yb - PALIER_LARGEUR) / 2
+    z = pl.assise_palier
+    entraxe, trou, lamage, profondeur = PALIER_TROUS
+    semelle = profondeur + 3
+    corps = _boite(x - PALIER / 2, x + PALIER / 2, y, y + PALIER_LARGEUR, z, z + semelle).fuse(
+        _cylindre_y(x, y, y + PALIER_LARGEUR, z + PALIER_AXE, PALIER_HAUT))
+    outils = [_cylindre_y(x, y - 1, y + PALIER_LARGEUR + 1, z + PALIER_AXE, AXE)]
+    for xt in (x - entraxe / 2, x + entraxe / 2):
+        outils += [Part.makeCylinder(trou / 2, semelle + 2, V(xt, (ya + yb) / 2, z - 1)),
+                   Part.makeCylinder(lamage / 2, 50, V(xt, (ya + yb) / 2, z + semelle - profondeur))]
+    return corps.removeSplitter().cut(outils)
+
+
+def _cale_de_palier(pl: Plenum, x0: float, bout: str, ya: float, yb: float, lieu: str,
+                    pieces: Collecte) -> None:
+    """La cale entre la rive (ya, yb) et un palier : son dessous suit la rive."""
+    longueur = CALE_PALIER[bout]
+    x1, z = x0 + longueur, pl.assise_palier
+    contour = Part.makePolygon([V(x0, ya, pl.dessus_rive(x0)), V(x1, ya, pl.dessus_rive(x1)),
+                                V(x1, ya, z), V(x0, ya, z), V(x0, ya, pl.dessus_rive(x0))])
+    pieces.ajouter(GROUPE_TAPIS, "Cale de palier", BOIS,
+                   f"45×95, sciée à {round(yb - ya)}×{math.ceil(z - pl.dessus_rive(x0))}", longueur,
+                   Part.Face(contour).extrude(V(0, yb - ya, 0)), lieu)
 
 
 def _tapis(pl: Plenum, y0: float, y1: float, lieu: str, pieces: Collecte) -> None:
@@ -454,58 +559,88 @@ def _tapis(pl: Plenum, y0: float, y1: float, lieu: str, pieces: Collecte) -> Non
     pieces.ajouter(GROUPE_TAPIS, "Bande du tapis", POLYPROPYLENE,
                    f"PP 1 mm, largeur {round(b1 - b0)}", developpe, boucle, lieu)
 
-    # Le rouleau du fond, ses paliers et ses tendeurs.
-    pieces.ajouter(GROUPE_TAPIS, "Rouleau du fond", ACIER, ROULEAU_SECTION, y1 - y0 - 2 * r,
-                   _cylindre_y(xf, y0 + r, y1 - r, z, ROULEAU), lieu)
-    for ya, yb in ((y0, y0 + r), (y1 - r, y1)):
-        pieces.ajouter(GROUPE_TAPIS, "Palier", POLYMERE, "Palier à rotule, alésage 20 mm",
-                       PALIER, _palier(pl, xf, ya, yb), lieu)
-        # Tige filetée du palier à la patte de tension, sur la rive de bout.
-        x_tige = xf + PALIER / 2
-        tige = Part.makeCylinder(TENDEUR_TIGE / 2, pl.x_haut - x_tige,
-                                 V(x_tige, (ya + yb) / 2, z), V(1, 0, 0))
-        patte = _boite(pl.x_haut - r, pl.x_haut, ya, yb, pl.dessus_rive(pl.x_haut),
-                       z + TENDEUR_DESSUS)
-        pieces.ajouter(GROUPE_TAPIS, "Tendeur à vis", INOX, "Tige M12 et patte de tension",
-                       pl.x_haut - x_tige, tige.fuse(patte).removeSplitter(), lieu)
+    # Le rouleau du fond, ses cales, ses paliers et ses tendeurs.
+    pieces.ajouter(GROUPE_TAPIS, "Rouleau du fond", ACIER, ROULEAU_SECTION,
+                   y1 - y0 - 2 * (r + ROULEAU_JEU),
+                   _axe_de_rouleau(pl, xf, y0 + r + ROULEAU_JEU, y1 - r - ROULEAU_JEU), lieu)
+    pied, largeur, debout, ep = TENDEUR_EQUERRE
+    diametre, longueur = TENDEUR_TIGE
+    for ya, yb, ye in ((y0, y0 + r, y0), (y1 - r, y1, y1 - largeur)):
+        if pl.cale_au_fond:
+            _cale_de_palier(pl, xf - CALE_PALIER["fond"] / 2, "fond", ya, yb, lieu, pieces)
+        pieces.ajouter(GROUPE_TAPIS, "Palier", POLYMERE, PALIER_SECTION, PALIER,
+                       _palier(pl, xf, ya, yb), lieu)
+        # L’équerre sur la rive, l’aile debout vers le palier ; la tige la
+        # traverse et pousse le corps du palier vers le fond de l’Abri.
+        x_aile = xf - TENDEUR_RECUL
+        z0 = pl.dessus_rive(x_aile)
+        trou = Part.makeCylinder(diametre / 2 + 0.5, 3 * ep, V(x_aile - 2 * ep, (ya + yb) / 2, z),
+                                 V(1, 0, 0))
+        equerre = _boite(x_aile - pied, x_aile, ye, ye + largeur, z0, z0 + ep).fuse(
+            _boite(x_aile - ep, x_aile, ye, ye + largeur, z0, z0 + debout)).removeSplitter().cut(trou)
+        tige = Part.makeCylinder(diametre / 2, longueur,
+                                 V(xf - PALIER_HAUT / 2 - longueur, (ya + yb) / 2, z), V(1, 0, 0))
+        pieces.ajouter(GROUPE_TAPIS, "Tendeur à vis", TENDEUR,
+                       f"Équerre 40×60×60 et tige M{diametre}×{longueur}", longueur,
+                       Part.makeCompound([equerre, tige]), lieu)
 
     # Le racleur, devant la bande sur le rouleau extérieur.
     devant = xe - rayon - BANDE
     epaisseur, hauteur = LAME
     aile, ep = CORNIERE
-    longueur, diametre = RESSORT
     lame = _boite(devant - epaisseur, devant, y0 + r, y1 - r, z - hauteur, z)
     x_c = devant - epaisseur
     corniere = _boite(x_c - aile, x_c, y0 + r, y1 - r, z - hauteur, z - hauteur + ep).fuse(
         _boite(x_c - ep, x_c, y0 + r, y1 - r, z - hauteur, z - hauteur + aile))
-    ressorts = [Part.makeCylinder(diametre / 2, longueur,
-                                  V(x_c - aile - longueur, y, z - hauteur + aile / 2),
-                                  V(1, 0, 0))
-                for y in (y0 + r + 150, y1 - r - 150)]
-    racleur = lame.fuse([corniere, *ressorts]).removeSplitter()
-    pieces.ajouter(GROUPE_TAPIS, "Racleur", RACLEUR, f"Lame de {round(y1 - y0 - 2 * r)}",
-                   y1 - y0 - 2 * r, racleur, lieu)
+    pieces.ajouter(GROUPE_TAPIS, "Racleur", RACLEUR, f"Lame PU {hauteur}×{epaisseur}",
+                   y1 - y0 - 2 * r, lame.fuse(corniere).removeSplitter(), lieu)
+
+
+def _moteur(pl: Plenum, y0: float) -> Part.Shape:
+    """Le réducteur, enfilé sur l’axe, et son moteur couché vers l’extérieur."""
+    lx, ly, lz = MOTEUR_CARTER
+    x, z = pl.x_exterieur, pl.axe
+    diametre, longueur = MOTEUR_CORPS
+    carter = _boite(x - lx / 2, x + lx / 2, y0, y0 + ly, z - MOTEUR_AXE, z - MOTEUR_AXE + lz)
+    moteur = Part.makeCylinder(diametre / 2, longueur,
+                               V(x - lx / 2 - longueur, y0 + ly / 2, z + MOTEUR_VIS), V(1, 0, 0))
+    return carter.fuse(moteur).removeSplitter().cut(
+        _cylindre_y(x, y0 - 1, y0 + ly + 1, z, MOTEUR_ARBRE))
 
 
 def _commun(pl: Plenum, pieces: Collecte) -> None:
     r = RIVE[0]
     y_a, y_b = pl.bandes[0][0], pl.bandes[-1][1]
     xe, z = pl.x_exterieur, pl.axe
+    y_m = y_b + MOTEUR_JEU
+    # Du côté du moteur, l’axe est tourné à Ø18 et traverse son arbre creux.
+    rouleau = _axe_de_rouleau(pl, xe, y_a + r, y_b - r).fuse([
+        _cylindre_y(xe, y_b - r, y_m, z, AXE),
+        _cylindre_y(xe, y_m, y_m + MOTEUR_CARTER[1], z, MOTEUR_ARBRE)]).removeSplitter()
     pieces.ajouter(GROUPE_TAPIS, "Rouleau extérieur", ACIER, ROULEAU_SECTION,
-                   y_b - y_a - 2 * r, _cylindre_y(xe, y_a + r, y_b - r, z, ROULEAU))
+                   y_b - y_a - 2 * r, rouleau)
     for ya, yb in ((y_a, y_a + r), (y_b - r, y_b)):
-        pieces.ajouter(GROUPE_TAPIS, "Palier", POLYMERE, "Palier à rotule, alésage 20 mm",
-                       PALIER, _palier(pl, xe, ya, yb), "extérieur")
-    mx, my, mz = MOTEUR_CORPS
-    y0 = y_b + MOTEUR_JEU
-    pieces.ajouter(GROUPE_TAPIS, "Motoréducteur du tapis", MOTEUR, "24 V, 25 N·m", my,
-                   _boite(xe - mx / 2, xe + mx / 2, y0, y0 + my, z - mz / 2, z + mz / 2))
-    # Le capteur sur la rive, contre le palier du rouleau du fond de la bande 1.
-    cx, cz = CAPTEUR_CORPS
-    x1 = pl.x_fond - PALIER / 2 - 2
-    pieces.ajouter(GROUPE_TAPIS, "Capteur de rotation", CAPTEUR, "Effet Hall, 24 V", cx,
-                   _boite(x1 - cx, x1, y_a, y_a + r, pl.dessus_rive(x1),
-                          pl.dessus_rive(x1) + cz))
+        _cale_de_palier(pl, pl.x_bas, "extérieur", ya, yb, "extérieur", pieces)
+        pieces.ajouter(GROUPE_TAPIS, "Palier", POLYMERE, PALIER_SECTION, PALIER,
+                       _palier(pl, xe, ya, yb), "extérieur")
+    pieces.ajouter(GROUPE_TAPIS, "Motoréducteur du tapis", MOTEUR, "24 V, 25 N·m, 30 tr/min",
+                   MOTEUR_CARTER[1], _moteur(pl, y_m))
+    # Le capteur, couché face à l’aimant collé sur la bande nue du rouleau du
+    # fond de la bande 1 ; sa cale, sur la rive, laisse passer la tige du
+    # tendeur.
+    diametre, longueur = CAPTEUR_CORPS
+    x1 = pl.x_fond - ROULEAU / 2 - AIMANT[1] - CAPTEUR_PORTEE
+    pieces.ajouter(GROUPE_TAPIS, "Capteur de rotation", CAPTEUR, "NJK-5002, M12", longueur,
+                   Part.makeCylinder(diametre / 2, longueur, V(x1 - longueur, y_a + CAPTEUR_Y, z),
+                                     V(1, 0, 0)))
+    ep, largeur, dessus = CAPTEUR_CALE
+    xc = pl.x_fond - CAPTEUR_CALE_X
+    z0 = pl.dessus_rive(xc)
+    trous = [Part.makeCylinder(6, 2 * ep, V(xc - 1.5 * ep, y_a + y, z), V(1, 0, 0))
+             for y in (r / 2, CAPTEUR_Y)]
+    pieces.ajouter(GROUPE_TAPIS, "Cale du capteur", BOIS,
+                   f"45×95, sciée à {ep}×{math.ceil(z + dessus - z0)}", largeur,
+                   _boite(xc - ep, xc, y_a, y_a + largeur, z0, z + dessus).cut(trous))
 
 
 # --- Sur la console ------------------------------------------------------------
@@ -649,9 +784,10 @@ def _places_des_bacs(r0: float, r1: float,
     return tuple((round(s, 3), round(s + largeur, 3)) for s in (s1, s2))
 
 
-def _bac_ouvert(x0, x1, y0, y1, z0, z1, paroi) -> Part.Shape:
+def _bac_ouvert(x0, x1, y0, y1, z0, z1, paroi, fond=None) -> Part.Shape:
     return _boite(x0, x1, y0, y1, z0, z1).cut(
-        _boite(x0 + paroi, x1 - paroi, y0 + paroi, y1 - paroi, z0 + paroi, z1 + 1))
+        _boite(x0 + paroi, x1 - paroi, y0 + paroi, y1 - paroi,
+               z0 + (paroi if fond is None else fond), z1 + 1))
 
 
 def _bacs_a_fientes(co: Console, pieces: Collecte) -> None:
@@ -682,7 +818,7 @@ def _bacs_a_fientes(co: Console, pieces: Collecte) -> None:
                 pieces.ajouter(GROUPE_BACS, "Glissière de bac à fientes", GLISSIERE_MATIERE,
                                GLISSIERE_SECTION, long_x, glissiere, lieu)
             pieces.ajouter(GROUPE_BACS, "Bac à fientes", BAC_PP, section, long_x,
-                           _bac_ouvert(x0, x1, y0, y1, z0, z1, BAC_PAROI), lieu)
+                           _bac_ouvert(x0, x1, y0, y1, z0, z1, *BAC_PAROI), lieu)
         # Le capot : un dessus fendu sous le bout bas de la grille, une jupe
         # sur les côtés ; ouvert côté Abri, contre le collecteur, et vers le
         # bout des bras, d’où les bacs se sortent sur leurs glissières.
@@ -779,9 +915,9 @@ class Nourrice:
     façade, sa porte vers l’arrière de l’Abri (y croissants)."""
 
     coffret: tuple[float, float, float, float, float, float]  # x0, x1, y0, y1, z0, z1
-    x: float  # axe vertical de la nourrice
+    x: float  # milieu du coffret, entre les deux départs
     y: float
-    z: float  # axe de la barre des vannes : l’axe de la nourrice
+    z: float  # axe du té égal et du coude des départs : l’axe de la nourrice
     technique: tuple[float, float, float]  # x, y0, z : où l’arrivée quitte le coffret technique
 
     @staticmethod
@@ -797,13 +933,18 @@ class Nourrice:
             coffret=(x1 - larg, x1, y0, y0 + prof, z0, z0 + haut),
             x=x1 - larg / 2,
             y=y0 + COFFRET_PAROI + COFFRET_PLAQUE + NOURRICE_AXE,
-            z=z0 + NOURRICE_BARRE,
+            z=z0 + NOURRICE_Z,
             technique=((cx0 + cx1) / 2, cy1, z0 - ARRIVEE_SOUS),
         )
 
     @property
     def dessous(self) -> float:
         return self.coffret[4]
+
+    @property
+    def x_colonne(self) -> float:
+        """La colonne (réducteur, tés) est sous le départ de la façade."""
+        return self.x + VANNES_X["façade"]
 
     def vannes(self) -> dict[str, tuple[float, float, float]]:
         """Par mur (façade, arrière), le haut de la sortie de la vanne de sa zone."""
@@ -815,8 +956,9 @@ class Nourrice:
         plateau et des bras, jusque sous le coffret de la nourrice, puis par son
         fond jusqu’au réducteur."""
         xt, yt, za = self.technique
-        return [(xt, yt, za), (xt, self.y, za), (self.x, self.y, za),
-                (self.x, self.y, self.dessous + REDUCTEUR_Z[0])]
+        xc = self.x_colonne
+        return [(xt, yt, za), (xt, self.y, za), (xc, self.y, za),
+                (xc, self.y, self.dessous + REDUCTEUR_Z[0])]
 
 
 def _tube(chemin, diametre) -> Part.Shape:
@@ -834,60 +976,69 @@ def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
     x0, x1, cy0, cy1, z0, z1 = nr.coffret
     larg, prof, haut = COFFRET_NOURRICE
     e = COFFRET_PAROI
-    x, y, z = nr.x, nr.y, nr.z
-    # Le coffret : une boîte fermée, sa plaque de montage contre le fond, percée
-    # en dessous pour l’arrivée et au-dessus pour le raccord de chaque ligne.
+    xc, y, z = nr.x_colonne, nr.y, nr.z
+    # Le coffret : une boîte de plaques collées, son fond doublé, percée en
+    # dessous pour l’arrivée et au-dessus pour chaque ligne, par un presse-étoupe.
     caisse = _boite(x0, x1, cy0, cy1, z0, z1).cut(
         _boite(x0 + e, x1 - e, cy0 + e, cy1 - e, z0 + e, z1 - e))
     plaque = _boite(x0 + e, x1 - e, cy0 + e, cy0 + e + COFFRET_PLAQUE, z0 + e, z1 - e)
-    trous = [Part.makeCylinder(RACCORD[0] / 2 + COFFRET_TROU / 2, haut, V(xv, yv, z0))
+    trous = [Part.makeCylinder(PRESSE_ETOUPE / 2, 3 * e, V(xv, yv, z1 - 2 * e))
              for xv, yv, _ in nr.vannes().values()]
-    trous.append(Part.makeCylinder(LIGNE / 2 + COFFRET_TROU / 2, haut, V(x, y, z0 - 1)))
+    trous.append(Part.makeCylinder(PRESSE_ETOUPE / 2, 3 * e, V(xc, y, z0 - e)))
     coffret = caisse.fuse(plaque).removeSplitter().cut(trous)
     pieces.ajouter(GROUPE_LAVAGE, "Coffret de la nourrice", COFFRET_MATIERE,
-                   f"Polyester IP66 {haut}×{larg}×{prof}, plaque de montage", haut, coffret)
+                   f"Plaques de PVC 10 mm, {haut}×{larg}×{prof} hors tout", haut, coffret)
 
-    def debout(diametre, za, zb, xd=0):
-        return Part.makeCylinder(diametre / 2, zb - za, V(x + xd, y, za))
+    def debout(diametre, za, zb, x=xc):
+        return Part.makeCylinder(diametre / 2, zb - za, V(x, y, za))
 
     def vers_la_porte(diametre, ya, yb, zc):
-        return Part.makeCylinder(diametre / 2, yb - ya, V(x, y + ya, zc), V(0, 1, 0))
+        return Part.makeCylinder(diametre / 2, yb - ya, V(xc, y + ya, zc), V(0, 1, 0))
 
-    r = NOURRICE_TUBE / 2
     # L’arrivée vient du coffret technique (vanne générale et compteur :
     # choix-coffret) et entre par le fond du coffret.
     chemin = nr.arrivee()
-    pieces.ajouter(GROUPE_LAVAGE, "Arrivée de la nourrice", PE, "Tube PE 25 et raccords",
+    pieces.ajouter(GROUPE_LAVAGE, "Arrivée de la nourrice", PE, "Tube PE 25",
                    _longueur(chemin), _tube(chemin, LIGNE))
     za, zb = (z0 + h for h in REDUCTEUR_Z)
-    reducteur = debout(50, za, zb).fuse(
-        vers_la_porte(60, 0, 60, (za + zb) / 2)).removeSplitter()
+    bouton, encombrement = REDUCTEUR_CORPS
+    reducteur = debout(40, za, zb).fuse(
+        vers_la_porte(bouton, 0, encombrement - bouton / 2, (za + zb) / 2)).removeSplitter()
     pieces.ajouter(GROUPE_LAVAGE, "Réducteur de pression", LAITON,
                    f"3/4″, réglé à {reglage:.1f} bar".replace(".", ","), zb - za, reducteur)
-    # La nourrice : un collecteur debout sur le réducteur, puis la barre des
-    # deux départs.
-    barre = Part.makeCylinder(r, NOURRICE_BARRE_LONGUEUR,
-                              V(x - NOURRICE_BARRE_LONGUEUR / 2, y, z), V(1, 0, 0))
-    pieces.ajouter(GROUPE_LAVAGE, "Nourrice", LAITON, "Collecteur laiton 1″, 2 départs",
-                   z - zb + NOURRICE_BARRE_LONGUEUR,
-                   debout(NOURRICE_TUBE, zb, z).fuse(barre).removeSplitter())
-    zm = z0 + MANOMETRE_Z
-    tige = vers_la_porte(14, r, 70, zm)
-    cadran = vers_la_porte(63, 70, 100, zm)
+    # La nourrice : la colonne de tés sur le réducteur, puis le mamelon et le
+    # coude du second départ.
+    d, depart = NOURRICE_TUBE, NOURRICE_DEPART
+    _, branche = TE_REDUIT
+    zm, zp = z0 + MANOMETRE_Z, z0 + PURGE_Z
+    x2 = nr.x + VANNES_X["arrière"]
+    raccords = debout(d, zb, z + depart).fuse([
+        Part.makeCylinder(d / 2, xc - x2, V(x2, y, z), V(1, 0, 0)), debout(d, z, z + depart, x2),
+        Part.makeSphere(d / 2, V(x2, y, z)), vers_la_porte(26, 0, branche, zm),
+        Part.makeCylinder(13, branche, V(xc, y, zp), V(-1, 0, 0))])
+    pieces.ajouter(GROUPE_LAVAGE, "Nourrice", LAITON, "Raccords laiton 3/4″, 2 départs",
+                   z + depart - zb + NOURRICE_ENTRAXE, raccords.removeSplitter())
     pieces.ajouter(GROUPE_LAVAGE, "Manomètre", MANOMETRE, "0–6 bar, Ø63", 63,
-                   tige.fuse(cadran).removeSplitter())
+                   vers_la_porte(14, branche, 60, zm).fuse(
+                       vers_la_porte(63, 60, 90, zm)).removeSplitter())
+    largeur, longueur, hauteur = VANNE_CORPS
+    mx, mz, my = VANNE_MOTEUR
     for mur, dx in VANNES_X.items():
-        zone, xv = f"zone {mur}", x + dx
-        corps = debout(45, z + r, z + 90, dx)
-        moteur = Part.makeBox(70, 70, 65, V(xv - 35, y - 35, z + 90))
-        sortie = debout(25, z + 155, z + VANNE_SORTIE, dx)
-        pieces.ajouter(GROUPE_LAVAGE, "Vanne à bille motorisée", VANNE, "DN20, 24 V, 5 fils",
-                       VANNE_SORTIE - r, corps.fuse([moteur, sortie]).removeSplitter(), zone)
-    # La purge, au point bas de la nourrice, son levier vers la porte.
-    zp = z0 + PURGE_Z
-    purge = Part.makeCylinder(15, 50, V(x - r, y, zp), V(-1, 0, 0)).fuse(
-        Part.makeBox(10, 60, 10, V(x - r - 45, y, zp + 15))).removeSplitter()
-    pieces.ajouter(GROUPE_LAVAGE, "Robinet de purge", LAITON, "1/2″, à boisseau sphérique", 50, purge)
+        xv, zv = nr.x + dx, z + VANNE_SORTIE - longueur
+        corps = _boite(xv - largeur / 2, xv + largeur / 2, y - VANNE_PIED,
+                       y - VANNE_PIED + hauteur, zv, zv + longueur)
+        milieu, y_m = zv + longueur / 2, y - VANNE_PIED + hauteur
+        moteur = _boite(xv - mx / 2, xv + mx / 2, y_m, y_m + my, milieu - mz / 2, milieu + mz / 2)
+        mamelon = debout(26, zv - MAMELON, zv, xv)
+        pieces.ajouter(GROUPE_LAVAGE, "Vanne à bille motorisée", VANNE, "Corps 3/4″ et servomoteur 24 V",
+                       longueur, corps.fuse([moteur, mamelon]).removeSplitter(), f"zone {mur}")
+    # La purge, au point bas de la nourrice, sa manette vers la porte.
+    long_p, visse, corps_p, manette = PURGE
+    xp = xc - branche
+    purge = Part.makeCylinder(corps_p / 2, long_p - visse, V(xp, y, zp), V(-1, 0, 0)).fuse(
+        _boite(xp - 25, xp - 5, y, y + manette, zp - 5, zp + 5)).removeSplitter()
+    pieces.ajouter(GROUPE_LAVAGE, "Robinet de purge", LAITON, "1/2″, à boisseau sphérique",
+                   long_p, purge)
 
 
 def _cylindre(a, b, diametre) -> Part.Shape:

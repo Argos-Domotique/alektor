@@ -592,12 +592,13 @@ def _detail_nettoyage(c: Contexte) -> Planche:
             "glissières, sous le plateau rehaussé")
 
     # D : le rouleau du fond, coupé au bord de la bande (palier, tendeur,
-    # capteur de rotation).
+    # capteur de rotation, et leurs cales).
     gardees = _garder(ne + structure, _boite(xmin=pl.x_fond - 100, xmax=pl.x_haut + 20,
                                             ymax=y0 + 400, zmin=c.plancher + 40,
                                             zmax=c.plancher + PLENUM + 10))
     d = _VueDetail(*_coupe_y(gardees, y0 + nettoyage.RIVE[0] / 2), FACE, (
-        ("Capteur de rotation", 0.5), ("Palier", 0.5), ("Tendeur à vis", 0.5)))
+        ("Capteur de rotation", 0.5), ("Cale du capteur", 0.5), ("Palier", 0.5),
+        ("Cale de palier", 0.5), ("Tendeur à vis", 0.5)))
     r = planche.placer(d.vue(), case_d, marges=(8, 24, 8, 14))
     reperes += _poser_reperes(planche, r, d, len(reperes) + 1)
     xr = pl.x_fond

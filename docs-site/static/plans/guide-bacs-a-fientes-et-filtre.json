@@ -17,7 +17,26 @@
           "longueur_mm": 1400,
           "quantite": 4
         }
-      ]
+      ],
+      "reference": "ACIER-TC-30x30x2",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Tube carré galvanisé, ligne 30 / épaisseur 2",
+        "vendeur": "Metalaladecoupe",
+        "url": "https://www.metalaladecoupe.com/francais/tubes_carres_1.asp?tbout=galva",
+        "cotes": [
+          "30 × 30 mm, paroi 2 mm",
+          "longueur de 3 m au plus"
+        ],
+        "a_mesurer": [],
+        "fabrication": "4 longueurs de 1400 mm",
+        "prix": {
+          "montant_eur": 13.41,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 2,
@@ -29,7 +48,27 @@
           "longueur_mm": 600,
           "quantite": 8
         }
-      ]
+      ],
+      "reference": "ALU-CORNIERE-30x30x3",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Cornière à ailes égales en aluminium, 30×30, épaisseur 3",
+        "vendeur": "Metalaladecoupe",
+        "url": "https://www.metalaladecoupe.com/francais/cornieres_ailes_egales1.asp?tbout=alu",
+        "cotes": [
+          "ailes de 30 mm",
+          "épaisseur 3 mm",
+          "longueur de 3 m au plus"
+        ],
+        "a_mesurer": [],
+        "fabrication": "8 longueurs de 600 mm",
+        "prix": {
+          "montant_eur": 15.87,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 3,
@@ -41,7 +80,30 @@
           "longueur_mm": 600,
           "quantite": 4
         }
-      ]
+      ],
+      "reference": "BAC-EUROPE-600x400x120",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Bac norme Europe Auer EG 64/12, fond et côtés pleins",
+        "vendeur": "Boxic24",
+        "url": "https://boxic24.com/english/EG-64-12.html",
+        "cotes": [
+          "600 × 400 × 120 mm hors tout",
+          "intérieur 570 × 370 × 115 mm",
+          "poignées ouvertes sur les petits côtés"
+        ],
+        "a_mesurer": [
+          "largeur et hauteur du rebord : à mesurer à réception",
+          "hauteur du bas des poignées ouvertes : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 12.54,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 4,
@@ -53,7 +115,28 @@
           "longueur_mm": 843,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "CAPOT-BACS-FIENTES",
+      "fiche": {
+        "nature": "sur devis",
+        "produit": "Capot en tôle galvanisée pliée",
+        "vendeur": "",
+        "url": "",
+        "cotes": [
+          "tôle de 1,5 mm",
+          "843 × 614 mm"
+        ],
+        "a_mesurer": [
+          "hauteur réelle du bord des bacs, avant de commander : à mesurer à réception"
+        ],
+        "fabrication": "2 capots en tôle galvanisée de 1,5 mm : dessus de 843 × 614 mm, une jupe pliée de 60 mm sur chaque grand côté, une fente de 60 × 820 mm à 13 mm du bout ouvert côté Abri ; quatre pattes pour les glissières, avec leurs vis",
+        "prix": {
+          "montant_eur": 60.0,
+          "unite": "pièce",
+          "date": "2026-12-11",
+          "sur_devis": true
+        }
+      }
     },
     {
       "repere": 5,
@@ -61,11 +144,33 @@
       "quantite": 1,
       "dimensions": [
         {
-          "section": "Auge PEHD 149×115, sortie Ø40",
+          "section": "Auge PEHD 169×103, sortie Ø40",
           "longueur_mm": 2686,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "COLLECTEUR-PEHD",
+      "fiche": {
+        "nature": "sur devis",
+        "produit": "Auge collectrice en PEHD soudé",
+        "vendeur": "",
+        "url": "",
+        "cotes": [
+          "plaque de 3 mm",
+          "2686 × 169 × 103 mm hors tout",
+          "sortie 33×42 mâle"
+        ],
+        "a_mesurer": [
+          "filetage de l’entrée de la vanne 3 voies, avant de commander : à mesurer à réception"
+        ],
+        "fabrication": "une auge ouverte dessus en PEHD de 3 mm soudé, 2686 × 169 × 103 mm hors tout ; sous le fond, une sortie filetée 33×42 (1″¼) mâle, axe à 1243 mm du bout côté façade et à 33 mm du grand côté des bacs ; une patte à chaque bout et sa vis inox pour le bras de la console",
+        "prix": {
+          "montant_eur": 120.0,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": true
+        }
+      }
     },
     {
       "repere": 6,
@@ -77,7 +182,30 @@
           "longueur_mm": 120,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "VANNE-3V-MOTORISEE-DN32",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vanne à bille motorisée 3 voies DN32 en L, laiton, 24 V continu",
+        "vendeur": "ManoMano",
+        "url": "https://www.manomano.fr/p/vanne-a-bille-motorisee-3-voies-dn32-en-laiton-pour-systeme-de-climatisation-commande-electrique-dc-24v-209264965",
+        "cotes": [
+          "DN 32",
+          "24 V continu"
+        ],
+        "a_mesurer": [
+          "filetage des trois voies : à mesurer à réception",
+          "longueur, hauteur et place du moteur : à mesurer à réception",
+          "voie du milieu : entrée ou sortie : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 65.99,
+          "unite": "pièce",
+          "date": "2026-12-11",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 7,
@@ -89,7 +217,29 @@
           "longueur_mm": 25000,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "DRAIN-ANNELE-80",
+      "fiche": {
+        "nature": "sur devis",
+        "produit": "Drain agricole PVC jaune Ø80, Wavin, réf. 3527, couronne de 50 m",
+        "vendeur": "BigMat",
+        "url": "https://www.bigmat.fr/produits/assainissement-travaux-publics-matieres-plastiques/assainissement/drainage/3662710000601/drain-agricole-en-pvc-jaune-diam-80-mm-couronne-de-50-m",
+        "cotes": [
+          "Ø 80 mm",
+          "couronne de 50 m, à couper en deux"
+        ],
+        "a_mesurer": [
+          "fentes sur tout le tour (la page ne dit pas « perforé ») : à mesurer à réception",
+          "Ø intérieur : à mesurer à réception"
+        ],
+        "fabrication": "une couronne de 50 m de drain agricole annelé perforé Ø 80, à couper en 2 longueurs de 25 m : prix et retrait en agence",
+        "prix": {
+          "montant_eur": 2.16,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": true
+        }
+      }
     },
     {
       "repere": 8,
@@ -97,11 +247,33 @@
       "quantite": 2,
       "dimensions": [
         {
-          "section": "Ø80, 200 µm",
-          "longueur_mm": 100,
+          "section": "Ø100, 200 µm",
+          "longueur_mm": 90,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "CHAUSSETTE-NYLON-200",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Poche filtrante nylon 200 µm Ø10 cm, DVH 23355",
+        "vendeur": "Récif At Home",
+        "url": "https://www.recifathome.com/en/micron-bag/23355-200-micron-nylon-bag-10cm.html",
+        "cotes": [
+          "Ø 100 mm",
+          "maille 200 µm"
+        ],
+        "a_mesurer": [
+          "longueur (à ourler à 90 mm) : à mesurer à réception",
+          "bord : anneau ou cordon : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 8.9,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 9,
@@ -110,10 +282,357 @@
       "dimensions": [
         {
           "section": "Inox perforé, largeur 1284",
-          "longueur_mm": 211,
+          "longueur_mm": 234,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "GRILLE-INOX-PERFOREE",
+      "fiche": {
+        "nature": "sur devis",
+        "produit": "Tôle inox 304 perforée, trous Ø1 mm, découpée",
+        "vendeur": "",
+        "url": "",
+        "cotes": [
+          "trous Ø 1 mm",
+          "1284 × 234 mm",
+          "pente 32°"
+        ],
+        "a_mesurer": [
+          "bord du collecteur et dessus du capot, avant de faire souder les pattes : à mesurer à réception"
+        ],
+        "fabrication": "2 grilles en inox 304 perforé, trous Ø 1 mm au pas de 2 mm, épaisseur 1 mm (0,8 à défaut), 1284 × 234 mm, bords ébavurés ; dessous, une virole inox Ø 98 × 20 mm soudée, son axe à 852 mm du bord côté façade et à 128 mm du bout haut, mesurés sur la tôle ; quatre pattes inox percées à Ø 5 pour une pente de 32°, avec leurs vis",
+        "prix": {
+          "montant_eur": 80.0,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": true
+        }
+      }
+    }
+  ],
+  "quincaillerie": [
+    {
+      "repere": "A",
+      "reference": "EQUERRE-40x60x60",
+      "article": "Équerre de fixation galvanisée 40×60×60, trous jusqu’à Ø11 (Wovar WV003589)",
+      "quantite": 8,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Équerre de fixation galvanisée 40×60×60, WV003589",
+        "vendeur": "Wovar",
+        "url": "https://www.wovar.fr/equerre-de-fixation-galvanisee-40-x-60-x-60-mm/",
+        "cotes": [
+          "40 mm de large, ailes de 60 mm",
+          "15 trous Ø 4, 6, 9 et 11 mm",
+          "une fente de 11 × 30 mm"
+        ],
+        "a_mesurer": [
+          "épaisseur de la tôle : à mesurer à réception",
+          "position des trous : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 0.69,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "B",
+      "reference": "INOX-TH-M8x80",
+      "article": "Boulon M8×80 inox A2, tête hexagonale, sans écrou",
+      "quantite": 8,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à métaux M8×80 inox A2, tête hexagonale, DIN 931, réf. 8409808018",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18788-2599286-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x80.html",
+        "cotes": [
+          "M8, longueur sous tête 80 mm",
+          "clé de 13"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 4.44,
+          "unite": "lot de 10",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "C",
+      "reference": "INOX-TH-M8x50",
+      "article": "Boulon M8×50 inox A2, tête hexagonale, sans écrou",
+      "quantite": 8,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à métaux M8×50 inox A2, tête hexagonale, DIN 931, réf. 8409805018",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18782-2614520-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x50.html",
+        "cotes": [
+          "M8, longueur sous tête 50 mm",
+          "clé de 13"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 4.44,
+          "unite": "lot de 10",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "D",
+      "reference": "INOX-ECROU-FREIN-M8",
+      "article": "Écrou frein M8 inox A2",
+      "quantite": 16,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Écrou frein M8 inox A2, DIN 985",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36858-2551148-ecrou-frein-inox-a2-m8-wax-lubrifie.html",
+        "cotes": [
+          "M8",
+          "hauteur de 8 à 8,5 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.44,
+          "unite": "lot de 30",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "E",
+      "reference": "INOX-RONDELLE-M8",
+      "article": "Rondelle large M8×22×1,5 inox A2",
+      "quantite": 32,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Rondelle large M8×22×1,5 inox A2",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/36945-2538174-rondelle-plate-m8x22x15-l-inox-a2.html",
+        "cotes": [
+          "pour M8",
+          "Ø extérieur 22 mm",
+          "épaisseur 1,5 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.44,
+          "unite": "lot de 30",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "F",
+      "reference": "VIS-AUTOFOREUSE-4.8x19",
+      "article": "Vis autoperceuse 4,8×19 inox 410, tête fraisée T25",
+      "quantite": 16,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis autoperceuse 4,8×19 inox AISI 410, tête fraisée T25, réf. 8824481918",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/vis-autoperceuse-tete-fraisee-inox-aisi-410/397084-2624550-vis-autoperceuse-tete-fraisee-48x19-torx-t25-inox-aisi-410.html",
+        "cotes": [
+          "Ø 4,8 mm, longueur 19 mm",
+          "perce l’acier et l’aluminium"
+        ],
+        "a_mesurer": [
+          "diamètre de la tête, pour la fraisure : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 7.08,
+          "unite": "boîte de 100",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "G",
+      "reference": "RUBAN-PTFE",
+      "article": "Ruban PTFE 12 mm × 12 m",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Ruban d’étanchéité PTFE TA245",
+        "vendeur": "Brico Dépôt",
+        "url": "https://www.bricodepot.fr/p/3663602932369/ruban-d-etancheite-12mm-x12m-ta245",
+        "cotes": [
+          "largeur 12 mm",
+          "longueur 12 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.0,
+          "unite": "rouleau",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "H",
+      "reference": "EMBOUT-PVC-40-M33x42",
+      "article": "Embout PVC pression Ø40 à coller × 33×42 mâle (Nicoll E4040F)",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Embout PVC pression Nicoll E4040F",
+        "vendeur": "Bricozor",
+        "url": "https://www.bricozor.com/embout-pvc-male-nicoll.html",
+        "cotes": [
+          "tube Ø 40 mm à coller",
+          "filetage 33×42 (1″¼) mâle"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 5.4,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "I",
+      "reference": "TUBE-PVC-40",
+      "article": "Tube PVC évacuation Ø40, 10 tronçons de 200 mm par tube",
+      "quantite": 2,
+      "fiche": {
+        "nature": "débité",
+        "produit": "Tube PVC compact évacuation Ø40, 2 m",
+        "vendeur": "Brico Dépôt",
+        "url": "https://www.bricodepot.fr/p/3396040120400/tube-pvc-compact-pour-l-evacuation-des-eaux-usees-o-40-mm-l-2-m",
+        "cotes": [
+          "Ø 40 mm",
+          "longueur 2 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "2 tronçons de 200 mm",
+        "prix": {
+          "montant_eur": 4.29,
+          "unite": "tube de 2 m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "J",
+      "reference": "REDUCTION-PVC-80-40",
+      "article": "Réduction excentrée PVC 80×40 M/F",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Réduction excentrée PVC M/F 80×40",
+        "vendeur": "Brico Dépôt",
+        "url": "https://www.bricodepot.fr/p/3396047480842/reduction-excentree-pvc-pour-l-evacuation-gravitaire-des-eaux-usees-et-pluviales-m-f-80x40-mm",
+        "cotes": [
+          "Ø 80 mâle, Ø 40 femelle"
+        ],
+        "a_mesurer": [
+          "longueur et profondeur d’emboîtement : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 3.59,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "K",
+      "reference": "MANCHON-PVC-80",
+      "article": "Manchon PVC Ø80 F/F",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Manchon PVC F/F Ø80, FITT",
+        "vendeur": "Brico Dépôt",
+        "url": "https://www.bricodepot.fr/p/3396047440082/manchon-pvc-f-f-o-80-mm",
+        "cotes": [
+          "Ø 80 mm, deux bouts femelles"
+        ],
+        "a_mesurer": [
+          "tenue sur le drain annelé : à mesurer à réception",
+          "longueur : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 2.49,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "L",
+      "reference": "COLLE-PVC-RIGIDE",
+      "article": "Colle gel pour PVC rigide (Griffon WDF-05)",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Colle gel PVC rigide Griffon WDF-05",
+        "vendeur": "Bricozor",
+        "url": "https://www.bricozor.com/0ac08colle-gel-pvc-rigide-wdf-05.html",
+        "cotes": [
+          "pour PVC rigide, tube et plaque"
+        ],
+        "a_mesurer": [
+          "temps de prise, sur le pot : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 12.2,
+          "unite": "pot",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "M",
+      "reference": "COLLIER-INOX-90-110",
+      "article": "Collier de serrage inox 316, 90 à 110 mm",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Collier de serrage inox 316, Osculati 18.021.10",
+        "vendeur": "Mon Camping Car",
+        "url": "https://www.mon-camping-car.com/collier-de-serrage-inox-aisi-316-12-mm-90-a-110-mm.html",
+        "cotes": [
+          "serre de 90 à 110 mm",
+          "bande de 12 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 3.45,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     }
   ],
   "sous_etapes": [
@@ -130,9 +649,134 @@
       ],
       "quincaillerie": [
         {
-          "article": "Équerre galvanisée et deux boulons M8 à chaque bout de traverse (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 8
+          "article": "Équerre galvanisée, une à chaque bout de traverse",
+          "reference": "EQUERRE-40x60x60",
+          "repere": "A",
+          "fournie_avec": "",
+          "quantite": 8,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Équerre de fixation galvanisée 40×60×60, WV003589",
+            "vendeur": "Wovar",
+            "url": "https://www.wovar.fr/equerre-de-fixation-galvanisee-40-x-60-x-60-mm/",
+            "cotes": [
+              "40 mm de large, ailes de 60 mm",
+              "15 trous Ø 4, 6, 9 et 11 mm",
+              "une fente de 11 × 30 mm"
+            ],
+            "a_mesurer": [
+              "épaisseur de la tôle : à mesurer à réception",
+              "position des trous : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 0.69,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis M8×80, une par équerre, à travers le bras",
+          "reference": "INOX-TH-M8x80",
+          "repere": "B",
+          "fournie_avec": "",
+          "quantite": 8,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à métaux M8×80 inox A2, tête hexagonale, DIN 931, réf. 8409808018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18788-2599286-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x80.html",
+            "cotes": [
+              "M8, longueur sous tête 80 mm",
+              "clé de 13"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 4.44,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis M8×50, une par équerre, à travers la traverse",
+          "reference": "INOX-TH-M8x50",
+          "repere": "C",
+          "fournie_avec": "",
+          "quantite": 8,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à métaux M8×50 inox A2, tête hexagonale, DIN 931, réf. 8409805018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18782-2614520-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x50.html",
+            "cotes": [
+              "M8, longueur sous tête 50 mm",
+              "clé de 13"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 4.44,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Écrou frein M8, un par vis",
+          "reference": "INOX-ECROU-FREIN-M8",
+          "repere": "D",
+          "fournie_avec": "",
+          "quantite": 16,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Écrou frein M8 inox A2, DIN 985",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36858-2551148-ecrou-frein-inox-a2-m8-wax-lubrifie.html",
+            "cotes": [
+              "M8",
+              "hauteur de 8 à 8,5 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Rondelle M8, deux par vis",
+          "reference": "INOX-RONDELLE-M8",
+          "repere": "E",
+          "fournie_avec": "",
+          "quantite": 32,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Rondelle large M8×22×1,5 inox A2",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/36945-2538174-rondelle-plate-m8x22x15-l-inox-a2.html",
+            "cotes": [
+              "pour M8",
+              "Ø extérieur 22 mm",
+              "épaisseur 1,5 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -144,7 +788,7 @@
       "consignes": [
         "Les bacs à fientes pendent entre les bras de la console, sur un berceau : deux traverses en tube carré 30×30 dans chaque intervalle entre deux bras qui porte un bac, 4 en tout, chacune de 1400 mm, d’un bras à l’autre.",
         "Tracer leur place sur les bras, en mesurant depuis le bout des bras : le bord de la première à 335 mm, celui de la seconde à 885 mm.",
-        "Boulonner une équerre sur le flanc de chaque bras, à chaque bout de traverse, et y boulonner la traverse : son dessus à 30 mm au-dessus de la PHE, soit 10 mm au-dessus du dessous des bras."
+        "Boulonner une équerre sur le flanc de chaque bras, à chaque bout de traverse (le boulon M8×80 traverse le bras), et y boulonner la traverse (le M8×50 la traverse) : son dessus à 30 mm au-dessus de la PHE, soit 10 mm au-dessus du dessous des bras."
       ],
       "reglage": "Les traverses sont de niveau (la bulle au milieu, le niveau posé dessus), parallèles (même écart aux deux bouts, à 2 mm près) et toutes à la même hauteur : une règle posée en travers de deux traverses touche les deux.",
       "vue": "/plans/guide-bacs-01.svg",
@@ -165,9 +809,31 @@
       ],
       "quincaillerie": [
         {
-          "article": "Vis autoforeuse tête fraisée 4,8×19, une à chaque croisement d’une glissière et d’une traverse (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 16
+          "article": "Vis autoforeuse tête fraisée 4,8×19, une à chaque croisement d’une glissière et d’une traverse",
+          "reference": "VIS-AUTOFOREUSE-4.8x19",
+          "repere": "F",
+          "fournie_avec": "",
+          "quantite": 16,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis autoperceuse 4,8×19 inox AISI 410, tête fraisée T25, réf. 8824481918",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vis-autoperceuse-tete-fraisee-inox-aisi-410/397084-2624550-vis-autoperceuse-tete-fraisee-48x19-torx-t25-inox-aisi-410.html",
+            "cotes": [
+              "Ø 4,8 mm, longueur 19 mm",
+              "perce l’acier et l’aluminium"
+            ],
+            "a_mesurer": [
+              "diamètre de la tête, pour la fraisure : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 7.08,
+              "unite": "boîte de 100",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -204,7 +870,8 @@
       ],
       "consignes": [
         "Deux bacs norme Europe 600 × 400 × 120 mm par bande, 4 en tout, le grand côté le long des bras.",
-        "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser jusqu’au bout des glissières, côté Abri."
+        "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser jusqu’au bout des glissières, côté Abri.",
+        "Les poignées de ces bacs sont ouvertes sur les petits côtés : les vider avant que les fientes n’arrivent au bas des poignées."
       ],
       "reglage": "Glissement : le bac se tire jusqu’au-delà du bout des bras sans toucher le plateau ni ses rehausses, et revient en butée sans forcer ni se mettre de travers. Son bord est à 15 cm au-dessus de la PHE.",
       "vue": "/plans/guide-bacs-03.svg",
@@ -225,9 +892,12 @@
       ],
       "quincaillerie": [
         {
-          "article": "Pattes et vis du capot (fournies avec lui, fabriqué sur devis)",
+          "article": "Pattes et vis du capot",
           "reference": "",
-          "quantite": 2
+          "repere": "",
+          "fournie_avec": "Capot des bacs à fientes",
+          "quantite": 2,
+          "fiche": null
         }
       ],
       "outils": [
@@ -257,9 +927,12 @@
       ],
       "quincaillerie": [
         {
-          "article": "Pattes et vis du collecteur, une à chaque bout (fournies avec lui, fabriqué sur devis)",
+          "article": "Pattes et vis du collecteur, une à chaque bout",
           "reference": "",
-          "quantite": 2
+          "repere": "",
+          "fournie_avec": "Collecteur d’eau filtrée",
+          "quantite": 2,
+          "fiche": null
         }
       ],
       "outils": [
@@ -269,7 +942,7 @@
       ],
       "consignes": [
         "Le collecteur est une auge en PEHD de 2686 mm, commune aux bandes : il recueille l’eau qui traverse les grilles et la chaussette.",
-        "Le poser à plat sur les bras qu’il croise, entre les bacs et le pignon technique, sa sortie Ø 40 vers le bas, entre deux bras.",
+        "Le poser à plat sur les bras qu’il croise, entre les bacs et le pignon technique, sa sortie filetée 33×42 vers le bas, entre deux bras.",
         "À chaque bout, visser sa patte sur le bras voisin : il ne doit ni glisser ni basculer, et se dévisse pour être lavé."
       ],
       "reglage": "Le collecteur est de niveau et son bord côté bacs est à 5 mm du bout des bacs, sans les toucher : un bac se tire sans accrocher.",
@@ -291,9 +964,29 @@
       ],
       "quincaillerie": [
         {
-          "article": "Raccord de la sortie Ø 40 et son joint (fournis avec le collecteur)",
-          "reference": "",
-          "quantite": 1
+          "article": "Ruban PTFE, pour l’entrée et les deux sorties",
+          "reference": "RUBAN-PTFE",
+          "repere": "G",
+          "fournie_avec": "",
+          "quantite": 1,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Ruban d’étanchéité PTFE TA245",
+            "vendeur": "Brico Dépôt",
+            "url": "https://www.bricodepot.fr/p/3663602932369/ruban-d-etancheite-12mm-x12m-ta245",
+            "cotes": [
+              "largeur 12 mm",
+              "longueur 12 m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.0,
+              "unite": "rouleau",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -301,7 +994,8 @@
       ],
       "consignes": [
         "La vanne 3 voies motorisée aiguille l’eau filtrée vers le drain du parc au repos. Elle se monte sous le collecteur, son entrée vers le haut, entre deux bras.",
-        "Engager son entrée dans la sortie Ø 40 du collecteur, avec le raccord et le joint fournis avec lui, et serrer le raccord à la main puis d’un quart de tour.",
+        "À réception, relever le filetage de ses voies et laquelle est l’entrée (celle du milieu, en principe) : sa page ne le dit pas, et le collecteur se commande après elle.",
+        "Garnir de ruban PTFE la sortie filetée 33×42 du collecteur et y visser l’entrée de la vanne, à la main puis d’un quart de tour.",
         "Elle se branche en 24 V au coffret technique, jamais sur le secteur."
       ],
       "reglage": "Aucune fuite au raccord : un seau versé dans le collecteur sort tout par la vanne. Sens : en semaine paire, le Parc A est ouvert et la vanne envoie l’eau au drain du Parc B ; en semaine impaire, au drain du Parc A.",
@@ -323,19 +1017,145 @@
       ],
       "quincaillerie": [
         {
-          "article": "Manchon Ø 80, un par drain (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 2
+          "article": "Embout PVC Ø 40 × 33×42, un par drain",
+          "reference": "EMBOUT-PVC-40-M33x42",
+          "repere": "H",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Embout PVC pression Nicoll E4040F",
+            "vendeur": "Bricozor",
+            "url": "https://www.bricozor.com/embout-pvc-male-nicoll.html",
+            "cotes": [
+              "tube Ø 40 mm à coller",
+              "filetage 33×42 (1″¼) mâle"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 5.4,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Tronçon de tube PVC Ø 40 de 20 cm, un par drain",
+          "reference": "TUBE-PVC-40",
+          "repere": "I",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "débité",
+            "produit": "Tube PVC compact évacuation Ø40, 2 m",
+            "vendeur": "Brico Dépôt",
+            "url": "https://www.bricodepot.fr/p/3396040120400/tube-pvc-compact-pour-l-evacuation-des-eaux-usees-o-40-mm-l-2-m",
+            "cotes": [
+              "Ø 40 mm",
+              "longueur 2 m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "2 tronçons de 200 mm",
+            "prix": {
+              "montant_eur": 4.29,
+              "unite": "tube de 2 m",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Réduction PVC 80×40, une par drain",
+          "reference": "REDUCTION-PVC-80-40",
+          "repere": "J",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Réduction excentrée PVC M/F 80×40",
+            "vendeur": "Brico Dépôt",
+            "url": "https://www.bricodepot.fr/p/3396047480842/reduction-excentree-pvc-pour-l-evacuation-gravitaire-des-eaux-usees-et-pluviales-m-f-80x40-mm",
+            "cotes": [
+              "Ø 80 mâle, Ø 40 femelle"
+            ],
+            "a_mesurer": [
+              "longueur et profondeur d’emboîtement : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 3.59,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Manchon PVC Ø 80, un par drain",
+          "reference": "MANCHON-PVC-80",
+          "repere": "K",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Manchon PVC F/F Ø80, FITT",
+            "vendeur": "Brico Dépôt",
+            "url": "https://www.bricodepot.fr/p/3396047440082/manchon-pvc-f-f-o-80-mm",
+            "cotes": [
+              "Ø 80 mm, deux bouts femelles"
+            ],
+            "a_mesurer": [
+              "tenue sur le drain annelé : à mesurer à réception",
+              "longueur : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 2.49,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Colle pour PVC rigide",
+          "reference": "COLLE-PVC-RIGIDE",
+          "repere": "L",
+          "fournie_avec": "",
+          "quantite": 1,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Colle gel PVC rigide Griffon WDF-05",
+            "vendeur": "Bricozor",
+            "url": "https://www.bricozor.com/0ac08colle-gel-pvc-rigide-wdf-05.html",
+            "cotes": [
+              "pour PVC rigide, tube et plaque"
+            ],
+            "a_mesurer": [
+              "temps de prise, sur le pot : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 12.2,
+              "unite": "pot",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
+        "Scie à métaux",
         "Cutter",
         "Mètre ruban",
         "Niveau à bulle et règle de 1 m"
       ],
       "consignes": [
         "Un drain annelé perforé Ø 80 par parc, de 25 m : il épand l’eau filtrée dans le parc au repos.",
-        "Emmancher chaque drain sur sa sortie de la vanne, Parc A d’un côté, Parc B de l’autre, avec un manchon, puis le dérouler jusque dans son parc."
+        "Sur chaque sortie de la vanne, Parc A d’un côté, Parc B de l’autre : visser un embout (ruban PTFE), puis coller un tronçon de tube Ø 40 de 20 cm, une réduction 80×40 et un manchon Ø 80.",
+        "Emmancher le drain dans son manchon, sans colle, puis le dérouler jusque dans son parc. S’il glisse hors du manchon, le bloquer par une vis."
       ],
       "reglage": "Chaque drain descend depuis la vanne sur toute sa longueur, sans point haut ni contre-pente : de l’eau versée dans le collecteur, la vanne tournée vers ce parc, sort par ses perforations, et rien ne revient vers la vanne.",
       "vue": "/plans/guide-bacs-07.svg",
@@ -356,9 +1176,29 @@
       ],
       "quincaillerie": [
         {
-          "article": "Collier de la chaussette (fourni avec elle)",
-          "reference": "",
-          "quantite": 2
+          "article": "Collier inox 90–110 mm, un par chaussette",
+          "reference": "COLLIER-INOX-90-110",
+          "repere": "M",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Collier de serrage inox 316, Osculati 18.021.10",
+            "vendeur": "Mon Camping Car",
+            "url": "https://www.mon-camping-car.com/collier-de-serrage-inox-aisi-316-12-mm-90-a-110-mm.html",
+            "cotes": [
+              "serre de 90 à 110 mm",
+              "bande de 12 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 3.45,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -367,10 +1207,11 @@
         "Feutre"
       ],
       "consignes": [
-        "La chaussette filtrante, en nylon 200 µm (Ø 80, 100 mm de long), retient ce que la grille laisse passer. Elle pend sous la grille, dans le collecteur, sous la chute du racleur.",
-        "Avant de poser la grille, la retourner sur l’établi et y fixer la chaussette avec son collier : son centre à 99 mm du bout haut de la grille et à 852 mm de son bord côté façade."
+        "La chaussette filtrante, en nylon 200 µm (Ø 100, 90 mm de long), retient ce que la grille laisse passer. Elle pend sous la grille, dans le collecteur, sous la chute du racleur.",
+        "La raccourcir si besoin à 90 mm, l’ourlet replié.",
+        "Avant de poser la grille, la retourner sur l’établi, enfiler la chaussette sur la virole soudée dessous et la serrer avec son collier : son centre à 109 mm du bout haut de la grille et à 852 mm de son bord côté façade."
       ],
-      "reglage": "Le collier serre la chaussette tout autour, sans pli où l’eau passerait à côté. Une fois la grille posée, son fond reste à 18 mm au-dessus du fond du collecteur.",
+      "reglage": "Le collier serre la chaussette tout autour, sans pli où l’eau passerait à côté. Une fois la grille posée, son fond reste à 16 mm au-dessus du fond du collecteur.",
       "vue": "/plans/guide-bacs-08.svg",
       "reperes": [
         8
@@ -389,9 +1230,12 @@
       ],
       "quincaillerie": [
         {
-          "article": "Pattes de la grille et leurs vis (fournies avec elle, fabriquée sur devis)",
+          "article": "Pattes de la grille et leurs vis",
           "reference": "",
-          "quantite": 2
+          "repere": "",
+          "fournie_avec": "Grille filtrante",
+          "quantite": 2,
+          "fiche": null
         }
       ],
       "outils": [

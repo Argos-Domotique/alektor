@@ -97,7 +97,7 @@ JEU_PASSAGE = 20  # autour d’une gaine ou de la gouttière dans son passage
 # gaines et de la hauteur de circulation : axe de chacune au-dessus du Sol
 # (façade, arrière).
 LIGNE_LAVAGE = 25
-LIGNES_LAVAGE_Z = {"façade": 1825, "arrière": 1875}
+LIGNES_LAVAGE_Z = {"façade": 1830, "arrière": 1888}  # 58 d’écart : les coudes font 56
 LIGNES_LAVAGE_RECUL = 400
 
 PANNE = (63, 175)

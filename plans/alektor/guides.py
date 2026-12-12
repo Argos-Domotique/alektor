@@ -39,11 +39,13 @@ import FreeCAD
 import Part
 
 from alektor import abri, etapes, nettoyage, pignon
-from alektor.chiffrage import _n, _par
+from alektor.chiffrage import BOULONS_RACLEUR, _metres, _n, _par, reference_debit
 from alektor.dessin import projeter
 from alektor.illustrations import _n as _nombre
 from alektor.modele import Modele
 from alektor.piece import Piece
+from alektor.prix import table_versionnee
+from alektor.produits import A_MESURER, Produit, produits_versionnes
 
 V = FreeCAD.Vector
 
@@ -83,13 +85,14 @@ class Vue:
 
 @dataclass(frozen=True)
 class Quincaillerie:
-    """`reference` : la référence de prix.csv, comptée par la liste chiffrée ;
-    None pour ce qui est fourni avec une pièce, ou que la liste chiffrée ne
-    compte pas encore (l’article le dit)."""
+    """`reference` : la référence de prix.csv, comptée par la liste chiffrée,
+    dont produits.csv dit le produit réel ; None pour ce qui s’achète avec une
+    pièce du guide, que nomme `fournie_avec` (sa désignation)."""
 
     article: str
     reference: str | None
     compte: Compte
+    fournie_avec: str = ""
 
 
 @dataclass(frozen=True)
@@ -141,11 +144,17 @@ def _fois(k: float, compte: Compte) -> Compte:
 
 _B1 = "bande 1 "
 _VIS = "VIS-INOX-5x60"
+_VIS_100 = "VIS-INOX-6x100"
+_VIS_30 = "VIS-INOX-4x30"
+_EQUERRE = "EQUERRE-40x60x60"
 _RIVES_B1 = ("Rive de bac bande 1 ",)
 
 
 def _section_largeur(section: str) -> int:
     return int(section.rsplit("largeur ", 1)[1])
+
+
+PANNEAU_CTBX = 3100  # mm : la longueur d’un panneau de contreplaqué
 
 
 def _cotes_tapis(modele: Modele) -> dict[str, object]:
@@ -158,6 +167,24 @@ def _cotes_tapis(modele: Modele) -> dict[str, object]:
     bande = pieces(modele, ("Bande du tapis " + _B1,))[0]
     rouleau = pieces(modele, ("Rouleau du fond " + _B1,))[0]
     rives = sorted(p.longueur_mm for p in pieces(modele, _RIVES_B1))
+    exterieur = pieces(modele, ("Rouleau extérieur ",))[0]
+    racleur = pieces(modele, ("Racleur " + _B1,))[0]
+    pl = nettoyage.Plenum.depuis(modele.parametres)
+    cales = {bout: nettoyage.CALE_PALIER[bout] for bout in ("extérieur", "fond")}
+    x_fond = pl.x_fond + cales["fond"] / 2
+    if pl.cale_au_fond:
+        bas, haut = (pl.assise_palier - pl.dessus_rive(x) for x in (x_fond, x_fond - cales["fond"]))
+        cale_fond = (f"Au fond, scier deux cales par bande dans un 45×95 : {nettoyage.RIVE[0]} mm "
+                     f"de large, {cales['fond']} de long, {haut:.0f} mm de haut à un bout et "
+                     f"{bas:.0f} à l’autre, pour que leur dessus soit de niveau ; les visser sur les "
+                     "rives longues, deux vis chacune, le bout haut côté pignon technique.")
+    else:
+        cale_fond = ("Au fond, la pente a monté les rives jusqu’aux paliers : pas de cale. "
+                     f"Entailler le dessus de chaque rive longue sur {cales['fond']} mm, de niveau, "
+                     "à la hauteur de la semelle du palier.")
+    ext_haut = pl.assise_palier - pl.dessus_rive(pl.x_bas)
+    ext_bas = pl.assise_palier - pl.dessus_rive(pl.x_bas + cales["extérieur"])
+    chute_fond = fond.longueur_mm - PANNEAU_CTBX
     bt, bf, be = tasseau.forme.BoundBox, fond.forme.BoundBox, evacuation.forme.BoundBox
     chute = round(nettoyage.PENTE * tasseau.longueur_mm)
     return {
@@ -172,6 +199,32 @@ def _cotes_tapis(modele: Modele) -> dict[str, object]:
         "fond_largeur": _section_largeur(fond.section),
         "fond_long": fond.longueur_mm,
         "evacuation": nettoyage.EVACUATION,
+        "ev_percage": nettoyage.EVACUATION_PERCAGE,
+        "ev_collerette": nettoyage.EVACUATION_COLLERETTE[0],
+        "fond_decoupe": (f"{_section_largeur(fond.section)} × {PANNEAU_CTBX} mm et "
+                         f"{_section_largeur(fond.section)} × {chute_fond} mm, la seconde dans la "
+                         "chute ou dans l’autre panneau") if chute_fond > 0
+        else f"une pièce de {_section_largeur(fond.section)} × {fond.longueur_mm} mm",
+        "cale_fond": cale_fond,
+        "palier_fond": round(bf.XMax - pl.x_fond),
+        "cale_ext_long": cales["extérieur"],
+        "cale_ext_haut": f"{ext_haut:.0f}",
+        "cale_ext_bas": f"{ext_bas:.0f}",
+        "rive": nettoyage.RIVE[0],
+        "tendeur_recul": nettoyage.TENDEUR_RECUL,
+        "tendeur_debout": nettoyage.TENDEUR_EQUERRE[2],
+        "tige": nettoyage.TENDEUR_TIGE[1],
+        "tendeur_trou": f"{pl.axe - pl.dessus_rive(pl.x_fond - nettoyage.TENDEUR_RECUL):.0f}",
+        "rouleau_fond": rouleau.longueur_mm,
+        "rouleau_ext": exterieur.longueur_mm,
+        "axe_depasse": nettoyage.AXE_DEPASSE,
+        "axe_moteur": nettoyage.RIVE[0] + nettoyage.MOTEUR_JEU + nettoyage.MOTEUR_CARTER[1],
+        "moteur_largeur": nettoyage.MOTEUR_CARTER[1],
+        "racleur_long": racleur.longueur_mm,
+        "capteur_bord": nettoyage.CAPTEUR_Y,
+        "capteur_portee": nettoyage.CAPTEUR_PORTEE,
+        "capteur_cale_ep": nettoyage.CAPTEUR_CALE[0],
+        "capteur_cale_l": nettoyage.CAPTEUR_CALE[1],
         "ev_bout": round(be.Center.x - bf.XMin),
         "ev_bord": round(be.Center.y - bf.YMin),
         "membrane_largeur": _section_largeur(membrane.section),
@@ -226,11 +279,15 @@ TAPIS = Guide(
         SousEtape(
             titre="Percer et visser le fond",
             consignes=(
-                "Débiter le fond de la bande dans du contreplaqué CTBX 15 mm : "
-                "{fond_largeur} × {fond_long} mm.",
-                "Percer le trou de l’évacuation à la scie cloche, Ø {evacuation} mm, au "
+                "Débiter le fond de la bande ({fond_largeur} × {fond_long} mm) dans du "
+                "contreplaqué CTBX 15 mm : {fond_decoupe}. Les deux pièces se posent bout à "
+                "bout, chacune vissée dans tous les tasseaux.",
+                "Percer le trou de l’évacuation à la scie cloche, Ø {ev_percage} mm, au "
                 "point bas : son centre à {ev_bout} mm du bout côté pignon et à "
                 "{ev_bord} mm du bord côté façade, entre deux tasseaux.",
+                "Autour du trou, creuser à la défonceuse un logement Ø {ev_collerette} mm, de "
+                "l’épaisseur mesurée de la collerette : elle s’y noie, sinon l’eau "
+                "s’arrêterait contre elle.",
                 "Poser le fond sur les tasseaux, le trou côté pignon technique, et le "
                 "visser dans chaque tasseau tous les 30 cm.",
             ),
@@ -239,7 +296,8 @@ TAPIS = Guide(
                 Quincaillerie("Vis inox A2 5×60, tous les 30 cm sur chaque tasseau", _VIS,
                               _par(300, "Tasseau de bac", plus=1)),
             ),
-            outils=("Scie circulaire", "Visseuse", "Scie cloche Ø 40", "Mètre ruban"),
+            outils=("Scie circulaire", "Visseuse", "Scie cloche Ø 54", "Défonceuse",
+                    "Mètre ruban"),
             reglage=(
                 "Le fond porte partout : appuyé à la main, il ne fléchit nulle part, aucun "
                 "jour entre lui et un tasseau. Le trou de l’évacuation tombe entre deux "
@@ -249,17 +307,20 @@ TAPIS = Guide(
                     cadre=("Évacuation de bac " + _B1,), marge=650),
         ),
         SousEtape(
-            titre="Poser la bonde de l’évacuation",
+            titre="Présenter l’évacuation",
             consignes=(
-                "Glisser la bonde dans le trou du fond par le dessus, sa collerette à plat "
-                "sur le fond : son tube sort sous le fond, au-dessus de la console.",
-                "Garder sa bague de serrage pour la sous-étape suivante.",
+                "Mesurer la collerette et l’écrou du passe-paroi reçu, et reprendre le "
+                "logement si elle dépasse du fond.",
+                "Présenter le passe-paroi dans le trou par le dessus, sa collerette dans le "
+                "logement : son corps sort sous le fond, au-dessus de la console. Puis le "
+                "retirer : il se serre par-dessus la membrane.",
             ),
             pieces=("Évacuation de bac ",),
             outils=("Mètre ruban",),
             reglage=(
-                "La collerette porte à plat sur le fond, tout autour du trou : aucun jour "
-                "dessous, aucun rebord qui dépasse du fond."
+                "La collerette porte à plat au fond de son logement, tout autour du trou, et "
+                "son dessus est au ras du contreplaqué : une règle passée dessus n’accroche "
+                "rien."
             ),
             vue=Vue(montrees=("Évacuation de bac " + _B1,),
                     contexte=("Fond de bac " + _B1, "Tasseau de bac " + _B1),
@@ -271,18 +332,20 @@ TAPIS = Guide(
                 "Dérouler la membrane EPDM ({membrane_largeur} × {membrane_long} mm) sur le "
                 "fond sans la tendre, en la laissant dépasser de chaque côté de quoi la "
                 "relever contre les rives.",
-                "Au droit de la bonde, inciser la membrane en croix au cutter à "
-                "l’intérieur du tube, puis la serrer sur la collerette avec la bague de "
-                "serrage de la bonde.",
+                "Pousser la membrane dans le logement de l’évacuation, l’inciser en croix au "
+                "cutter au milieu du trou, remettre le passe-paroi par-dessus et le serrer par "
+                "son écrou sous le fond : la collerette pince la membrane.",
+                "Coller un bout de tube Ø {evacuation} sous le passe-paroi s’il ne descend pas "
+                "jusqu’à 1 cm de la grille filtrante.",
             ),
             pieces=("Membrane de bac ",),
             quincaillerie=(
-                Quincaillerie("Bague de serrage de la bonde (fournie avec elle)", None,
-                              _n("Évacuation de bac")),
+                Quincaillerie("Écrou et joint du passe-paroi", None,
+                              _n("Évacuation de bac"), fournie_avec="Évacuation de bac"),
             ),
-            outils=("Cutter", "Ciseaux"),
+            outils=("Cutter", "Ciseaux", "Pince multiprise"),
             reglage=(
-                "Aucun pli de la membrane au point bas, et l’entrée de la bonde au ras de "
+                "Aucun pli de la membrane au point bas, et l’entrée de l’évacuation au ras de "
                 "la membrane, sans rebord : un doigt passé dessus n’accroche rien. L’eau "
                 "ne pourra rester nulle part."
             ),
@@ -308,13 +371,40 @@ TAPIS = Guide(
             outils=("Scie circulaire", "Visseuse", "Seau d’eau"),
             reglage=(
                 "Essai d’eau : verser un seau au bout haut du bac, côté fond de l’abri. "
-                "L’eau descend jusqu’à la bonde et part toute par l’évacuation : aucune "
+                "L’eau descend jusqu’au point bas et part toute par l’évacuation : aucune "
                 "flaque ne reste, aucune goutte ne passe sous une rive."
             ),
             vue=Vue(montrees=_RIVES_B1,
                     contexte=("Membrane de bac " + _B1, "Fond de bac " + _B1,
                               "Évacuation de bac " + _B1),
                     cadre=("Évacuation de bac " + _B1,), marge=650),
+        ),
+        SousEtape(
+            titre="Scier et visser les cales des paliers",
+            consignes=(
+                "Un palier a son axe à 20 mm de sa semelle : une cale le met à la hauteur du "
+                "rouleau.",
+                "Dehors, scier deux cales dans un 45×95 : {rive} mm de large, {cale_ext_long} de "
+                "long, {cale_ext_haut} mm de haut à un bout et {cale_ext_bas} à l’autre, pour que "
+                "leur dessus soit de niveau. Les visser au bout des deux rives longues "
+                "extérieures (côté façade de la bande 1, côté arrière de la dernière bande), le "
+                "bout haut vers la console, deux vis chacune, têtes noyées de 30 mm.",
+                "{cale_fond}",
+            ),
+            pieces=("Cale de palier ",),
+            quincaillerie=(
+                Quincaillerie("Vis inox A2 6×100, deux par cale", _VIS_100,
+                              _fois(2, _n("Cale de palier"))),
+            ),
+            outils=("Scie circulaire", "Visseuse", "Mèche à bois Ø 14", "Niveau à bulle"),
+            reglage=(
+                "Le dessus de chaque cale est de niveau dans les deux sens, et les deux cales "
+                "d’un même rouleau sont à la même hauteur : une règle posée de l’une à l’autre "
+                "est de niveau."
+            ),
+            vue=Vue(montrees=("Cale de palier extérieur 1",),
+                    contexte=_RIVES_B1 + ("Membrane de bac " + _B1, "Fond de bac " + _B1),
+                    cadre=("Cale de palier extérieur 1",), marge=250),
         ),
         SousEtape(
             titre="Passer la bande et son rouleau du fond",
@@ -328,6 +418,10 @@ TAPIS = Guide(
                 "axes dépassant de part et d’autre de la bande.",
             ),
             pieces=("Bande du tapis ", "Rouleau du fond "),
+            quincaillerie=(
+                Quincaillerie("Axe inox Ø 20, deux, soudés aux bouts du rouleau par le "
+                              "métallier", "AXE-INOX-20", _fois(2, _n("Rouleau du fond"))),
+            ),
             outils=("Mètre ruban", "Une deuxième personne"),
             reglage=(
                 "La bande est centrée sur le rouleau : {bande_retrait} mm entre chaque bord "
@@ -340,20 +434,29 @@ TAPIS = Guide(
         SousEtape(
             titre="Monter les paliers et les tendeurs du rouleau du fond",
             consignes=(
-                "Enfiler un palier sur chaque axe du rouleau du fond et poser les deux "
-                "paliers sur les rives longues, près de la rive de bout. Ne pas les visser "
-                "encore : ils doivent pouvoir reculer pour tendre la bande.",
-                "Visser la patte de chaque tendeur au bout de sa rive longue, au-dessus de "
-                "la rive de bout.",
-                "Engager la tige filetée du tendeur dans le palier et dans la patte, puis "
-                "visser son écrou à la main.",
+                "Enfiler un palier sur chaque axe du rouleau du fond et les poser sur les rives "
+                "longues, l’axe à {palier_fond} mm du bout du fond. Ne pas les visser encore : "
+                "ils doivent pouvoir reculer pour tendre la bande.",
+                "Recouper une aile de chaque équerre à {tendeur_debout} mm de haut et y percer "
+                "un trou Ø 11 à {tendeur_trou} mm du bas, à la hauteur de l’axe. La visser sur "
+                "la rive, l’aile debout à {tendeur_recul} mm de l’axe, côté pignon technique.",
+                "Passer la tige filetée de {tige} mm dans ce trou, un écrou et une rondelle de "
+                "chaque côté de l’aile, son bout contre le palier : c’est elle qui le pousse "
+                "vers le fond de l’abri.",
             ),
             pieces=("Palier bande ", "Tendeur à vis "),
             quincaillerie=(
-                Quincaillerie("Écrou et rondelle M12 de chaque tendeur (fournis avec lui)",
-                              None, _n("Tendeur à vis")),
+                Quincaillerie("Vis inox A2 5×60, deux par équerre", _VIS,
+                              _fois(2, _n("Tendeur à vis"))),
+                Quincaillerie("Tige filetée M10 de 120 mm, une par équerre", "TIGE-FILETEE-M10",
+                              _n("Tendeur à vis")),
+                Quincaillerie("Écrou M10, deux par tige", "INOX-ECROU-M10",
+                              _fois(2, _n("Tendeur à vis"))),
+                Quincaillerie("Rondelle M10, deux par tige", "INOX-RONDELLE-M10",
+                              _fois(2, _n("Tendeur à vis"))),
             ),
-            outils=("Visseuse", "Mètre ruban"),
+            outils=("Scie circulaire", "Visseuse", "Foret métal Ø 11", "Scie à métaux",
+                    "Mètre ruban"),
             reglage=(
                 "Les deux paliers sont à la même distance de la rive de bout, à 1 mm près "
                 "(mesurer des deux côtés) : le rouleau est d’équerre à la bande."
@@ -370,13 +473,15 @@ TAPIS = Guide(
                 "doivent être en place avant lui.",
                 "Le glisser dans les boucles, au bout côté pignon technique, au-dessus de la "
                 "console.",
-                "Enfiler un palier sur chacun de ses axes, les poser sur les deux rives "
-                "longues extérieures (côté façade de la bande 1, côté arrière de la "
-                "dernière bande) et les visser, deux vis par palier.",
+                "Enfiler un palier sur chacun de ses axes, les poser sur les deux cales "
+                "extérieures, le long bout d’axe (Ø 18, pour le moteur) côté arrière, et les "
+                "visser, deux vis par palier, sans les écraser : 4,5 N·m au plus.",
             ),
             pieces=("Rouleau extérieur ", "Palier extérieur "),
             quincaillerie=(
-                Quincaillerie("Vis inox A2 5×60, deux par palier", _VIS,
+                Quincaillerie("Axe inox Ø 20, deux, soudés aux bouts du rouleau par le "
+                              "métallier", "AXE-INOX-20", _fois(2, _n("Rouleau extérieur"))),
+                Quincaillerie("Vis inox A2 6×100, deux par palier", _VIS_100,
                               _fois(2, _prefixe("Palier extérieur "))),
             ),
             outils=("Visseuse", "Niveau à bulle"),
@@ -385,27 +490,28 @@ TAPIS = Guide(
                 "dessus) et tourne à la main sans point dur."
             ),
             vue=Vue(montrees=("Rouleau extérieur 1", "Palier extérieur 1"),
-                    contexte=("Bande du tapis " + _B1,) + _RIVES_B1,
+                    contexte=("Bande du tapis " + _B1, "Cale de palier extérieur 1") + _RIVES_B1,
                     cadre=("Palier extérieur 1",), marge=300),
         ),
         SousEtape(
             titre="Tendre et centrer les bandes",
             consignes=(
-                "Serrer l’écrou de chaque tendeur d’un tour à la fois, un côté puis l’autre : "
-                "le palier recule vers le fond de l’abri et tend la bande.",
+                "Tourner l’écrou qui appuie sur l’aile, côté palier, d’un tour à la fois, un côté "
+                "puis l’autre : la tige pousse le palier vers le fond de l’abri et tend la "
+                "bande.",
                 "Faire tourner le rouleau extérieur à la main sur quelques tours et regarder "
                 "la bande : si elle dérive vers un côté, serrer d’un quart de tour le "
                 "tendeur de ce côté, puis recommencer.",
-                "Quand la bande est tendue et reste centrée, visser chaque palier du fond "
-                "sur sa rive, deux vis par palier.",
+                "Quand la bande est tendue et reste centrée, bloquer l’autre écrou de chaque "
+                "tige contre l’aile et visser chaque palier du fond, deux vis par palier.",
             ),
             pieces=("Tendeur à vis ", "Palier bande ", "Bande du tapis "),
             pose=False,
             quincaillerie=(
-                Quincaillerie("Vis inox A2 5×60, deux par palier du fond", _VIS,
+                Quincaillerie("Vis inox A2 6×100, deux par palier du fond", _VIS_100,
                               _fois(2, _prefixe("Palier bande "))),
             ),
-            outils=("Clé plate de 19 (écrou M12)", "Visseuse", "Mètre ruban"),
+            outils=("Deux clés plates de 17 (écrous M10)", "Visseuse", "Mètre ruban"),
             reglage=(
                 "Tension : au milieu, entre les rouleaux, le brin du dessus s’enfonce de 1 à "
                 "2 cm sous une main posée à plat, et ne touche jamais la membrane. "
@@ -422,16 +528,29 @@ TAPIS = Guide(
             consignes=(
                 "Le motoréducteur entraîne le rouleau extérieur, donc toutes les bandes : il "
                 "se monte au bout de son axe, côté arrière, après la dernière bande.",
-                "Emmancher son arbre sur l’axe Ø 20 du rouleau et le fixer selon sa notice "
-                "(la fixation dépend du modèle livré : la vérifier à réception).",
-                "Il se branche en 24 V au coffret technique, jamais sur le secteur.",
+                "Graisser le bout d’axe Ø 18, y poser sa clavette de 6 mm et enfiler dessus "
+                "l’arbre creux du réducteur, son moteur vers l’extérieur, au-dessus de la "
+                "console.",
+                "Deux équerres l’empêchent de tourner avec l’axe : une aile boulonnée sous une "
+                "patte du réducteur, l’autre vissée sur le côté de la cale et de la rive. La "
+                "fente de 30 mm de l’équerre rattrape l’écart entre les trous.",
+                "Il se branche en 24 V au coffret technique, jamais sur le secteur, par un "
+                "fusible : il demande 8,4 A.",
             ),
             pieces=("Motoréducteur du tapis ",),
             quincaillerie=(
-                Quincaillerie("Fixation du moteur sur l’axe (fournie avec le motoréducteur)",
-                              None, _n("Motoréducteur du tapis")),
+                Quincaillerie("Clavette de 6 mm du bout d’axe", None,
+                              _n("Motoréducteur du tapis"), fournie_avec="Rouleau extérieur"),
+                Quincaillerie("Équerre galvanisée, deux", _EQUERRE,
+                              _fois(2, _n("Motoréducteur du tapis"))),
+                Quincaillerie("Vis M6×20, une par équerre", "INOX-TH-M6x20",
+                              _fois(2, _n("Motoréducteur du tapis"))),
+                Quincaillerie("Écrou frein M6, un par équerre", "INOX-ECROU-FREIN-M6",
+                              _fois(2, _n("Motoréducteur du tapis"))),
+                Quincaillerie("Vis inox A2 5×60, deux par équerre", _VIS,
+                              _fois(4, _n("Motoréducteur du tapis"))),
             ),
-            outils=("Clés plates ou six-pans, selon la notice du moteur",),
+            outils=("Clés plates de 10", "Visseuse", "Graisse"),
             reglage=(
                 "Sens de marche : à la première mise sous tension, le dessus de la bande "
                 "avance vers le pignon technique, vers le racleur. S’il part dans l’autre "
@@ -439,7 +558,8 @@ TAPIS = Guide(
             ),
             vue=Vue(montrees=("Motoréducteur du tapis 1",),
                     contexte=("Rouleau extérieur 1", "Palier extérieur 2",
-                              "Rive de bac bande 2 ", "Bande du tapis bande 2 "),
+                              "Cale de palier extérieur 2", "Rive de bac bande 2 ",
+                              "Bande du tapis bande 2 "),
                     cadre=("Motoréducteur du tapis 1",), marge=220),
         ),
         SousEtape(
@@ -448,15 +568,34 @@ TAPIS = Guide(
                 "Un racleur par bande, dehors, devant le rouleau extérieur : sa lame appuie "
                 "sur la bande là où elle s’enroule sur le rouleau, et fait tomber ce que "
                 "porte la bande sur la grille filtrante de la console.",
-                "Fixer la cornière articulée du racleur entre les rives de la bande, la lame "
-                "vers le rouleau, puis accrocher les deux ressorts qui la plaquent.",
+                "Percer la lame ({racleur_long} mm) et l’aile debout de la cornière à Ø 4,5 tous "
+                "les 20 cm, à 25 mm de leur bord du bas, et les boulonner l’une contre l’autre, "
+                "l’aile à plat en bas, vers l’extérieur.",
+                "À 10 cm de chaque bout, visser une aile de charnière sur la face de la rive de "
+                "bout, son axe en haut, et boulonner l’autre aile à travers le bas de la lame et "
+                "la cornière : le racleur bascule vers le rouleau. Abattre l’arête de la rive là "
+                "où une tête de vis la touche.",
+                "À chaque bout, accrocher un ressort entre un boulon de la cornière et une vis "
+                "plantée au flanc de la rive longue, vers l’abri, sous le rouleau : il se tend à "
+                "12 cm environ et tire la lame contre la bande.",
             ),
             pieces=("Racleur ",),
             quincaillerie=(
-                Quincaillerie("Articulations et ressorts (fournis avec le racleur)", None,
-                              _n("Racleur")),
+                Quincaillerie("Cornière inox 40×40×4, une longueur de lame par racleur (en mètres)",
+                              "CORNIERE-INOX-40x40x4", _metres("Racleur")),
+                Quincaillerie("Charnière inox 40×40, deux par racleur", "CHARNIERE-INOX-40",
+                              _fois(2, _n("Racleur"))),
+                Quincaillerie("Ressort de traction, deux par racleur", "RESSORT-TRACTION-10",
+                              _fois(2, _n("Racleur"))),
+                Quincaillerie("Vis M4×25, tous les 20 cm et deux par charnière", "INOX-TH-M4x25",
+                              BOULONS_RACLEUR),
+                Quincaillerie("Écrou frein M4, un par vis", "INOX-ECROU-FREIN-M4",
+                              BOULONS_RACLEUR),
+                Quincaillerie("Vis inox A2 4×30, deux par charnière et une par ressort", _VIS_30,
+                              _fois(6, _n("Racleur"))),
             ),
-            outils=("Clés plates", "Mètre ruban"),
+            outils=("Perceuse et foret métal Ø 4,5", "Clés plates de 7", "Visseuse",
+                    "Mètre ruban"),
             reglage=(
                 "Plaquage : la lame touche la bande sur toute sa largeur, sans la plisser "
                 "ni la soulever du rouleau, et les deux ressorts sont tendus de la même "
@@ -473,23 +612,33 @@ TAPIS = Guide(
             consignes=(
                 "Le capteur dit au boîtier que le rouleau du fond tourne : s’il s’arrête "
                 "alors que le moteur marche, la bande est bloquée ou patine.",
-                "Coller l’aimant sur le bout du rouleau du fond de la bande 1, côté façade, "
-                "et visser le capteur sur la rive, juste devant le palier, face à l’aimant.",
+                "Coller l’aimant sur la bande de rouleau que le tapis laisse nue, bande 1, côté "
+                "façade, à {capteur_bord} mm du bord du bac.",
+                "Scier la cale dans un 45×95 ({capteur_cale_l} mm de large, {capteur_cale_ep} "
+                "d’épaisseur), la percer de deux trous Ø 12 à hauteur d’axe : un où passe la "
+                "tige du tendeur, un à {capteur_bord} mm du bord du bac pour le capteur. La "
+                "visser debout sur la rive, entre le tendeur et le palier.",
+                "Serrer le capteur dans son trou par ses deux écrous, son bout à "
+                "{capteur_portee} mm de l’aimant.",
                 "Son câble rejoint le coffret technique avec celui du moteur.",
             ),
-            pieces=("Capteur de rotation ",),
+            pieces=("Cale du capteur ", "Capteur de rotation "),
             quincaillerie=(
-                Quincaillerie("Aimant et vis du capteur (fournis avec lui)", None,
-                              _n("Capteur de rotation")),
+                Quincaillerie("Aimant néodyme Ø 10×3", "AIMANT-10x3", _n("Capteur de rotation")),
+                Quincaillerie("Écrous du capteur", None, _n("Capteur de rotation"),
+                              fournie_avec="Capteur de rotation"),
+                Quincaillerie("Vis inox A2 5×60, deux dans la cale", _VIS,
+                              _fois(2, _n("Cale du capteur"))),
             ),
-            outils=("Visseuse", "Colle bi-composant pour l’aimant"),
+            outils=("Scie circulaire", "Mèche à bois Ø 12", "Visseuse",
+                    "Colle bi-composant pour l’aimant"),
             reglage=(
-                "L’aimant passe devant le capteur à chaque tour, à la distance de détection "
-                "de sa notice (quelques millimètres) : en tournant le rouleau à la main, le "
+                "L’aimant passe devant le capteur à chaque tour, à {capteur_portee} mm, sans le "
+                "toucher : en tournant le rouleau à la main, le "
                 "capteur le voit passer une fois par tour."
             ),
-            vue=Vue(montrees=("Capteur de rotation 1",),
-                    contexte=("Palier bande 1 1", "Rouleau du fond " + _B1,
+            vue=Vue(montrees=("Capteur de rotation 1", "Cale du capteur 1"),
+                    contexte=("Palier bande 1 1", "Tendeur à vis bande 1 1", "Rouleau du fond " + _B1,
                               "Rive de bac bande 1 1", "Bande du tapis " + _B1),
                     cadre=("Capteur de rotation 1", "Palier bande 1 1"), marge=110),
         ),
@@ -508,7 +657,7 @@ _GRILLE_B1 = ("Grille filtrante " + _B1,)
 _CHAUSSETTE_B1 = ("Chaussette filtrante " + _B1,)
 _COLLECTEUR = ("Collecteur d’eau filtrée ",)
 _VANNE = ("Vanne 3 voies motorisée ",)
-_PAS_CHIFFRE = "pas encore dans la liste chiffrée"
+_M8 = _fois(2, _n("Traverse de berceau"))  # une équerre par bout
 
 
 def _cotes_bacs(modele: Modele) -> dict[str, object]:
@@ -527,6 +676,10 @@ def _cotes_bacs(modele: Modele) -> dict[str, object]:
     bg, bch = grille.forme.BoundBox, chaussette.forme.BoundBox
     longueur, largeur, hauteur = nettoyage.BAC_FIENTES
     fond_collecteur = bc.ZMin + nettoyage.COLLECTEUR_PAROI
+    capot = pieces(modele, _CAPOT_B1)[0].forme.BoundBox
+    vanne = pieces(modele, _VANNE)[0].forme.BoundBox
+    pente = math.cos(math.radians(nettoyage.PENTE_GRILLE))
+    bord_fente = nettoyage.CAPOT_JEU[1] + nettoyage.CAPOT
     return {
         "bandes": len(pieces(modele, ("Grille filtrante ",))),
         "traverses": len(traverses),
@@ -544,6 +697,20 @@ def _cotes_bacs(modele: Modele) -> dict[str, object]:
         "bac_phe": round((bb.ZMax - bb.ZMin + nettoyage.BAC_DESSOUS + nettoyage.GLISSIERE[2]) / 10),
         "capot_jeu": nettoyage.CAPOT_JEU[0],
         "fente": nettoyage.FENTE[1] - nettoyage.FENTE[0],
+        "fente_long": round(capot.YLength - 2 * bord_fente),
+        "fente_recul": round(capot.XMax - bg.XMin - nettoyage.FENTE[1]),
+        "capot_long": round(capot.YLength),
+        "capot_largeur": round(capot.XLength),
+        "capot_jupe": nettoyage.CAPOT_JUPE,
+        "glissieres": len(pieces(modele, ("Glissière de bac à fientes ",))),
+        "drains": len(pieces(modele, ("Drain d’épandage ",))),
+        "collecteur_largeur": round(bc.XLength),
+        "collecteur_haut": round(bc.ZLength),
+        "sortie_bout": round(vanne.Center.y - bc.YMin),
+        "sortie_bord": round(vanne.XMin + nettoyage.VANNE_3V[0] / 2 - bc.XMin),
+        "grille_long": grille.longueur_mm,
+        "virole": nettoyage.CHAUSSETTE[0] - 2,
+        "virole_bout": round((bg.XMax - bch.Center.x) / pente),
         "collecteur_long": round(collecteur.longueur_mm),
         "collecteur_recul": round(bc.XMin - bb.XMax),
         "collecteur_jeu": nettoyage.COLLECTEUR_JEU,
@@ -587,14 +754,19 @@ BACS = Guide(
                 "Tracer leur place sur les bras, en mesurant depuis le bout des bras : le "
                 "bord de la première à {traverse_1} mm, celui de la seconde à {traverse_2} mm.",
                 "Boulonner une équerre sur le flanc de chaque bras, à chaque bout de "
-                "traverse, et y boulonner la traverse : son dessus à {traverse_phe} mm "
+                "traverse (le boulon M8×80 traverse le bras), et y boulonner la traverse (le "
+                "M8×50 la traverse) : son dessus à {traverse_phe} mm "
                 "au-dessus de la PHE, soit {traverse_bras} mm au-dessus du dessous des bras.",
             ),
             pieces=("Traverse de berceau ",),
             quincaillerie=(
-                Quincaillerie("Équerre galvanisée et deux boulons M8 à chaque bout de "
-                              f"traverse ({_PAS_CHIFFRE})", None,
-                              _fois(2, _n("Traverse de berceau"))),
+                Quincaillerie("Équerre galvanisée, une à chaque bout de traverse", _EQUERRE, _M8),
+                Quincaillerie("Vis M8×80, une par équerre, à travers le bras", "INOX-TH-M8x80",
+                              _M8),
+                Quincaillerie("Vis M8×50, une par équerre, à travers la traverse",
+                              "INOX-TH-M8x50", _M8),
+                Quincaillerie("Écrou frein M8, un par vis", "INOX-ECROU-FREIN-M8", _fois(2, _M8)),
+                Quincaillerie("Rondelle M8, deux par vis", "INOX-RONDELLE-M8", _fois(4, _M8)),
             ),
             outils=("Perceuse et foret métal Ø 9", "Clés plates de 13", "Niveau à bulle",
                     "Mètre ruban et crayon"),
@@ -622,7 +794,7 @@ BACS = Guide(
             pieces=("Glissière de bac à fientes ",),
             quincaillerie=(
                 Quincaillerie("Vis autoforeuse tête fraisée 4,8×19, une à chaque croisement "
-                              f"d’une glissière et d’une traverse ({_PAS_CHIFFRE})", None,
+                              "d’une glissière et d’une traverse", "VIS-AUTOFOREUSE-4.8x19",
                               _fois(2, _n("Glissière de bac à fientes"))),
             ),
             outils=("Visseuse", "Fraise à métaux", "Mètre ruban", "Équerre"),
@@ -641,6 +813,8 @@ BACS = Guide(
                 "{bacs} en tout, le grand côté le long des bras.",
                 "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser "
                 "jusqu’au bout des glissières, côté Abri.",
+                "Les poignées de ces bacs sont ouvertes sur les petits côtés : les vider avant "
+                "que les fientes n’arrivent au bas des poignées.",
             ),
             pieces=("Bac à fientes ",),
             outils=("Mètre ruban",),
@@ -664,8 +838,8 @@ BACS = Guide(
             ),
             pieces=("Capot des bacs à fientes ",),
             quincaillerie=(
-                Quincaillerie("Pattes et vis du capot (fournies avec lui, fabriqué sur devis)",
-                              None, _n("Capot des bacs à fientes")),
+                Quincaillerie("Pattes et vis du capot", None, _n("Capot des bacs à fientes"),
+                              fournie_avec="Capot des bacs à fientes"),
             ),
             outils=("Visseuse", "Mètre ruban"),
             reglage=(
@@ -683,15 +857,15 @@ BACS = Guide(
                 "Le collecteur est une auge en PEHD de {collecteur_long} mm, commune aux "
                 "bandes : il recueille l’eau qui traverse les grilles et la chaussette.",
                 "Le poser à plat sur les bras qu’il croise, entre les bacs et le pignon "
-                "technique, sa sortie Ø 40 vers le bas, entre deux bras.",
+                "technique, sa sortie filetée 33×42 vers le bas, entre deux bras.",
                 "À chaque bout, visser sa patte sur le bras voisin : il ne doit ni glisser ni "
                 "basculer, et se dévisse pour être lavé.",
             ),
             pieces=_COLLECTEUR,
             quincaillerie=(
-                Quincaillerie("Pattes et vis du collecteur, une à chaque bout (fournies avec "
-                              "lui, fabriqué sur devis)", None,
-                              _fois(2, _n("Collecteur d’eau filtrée"))),
+                Quincaillerie("Pattes et vis du collecteur, une à chaque bout", None,
+                              _fois(2, _n("Collecteur d’eau filtrée")),
+                              fournie_avec="Collecteur d’eau filtrée"),
             ),
             outils=("Visseuse", "Niveau à bulle", "Mètre ruban"),
             reglage=(
@@ -708,15 +882,17 @@ BACS = Guide(
                 "La vanne 3 voies motorisée aiguille l’eau filtrée vers le drain du parc au "
                 "repos. Elle se monte sous le collecteur, son entrée vers le haut, entre deux "
                 "bras.",
-                "Engager son entrée dans la sortie Ø 40 du collecteur, avec le raccord et le "
-                "joint fournis avec lui, et serrer le raccord à la main puis d’un quart de "
-                "tour.",
+                "À réception, relever le filetage de ses voies et laquelle est l’entrée (celle "
+                "du milieu, en principe) : sa page ne le dit pas, et le collecteur se commande "
+                "après elle.",
+                "Garnir de ruban PTFE la sortie filetée 33×42 du collecteur et y visser l’entrée "
+                "de la vanne, à la main puis d’un quart de tour.",
                 "Elle se branche en 24 V au coffret technique, jamais sur le secteur.",
             ),
             pieces=_VANNE,
             quincaillerie=(
-                Quincaillerie("Raccord de la sortie Ø 40 et son joint (fournis avec le "
-                              "collecteur)", None, _n("Vanne 3 voies motorisée")),
+                Quincaillerie("Ruban PTFE, pour l’entrée et les deux sorties", "RUBAN-PTFE",
+                              _n("Vanne 3 voies motorisée")),
             ),
             outils=("Pince multiprise",),
             reglage=(
@@ -732,15 +908,26 @@ BACS = Guide(
             consignes=(
                 "Un drain annelé perforé Ø {drain} par parc, de {drain_long} m : il épand "
                 "l’eau filtrée dans le parc au repos.",
-                "Emmancher chaque drain sur sa sortie de la vanne, Parc A d’un côté, Parc B "
-                "de l’autre, avec un manchon, puis le dérouler jusque dans son parc.",
+                "Sur chaque sortie de la vanne, Parc A d’un côté, Parc B de l’autre : visser un "
+                "embout (ruban PTFE), puis coller un tronçon de tube Ø 40 de 20 cm, une "
+                "réduction 80×40 et un manchon Ø 80.",
+                "Emmancher le drain dans son manchon, sans colle, puis le dérouler jusque dans "
+                "son parc. S’il glisse hors du manchon, le bloquer par une vis.",
             ),
             pieces=("Drain d’épandage ",),
             quincaillerie=(
-                Quincaillerie(f"Manchon Ø 80, un par drain ({_PAS_CHIFFRE})", None,
+                Quincaillerie("Embout PVC Ø 40 × 33×42, un par drain", "EMBOUT-PVC-40-M33x42",
                               _n("Drain d’épandage")),
+                Quincaillerie("Tronçon de tube PVC Ø 40 de 20 cm, un par drain", "TUBE-PVC-40",
+                              _n("Drain d’épandage")),
+                Quincaillerie("Réduction PVC 80×40, une par drain", "REDUCTION-PVC-80-40",
+                              _n("Drain d’épandage")),
+                Quincaillerie("Manchon PVC Ø 80, un par drain", "MANCHON-PVC-80",
+                              _n("Drain d’épandage")),
+                Quincaillerie("Colle pour PVC rigide", "COLLE-PVC-RIGIDE",
+                              lambda _: 1),
             ),
-            outils=("Cutter", "Mètre ruban", "Niveau à bulle et règle de 1 m"),
+            outils=("Scie à métaux", "Cutter", "Mètre ruban", "Niveau à bulle et règle de 1 m"),
             reglage=(
                 "Chaque drain descend depuis la vanne sur toute sa longueur, sans point haut "
                 "ni contre-pente : de l’eau versée dans le collecteur, la vanne tournée vers "
@@ -755,13 +942,14 @@ BACS = Guide(
                 "La chaussette filtrante, en nylon 200 µm (Ø {chaussette}, {chaussette_long} "
                 "mm de long), retient ce que la grille laisse passer. Elle pend sous la "
                 "grille, dans le collecteur, sous la chute du racleur.",
-                "Avant de poser la grille, la retourner sur l’établi et y fixer la chaussette "
-                "avec son collier : son centre à {chaussette_bout} mm du bout haut de la "
+                "La raccourcir si besoin à {chaussette_long} mm, l’ourlet replié.",
+                "Avant de poser la grille, la retourner sur l’établi, enfiler la chaussette sur "
+                "la virole soudée dessous et la serrer avec son collier : son centre à {chaussette_bout} mm du bout haut de la "
                 "grille et à {chaussette_bord} mm de son bord côté façade.",
             ),
             pieces=("Chaussette filtrante ",),
             quincaillerie=(
-                Quincaillerie("Collier de la chaussette (fourni avec elle)", None,
+                Quincaillerie("Collier inox 90–110 mm, un par chaussette", "COLLIER-INOX-90-110",
                               _n("Chaussette filtrante")),
             ),
             outils=("Tournevis", "Mètre ruban", "Feutre"),
@@ -785,8 +973,8 @@ BACS = Guide(
             ),
             pieces=("Grille filtrante ",),
             quincaillerie=(
-                Quincaillerie("Pattes de la grille et leurs vis (fournies avec elle, "
-                              "fabriquée sur devis)", None, _n("Grille filtrante")),
+                Quincaillerie("Pattes de la grille et leurs vis", None, _n("Grille filtrante"),
+                              fournie_avec="Grille filtrante"),
             ),
             outils=("Visseuse", "Rapporteur d’angle ou niveau numérique", "Mètre ruban"),
             reglage=(
@@ -848,6 +1036,7 @@ _TE_1 = ("Té de la buse " + _ARR + "1",)
 _ADAPTATEUR_1 = ("Adaptateur PA-8S " + _ARR + "1",)
 _BUSE_1 = ("Buse 8 VAN " + _ARR + "1",)
 _MUR_ARR = ("Ligne de lavage " + _ARR + "6",)
+JOINT_PORTE = 5  # mm : la mousse collée sur la porte du coffret
 COLLIER_PAS = 500  # mm : un collier de fixation du tube PE
 
 
@@ -883,7 +1072,20 @@ def _cotes_lavage(modele: Modele) -> dict[str, object]:
     bouchon = pieces(modele, ("Bouchon de la ligne " + _ARR,))[0].forme.BoundBox
     h = nettoyage.hydraulique(p)
     larg, prof, haut = nettoyage.COFFRET_NOURRICE
+    e = nettoyage.COFFRET_PAROI
+    cote = prof - 2 * e - JOINT_PORTE
+    # Les plaques : fond, porte, côtés, dessus et dessous, plaque de montage.
+    plaques = [(2, haut, larg, "le fond et la porte"), (2, haut, cote, "les côtés"),
+               (2, larg - 2 * e, cote, "le dessus et le dessous"),
+               (1, haut - 2 * e, larg - 2 * e, "la plaque de montage")]
+    xs = {mur: round(larg / 2 - dx) for mur, dx in nettoyage.VANNES_X.items()}
     return {
+        "coffret_decoupe": " ; ".join(f"{n} × {a} × {b} mm ({quoi})" for n, a, b, quoi in plaques),
+        "coffret_surface": f"{sum(n * a * b for n, a, b, _ in plaques) / 1e6:.2f}".replace(".", ","),
+        "trou_arrivee": xs["façade"],
+        "trou_facade": xs["façade"],
+        "trou_arriere": xs["arrière"],
+        "trou_fond": e + nettoyage.COFFRET_PLAQUE + nettoyage.NOURRICE_AXE,
         "coffret": f"{haut} × {larg} × {prof}",
         "coffret_mur": nettoyage.COFFRET_MUR,
         "coffret_jeu": round(coffret.YMin - rive),
@@ -894,8 +1096,8 @@ def _cotes_lavage(modele: Modele) -> dict[str, object]:
         "manometre_sol": _m(z0 + nettoyage.MANOMETRE_Z),
         "purge_z": nettoyage.PURGE_Z,
         "purge_sol": _m(z0 + nettoyage.PURGE_Z),
-        "barre_z": nettoyage.NOURRICE_BARRE,
-        "barre_sol": _m(z0 + nettoyage.NOURRICE_BARRE),
+        "barre_z": f"{nettoyage.NOURRICE_Z:g}".replace(".", ","),
+        "barre_sol": _m(z0 + nettoyage.NOURRICE_Z),
         "nourrice_axe": nettoyage.NOURRICE_AXE,
         "vannes_ecart": round(vannes[1].forme.BoundBox.Center.x - vannes[0].forme.BoundBox.Center.x),
         "arrivee_sous": nettoyage.ARRIVEE_SOUS,
@@ -923,7 +1125,7 @@ def _cotes_lavage(modele: Modele) -> dict[str, object]:
     }
 
 
-_PAS_CHIFFRE_LAVAGE = "pas encore dans la liste chiffrée"
+_COFFRET_N = _n("Coffret de la nourrice")
 _COMPRESSION = (
     "Couper le tube d’équerre au coupe-tube, ébavurer l’intérieur, marquer au feutre "
     "la profondeur d’emboîtement du raccord, puis enfoncer le tube à travers l’écrou "
@@ -934,24 +1136,71 @@ _COMPRESSION = (
 def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
     return (
         SousEtape(
+            titre="Fabriquer le coffret de la nourrice",
+            consignes=(
+                "Aucun coffret du commerce n’est à la fois assez étroit et assez haut : il se "
+                "fait en plaques de PVC expansé de 10 mm, {coffret} mm hors tout (hauteur × "
+                "largeur × profondeur).",
+                "Découper dans la plaque de 1 m² : {coffret_decoupe}.",
+                "Coller les deux côtés, le dessus et le dessous sur le fond, puis la plaque de "
+                "montage à plat contre le fond, à l’intérieur. Serrer et laisser prendre le temps "
+                "écrit sur le pot.",
+                "Percer à la scie cloche Ø 40 un trou dans le dessous, à {trou_arrivee} mm du "
+                "flanc côté pignon, et deux dans le dessus, à {trou_facade} et {trou_arriere} mm "
+                "de ce flanc, tous à {trou_fond} mm du dos du coffret. Y serrer un presse-étoupe "
+                "par son contre-écrou.",
+                "Boulonner la porte sur ses deux charnières et ses deux grenouillères, puis "
+                "coller le joint en mousse sur elle, en regard du bord du coffret.",
+            ),
+            pieces=_COFFRET,
+            quincaillerie=(
+                Quincaillerie("Colle pour PVC rigide", "COLLE-PVC-RIGIDE", _COFFRET_N),
+                Quincaillerie("Joint en mousse EPDM 15×5", "JOINT-EPDM-15x5", _COFFRET_N),
+                Quincaillerie("Charnière inox 40×40, deux", "CHARNIERE-INOX-40",
+                              _fois(2, _COFFRET_N)),
+                Quincaillerie("Grenouillère inox, deux", "GRENOUILLERE-INOX-90",
+                              _fois(2, _COFFRET_N)),
+                Quincaillerie("Vis M4×25, quatre par charnière et par grenouillère",
+                              "INOX-TH-M4x25", _fois(16, _COFFRET_N)),
+                Quincaillerie("Écrou frein M4, un par vis", "INOX-ECROU-FREIN-M4",
+                              _fois(16, _COFFRET_N)),
+                Quincaillerie("Presse-étoupe M40, un pour l’arrivée et un par ligne",
+                              "PRESSE-ETOUPE-M40",
+                              _n("Arrivée de la nourrice", "Raccord de la vanne")),
+            ),
+            outils=("Scie circulaire à lame fine", "Scie cloche Ø 40", "Perceuse et foret Ø 4,5",
+                    "Serre-joints", "Clés plates de 7", "Équerre"),
+            reglage=(
+                "Porte fermée, le joint est écrasé tout autour : une feuille de papier prise "
+                "dedans ne glisse pas. Un arrosage du dessus et de la porte au jet ne laisse "
+                "aucune goutte à l’intérieur."
+            ),
+            vue=Vue(montrees=_COFFRET, cadre=_COFFRET, marge=80, direction=DERRIERE),
+        ),
+        SousEtape(
             titre="Fixer le coffret de la nourrice",
             consignes=(
-                "Le coffret étanche ({coffret} mm, hauteur × largeur × profondeur) se fixe "
-                "debout sur le mur du pignon technique, dans son angle arrière, derrière "
-                "l’abri et hors de l’enclos : on l’ouvre debout depuis le sol, sans console "
-                "devant soi.",
+                "Le coffret se fixe debout sur le mur du pignon technique, dans son angle "
+                "arrière, derrière l’abri et hors de l’enclos : on l’ouvre debout depuis le sol, "
+                "sans console devant soi.",
                 "Visser deux équerres sur le bardage, dans l’ossature du pignon, l’une en "
-                "haut, l’autre en bas, et y visser le flanc du coffret, à {coffret_mur} mm du "
-                "bardage, sa porte tournée vers l’arrière de l’abri.",
+                "haut, l’autre en bas (6×100), et y boulonner le flanc du coffret (M4×25), à "
+                "{coffret_mur} mm du bardage, sa porte tournée vers l’arrière de l’abri.",
                 "Son dessous est à {coffret_phe} cm au-dessus de la PHE ({coffret_sol} m du "
                 "sol), son fond à {coffret_jeu} mm au-delà de la rive arrière du dernier bac "
                 "de rétention : il ne touche ni la console ni le tapis.",
             ),
             pieces=_COFFRET,
+            pose=False,
             quincaillerie=(
-                Quincaillerie("Équerre galvanisée et ses vis inox, deux pour le coffret "
-                              f"({_PAS_CHIFFRE_LAVAGE})", None,
-                              _fois(2, _n("Coffret de la nourrice"))),
+                Quincaillerie("Équerre galvanisée, deux pour le coffret", _EQUERRE,
+                              _fois(2, _COFFRET_N)),
+                Quincaillerie("Vis inox A2 6×100, deux par équerre, dans l’ossature", _VIS_100,
+                              _fois(4, _COFFRET_N)),
+                Quincaillerie("Vis M4×25, deux par équerre, dans le flanc du coffret",
+                              "INOX-TH-M4x25", _fois(4, _COFFRET_N)),
+                Quincaillerie("Écrou frein M4, un par vis", "INOX-ECROU-FREIN-M4",
+                              _fois(4, _COFFRET_N)),
             ),
             outils=("Visseuse", "Niveau à bulle", "Mètre ruban et crayon"),
             reglage=(
@@ -971,19 +1220,16 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
                 "coffret de la nourrice, puis le faire entrer par le presse-étoupe du fond "
                 "du coffret, droit jusqu’au réducteur.",
                 _COMPRESSION,
-                "Le fixer tous les {collier} cm avec un collier.",
+                "L’attacher au caillebotis du plateau et aux bras tous les {collier} cm.",
             ),
             pieces=_ARRIVEE,
             quincaillerie=(
-                Quincaillerie("Presse-étoupe du fond (fourni avec le coffret)", None,
-                              _n("Arrivée de la nourrice")),
-                Quincaillerie("Raccord à compression PE 25 × ¾″ mâle, un à chaque bout "
-                              f"({_PAS_CHIFFRE_LAVAGE})", None,
-                              _fois(2, _n("Arrivée de la nourrice"))),
-                Quincaillerie(f"Collier de fixation PE 25, tous les 50 cm ({_PAS_CHIFFRE_LAVAGE})",
-                              None, _colliers("Arrivée de la nourrice ")),
+                Quincaillerie("Raccord à compression PE 25 × ¾″ mâle, un à chaque bout",
+                              "RACCORD-PE-25-M34", _fois(2, _n("Arrivée de la nourrice"))),
+                Quincaillerie("Attache résistante aux UV, tous les 50 cm", "ATTACHE-UV-9x185",
+                              _colliers("Arrivée de la nourrice ")),
             ),
-            outils=("Coupe-tube PE", "Clé à molette", "Feutre", "Visseuse"),
+            outils=("Coupe-tube PE", "Clé à molette", "Feutre", "Pince coupante"),
             reglage=(
                 "Le tube ne fait aucun pli ni point haut entre les deux coffrets, et le "
                 "presse-étoupe serré tient le tube : il ne glisse pas quand on le tire."
@@ -996,13 +1242,17 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             consignes=(
                 "Le réducteur abaisse la pression du réseau à celle que demandent les buses. "
                 "Il se monte debout au bout de l’arrivée, son corps à partir de "
-                "{reducteur_z} mm au-dessus du fond intérieur du coffret.",
+                "{reducteur_z} mm au-dessus du dessous du coffret.",
                 "Garnir ses filetages de ruban PTFE (cinq tours dans le sens du vissage), "
                 "le visser sur le raccord de l’arrivée, la flèche de son corps vers le "
                 "haut, dans le sens de l’eau, et sa vis de réglage tournée vers la porte.",
             ),
             pieces=_REDUCTEUR,
-            outils=("Ruban PTFE", "Deux clés à molette"),
+            quincaillerie=(
+                Quincaillerie("Ruban PTFE, deux rouleaux pour tout le lavage", "RUBAN-PTFE",
+                              _fois(2, _n("Réducteur de pression"))),
+            ),
+            outils=("Deux clés à molette",),
             reglage=(
                 "La flèche monte, dans le sens de l’eau, et la vis de réglage se tourne à "
                 "la main depuis la porte ouverte."
@@ -1013,22 +1263,38 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
         SousEtape(
             titre="Monter la nourrice",
             consignes=(
-                "La nourrice est un collecteur en laiton 1″ debout sur le réducteur, "
-                "terminé par une barre à deux départs : un par zone de lavage.",
-                "La visser sur la sortie du réducteur (ruban PTFE), son axe à "
-                "{nourrice_axe} mm de la plaque de montage, et la tenir sur la plaque par "
-                "deux colliers.",
-                "La barre est à {barre_z} mm au-dessus du fond intérieur du coffret "
-                "({barre_sol} m du sol), ses deux départs vers le haut.",
+                "La nourrice se monte en raccords laiton ¾″, au ruban PTFE. Sur la sortie du "
+                "réducteur, de bas en haut : un mamelon, un té réduit (branche ½″ vers la porte, "
+                "pour le manomètre), un mamelon, un second té réduit (branche ½″ à l’opposé "
+                "du pignon, pour la purge), un mamelon et le té égal.",
+                "Le haut du té égal est le départ de la façade. Sur sa branche, tournée à "
+                "l’opposé du pignon, visser le tube fileté de 60 mm puis le coude, vers le haut : "
+                "c’est le départ de l’arrière, à {vannes_ecart} mm de l’autre.",
+                "L’axe de la colonne est à {nourrice_axe} mm de la plaque de montage ; la tenir "
+                "par deux colliers, chacun sur une vis M8 qui traverse la plaque et le fond. "
+                "Mesurer d’abord la pièce serrée : le collier prend de 32 à 36 mm.",
+                "Le té égal et le coude ont leur axe à {barre_z} mm au-dessus du dessous du "
+                "coffret ({barre_sol} m du sol).",
             ),
             pieces=_NOURRICE,
             quincaillerie=(
-                Quincaillerie("Collier de fixation sur la plaque de montage, deux "
-                              f"({_PAS_CHIFFRE_LAVAGE})", None, _fois(2, _n("Nourrice"))),
+                Quincaillerie("Té réduit laiton ¾″ × ½″ × ¾″, deux", "TE-LAITON-34-12",
+                              _fois(2, _n("Nourrice"))),
+                Quincaillerie("Mamelon laiton ¾″, trois dans la colonne", "MAMELON-LAITON-34",
+                              _fois(3, _n("Nourrice"))),
+                Quincaillerie("Tube fileté laiton ¾″ de 60 mm", "MAMELON-LAITON-34x60",
+                              _n("Nourrice")),
+                Quincaillerie("Coude laiton ¾″", "COUDE-LAITON-34", _n("Nourrice")),
+                Quincaillerie("Collier isophonique 32–36 mm, deux", "COLLIER-ISO-33",
+                              _fois(2, _n("Nourrice"))),
+                Quincaillerie("Vis M8×50, une par collier", "INOX-TH-M8x50",
+                              _fois(2, _n("Nourrice"))),
+                Quincaillerie("Rondelle M8, une par collier", "INOX-RONDELLE-M8",
+                              _fois(2, _n("Nourrice"))),
             ),
-            outils=("Ruban PTFE", "Deux clés à molette", "Visseuse", "Niveau à bulle"),
+            outils=("Ruban PTFE", "Deux clés à molette", "Clé plate de 13", "Niveau à bulle"),
             reglage=(
-                "La nourrice est d’aplomb et sa barre de niveau (la bulle au milieu), les "
+                "La nourrice est d’aplomb et son tube de 60 de niveau (la bulle au milieu), les "
                 "deux départs verticaux ; elle ne bouge pas dans ses colliers."
             ),
             vue=Vue(montrees=_NOURRICE, contexte=_REDUCTEUR + _ARRIVEE, cadre=_NOURRICE,
@@ -1039,16 +1305,17 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             consignes=(
                 "Le manomètre (0 à 6 bar, cadran Ø 63) montre la pression réglée par le "
                 "réducteur : on le lit porte ouverte.",
-                "Le visser sur le té de la nourrice, à {manometre_z} mm au-dessus du fond "
-                "intérieur du coffret ({manometre_sol} m du sol), cadran tourné vers la "
+                "Visser la réduction dans la branche du premier té, puis le manomètre dans la "
+                "réduction, à {manometre_z} mm au-dessus du dessous du "
+                "coffret ({manometre_sol} m du sol), cadran tourné vers la "
                 "porte, en serrant par son six-pans, jamais par le boîtier.",
             ),
             pieces=_MANOMETRE,
             quincaillerie=(
-                Quincaillerie("Té et réduction ¼″ du manomètre (fournis avec la nourrice)",
-                              None, _n("Manomètre")),
+                Quincaillerie("Réduction laiton ½″ mâle × ¼″ femelle",
+                              "REDUCTION-LAITON-12-14", _n("Manomètre")),
             ),
-            outils=("Ruban PTFE", "Clé plate de 14"),
+            outils=("Ruban PTFE", "Clé à molette"),
             reglage=(
                 "Sans eau, l’aiguille est sur 0 ; le cadran se lit droit, debout devant la "
                 "porte ouverte."
@@ -1060,14 +1327,10 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             titre="Visser le robinet de purge",
             consignes=(
                 "Le robinet de purge, au point bas de la nourrice, la vide avant le gel.",
-                "Le visser sur son té, à {purge_z} mm au-dessus du fond intérieur du "
-                "coffret ({purge_sol} m du sol), levier tourné vers la porte, et le fermer.",
+                "Le visser par son bout mâle dans la branche du second té, à {purge_z} mm "
+                "au-dessus du dessous du coffret ({purge_sol} m du sol), levier tourné vers la porte, et le fermer.",
             ),
             pieces=_PURGE,
-            quincaillerie=(
-                Quincaillerie("Té ½″ de la purge (fourni avec la nourrice)", None,
-                              _n("Robinet de purge")),
-            ),
             outils=("Ruban PTFE", "Clé à molette"),
             reglage=(
                 "Fermé, le levier est en travers du robinet ; ouvert, dans son axe. Il se "
@@ -1081,15 +1344,21 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             consignes=(
                 "Une vanne à bille motorisée 24 V par zone : elle ouvre ou ferme la ligne de "
                 "sa zone, et ses contacts de position disent au boîtier si elle est ouverte.",
-                "Visser chaque vanne debout sur son départ de la barre, moteur en haut : "
+                "Visser chaque corps de vanne debout sur son départ par un mamelon, sa "
+                "platine vers la porte, puis y emboîter son servomoteur : "
                 "celle de la façade sur le départ le plus proche du pignon, celle de "
                 "l’arrière sur l’autre, {vannes_ecart} mm plus loin.",
-                "Elles se branchent en 24 V au coffret technique, jamais sur le secteur.",
+                "Elles se branchent en 24 V au coffret technique, jamais sur le secteur. Sans "
+                "courant, une vanne reste où elle est : ouverte, elle ne se referme pas seule.",
             ),
             pieces=_VANNES,
             quincaillerie=(
-                Quincaillerie(f"Mamelon laiton ¾″ sous chaque vanne ({_PAS_CHIFFRE_LAVAGE})",
-                              None, _n("Vanne à bille motorisée")),
+                Quincaillerie("Mamelon laiton ¾″, un sous chaque vanne", "MAMELON-LAITON-34",
+                              _n("Vanne à bille motorisée")),
+                Quincaillerie("Servomoteur 24 V, un par vanne", "SERVOMOTEUR-24V-S90",
+                              _n("Vanne à bille motorisée")),
+                Quincaillerie("Câble M12 5 pôles de 5 m, un par servomoteur", "CABLE-M12-5",
+                              _n("Vanne à bille motorisée")),
             ),
             outils=("Ruban PTFE", "Deux clés à molette", "Tournevis d’électricien"),
             reglage=(
@@ -1128,22 +1397,16 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             titre="Visser les raccords des lignes sur les vannes",
             consignes=(
                 "Chaque ligne commence par un raccord à compression PE 25 × ¾″ mâle, vissé "
-                "sur la sortie de sa vanne, qui traverse le dessus du coffret par un "
-                "presse-étoupe.",
-                "Visser chaque raccord sur sa vanne (ruban PTFE), puis serrer le "
-                "presse-étoupe autour de lui.",
+                "sur la sortie de sa vanne (ruban PTFE), dans le coffret. Le tube de la ligne "
+                "y descendra par le presse-étoupe du dessus.",
             ),
             pieces=_RACCORDS,
-            quincaillerie=(
-                Quincaillerie("Presse-étoupe du dessus, un par ligne (fourni avec le coffret)",
-                              None, _n("Raccord de la vanne")),
-            ),
             outils=("Ruban PTFE", "Clé à molette"),
             reglage=(
-                "Les deux raccords sortent droit du dessus du coffret, celui de la façade "
-                "côté pignon ; la pluie ne passe pas autour d’eux (presse-étoupes serrés)."
+                "Chaque raccord est droit, dans l’axe du presse-étoupe au-dessus de lui : un bout "
+                "de tube passé dedans y entre sans forcer."
             ),
-            vue=Vue(montrees=_RACCORDS, contexte=_COFFRET, cadre=_RACCORDS, marge=150,
+            vue=Vue(montrees=_RACCORDS, contexte=_VANNES + _NOURRICE, cadre=_RACCORDS, marge=150,
                     direction=DERRIERE),
         ),
         SousEtape(
@@ -1151,7 +1414,8 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             consignes=(
                 "Les lignes sont en tube polyéthylène PE 25 ; chaque changement de direction "
                 "est un coude à compression. " + _COMPRESSION,
-                "Depuis son raccord, monter droit contre le pignon sur {montee_long} m, "
+                "Enfoncer le tube dans son raccord par le presse-étoupe du dessus du coffret et "
+                "serrer celui-ci, puis monter droit contre le pignon sur {montee_long} m, "
                 "filer vers la façade jusqu’au passage de la ligne, à {passage} cm de la face "
                 "intérieure du mur arrière, et entrer dans l’abri par lui.",
                 "Dedans, monter jusqu’à la hauteur des buses de l’arrière, revenir contre le "
@@ -1163,8 +1427,10 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             ),
             pieces=_LIGNE_ARR,
             quincaillerie=(
-                Quincaillerie(f"Collier de fixation PE 25, tous les 50 cm ({_PAS_CHIFFRE_LAVAGE})",
-                              None, _colliers("Ligne de lavage " + _ARR)),
+                Quincaillerie("Collier clip pour tube Ø 25, tous les 50 cm", "COLLIER-PE-25",
+                              _colliers("Ligne de lavage " + _ARR)),
+                Quincaillerie("Vis inox A2 4×30, une par collier", _VIS_30,
+                              _colliers("Ligne de lavage " + _ARR)),
             ),
             outils=("Coupe-tube PE", "Clé à molette", "Visseuse", "Feutre",
                     "Niveau à bulle", "Mètre ruban", "Escabeau"),
@@ -1179,7 +1445,7 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
         SousEtape(
             titre="Monter la ligne de la façade",
             consignes=(
-                "Même tube, mêmes raccords. Depuis son raccord, monter droit contre le "
+                "Même tube, mêmes raccords. Par son presse-étoupe, depuis son raccord, monter droit contre le "
                 "pignon, filer vers la façade, entrer par le même passage que la ligne de "
                 "l’arrière, puis filer contre le pignon, au-dessus des gaines, jusqu’au "
                 "Couloir.",
@@ -1192,8 +1458,10 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             ),
             pieces=_LIGNE_FAC,
             quincaillerie=(
-                Quincaillerie(f"Collier de fixation PE 25, tous les 50 cm ({_PAS_CHIFFRE_LAVAGE})",
-                              None, _colliers("Ligne de lavage " + _FAC)),
+                Quincaillerie("Collier clip pour tube Ø 25, tous les 50 cm", "COLLIER-PE-25",
+                              _colliers("Ligne de lavage " + _FAC)),
+                Quincaillerie("Vis inox A2 4×30, une par collier", _VIS_30,
+                              _colliers("Ligne de lavage " + _FAC)),
             ),
             outils=("Coupe-tube PE", "Clé à molette", "Visseuse", "Feutre",
                     "Niveau à bulle", "Mètre ruban", "Escabeau"),
@@ -1242,6 +1510,8 @@ def _sous_etapes_lavage() -> tuple[SousEtape, ...]:
             consignes=(
                 "L’adaptateur PA-8S fait la liaison entre la dérivation ½″ du té et la "
                 "buse, et la descend {te_sous} mm sous l’axe de la ligne.",
+                "En essayer un sur un té avant d’acheter les autres : sa page laisse un doute "
+                "entre deux filetages ½″ (BSP ou NPT).",
                 "Le visser à la main sur la dérivation (ruban PTFE sur le filetage du té), "
                 "sans outil.",
             ),
@@ -1306,7 +1576,7 @@ LAVAGE = Guide(
     titre="Lavage",
     introduction=(
         "Ce bloc se monte à l’étape « {etape} », une fois le préau clos et l’intérieur "
-        "doublé. On monte d’abord la nourrice, dans le sens de l’eau : son coffret sur le "
+        "doublé. On fabrique d’abord le coffret de la nourrice, puis on la monte, dans le sens de l’eau : son coffret sur le "
         "pignon technique, l’arrivée depuis le coffret technique, le réducteur, la "
         "nourrice, le manomètre, la purge et les deux vannes ; on règle le réducteur et "
         "on éprouve la nourrice avant de lui raccorder quoi que ce soit. Puis les deux "
@@ -1339,6 +1609,33 @@ def reperes(modele: Modele, guide: Guide) -> dict[str, int]:
     return ordre
 
 
+def reperes_quincaillerie(guide: Guide) -> dict[str, str]:
+    """Le repère de chaque référence de quincaillerie : une lettre, dans
+    l’ordre de première apparition (les pièces ont les chiffres)."""
+    ordre: dict[str, str] = {}
+    for s in guide.sous_etapes:
+        for q in s.quincaillerie:
+            if q.reference:
+                ordre.setdefault(q.reference, chr(ord("A") + len(ordre)))
+    return ordre
+
+
+def fiche(produit: Produit, article, cotes_piece: dict[str, object]) -> dict:
+    """Ce que la page dit du produit réel : son nom, sa fiche, ses cotes de
+    montage, son prix, ou ce qu’il faut demander au devis."""
+    return {
+        "nature": produit.nature,
+        "produit": produit.produit,
+        "vendeur": produit.vendeur,
+        "url": produit.url,
+        "cotes": [c.format(**cotes_piece) for c in produit.cotes],
+        "a_mesurer": [f"{c.format(**cotes_piece)} : {A_MESURER}" for c in produit.a_mesurer],
+        "fabrication": produit.fabrication.format(**cotes_piece),
+        "prix": {"montant_eur": article.prix_unitaire, "unite": article.unite_achat,
+                 "date": article.date_releve.isoformat(), "sur_devis": article.type_fournisseur == "sur devis"},
+    }
+
+
 def vue_svg(guide: Guide, numero: int) -> str:
     return f"{guide.prefixe}-{numero:02d}.svg"
 
@@ -1348,15 +1645,21 @@ def donnees(modele: Modele, guide: Guide) -> dict:
     numeros = reperes(modele, guide)
     valeurs = {"etape": etape(guide).nom, **guide.cotes(modele)}
     bloc = modele.groupe(guide.bloc)
+    prix, produits = table_versionnee(), produits_versionnes()
+    lettres = reperes_quincaillerie(guide)
     liste = []
     for designation, numero in numeros.items():
-        variantes = Counter((p.section, p.longueur_mm) for p in bloc if p.designation == designation)
+        siennes = [p for p in bloc if p.designation == designation]
+        variantes = Counter((p.section, p.longueur_mm) for p in siennes)
+        reference = reference_debit(siennes[0])
         liste.append({
             "repere": numero,
             "designation": designation,
             "quantite": sum(variantes.values()),
             "dimensions": [{"section": s, "longueur_mm": l, "quantite": q}
                            for (s, l), q in sorted(variantes.items(), key=lambda v: (v[0][0], -v[0][1]))],
+            "reference": reference,
+            "fiche": fiche(produits[reference], prix[reference], valeurs),
         })
     sous_etapes = []
     for i, s in enumerate(guide.sous_etapes, start=1):
@@ -1369,7 +1672,11 @@ def donnees(modele: Modele, guide: Guide) -> dict:
             "pieces": [{"repere": numeros[d], "designation": d, "quantite": q}
                        for d, q in sorted(comptes.items(), key=lambda c: numeros[c[0]])],
             "quincaillerie": [{"article": q.article, "reference": q.reference or "",
-                               "quantite": math.ceil(round(q.compte(bloc), 6))}
+                               "repere": lettres.get(q.reference, ""),
+                               "fournie_avec": q.fournie_avec,
+                               "quantite": math.ceil(round(q.compte(bloc), 6)),
+                               "fiche": fiche(produits[q.reference], prix[q.reference], valeurs)
+                               if q.reference else None}
                               for q in s.quincaillerie],
             "outils": list(s.outils),
             "consignes": [c.format(**valeurs) for c in s.consignes],
@@ -1384,6 +1691,12 @@ def donnees(modele: Modele, guide: Guide) -> dict:
         "etape": {"numero": e.numero, "nom": e.nom},
         "introduction": guide.introduction.format(**valeurs),
         "pieces": liste,
+        "quincaillerie": [
+            {"repere": lettre, "reference": reference, "article": prix[reference].article,
+             "quantite": sum(q["quantite"] for s in sous_etapes for q in s["quincaillerie"]
+                             if q["reference"] == reference),
+             "fiche": fiche(produits[reference], prix[reference], valeurs)}
+            for reference, lettre in lettres.items()],
         "sous_etapes": sous_etapes,
     }
 

@@ -5,7 +5,7 @@
     "numero": 18,
     "nom": "Lavage"
   },
-  "introduction": "Ce bloc se monte à l’étape « Lavage », une fois le préau clos et l’intérieur doublé. On monte d’abord la nourrice, dans le sens de l’eau : son coffret sur le pignon technique, l’arrivée depuis le coffret technique, le réducteur, la nourrice, le manomètre, la purge et les deux vannes ; on règle le réducteur et on éprouve la nourrice avant de lui raccorder quoi que ce soit. Puis les deux lignes, une par zone (façade, arrière), leurs tés, leurs bouchons, et enfin les 8 buses. Les vues de la nourrice la montrent coffret ouvert, depuis sa porte ; celles des tés, des adaptateurs et des buses, la première buse de l’arrière.",
+  "introduction": "Ce bloc se monte à l’étape « Lavage », une fois le préau clos et l’intérieur doublé. On fabrique d’abord le coffret de la nourrice, puis on la monte, dans le sens de l’eau : son coffret sur le pignon technique, l’arrivée depuis le coffret technique, le réducteur, la nourrice, le manomètre, la purge et les deux vannes ; on règle le réducteur et on éprouve la nourrice avant de lui raccorder quoi que ce soit. Puis les deux lignes, une par zone (façade, arrière), leurs tés, leurs bouchons, et enfin les 8 buses. Les vues de la nourrice la montrent coffret ouvert, depuis sa porte ; celles des tés, des adaptateurs et des buses, la première buse de l’arrière.",
   "pieces": [
     {
       "repere": 1,
@@ -13,11 +13,30 @@
       "quantite": 1,
       "dimensions": [
         {
-          "section": "Polyester IP66 500×180×200, plaque de montage",
-          "longueur_mm": 500,
+          "section": "Plaques de PVC 10 mm, 520×190×220 hors tout",
+          "longueur_mm": 520,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "PVC-EXPANSE-10",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Plaque de PVC expansé blanc 10 mm, 1 m², découpée",
+        "vendeur": "Plexi Cindar",
+        "url": "https://www.plexi-cindar.com/pvc-expanse/519-pvc-expanse-blanc-10mm-durable.html",
+        "cotes": [
+          "épaisseur 10 mm",
+          "0,55 m² utiles"
+        ],
+        "a_mesurer": [],
+        "fabrication": "2 × 520 × 190 mm (le fond et la porte) ; 2 × 520 × 195 mm (les côtés) ; 2 × 170 × 195 mm (le dessus et le dessous) ; 1 × 500 × 170 mm (la plaque de montage)",
+        "prix": {
+          "montant_eur": 52.4,
+          "unite": "plaque de 1 m²",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 2,
@@ -25,11 +44,33 @@
       "quantite": 1,
       "dimensions": [
         {
-          "section": "Tube PE 25 et raccords",
-          "longueur_mm": 2329,
+          "section": "Tube PE 25",
+          "longueur_mm": 2446,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "TUBE-PE-25",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Tube polyéthylène eau potable Ø25, 16 bar, couronne de 25 m, FITT",
+        "vendeur": "Castorama",
+        "url": "https://www.castorama.fr/tuyau-plymouth-polyethylene-pour-eau-potable-25-mm-l-25-m-fitt/3396048156258_CAFR.prd",
+        "cotes": [
+          "Ø extérieur 25 mm",
+          "16 bar",
+          "couronne de 25 m"
+        ],
+        "a_mesurer": [
+          "épaisseur de la paroi : à mesurer à réception"
+        ],
+        "fabrication": "arrivée 2,45 m, ligne de l’arrière 5,56 m, ligne de la façade 7,69 m",
+        "prix": {
+          "montant_eur": 1.68,
+          "unite": "m",
+          "date": "2026-12-11",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 3,
@@ -38,10 +79,32 @@
       "dimensions": [
         {
           "section": "3/4″, réglé à 2,4 bar",
-          "longueur_mm": 90,
+          "longueur_mm": 94,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "REDUCTEUR-PRESSION-20",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Réducteur de pression à membrane F/F ¾″, Pronorm 104010212",
+        "vendeur": "Plomberie Pro",
+        "url": "https://www.plomberie-pro.com/plomberie/reducteur-de-pression/reducteur/reducteur-de-pression-a-membrane-ff-20-27-pronorm-s104010212a",
+        "cotes": [
+          "¾″ femelle aux deux bouts",
+          "94 mm entre bouts",
+          "129 mm hors tout, bouton Ø 52",
+          "taraudages profonds de 15 mm",
+          "de 1,5 à 5,5 bar"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 49.06,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 4,
@@ -49,11 +112,31 @@
       "quantite": 1,
       "dimensions": [
         {
-          "section": "Collecteur laiton 1″, 2 départs",
-          "longueur_mm": 305,
+          "section": "Raccords laiton 3/4″, 2 départs",
+          "longueur_mm": 259,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "TE-LAITON-34",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Té laiton égal 3 × ¾″ femelle, réf. 0710309",
+        "vendeur": "MCM-Systeme",
+        "url": "https://www.mcm-systeme.de/Messing-T-Stueck-90-3x-Innengewinde-3-4-2644-mm",
+        "cotes": [
+          "¾″ femelle",
+          "63 mm entre bouts, 31,5 de l’axe au bout",
+          "taraudage de 16,3 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 4.57,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 5,
@@ -65,7 +148,30 @@
           "longueur_mm": 63,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "MANOMETRE-63",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Manomètre Ø63, raccord ¼″ arrière, 0 à 6 bar, réf. 8126006006",
+        "vendeur": "MCM-Systeme",
+        "url": "https://www.mcm-systeme.de/Manometer-63-mm-Gehaeuse-Anschluss-1-4-hinten-0-bis-6-bar",
+        "cotes": [
+          "cadran Ø 63 mm",
+          "¼″ mâle à l’arrière",
+          "0 à 6 bar"
+        ],
+        "a_mesurer": [
+          "profondeur : à mesurer à réception",
+          "six-pans de serrage : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 8.21,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 6,
@@ -74,10 +180,30 @@
       "dimensions": [
         {
           "section": "1/2″, à boisseau sphérique",
-          "longueur_mm": 50,
+          "longueur_mm": 45,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "ROBINET-PURGE-15",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Mini-vanne à bille ½″ femelle × mâle, réf. 3052013000",
+        "vendeur": "MCM-Systeme",
+        "url": "https://www.mcm-systeme.de/Messing-Minikugelhahn-IG-x-AG-1-2-2096-mm",
+        "cotes": [
+          "½″ mâle, filet de 12 mm",
+          "longueur 45 mm",
+          "manette à 22 mm de l’axe"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 5.93,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 7,
@@ -85,11 +211,31 @@
       "quantite": 2,
       "dimensions": [
         {
-          "section": "DN20, 24 V, 5 fils",
-          "longueur_mm": 184,
+          "section": "Corps 3/4″ et servomoteur 24 V",
+          "longueur_mm": 58,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "VANNE-BILLE-34",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Corps de vanne à bille laiton ¾″, FSA BM-3_4-X-2W",
+        "vendeur": "FSA",
+        "url": "https://fsa-valve.com/fsavalve/motorkugelhaehne/koerper/messing/2-wege/154/fsa-motorkugelhahn-koerper-messing-3/4-2-wege-pn-20",
+        "cotes": [
+          "¾″ femelle aux deux bouts, DN 20",
+          "58 mm de long, 36 de large, 56 de haut",
+          "10 bar"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 36.9,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 8,
@@ -98,10 +244,32 @@
       "dimensions": [
         {
           "section": "Raccord à compression PE 25 × ¾″ mâle",
-          "longueur_mm": 45,
+          "longueur_mm": 68,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "RACCORD-PE-25-M34",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Raccord à compression 25×¾″ mâle PN16, Poliext 02010040",
+        "vendeur": "DVS Beregnung",
+        "url": "https://dvs-beregnung.de/raccord-avec-ag-25-mm-x-3/4-pn16-pp-fitting-raccord-a-compression-25x3/4-poliext-n-darticle-02010040",
+        "cotes": [
+          "Ø 56 mm",
+          "longueur 81 mm",
+          "¾″ mâle"
+        ],
+        "a_mesurer": [
+          "longueur du filetage : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 2.35,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 9,
@@ -115,37 +283,37 @@
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 2451,
+          "longueur_mm": 2441,
           "quantite": 1
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 1660,
+          "longueur_mm": 1707,
           "quantite": 1
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 1610,
+          "longueur_mm": 1649,
           "quantite": 1
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 1570,
+          "longueur_mm": 1562,
           "quantite": 1
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 780,
+          "longueur_mm": 788,
           "quantite": 1
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 438,
+          "longueur_mm": 440,
           "quantite": 2
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 404,
+          "longueur_mm": 433,
           "quantite": 1
         },
         {
@@ -155,20 +323,42 @@
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 334,
+          "longueur_mm": 340,
           "quantite": 1
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 294,
+          "longueur_mm": 308,
           "quantite": 1
         },
         {
           "section": "Tube PE 25",
-          "longueur_mm": 109,
+          "longueur_mm": 140,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "TUBE-PE-25",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Tube polyéthylène eau potable Ø25, 16 bar, couronne de 25 m, FITT",
+        "vendeur": "Castorama",
+        "url": "https://www.castorama.fr/tuyau-plymouth-polyethylene-pour-eau-potable-25-mm-l-25-m-fitt/3396048156258_CAFR.prd",
+        "cotes": [
+          "Ø extérieur 25 mm",
+          "16 bar",
+          "couronne de 25 m"
+        ],
+        "a_mesurer": [
+          "épaisseur de la paroi : à mesurer à réception"
+        ],
+        "fabrication": "arrivée 2,45 m, ligne de l’arrière 5,56 m, ligne de la façade 7,69 m",
+        "prix": {
+          "montant_eur": 1.68,
+          "unite": "m",
+          "date": "2026-12-11",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 10,
@@ -177,10 +367,31 @@
       "dimensions": [
         {
           "section": "Coude à compression PE 25",
-          "longueur_mm": 60,
+          "longueur_mm": 138,
           "quantite": 11
         }
-      ]
+      ],
+      "reference": "COUDE-PE-25",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Coude à compression 25×25 PN16, Poliext 02080020",
+        "vendeur": "DVS Beregnung",
+        "url": "https://dvs-beregnung.de/angle-25-mm-90-egal-pn16-pp-fitting-connecteur-de-serrage-25x25-poliext-numero-darticle-02080020",
+        "cotes": [
+          "Ø 56 mm",
+          "pour deux tubes Ø 25"
+        ],
+        "a_mesurer": [
+          "longueur de chaque bras depuis l’axe : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 2.69,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 11,
@@ -189,10 +400,32 @@
       "dimensions": [
         {
           "section": "Té à compression PE 25 × ½″ mâle",
-          "longueur_mm": 90,
+          "longueur_mm": 160,
           "quantite": 8
         }
-      ]
+      ],
+      "reference": "TE-PE-25-M12",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Té à compression 25×½″ mâle×25 PN16, Poliext 02150030",
+        "vendeur": "DVS Beregnung",
+        "url": "https://dvs-beregnung.de/t-piece-25-mm-x-1/2-ag-pn16-pp-fitting-connecteur-a-serrage-25x1/2-x25-poliext-numero-darticle-02150030",
+        "cotes": [
+          "Ø 56 mm",
+          "longueur 160 mm, hauteur 112 mm",
+          "dérivation ½″ mâle"
+        ],
+        "a_mesurer": [
+          "longueur du filetage ½″ : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 4.0,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 12,
@@ -201,10 +434,29 @@
       "dimensions": [
         {
           "section": "Bouchon à compression PE 25",
-          "longueur_mm": 40,
+          "longueur_mm": 65,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "BOUCHON-PE-25",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Bouchon à compression Ø25 PN16, Poliext 02070020",
+        "vendeur": "DVS Beregnung",
+        "url": "https://dvs-beregnung.de/end-plug-25-mm-pn16-pp-fitting-clamp-connector-25-poliext-article-no-02070020",
+        "cotes": [
+          "Ø 56 mm",
+          "longueur 65 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 2.35,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 13,
@@ -216,7 +468,28 @@
           "longueur_mm": 104,
           "quantite": 8
         }
-      ]
+      ],
+      "reference": "ADAPTATEUR-RAINBIRD-PA8S",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Adaptateur Rain Bird PA-8S",
+        "vendeur": "Jardinet",
+        "url": "https://www.jardinet.fr/p-2259-adaptateur-pa-8s-rain-bird",
+        "cotes": [
+          "entrée ½″ femelle (15×21)"
+        ],
+        "a_mesurer": [
+          "hauteur : à mesurer à réception",
+          "accord du filetage avec le té : en essayer un d’abord : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 3.19,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 14,
@@ -228,13 +501,649 @@
           "longueur_mm": 25,
           "quantite": 8
         }
-      ]
+      ],
+      "reference": "BUSE-RAINBIRD-8VAN",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Buse Rain Bird 8 VAN à secteur réglable",
+        "vendeur": "DVS Beregnung",
+        "url": "https://dvs-beregnung.de/8-van-buse-de-pulv-erisation-r-eglable-vert-0-360-24-m-a-21-bar",
+        "cotes": [
+          "portée de 1,8 à 2,4 m",
+          "secteur de 0 à 330°",
+          "de 1,0 à 2,1 bar"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 4.1,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    }
+  ],
+  "quincaillerie": [
+    {
+      "repere": "A",
+      "reference": "COLLE-PVC-RIGIDE",
+      "article": "Colle gel pour PVC rigide (Griffon WDF-05)",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Colle gel PVC rigide Griffon WDF-05",
+        "vendeur": "Bricozor",
+        "url": "https://www.bricozor.com/0ac08colle-gel-pvc-rigide-wdf-05.html",
+        "cotes": [
+          "pour PVC rigide, tube et plaque"
+        ],
+        "a_mesurer": [
+          "temps de prise, sur le pot : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 12.2,
+          "unite": "pot",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "B",
+      "reference": "JOINT-EPDM-15x5",
+      "article": "Bande de mousse EPDM adhésive 15×5 mm",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Mousse EPDM noire adhésive 15×5 mm, rouleau de 10 m",
+        "vendeur": "Azur Caoutchouc",
+        "url": "https://www.azur-caoutchouc.com/rouleau-mousse-epdm-noir-adhesif-sur-largeur-15-mm-epaisseur-5-mm-c2x37147005",
+        "cotes": [
+          "largeur 15 mm",
+          "épaisseur 5 mm",
+          "10 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 12.28,
+          "unite": "rouleau de 10 m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "C",
+      "reference": "CHARNIERE-INOX-40",
+      "article": "Charnière carrée inox 304, 40×40, 4 trous Ø4,5",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Charnière carrée inox 304, réf. 2049B",
+        "vendeur": "Accastillage FIPS",
+        "url": "https://accastillage-fips.fr/fr/charniere-carree/13775-charniere-carree-en-inox-304-3701601163138.html",
+        "cotes": [
+          "40 × 40 mm ouverte",
+          "épaisseur 1,5 mm",
+          "4 trous Ø 4,5"
+        ],
+        "a_mesurer": [
+          "entraxes des trous (la page écrit 20 et 24 sans dire entre quoi) : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 2.52,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "D",
+      "reference": "GRENOUILLERE-INOX-90",
+      "article": "Grenouillère inox 304, 90 mm",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Grenouillère inox 304, longueur 90 mm",
+        "vendeur": "Accastillage FIPS",
+        "url": "https://accastillage-fips.fr/fr/fermeture-a-levier/330-grenouillere-l90-en-inox-304.html",
+        "cotes": [
+          "90 × 13,5 mm"
+        ],
+        "a_mesurer": [
+          "entraxe et diamètre des trous : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 4.86,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "E",
+      "reference": "INOX-TH-M4x25",
+      "article": "Vis à métaux M4×25 inox A2, tête hexagonale",
+      "quantite": 20,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à métaux M4×25 inox A2, tête hexagonale, DIN 933, réf. 8412402518",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/vis-metaux-inox-a2-tete-hexagonale-th-din-933/36420-vis-metaux-inox-a2-tete-hexagonale-th-m4x25.html",
+        "cotes": [
+          "M4, longueur sous tête 25 mm",
+          "clé de 7"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 12.24,
+          "unite": "lot de 30",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "F",
+      "reference": "INOX-ECROU-FREIN-M4",
+      "article": "Écrou frein M4 inox A2",
+      "quantite": 20,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Écrou frein M4 inox A2, DIN 985, réf. 8434000418",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36854-ecrou-frein-inox-a2-m4.html",
+        "cotes": [
+          "M4",
+          "hauteur de 5 à 5,3 mm",
+          "serrage de 2,5 à 4 N·m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.44,
+          "unite": "lot de 30",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "G",
+      "reference": "PRESSE-ETOUPE-M40",
+      "article": "Presse-étoupe M40 polyamide IP68, contre-écrou compris, pour 24 à 32 mm",
+      "quantite": 3,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Presse-étoupe M40 polyamide IP68, IMOSCGM40G, lot de 5",
+        "vendeur": "EM Distribution",
+        "url": "https://www.em-distribution.fr/presse-etoupe-pg-ou-iso-et-passage-de-cable/5827-lot-de-5-presse-etoupe-m40-pour-cables-24mm-a-32mm-filetage-iso-etanche-ip68.html",
+        "cotes": [
+          "serre de 24 à 32 mm (tube Ø 25)",
+          "filetage M40",
+          "contre-écrou compris"
+        ],
+        "a_mesurer": [
+          "longueur du filetage : à mesurer à réception",
+          "encombrement du contre-écrou : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 9.19,
+          "unite": "lot de 5",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "H",
+      "reference": "EQUERRE-40x60x60",
+      "article": "Équerre de fixation galvanisée 40×60×60, trous jusqu’à Ø11 (Wovar WV003589)",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Équerre de fixation galvanisée 40×60×60, WV003589",
+        "vendeur": "Wovar",
+        "url": "https://www.wovar.fr/equerre-de-fixation-galvanisee-40-x-60-x-60-mm/",
+        "cotes": [
+          "40 mm de large, ailes de 60 mm",
+          "15 trous Ø 4, 6, 9 et 11 mm",
+          "une fente de 11 × 30 mm"
+        ],
+        "a_mesurer": [
+          "épaisseur de la tôle : à mesurer à réception",
+          "position des trous : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 0.69,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "I",
+      "reference": "VIS-INOX-6x100",
+      "article": "Vis inox A2 6×100, tête fraisée T25",
+      "quantite": 4,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à bois inox A2 6×100, tête fraisée Torx T25, réf. 8231610018",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/vba-vis-bois-agglo-tete-fraisee-tf-torx-filetage-partiel-inox-a2-doc-8231/17691-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-6x100-filetee-sur-60-torx-t25.html",
+        "cotes": [
+          "Ø 6 mm, longueur 100 mm",
+          "filetée sur 60 mm",
+          "boîte de 100"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 18.0,
+          "unite": "boîte de 100",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "J",
+      "reference": "RACCORD-PE-25-M34",
+      "article": "Raccord à compression PE 25 × ¾″ mâle, PN16",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Raccord à compression 25×¾″ mâle PN16, Poliext 02010040",
+        "vendeur": "DVS Beregnung",
+        "url": "https://dvs-beregnung.de/raccord-avec-ag-25-mm-x-3/4-pn16-pp-fitting-raccord-a-compression-25x3/4-poliext-n-darticle-02010040",
+        "cotes": [
+          "Ø 56 mm",
+          "longueur 81 mm",
+          "¾″ mâle"
+        ],
+        "a_mesurer": [
+          "longueur du filetage : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 2.35,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "K",
+      "reference": "ATTACHE-UV-9x185",
+      "article": "Collier de serrage noir 9×185 mm résistant aux UV",
+      "quantite": 5,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Colliers de fixation noirs 9×185 mm, lot de 100",
+        "vendeur": "Brico Dépôt",
+        "url": "https://www.bricodepot.fr/p/3606489505974/lot-de-100-colliers-de-fixation-noir-9-x-185-mm",
+        "cotes": [
+          "largeur 9 mm",
+          "longueur 185 mm",
+          "résistant aux UV"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 13.9,
+          "unite": "lot de 100",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "L",
+      "reference": "RUBAN-PTFE",
+      "article": "Ruban PTFE 12 mm × 12 m",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Ruban d’étanchéité PTFE TA245",
+        "vendeur": "Brico Dépôt",
+        "url": "https://www.bricodepot.fr/p/3663602932369/ruban-d-etancheite-12mm-x12m-ta245",
+        "cotes": [
+          "largeur 12 mm",
+          "longueur 12 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.0,
+          "unite": "rouleau",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "M",
+      "reference": "TE-LAITON-34-12",
+      "article": "Té laiton réduit 3/4″ × 1/2″ × 3/4″ femelle",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Té laiton réduit ¾″ × ½″ × ¾″ femelle, réf. 068323",
+        "vendeur": "MCM-Systeme",
+        "url": "https://www.mcm-systeme.de/Messing-T-Stueck-reduziert-3-4-x-1-2-x-3-4",
+        "cotes": [
+          "48 mm entre bouts",
+          "branche ½″ femelle, à 25 mm de l’axe"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 4.55,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "N",
+      "reference": "MAMELON-LAITON-34",
+      "article": "Mamelon laiton 3/4″ mâle, 29 mm",
+      "quantite": 5,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Mamelon laiton ¾″ mâle, réf. 0710379",
+        "vendeur": "MCM-Systeme",
+        "url": "https://www.mcm-systeme.de/Messing-Doppelnippel-3-4-2644-mm",
+        "cotes": [
+          "¾″ mâle",
+          "longueur 29 mm, filets de 13 mm",
+          "clé de 28"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.76,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "O",
+      "reference": "MAMELON-LAITON-34x60",
+      "article": "Tube fileté laiton 3/4″ mâle, 60 mm",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Tube fileté laiton ¾″ × 60 mm, réf. 0701822",
+        "vendeur": "MCM-Systeme",
+        "url": "https://www.mcm-systeme.de/Messing-Rohrnippel-3-4-2644-mm-x-60-mm",
+        "cotes": [
+          "¾″ mâle",
+          "longueur 60 mm",
+          "filets de 16 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 7.76,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "P",
+      "reference": "COUDE-LAITON-34",
+      "article": "Coude laiton 3/4″ femelle",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Coude laiton 90° 2 × ¾″ femelle, réf. 0710287",
+        "vendeur": "MCM-Systeme",
+        "url": "https://www.mcm-systeme.de/Messing-Winkel-90-2x-Innengewinde-3-4-2644-mm",
+        "cotes": [
+          "¾″ femelle",
+          "31,5 mm de l’axe au bout",
+          "taraudage de 16,3 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 3.59,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "Q",
+      "reference": "COLLIER-ISO-33",
+      "article": "Collier isophonique 32 à 36 mm, embase M8",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Collier isophonique série lourde 1″, réf. d810336a",
+        "vendeur": "Plomberie Pro",
+        "url": "https://www.plomberie-pro.com/plomberie/fixation-et-support/fixation-tube/collier-isophonique-serie-lourde-o1-vendu-a-l-unite-d810336a",
+        "cotes": [
+          "serre de 32 à 36 mm",
+          "embase taraudée M8 et M10"
+        ],
+        "a_mesurer": [
+          "distance de l’embase à l’axe : à mesurer à réception",
+          "diamètre de la pièce serrée : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.1,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "R",
+      "reference": "INOX-TH-M8x50",
+      "article": "Boulon M8×50 inox A2, tête hexagonale, sans écrou",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à métaux M8×50 inox A2, tête hexagonale, DIN 931, réf. 8409805018",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18782-2614520-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x50.html",
+        "cotes": [
+          "M8, longueur sous tête 50 mm",
+          "clé de 13"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 4.44,
+          "unite": "lot de 10",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "S",
+      "reference": "INOX-RONDELLE-M8",
+      "article": "Rondelle large M8×22×1,5 inox A2",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Rondelle large M8×22×1,5 inox A2",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/36945-2538174-rondelle-plate-m8x22x15-l-inox-a2.html",
+        "cotes": [
+          "pour M8",
+          "Ø extérieur 22 mm",
+          "épaisseur 1,5 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.44,
+          "unite": "lot de 30",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "T",
+      "reference": "REDUCTION-LAITON-12-14",
+      "article": "Réduction laiton 1/2″ mâle × 1/4″ femelle",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Réduction laiton ½″ mâle × ¼″ femelle, réf. 0710328",
+        "vendeur": "MCM-Systeme",
+        "url": "https://www.mcm-systeme.de/Messing-Reduzierstueck-1-2-2096-mm-x-1-4-1316-mm",
+        "cotes": [
+          "½″ mâle, ¼″ femelle",
+          "longueur 21 mm",
+          "clé de 23"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.38,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "U",
+      "reference": "SERVOMOTEUR-24V-S90",
+      "article": "Servomoteur 24 V à retour de position pour vanne à bille (FSA B-HEAD-S90P-24LM5FS)",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Servomoteur 24 V continu à retour de position, FSA B-HEAD-S90P-24LM5FS",
+        "vendeur": "FSA",
+        "url": "https://fsa-valve.com/fsavalve/motorkugelhaehne/antriebe/antriebe-1/1323/fsa-motorkugelhahn-antrieb-24v-dc-richtungskontrolle-mutter-messing-led-m12x1-5-pol-spannungssignal",
+        "cotes": [
+          "82 × 65 × 85 mm",
+          "24 V continu, 7 s",
+          "connecteur M12 5 pôles",
+          "reste en place sans courant"
+        ],
+        "a_mesurer": [
+          "hauteur une fois monté sur le corps : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 74.9,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "V",
+      "reference": "CABLE-M12-5",
+      "article": "Câble M12 5 pôles, 5 m (FSA K-M12G-5-SC-5.0)",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Câble M12 5 pôles, 5 m, FSA K-M12G-5-SC-5.0",
+        "vendeur": "FSA",
+        "url": "https://fsa-valve.com/anschlusskabel-m12/5-polig-5-m/",
+        "cotes": [
+          "longueur 5 m",
+          "M12 5 pôles"
+        ],
+        "a_mesurer": [
+          "rôle de chacun des cinq fils, à demander au vendeur : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 37.9,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "W",
+      "reference": "COLLIER-PE-25",
+      "article": "Collier clip à visser pour tube Ø25 (VDL)",
+      "quantite": 32,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Collier clip VDL pour tube Ø25, ALP000228",
+        "vendeur": "Water Concept",
+        "url": "https://www.waterconcept.fr/tube-et-fixation-25-mm-pvc-pression/50-collier-clips-pour-tube-25-mm.html",
+        "cotes": [
+          "tube Ø 25 mm",
+          "un trou de vis central"
+        ],
+        "a_mesurer": [
+          "diamètre du trou de vis : à mesurer à réception",
+          "distance du mur à l’axe du tube : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.55,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "X",
+      "reference": "VIS-INOX-4x30",
+      "article": "Vis inox A2 4×30, tête fraisée TX20",
+      "quantite": 32,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à bois inox A2 4×30, tête fraisée TX20, boîte de 200",
+        "vendeur": "Idéa Bois",
+        "url": "https://www.idea-bois.com/art-vis-a2-inox-4x30-mm-tx20-t-te-frais-e-bo-te-de-200-3594.htm",
+        "cotes": [
+          "Ø 4 mm, longueur 30 mm",
+          "filetée sur 18 mm",
+          "tête Ø 8 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 6.74,
+          "unite": "boîte de 200",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     }
   ],
   "sous_etapes": [
     {
       "numero": 1,
-      "titre": "Fixer le coffret de la nourrice",
+      "titre": "Fabriquer le coffret de la nourrice",
       "pose": true,
       "pieces": [
         {
@@ -245,9 +1154,330 @@
       ],
       "quincaillerie": [
         {
-          "article": "Équerre galvanisée et ses vis inox, deux pour le coffret (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 2
+          "article": "Colle pour PVC rigide",
+          "reference": "COLLE-PVC-RIGIDE",
+          "repere": "A",
+          "fournie_avec": "",
+          "quantite": 1,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Colle gel PVC rigide Griffon WDF-05",
+            "vendeur": "Bricozor",
+            "url": "https://www.bricozor.com/0ac08colle-gel-pvc-rigide-wdf-05.html",
+            "cotes": [
+              "pour PVC rigide, tube et plaque"
+            ],
+            "a_mesurer": [
+              "temps de prise, sur le pot : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 12.2,
+              "unite": "pot",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Joint en mousse EPDM 15×5",
+          "reference": "JOINT-EPDM-15x5",
+          "repere": "B",
+          "fournie_avec": "",
+          "quantite": 1,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Mousse EPDM noire adhésive 15×5 mm, rouleau de 10 m",
+            "vendeur": "Azur Caoutchouc",
+            "url": "https://www.azur-caoutchouc.com/rouleau-mousse-epdm-noir-adhesif-sur-largeur-15-mm-epaisseur-5-mm-c2x37147005",
+            "cotes": [
+              "largeur 15 mm",
+              "épaisseur 5 mm",
+              "10 m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 12.28,
+              "unite": "rouleau de 10 m",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Charnière inox 40×40, deux",
+          "reference": "CHARNIERE-INOX-40",
+          "repere": "C",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Charnière carrée inox 304, réf. 2049B",
+            "vendeur": "Accastillage FIPS",
+            "url": "https://accastillage-fips.fr/fr/charniere-carree/13775-charniere-carree-en-inox-304-3701601163138.html",
+            "cotes": [
+              "40 × 40 mm ouverte",
+              "épaisseur 1,5 mm",
+              "4 trous Ø 4,5"
+            ],
+            "a_mesurer": [
+              "entraxes des trous (la page écrit 20 et 24 sans dire entre quoi) : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 2.52,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Grenouillère inox, deux",
+          "reference": "GRENOUILLERE-INOX-90",
+          "repere": "D",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Grenouillère inox 304, longueur 90 mm",
+            "vendeur": "Accastillage FIPS",
+            "url": "https://accastillage-fips.fr/fr/fermeture-a-levier/330-grenouillere-l90-en-inox-304.html",
+            "cotes": [
+              "90 × 13,5 mm"
+            ],
+            "a_mesurer": [
+              "entraxe et diamètre des trous : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 4.86,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis M4×25, quatre par charnière et par grenouillère",
+          "reference": "INOX-TH-M4x25",
+          "repere": "E",
+          "fournie_avec": "",
+          "quantite": 16,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à métaux M4×25 inox A2, tête hexagonale, DIN 933, réf. 8412402518",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vis-metaux-inox-a2-tete-hexagonale-th-din-933/36420-vis-metaux-inox-a2-tete-hexagonale-th-m4x25.html",
+            "cotes": [
+              "M4, longueur sous tête 25 mm",
+              "clé de 7"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 12.24,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Écrou frein M4, un par vis",
+          "reference": "INOX-ECROU-FREIN-M4",
+          "repere": "F",
+          "fournie_avec": "",
+          "quantite": 16,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Écrou frein M4 inox A2, DIN 985, réf. 8434000418",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36854-ecrou-frein-inox-a2-m4.html",
+            "cotes": [
+              "M4",
+              "hauteur de 5 à 5,3 mm",
+              "serrage de 2,5 à 4 N·m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Presse-étoupe M40, un pour l’arrivée et un par ligne",
+          "reference": "PRESSE-ETOUPE-M40",
+          "repere": "G",
+          "fournie_avec": "",
+          "quantite": 3,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Presse-étoupe M40 polyamide IP68, IMOSCGM40G, lot de 5",
+            "vendeur": "EM Distribution",
+            "url": "https://www.em-distribution.fr/presse-etoupe-pg-ou-iso-et-passage-de-cable/5827-lot-de-5-presse-etoupe-m40-pour-cables-24mm-a-32mm-filetage-iso-etanche-ip68.html",
+            "cotes": [
+              "serre de 24 à 32 mm (tube Ø 25)",
+              "filetage M40",
+              "contre-écrou compris"
+            ],
+            "a_mesurer": [
+              "longueur du filetage : à mesurer à réception",
+              "encombrement du contre-écrou : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 9.19,
+              "unite": "lot de 5",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        }
+      ],
+      "outils": [
+        "Scie circulaire à lame fine",
+        "Scie cloche Ø 40",
+        "Perceuse et foret Ø 4,5",
+        "Serre-joints",
+        "Clés plates de 7",
+        "Équerre"
+      ],
+      "consignes": [
+        "Aucun coffret du commerce n’est à la fois assez étroit et assez haut : il se fait en plaques de PVC expansé de 10 mm, 520 × 190 × 220 mm hors tout (hauteur × largeur × profondeur).",
+        "Découper dans la plaque de 1 m² : 2 × 520 × 190 mm (le fond et la porte) ; 2 × 520 × 195 mm (les côtés) ; 2 × 170 × 195 mm (le dessus et le dessous) ; 1 × 500 × 170 mm (la plaque de montage).",
+        "Coller les deux côtés, le dessus et le dessous sur le fond, puis la plaque de montage à plat contre le fond, à l’intérieur. Serrer et laisser prendre le temps écrit sur le pot.",
+        "Percer à la scie cloche Ø 40 un trou dans le dessous, à 50 mm du flanc côté pignon, et deux dans le dessus, à 50 et 140 mm de ce flanc, tous à 65 mm du dos du coffret. Y serrer un presse-étoupe par son contre-écrou.",
+        "Boulonner la porte sur ses deux charnières et ses deux grenouillères, puis coller le joint en mousse sur elle, en regard du bord du coffret."
+      ],
+      "reglage": "Porte fermée, le joint est écrasé tout autour : une feuille de papier prise dedans ne glisse pas. Un arrosage du dessus et de la porte au jet ne laisse aucune goutte à l’intérieur.",
+      "vue": "/plans/guide-lavage-01.svg",
+      "reperes": [
+        1
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Fixer le coffret de la nourrice",
+      "pose": false,
+      "pieces": [
+        {
+          "repere": 1,
+          "designation": "Coffret de la nourrice",
+          "quantite": 1
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Équerre galvanisée, deux pour le coffret",
+          "reference": "EQUERRE-40x60x60",
+          "repere": "H",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Équerre de fixation galvanisée 40×60×60, WV003589",
+            "vendeur": "Wovar",
+            "url": "https://www.wovar.fr/equerre-de-fixation-galvanisee-40-x-60-x-60-mm/",
+            "cotes": [
+              "40 mm de large, ailes de 60 mm",
+              "15 trous Ø 4, 6, 9 et 11 mm",
+              "une fente de 11 × 30 mm"
+            ],
+            "a_mesurer": [
+              "épaisseur de la tôle : à mesurer à réception",
+              "position des trous : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 0.69,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis inox A2 6×100, deux par équerre, dans l’ossature",
+          "reference": "VIS-INOX-6x100",
+          "repere": "I",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 6×100, tête fraisée Torx T25, réf. 8231610018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vba-vis-bois-agglo-tete-fraisee-tf-torx-filetage-partiel-inox-a2-doc-8231/17691-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-6x100-filetee-sur-60-torx-t25.html",
+            "cotes": [
+              "Ø 6 mm, longueur 100 mm",
+              "filetée sur 60 mm",
+              "boîte de 100"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 18.0,
+              "unite": "boîte de 100",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis M4×25, deux par équerre, dans le flanc du coffret",
+          "reference": "INOX-TH-M4x25",
+          "repere": "E",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à métaux M4×25 inox A2, tête hexagonale, DIN 933, réf. 8412402518",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vis-metaux-inox-a2-tete-hexagonale-th-din-933/36420-vis-metaux-inox-a2-tete-hexagonale-th-m4x25.html",
+            "cotes": [
+              "M4, longueur sous tête 25 mm",
+              "clé de 7"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 12.24,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Écrou frein M4, un par vis",
+          "reference": "INOX-ECROU-FREIN-M4",
+          "repere": "F",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Écrou frein M4 inox A2, DIN 985, réf. 8434000418",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36854-ecrou-frein-inox-a2-m4.html",
+            "cotes": [
+              "M4",
+              "hauteur de 5 à 5,3 mm",
+              "serrage de 2,5 à 4 N·m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -256,18 +1486,18 @@
         "Mètre ruban et crayon"
       ],
       "consignes": [
-        "Le coffret étanche (500 × 180 × 200 mm, hauteur × largeur × profondeur) se fixe debout sur le mur du pignon technique, dans son angle arrière, derrière l’abri et hors de l’enclos : on l’ouvre debout depuis le sol, sans console devant soi.",
-        "Visser deux équerres sur le bardage, dans l’ossature du pignon, l’une en haut, l’autre en bas, et y visser le flanc du coffret, à 5 mm du bardage, sa porte tournée vers l’arrière de l’abri.",
+        "Le coffret se fixe debout sur le mur du pignon technique, dans son angle arrière, derrière l’abri et hors de l’enclos : on l’ouvre debout depuis le sol, sans console devant soi.",
+        "Visser deux équerres sur le bardage, dans l’ossature du pignon, l’une en haut, l’autre en bas (6×100), et y boulonner le flanc du coffret (M4×25), à 5 mm du bardage, sa porte tournée vers l’arrière de l’abri.",
         "Son dessous est à 32 cm au-dessus de la PHE (0,82 m du sol), son fond à 10 mm au-delà de la rive arrière du dernier bac de rétention : il ne touche ni la console ni le tapis."
       ],
       "reglage": "Le coffret est d’aplomb (la bulle au milieu sur son flanc) et ne bouge pas quand on tire sa porte ; la porte s’ouvre en grand sans toucher le bardage, et le coffret ne dépasse pas de la face du préau.",
-      "vue": "/plans/guide-lavage-01.svg",
+      "vue": "/plans/guide-lavage-02.svg",
       "reperes": [
         1
       ]
     },
     {
-      "numero": 2,
+      "numero": 3,
       "titre": "Amener l’arrivée d’eau",
       "pose": true,
       "pieces": [
@@ -279,41 +1509,80 @@
       ],
       "quincaillerie": [
         {
-          "article": "Presse-étoupe du fond (fourni avec le coffret)",
-          "reference": "",
-          "quantite": 1
+          "article": "Raccord à compression PE 25 × ¾″ mâle, un à chaque bout",
+          "reference": "RACCORD-PE-25-M34",
+          "repere": "J",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Raccord à compression 25×¾″ mâle PN16, Poliext 02010040",
+            "vendeur": "DVS Beregnung",
+            "url": "https://dvs-beregnung.de/raccord-avec-ag-25-mm-x-3/4-pn16-pp-fitting-raccord-a-compression-25x3/4-poliext-n-darticle-02010040",
+            "cotes": [
+              "Ø 56 mm",
+              "longueur 81 mm",
+              "¾″ mâle"
+            ],
+            "a_mesurer": [
+              "longueur du filetage : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 2.35,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         },
         {
-          "article": "Raccord à compression PE 25 × ¾″ mâle, un à chaque bout (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 2
-        },
-        {
-          "article": "Collier de fixation PE 25, tous les 50 cm (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 5
+          "article": "Attache résistante aux UV, tous les 50 cm",
+          "reference": "ATTACHE-UV-9x185",
+          "repere": "K",
+          "fournie_avec": "",
+          "quantite": 5,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Colliers de fixation noirs 9×185 mm, lot de 100",
+            "vendeur": "Brico Dépôt",
+            "url": "https://www.bricodepot.fr/p/3606489505974/lot-de-100-colliers-de-fixation-noir-9-x-185-mm",
+            "cotes": [
+              "largeur 9 mm",
+              "longueur 185 mm",
+              "résistant aux UV"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 13.9,
+              "unite": "lot de 100",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
         "Coupe-tube PE",
         "Clé à molette",
         "Feutre",
-        "Visseuse"
+        "Pince coupante"
       ],
       "consignes": [
-        "L’arrivée est un tube PE 25 de 2,33 m qui part du dos du coffret technique, où sont la vanne générale et le compteur. La vanne générale reste fermée jusqu’au réglage du réducteur.",
+        "L’arrivée est un tube PE 25 de 2,45 m qui part du dos du coffret technique, où sont la vanne générale et le compteur. La vanne générale reste fermée jusqu’au réglage du réducteur.",
         "Le faire passer au-dessus du plateau et des bras, 40 mm sous le coffret de la nourrice, puis le faire entrer par le presse-étoupe du fond du coffret, droit jusqu’au réducteur.",
         "Couper le tube d’équerre au coupe-tube, ébavurer l’intérieur, marquer au feutre la profondeur d’emboîtement du raccord, puis enfoncer le tube à travers l’écrou jusqu’au trait et serrer l’écrou à la main, puis d’un quart de tour à la clé.",
-        "Le fixer tous les 50 cm avec un collier."
+        "L’attacher au caillebotis du plateau et aux bras tous les 50 cm."
       ],
       "reglage": "Le tube ne fait aucun pli ni point haut entre les deux coffrets, et le presse-étoupe serré tient le tube : il ne glisse pas quand on le tire.",
-      "vue": "/plans/guide-lavage-02.svg",
+      "vue": "/plans/guide-lavage-03.svg",
       "reperes": [
         2
       ]
     },
     {
-      "numero": 3,
+      "numero": 4,
       "titre": "Monter le réducteur de pression",
       "pose": true,
       "pieces": [
@@ -323,23 +1592,48 @@
           "quantite": 1
         }
       ],
-      "quincaillerie": [],
+      "quincaillerie": [
+        {
+          "article": "Ruban PTFE, deux rouleaux pour tout le lavage",
+          "reference": "RUBAN-PTFE",
+          "repere": "L",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Ruban d’étanchéité PTFE TA245",
+            "vendeur": "Brico Dépôt",
+            "url": "https://www.bricodepot.fr/p/3663602932369/ruban-d-etancheite-12mm-x12m-ta245",
+            "cotes": [
+              "largeur 12 mm",
+              "longueur 12 m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.0,
+              "unite": "rouleau",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        }
+      ],
       "outils": [
-        "Ruban PTFE",
         "Deux clés à molette"
       ],
       "consignes": [
-        "Le réducteur abaisse la pression du réseau à celle que demandent les buses. Il se monte debout au bout de l’arrivée, son corps à partir de 25 mm au-dessus du fond intérieur du coffret.",
+        "Le réducteur abaisse la pression du réseau à celle que demandent les buses. Il se monte debout au bout de l’arrivée, son corps à partir de 100 mm au-dessus du dessous du coffret.",
         "Garnir ses filetages de ruban PTFE (cinq tours dans le sens du vissage), le visser sur le raccord de l’arrivée, la flèche de son corps vers le haut, dans le sens de l’eau, et sa vis de réglage tournée vers la porte."
       ],
       "reglage": "La flèche monte, dans le sens de l’eau, et la vis de réglage se tourne à la main depuis la porte ouverte.",
-      "vue": "/plans/guide-lavage-03.svg",
+      "vue": "/plans/guide-lavage-04.svg",
       "reperes": [
         3
       ]
     },
     {
-      "numero": 4,
+      "numero": 5,
       "titre": "Monter la nourrice",
       "pose": true,
       "pieces": [
@@ -351,30 +1645,208 @@
       ],
       "quincaillerie": [
         {
-          "article": "Collier de fixation sur la plaque de montage, deux (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 2
+          "article": "Té réduit laiton ¾″ × ½″ × ¾″, deux",
+          "reference": "TE-LAITON-34-12",
+          "repere": "M",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Té laiton réduit ¾″ × ½″ × ¾″ femelle, réf. 068323",
+            "vendeur": "MCM-Systeme",
+            "url": "https://www.mcm-systeme.de/Messing-T-Stueck-reduziert-3-4-x-1-2-x-3-4",
+            "cotes": [
+              "48 mm entre bouts",
+              "branche ½″ femelle, à 25 mm de l’axe"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 4.55,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Mamelon laiton ¾″, trois dans la colonne",
+          "reference": "MAMELON-LAITON-34",
+          "repere": "N",
+          "fournie_avec": "",
+          "quantite": 3,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Mamelon laiton ¾″ mâle, réf. 0710379",
+            "vendeur": "MCM-Systeme",
+            "url": "https://www.mcm-systeme.de/Messing-Doppelnippel-3-4-2644-mm",
+            "cotes": [
+              "¾″ mâle",
+              "longueur 29 mm, filets de 13 mm",
+              "clé de 28"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.76,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Tube fileté laiton ¾″ de 60 mm",
+          "reference": "MAMELON-LAITON-34x60",
+          "repere": "O",
+          "fournie_avec": "",
+          "quantite": 1,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Tube fileté laiton ¾″ × 60 mm, réf. 0701822",
+            "vendeur": "MCM-Systeme",
+            "url": "https://www.mcm-systeme.de/Messing-Rohrnippel-3-4-2644-mm-x-60-mm",
+            "cotes": [
+              "¾″ mâle",
+              "longueur 60 mm",
+              "filets de 16 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 7.76,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Coude laiton ¾″",
+          "reference": "COUDE-LAITON-34",
+          "repere": "P",
+          "fournie_avec": "",
+          "quantite": 1,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Coude laiton 90° 2 × ¾″ femelle, réf. 0710287",
+            "vendeur": "MCM-Systeme",
+            "url": "https://www.mcm-systeme.de/Messing-Winkel-90-2x-Innengewinde-3-4-2644-mm",
+            "cotes": [
+              "¾″ femelle",
+              "31,5 mm de l’axe au bout",
+              "taraudage de 16,3 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 3.59,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Collier isophonique 32–36 mm, deux",
+          "reference": "COLLIER-ISO-33",
+          "repere": "Q",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Collier isophonique série lourde 1″, réf. d810336a",
+            "vendeur": "Plomberie Pro",
+            "url": "https://www.plomberie-pro.com/plomberie/fixation-et-support/fixation-tube/collier-isophonique-serie-lourde-o1-vendu-a-l-unite-d810336a",
+            "cotes": [
+              "serre de 32 à 36 mm",
+              "embase taraudée M8 et M10"
+            ],
+            "a_mesurer": [
+              "distance de l’embase à l’axe : à mesurer à réception",
+              "diamètre de la pièce serrée : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.1,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis M8×50, une par collier",
+          "reference": "INOX-TH-M8x50",
+          "repere": "R",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à métaux M8×50 inox A2, tête hexagonale, DIN 931, réf. 8409805018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-din-931-iso-4014-din931iso4014vs4109vs0100/18782-2614520-corps-de-boulon-filetage-partiel-inox-a2-tete-hexagonale-th-m8x50.html",
+            "cotes": [
+              "M8, longueur sous tête 50 mm",
+              "clé de 13"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 4.44,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Rondelle M8, une par collier",
+          "reference": "INOX-RONDELLE-M8",
+          "repere": "S",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Rondelle large M8×22×1,5 inox A2",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/36945-2538174-rondelle-plate-m8x22x15-l-inox-a2.html",
+            "cotes": [
+              "pour M8",
+              "Ø extérieur 22 mm",
+              "épaisseur 1,5 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
         "Ruban PTFE",
         "Deux clés à molette",
-        "Visseuse",
+        "Clé plate de 13",
         "Niveau à bulle"
       ],
       "consignes": [
-        "La nourrice est un collecteur en laiton 1″ debout sur le réducteur, terminé par une barre à deux départs : un par zone de lavage.",
-        "La visser sur la sortie du réducteur (ruban PTFE), son axe à 45 mm de la plaque de montage, et la tenir sur la plaque par deux colliers.",
-        "La barre est à 280 mm au-dessus du fond intérieur du coffret (1,10 m du sol), ses deux départs vers le haut."
+        "La nourrice se monte en raccords laiton ¾″, au ruban PTFE. Sur la sortie du réducteur, de bas en haut : un mamelon, un té réduit (branche ½″ vers la porte, pour le manomètre), un mamelon, un second té réduit (branche ½″ à l’opposé du pignon, pour la purge), un mamelon et le té égal.",
+        "Le haut du té égal est le départ de la façade. Sur sa branche, tournée à l’opposé du pignon, visser le tube fileté de 60 mm puis le coude, vers le haut : c’est le départ de l’arrière, à 91 mm de l’autre.",
+        "L’axe de la colonne est à 45 mm de la plaque de montage ; la tenir par deux colliers, chacun sur une vis M8 qui traverse la plaque et le fond. Mesurer d’abord la pièce serrée : le collier prend de 32 à 36 mm.",
+        "Le té égal et le coude ont leur axe à 330,5 mm au-dessus du dessous du coffret (1,15 m du sol)."
       ],
-      "reglage": "La nourrice est d’aplomb et sa barre de niveau (la bulle au milieu), les deux départs verticaux ; elle ne bouge pas dans ses colliers.",
-      "vue": "/plans/guide-lavage-04.svg",
+      "reglage": "La nourrice est d’aplomb et son tube de 60 de niveau (la bulle au milieu), les deux départs verticaux ; elle ne bouge pas dans ses colliers.",
+      "vue": "/plans/guide-lavage-05.svg",
       "reperes": [
         4
       ]
     },
     {
-      "numero": 5,
+      "numero": 6,
       "titre": "Visser le manomètre",
       "pose": true,
       "pieces": [
@@ -386,27 +1858,48 @@
       ],
       "quincaillerie": [
         {
-          "article": "Té et réduction ¼″ du manomètre (fournis avec la nourrice)",
-          "reference": "",
-          "quantite": 1
+          "article": "Réduction laiton ½″ mâle × ¼″ femelle",
+          "reference": "REDUCTION-LAITON-12-14",
+          "repere": "T",
+          "fournie_avec": "",
+          "quantite": 1,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Réduction laiton ½″ mâle × ¼″ femelle, réf. 0710328",
+            "vendeur": "MCM-Systeme",
+            "url": "https://www.mcm-systeme.de/Messing-Reduzierstueck-1-2-2096-mm-x-1-4-1316-mm",
+            "cotes": [
+              "½″ mâle, ¼″ femelle",
+              "longueur 21 mm",
+              "clé de 23"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.38,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
         "Ruban PTFE",
-        "Clé plate de 14"
+        "Clé à molette"
       ],
       "consignes": [
         "Le manomètre (0 à 6 bar, cadran Ø 63) montre la pression réglée par le réducteur : on le lit porte ouverte.",
-        "Le visser sur le té de la nourrice, à 150 mm au-dessus du fond intérieur du coffret (0,97 m du sol), cadran tourné vers la porte, en serrant par son six-pans, jamais par le boîtier."
+        "Visser la réduction dans la branche du premier té, puis le manomètre dans la réduction, à 221 mm au-dessus du dessous du coffret (1,04 m du sol), cadran tourné vers la porte, en serrant par son six-pans, jamais par le boîtier."
       ],
       "reglage": "Sans eau, l’aiguille est sur 0 ; le cadran se lit droit, debout devant la porte ouverte.",
-      "vue": "/plans/guide-lavage-05.svg",
+      "vue": "/plans/guide-lavage-06.svg",
       "reperes": [
         5
       ]
     },
     {
-      "numero": 6,
+      "numero": 7,
       "titre": "Visser le robinet de purge",
       "pose": true,
       "pieces": [
@@ -416,29 +1909,23 @@
           "quantite": 1
         }
       ],
-      "quincaillerie": [
-        {
-          "article": "Té ½″ de la purge (fourni avec la nourrice)",
-          "reference": "",
-          "quantite": 1
-        }
-      ],
+      "quincaillerie": [],
       "outils": [
         "Ruban PTFE",
         "Clé à molette"
       ],
       "consignes": [
         "Le robinet de purge, au point bas de la nourrice, la vide avant le gel.",
-        "Le visser sur son té, à 200 mm au-dessus du fond intérieur du coffret (1,02 m du sol), levier tourné vers la porte, et le fermer."
+        "Le visser par son bout mâle dans la branche du second té, à 272 mm au-dessus du dessous du coffret (1,09 m du sol), levier tourné vers la porte, et le fermer."
       ],
       "reglage": "Fermé, le levier est en travers du robinet ; ouvert, dans son axe. Il se manœuvre d’une main, porte ouverte, et un récipient tient dessous.",
-      "vue": "/plans/guide-lavage-06.svg",
+      "vue": "/plans/guide-lavage-07.svg",
       "reperes": [
         6
       ]
     },
     {
-      "numero": 7,
+      "numero": 8,
       "titre": "Monter les deux vannes motorisées",
       "pose": true,
       "pieces": [
@@ -450,9 +1937,86 @@
       ],
       "quincaillerie": [
         {
-          "article": "Mamelon laiton ¾″ sous chaque vanne (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 2
+          "article": "Mamelon laiton ¾″, un sous chaque vanne",
+          "reference": "MAMELON-LAITON-34",
+          "repere": "N",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Mamelon laiton ¾″ mâle, réf. 0710379",
+            "vendeur": "MCM-Systeme",
+            "url": "https://www.mcm-systeme.de/Messing-Doppelnippel-3-4-2644-mm",
+            "cotes": [
+              "¾″ mâle",
+              "longueur 29 mm, filets de 13 mm",
+              "clé de 28"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.76,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Servomoteur 24 V, un par vanne",
+          "reference": "SERVOMOTEUR-24V-S90",
+          "repere": "U",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Servomoteur 24 V continu à retour de position, FSA B-HEAD-S90P-24LM5FS",
+            "vendeur": "FSA",
+            "url": "https://fsa-valve.com/fsavalve/motorkugelhaehne/antriebe/antriebe-1/1323/fsa-motorkugelhahn-antrieb-24v-dc-richtungskontrolle-mutter-messing-led-m12x1-5-pol-spannungssignal",
+            "cotes": [
+              "82 × 65 × 85 mm",
+              "24 V continu, 7 s",
+              "connecteur M12 5 pôles",
+              "reste en place sans courant"
+            ],
+            "a_mesurer": [
+              "hauteur une fois monté sur le corps : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 74.9,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Câble M12 5 pôles de 5 m, un par servomoteur",
+          "reference": "CABLE-M12-5",
+          "repere": "V",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Câble M12 5 pôles, 5 m, FSA K-M12G-5-SC-5.0",
+            "vendeur": "FSA",
+            "url": "https://fsa-valve.com/anschlusskabel-m12/5-polig-5-m/",
+            "cotes": [
+              "longueur 5 m",
+              "M12 5 pôles"
+            ],
+            "a_mesurer": [
+              "rôle de chacun des cinq fils, à demander au vendeur : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 37.9,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -462,17 +2026,17 @@
       ],
       "consignes": [
         "Une vanne à bille motorisée 24 V par zone : elle ouvre ou ferme la ligne de sa zone, et ses contacts de position disent au boîtier si elle est ouverte.",
-        "Visser chaque vanne debout sur son départ de la barre, moteur en haut : celle de la façade sur le départ le plus proche du pignon, celle de l’arrière sur l’autre, 90 mm plus loin.",
-        "Elles se branchent en 24 V au coffret technique, jamais sur le secteur."
+        "Visser chaque corps de vanne debout sur son départ par un mamelon, sa platine vers la porte, puis y emboîter son servomoteur : celle de la façade sur le départ le plus proche du pignon, celle de l’arrière sur l’autre, 91 mm plus loin.",
+        "Elles se branchent en 24 V au coffret technique, jamais sur le secteur. Sans courant, une vanne reste où elle est : ouverte, elle ne se referme pas seule."
       ],
       "reglage": "Au repos, les deux vannes sont fermées. Commandée depuis le coffret technique, chacune s’ouvre puis se referme, et le boîtier lit sa position.",
-      "vue": "/plans/guide-lavage-07.svg",
+      "vue": "/plans/guide-lavage-08.svg",
       "reperes": [
         7
       ]
     },
     {
-      "numero": 8,
+      "numero": 9,
       "titre": "Régler le réducteur et éprouver la nourrice",
       "pose": false,
       "pieces": [
@@ -501,11 +2065,11 @@
       "consignes": [
         "Vannes de zone et purge fermées, ouvrir la vanne générale au coffret technique : la nourrice se remplit.",
         "Desserrer le contre-écrou du réducteur, s’il en a un, et tourner sa vis (vers la droite pour monter, vers la gauche pour baisser) jusqu’à lire 2,4 bar au manomètre, puis resserrer le contre-écrou.",
-        "Ce réglage donne 2,1 bar aux buses : il compense la montée de 2,08 m jusqu’aux buses de la façade (0,20 bar) et les pertes du tube et de ses coudes (0,07 bar).",
+        "Ce réglage donne 2,1 bar aux buses : il compense la montée de 2,03 m jusqu’aux buses de la façade (0,20 bar) et les pertes du tube et de ses coudes (0,07 bar).",
         "Essai d’étanchéité : refermer la vanne générale et attendre quinze minutes."
       ],
       "reglage": "Le manomètre affiche 2,4 bar, et quinze minutes plus tard l’aiguille n’a pas bougé : aucun raccord ne fuit (un chiffon sec passé sur chacun reste sec).",
-      "vue": "/plans/guide-lavage-08.svg",
+      "vue": "/plans/guide-lavage-09.svg",
       "reperes": [
         3,
         5,
@@ -513,7 +2077,7 @@
       ]
     },
     {
-      "numero": 9,
+      "numero": 10,
       "titre": "Visser les raccords des lignes sur les vannes",
       "pose": true,
       "pieces": [
@@ -523,29 +2087,22 @@
           "quantite": 2
         }
       ],
-      "quincaillerie": [
-        {
-          "article": "Presse-étoupe du dessus, un par ligne (fourni avec le coffret)",
-          "reference": "",
-          "quantite": 2
-        }
-      ],
+      "quincaillerie": [],
       "outils": [
         "Ruban PTFE",
         "Clé à molette"
       ],
       "consignes": [
-        "Chaque ligne commence par un raccord à compression PE 25 × ¾″ mâle, vissé sur la sortie de sa vanne, qui traverse le dessus du coffret par un presse-étoupe.",
-        "Visser chaque raccord sur sa vanne (ruban PTFE), puis serrer le presse-étoupe autour de lui."
+        "Chaque ligne commence par un raccord à compression PE 25 × ¾″ mâle, vissé sur la sortie de sa vanne (ruban PTFE), dans le coffret. Le tube de la ligne y descendra par le presse-étoupe du dessus."
       ],
-      "reglage": "Les deux raccords sortent droit du dessus du coffret, celui de la façade côté pignon ; la pluie ne passe pas autour d’eux (presse-étoupes serrés).",
-      "vue": "/plans/guide-lavage-09.svg",
+      "reglage": "Chaque raccord est droit, dans l’axe du presse-étoupe au-dessus de lui : un bout de tube passé dedans y entre sans forcer.",
+      "vue": "/plans/guide-lavage-10.svg",
       "reperes": [
         8
       ]
     },
     {
-      "numero": 10,
+      "numero": 11,
       "titre": "Monter la ligne de l’arrière",
       "pose": true,
       "pieces": [
@@ -562,9 +2119,58 @@
       ],
       "quincaillerie": [
         {
-          "article": "Collier de fixation PE 25, tous les 50 cm (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 14
+          "article": "Collier clip pour tube Ø 25, tous les 50 cm",
+          "reference": "COLLIER-PE-25",
+          "repere": "W",
+          "fournie_avec": "",
+          "quantite": 14,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Collier clip VDL pour tube Ø25, ALP000228",
+            "vendeur": "Water Concept",
+            "url": "https://www.waterconcept.fr/tube-et-fixation-25-mm-pvc-pression/50-collier-clips-pour-tube-25-mm.html",
+            "cotes": [
+              "tube Ø 25 mm",
+              "un trou de vis central"
+            ],
+            "a_mesurer": [
+              "diamètre du trou de vis : à mesurer à réception",
+              "distance du mur à l’axe du tube : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.55,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis inox A2 4×30, une par collier",
+          "reference": "VIS-INOX-4x30",
+          "repere": "X",
+          "fournie_avec": "",
+          "quantite": 14,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 4×30, tête fraisée TX20, boîte de 200",
+            "vendeur": "Idéa Bois",
+            "url": "https://www.idea-bois.com/art-vis-a2-inox-4x30-mm-tx20-t-te-frais-e-bo-te-de-200-3594.htm",
+            "cotes": [
+              "Ø 4 mm, longueur 30 mm",
+              "filetée sur 18 mm",
+              "tête Ø 8 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 6.74,
+              "unite": "boîte de 200",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -578,19 +2184,19 @@
       ],
       "consignes": [
         "Les lignes sont en tube polyéthylène PE 25 ; chaque changement de direction est un coude à compression. Couper le tube d’équerre au coupe-tube, ébavurer l’intérieur, marquer au feutre la profondeur d’emboîtement du raccord, puis enfoncer le tube à travers l’écrou jusqu’au trait et serrer l’écrou à la main, puis d’un quart de tour à la clé.",
-        "Depuis son raccord, monter droit contre le pignon sur 1,66 m, filer vers la façade jusqu’au passage de la ligne, à 40 cm de la face intérieure du mur arrière, et entrer dans l’abri par lui.",
-        "Dedans, monter jusqu’à la hauteur des buses de l’arrière, revenir contre le mur arrière, à 40 mm de sa face intérieure, et le longer jusqu’au pignon opposé : 5,45 m de tube en tout.",
+        "Enfoncer le tube dans son raccord par le presse-étoupe du dessus du coffret et serrer celui-ci, puis monter droit contre le pignon sur 1,71 m, filer vers la façade jusqu’au passage de la ligne, à 40 cm de la face intérieure du mur arrière, et entrer dans l’abri par lui.",
+        "Dedans, monter jusqu’à la hauteur des buses de l’arrière, revenir contre le mur arrière, à 40 mm de sa face intérieure, et le longer jusqu’au pignon opposé : 5,56 m de tube en tout.",
         "Fixer le tube tous les 50 cm avec un collier ; le long du mur, marquer la place de chaque té (ils se posent après les deux lignes)."
       ],
       "reglage": "Chaque tronçon couché est de niveau ou descend à peine vers la vanne, jamais vers le bouchon : à la purge, toute l’eau redescend vers la nourrice. Aucun tube ne passe sous la hauteur de circulation.",
-      "vue": "/plans/guide-lavage-10.svg",
+      "vue": "/plans/guide-lavage-11.svg",
       "reperes": [
         9,
         10
       ]
     },
     {
-      "numero": 11,
+      "numero": 12,
       "titre": "Monter la ligne de la façade",
       "pose": true,
       "pieces": [
@@ -607,9 +2213,58 @@
       ],
       "quincaillerie": [
         {
-          "article": "Collier de fixation PE 25, tous les 50 cm (pas encore dans la liste chiffrée)",
-          "reference": "",
-          "quantite": 18
+          "article": "Collier clip pour tube Ø 25, tous les 50 cm",
+          "reference": "COLLIER-PE-25",
+          "repere": "W",
+          "fournie_avec": "",
+          "quantite": 18,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Collier clip VDL pour tube Ø25, ALP000228",
+            "vendeur": "Water Concept",
+            "url": "https://www.waterconcept.fr/tube-et-fixation-25-mm-pvc-pression/50-collier-clips-pour-tube-25-mm.html",
+            "cotes": [
+              "tube Ø 25 mm",
+              "un trou de vis central"
+            ],
+            "a_mesurer": [
+              "diamètre du trou de vis : à mesurer à réception",
+              "distance du mur à l’axe du tube : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.55,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis inox A2 4×30, une par collier",
+          "reference": "VIS-INOX-4x30",
+          "repere": "X",
+          "fournie_avec": "",
+          "quantite": 18,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 4×30, tête fraisée TX20, boîte de 200",
+            "vendeur": "Idéa Bois",
+            "url": "https://www.idea-bois.com/art-vis-a2-inox-4x30-mm-tx20-t-te-frais-e-bo-te-de-200-3594.htm",
+            "cotes": [
+              "Ø 4 mm, longueur 30 mm",
+              "filetée sur 18 mm",
+              "tête Ø 8 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 6.74,
+              "unite": "boîte de 200",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -622,19 +2277,19 @@
         "Escabeau"
       ],
       "consignes": [
-        "Même tube, mêmes raccords. Depuis son raccord, monter droit contre le pignon, filer vers la façade, entrer par le même passage que la ligne de l’arrière, puis filer contre le pignon, au-dessus des gaines, jusqu’au Couloir.",
-        "Juste avant le Couloir (80 cm depuis la façade), monter jusqu’à la hauteur des buses de la façade, rejoindre le mur de façade à 40 mm de sa face intérieure et le longer jusqu’au pignon opposé : 7,59 m de tube en tout.",
+        "Même tube, mêmes raccords. Par son presse-étoupe, depuis son raccord, monter droit contre le pignon, filer vers la façade, entrer par le même passage que la ligne de l’arrière, puis filer contre le pignon, au-dessus des gaines, jusqu’au Couloir.",
+        "Juste avant le Couloir (80 cm depuis la façade), monter jusqu’à la hauteur des buses de la façade, rejoindre le mur de façade à 40 mm de sa face intérieure et le longer jusqu’au pignon opposé : 7,69 m de tube en tout.",
         "Fixer le tube tous les 50 cm avec un collier ; le long du mur, marquer la place de chaque té."
       ],
       "reglage": "Comme la ligne de l’arrière : chaque tronçon couché descend à peine vers la vanne, et le Couloir garde sa hauteur libre, la ligne au-dessus.",
-      "vue": "/plans/guide-lavage-11.svg",
+      "vue": "/plans/guide-lavage-12.svg",
       "reperes": [
         9,
         10
       ]
     },
     {
-      "numero": 12,
+      "numero": 13,
       "titre": "Poser les tés des buses",
       "pose": true,
       "pieces": [
@@ -656,13 +2311,13 @@
         "À chaque marque, couper le tube au coupe-tube et serrer les deux bouts dans le té, comme un raccord à compression, sa dérivation ½″ mâle tournée vers le bas."
       ],
       "reglage": "Chaque dérivation est verticale, vers le sol (un niveau posé contre elle) : la buse arrosera droit vers le bas, devant le mur.",
-      "vue": "/plans/guide-lavage-12.svg",
+      "vue": "/plans/guide-lavage-13.svg",
       "reperes": [
         11
       ]
     },
     {
-      "numero": 13,
+      "numero": 14,
       "titre": "Fermer les lignes par leur bouchon",
       "pose": true,
       "pieces": [
@@ -681,13 +2336,13 @@
         "Serrer un bouchon à compression au bout de chaque ligne, 100 mm au-delà de sa dernière buse."
       ],
       "reglage": "Le bouchon est serré jusqu’en butée, le tube enfoncé jusqu’au trait de feutre.",
-      "vue": "/plans/guide-lavage-13.svg",
+      "vue": "/plans/guide-lavage-14.svg",
       "reperes": [
         12
       ]
     },
     {
-      "numero": 14,
+      "numero": 15,
       "titre": "Visser les adaptateurs PA-8S",
       "pose": true,
       "pieces": [
@@ -703,17 +2358,18 @@
         "Escabeau"
       ],
       "consignes": [
-        "L’adaptateur PA-8S fait la liaison entre la dérivation ½″ du té et la buse, et la descend 50 mm sous l’axe de la ligne.",
+        "L’adaptateur PA-8S fait la liaison entre la dérivation ½″ du té et la buse, et la descend 84 mm sous l’axe de la ligne.",
+        "En essayer un sur un té avant d’acheter les autres : sa page laisse un doute entre deux filetages ½″ (BSP ou NPT).",
         "Le visser à la main sur la dérivation (ruban PTFE sur le filetage du té), sans outil."
       ],
       "reglage": "L’adaptateur est vertical et serré à la main : il ne tourne plus sur le té.",
-      "vue": "/plans/guide-lavage-14.svg",
+      "vue": "/plans/guide-lavage-15.svg",
       "reperes": [
         13
       ]
     },
     {
-      "numero": 15,
+      "numero": 16,
       "titre": "Visser et orienter les buses",
       "pose": true,
       "pieces": [
@@ -729,17 +2385,17 @@
         "Petit tournevis plat"
       ],
       "consignes": [
-        "Une buse Rain Bird 8 VAN par adaptateur, vissée à la main, sans ruban : le dessous des buses à 2,05 m du sol de l’abri côté façade, 1,80 m côté arrière.",
+        "Une buse Rain Bird 8 VAN par adaptateur, vissée à la main, sans ruban : le dessous des buses à 2,05 m du sol de l’abri côté façade, 1,81 m côté arrière.",
         "Régler chaque buse en demi-cercle : tourner sa couronne jusqu’à ce que le secteur ouvert fasse un demi-tour, puis tourner la buse pour que ce demi-cercle soit devant le mur, ses deux bords le long du mur."
       ],
       "reglage": "Zone ouverte, chaque buse arrose en demi-cercle devant son mur, ses deux bords le long du mur : le mur au-dessus reste sec, et les jets de deux buses voisines se rejoignent. La vis du dessus raccourcit la portée si un jet mouille au-delà de ce qu’il doit laver.",
-      "vue": "/plans/guide-lavage-15.svg",
+      "vue": "/plans/guide-lavage-16.svg",
       "reperes": [
         14
       ]
     },
     {
-      "numero": 16,
+      "numero": 17,
       "titre": "Essayer le lavage et le purger avant le gel",
       "pose": false,
       "pieces": [
@@ -775,7 +2431,7 @@
         "Avant le gel : fermer la vanne générale, ouvrir les deux vannes de zone, puis le robinet de purge, un seau dessous, et le laisser ouvert jusqu’à la dernière goutte ; les lignes se vident vers la nourrice. Le réducteur, sous la purge, garde son eau : desserrer le raccord de l’arrivée sous lui pour le vider."
       ],
       "reglage": "Zone ouverte, l’aiguille du manomètre reste près de 2,4 bar, chaque buse arrose son demi-cercle et aucun raccord ne goutte, de la nourrice au bouchon. Après la purge, plus rien ne coule ni de la purge ni des buses.",
-      "vue": "/plans/guide-lavage-16.svg",
+      "vue": "/plans/guide-lavage-17.svg",
       "reperes": [
         5,
         6,

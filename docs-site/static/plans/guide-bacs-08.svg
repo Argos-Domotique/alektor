@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 400" width="456" height="400" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 400" width="478" height="400" role="img">
 <title>Bacs à fientes et filtre, sous-étape 8 : Fixer les chaussettes sous les grilles, vue tirée du modèle</title>
-<path class="deja" d="M44 175.3L44 84M46.3 83.2L44 84M153.1 133.8L130 142.1M153.1 133.8L153.1 44.8M155.4 44L153.1 44.8M173.9 148.4L153.1 133.8M300.9 356L44 175.3M300.9 356L300.9 264.7M300.9 264.7L44 84M303.1 352.8L303.1 263.9M303.1 263.9L46.3 83.2M303.1 263.9L300.9 264.7M410 314.4L243 197M410 314.4L303.1 352.8M410 314.4L410 225.5M410 225.5L153.1 44.8M412.2 316L300.9 356M412.2 316L412.2 224.7M412.2 224.7L155.4 44M412.2 224.7L410 225.5" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="pose" d="M169.3 169.7L169.3 157.3M169.3 157.3L171 162.9L176.4 168.3L186.2 172.9L200 175.6L215.7 175.2L229.6 171.6L238.6 166.1L242.6 160.1L242.9 158.7L243 157.3M236.1 146.6L226.5 141.9L212.8 139.1L197.1 139.4L183.1 142.9L173.9 148.4L170.5 152.7L169.3 157.3M243 221.5L243 157.3M243 157.3L241.2 151.8L236.1 146.6" fill="none" stroke="#d9480f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="24.4" y1="22.2" x2="200" y2="175.6" stroke="#7048e8" stroke-width="1"/>
-<circle cx="200" cy="175.6" r="2" fill="#7048e8"/>
-<circle cx="16.1" cy="15" r="11" fill="#ffffff" stroke="#7048e8" stroke-width="1.5"/>
-<text x="16.1" y="15" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7048e8">8</text>
+<path class="deja" d="M44 169.8L44 88.9M46.2 88.1L44 88.9M166.8 123.3L120.2 140.1M166.8 123.3L166.8 44.8M169 44L166.8 44.8M194.3 142.7L166.8 123.3M308.7 356L44 169.8M308.7 356L308.7 275.1M308.7 275.1L44 88.9M310.9 352.8L310.9 274.3M310.9 274.3L46.2 88.1M310.9 274.3L308.7 275.1M431.5 309.6L262.7 190.8M431.5 309.6L310.9 352.8M431.5 309.6L431.5 231M431.5 231L166.8 44.8M433.7 311.1L308.7 356M433.7 311.1L433.7 230.2M433.7 230.2L169 44M433.7 230.2L431.5 231" fill="none" stroke="#aab5bf" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M171.6 176.2L171.6 162.5M171.6 162.5L173.4 168.8L178.9 174.9L188.9 180.5L203.4 184.3L220.9 185.3L238 182.8L251.5 177.5L259.5 170.9L261.9 166.8L262.7 162.5M254.2 149.2L243.5 143.9L228.4 140.4L210.7 139.9L194 142.8L181.2 148.4L174 155.1L171.6 162.5M261.1 239.3L262.7 233.4M262.7 233.4L262.7 162.5M262.7 162.5L260.9 156.2L254.2 149.2" fill="none" stroke="#d9480f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="23.6" y1="25.8" x2="220.9" y2="185.3" stroke="#7048e8" stroke-width="1"/>
+<circle cx="220.9" cy="185.3" r="2" fill="#7048e8"/>
+<circle cx="15" cy="18.9" r="11" fill="#ffffff" stroke="#7048e8" stroke-width="1.5"/>
+<text x="15" y="18.9" class="repere" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7048e8">8</text>
 </svg>

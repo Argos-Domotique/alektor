@@ -14,10 +14,29 @@
       "dimensions": [
         {
           "section": "45×95, taillé à 2 %",
-          "longueur_mm": 3295,
+          "longueur_mm": 3289,
           "quantite": 12
         }
-      ]
+      ],
+      "reference": "BOIS-C4-45x95",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Chevron pin du Nord traité classe 4 brun, 45×95",
+        "vendeur": "Bois Nature",
+        "url": "https://www.boisnature-shop.com/45-95-mm-chevron-pin-du-nord-traite-classe-brun-xml-355_363_397-2145.html",
+        "cotes": [
+          "45 × 95 mm",
+          "barres de 3,00, 4,20 et 5,10 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 3.58,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 2,
@@ -26,10 +45,29 @@
       "dimensions": [
         {
           "section": "CTBX 15 mm, largeur 1338",
-          "longueur_mm": 3295,
+          "longueur_mm": 3289,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "CTBX-15",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Contreplaqué CTBX tout okoumé 15 mm, panneau 3100×1530, CG21000029",
+        "vendeur": "Comptoir cévenol du bois",
+        "url": "https://www.ccb-bois.fr/contreplaque-ctbx-tt-okoume-ep-15mm-3100x1530",
+        "cotes": [
+          "épaisseur 15 mm",
+          "panneau 3100 × 1530 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "par bande, 1338 × 3100 mm et 1338 × 189 mm, la seconde dans la chute ou dans l’autre panneau, bout à bout sur les tasseaux",
+        "prix": {
+          "montant_eur": 40.61,
+          "unite": "m²",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 3,
@@ -37,11 +75,35 @@
       "quantite": 2,
       "dimensions": [
         {
-          "section": "Bonde PVC Ø40 à collerette, sans seuil",
+          "section": "Passe-paroi PVC Ø40, collerette Ø80 noyée, au point bas, sans seuil",
           "longueur_mm": 35,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "PASSE-PAROI-PVC-40",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Passe-paroi PVC Ø40, VDL D-128266",
+        "vendeur": "AkouaShop",
+        "url": "https://www.akouashop.com/pvc/passe-paroi/passe-paroi-pvc-diametre-40-mm-pour-trou-diametre-54-mm-marque-vdl-haute-qualite.html",
+        "cotes": [
+          "tuyau Ø 40 mm",
+          "perçage Ø 54 mm",
+          "paroi de 25 mm au plus",
+          "collerette Ø 80 mm"
+        ],
+        "a_mesurer": [
+          "épaisseur de la collerette : à mesurer à réception",
+          "hauteur de l’écrou et longueur totale : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 17.3,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 4,
@@ -50,10 +112,29 @@
       "dimensions": [
         {
           "section": "EPDM 1,14 mm, largeur 1472",
-          "longueur_mm": 3429,
+          "longueur_mm": 3423,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "MEMBRANE-EPDM-114",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Membrane EPDM 1,14 mm, largeur 3,05 m, à la découpe",
+        "vendeur": "Comptoir EPDM",
+        "url": "https://www.comptoir-epdm.fr/shop/membrane-epdm-toiture-epdm-toiture-1-14-mm-390/membrane-epdm-toiture-ep-1-14-mm-largeur-3-05-m-956",
+        "cotes": [
+          "épaisseur 1,14 mm",
+          "largeur 3,05 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "par bande, une pièce de 1472 × 3423 mm",
+        "prix": {
+          "montant_eur": 11.7,
+          "unite": "m²",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 5,
@@ -62,7 +143,7 @@
       "dimensions": [
         {
           "section": "27×40",
-          "longueur_mm": 3295,
+          "longueur_mm": 3289,
           "quantite": 4
         },
         {
@@ -70,58 +151,205 @@
           "longueur_mm": 1284,
           "quantite": 4
         }
-      ]
+      ],
+      "reference": "BOIS-BAC-27x40",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Tasseau résineux autoclave marron 27×40, brut",
+        "vendeur": "Sud Bois",
+        "url": "https://sud-bois.fr/27-x-40-mm/3687--liteau-tasseau-pour-bardage-bois-27x40-resineux-sec-brut-autoclave-marron-choix-2-3-prix-ml.html",
+        "cotes": [
+          "27 × 40 mm",
+          "longueurs de 2 à 4 m, non garanties",
+          "minimum de vente 36 m"
+        ],
+        "a_mesurer": [
+          "section réelle du bois brut : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 33.12,
+          "unite": "lot de 36 m (minimum de vente)",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
       "repere": 6,
+      "designation": "Cale de palier",
+      "quantite": 6,
+      "dimensions": [
+        {
+          "section": "45×95, sciée à 27×11",
+          "longueur_mm": 90,
+          "quantite": 4
+        },
+        {
+          "section": "45×95, sciée à 27×74",
+          "longueur_mm": 110,
+          "quantite": 2
+        }
+      ],
+      "reference": "BOIS-C4-45x95",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Chevron pin du Nord traité classe 4 brun, 45×95",
+        "vendeur": "Bois Nature",
+        "url": "https://www.boisnature-shop.com/45-95-mm-chevron-pin-du-nord-traite-classe-brun-xml-355_363_397-2145.html",
+        "cotes": [
+          "45 × 95 mm",
+          "barres de 3,00, 4,20 et 5,10 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 3.58,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": 7,
       "designation": "Bande du tapis",
       "quantite": 2,
       "dimensions": [
         {
           "section": "PP 1 mm, largeur 1244",
-          "longueur_mm": 6591,
+          "longueur_mm": 6579,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "BANDE-PP-1",
+      "fiche": {
+        "nature": "sur devis",
+        "produit": "Bande à fientes en polypropylène blanc, à souder en boucle",
+        "vendeur": "Qingdao Muyuan",
+        "url": "https://qdpoultryequipment.en.made-in-china.com/product/HtfYZmdPnXWO/China-Poultry-Cage-Custom-PP-Manure-Cleaning-Belt-White-Conveyor-Belt.html",
+        "cotes": [
+          "largeur de 0,4 à 3 m",
+          "épaisseur de 0,6 à 1,3 mm",
+          "minimum 10 m²"
+        ],
+        "a_mesurer": [
+          "développé réel de la boucle soudée : à mesurer à réception"
+        ],
+        "fabrication": "2 boucles sans fin soudées en usine, polypropylène blanc lisse de 1 mm, 1244 mm de large, 6,6 m de développé ; prix avec port, douane et TVA",
+        "prix": {
+          "montant_eur": 2.5,
+          "unite": "m²",
+          "date": "2026-12-11",
+          "sur_devis": true
+        }
+      }
     },
     {
-      "repere": 7,
+      "repere": 8,
       "designation": "Rouleau du fond",
       "quantite": 2,
       "dimensions": [
         {
           "section": "Tube Ø60,3×2,9, axes Ø20",
-          "longueur_mm": 1284,
+          "longueur_mm": 1278,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "TUBE-GALVA-60",
+      "fiche": {
+        "nature": "sur devis",
+        "produit": "Tube galvanisé Ø60,3×2,9, NF EN 10255, façonné en rouleau par un métallier",
+        "vendeur": "CQFT",
+        "url": "https://www.cqft.fr/produit/tube-acier-galvanise-chaud-rond/",
+        "cotes": [
+          "Ø extérieur 60,3 mm",
+          "paroi 2,9 mm",
+          "barre de 6 m"
+        ],
+        "a_mesurer": [
+          "diamètre intérieur du tube (54,5 mm en théorie), cordon compris : à mesurer à réception"
+        ],
+        "fabrication": "2 tubes de 1278 mm et un de 2666 mm ; deux disques d’acier par bout, au diamètre intérieur mesuré, percés à Ø 20 ; axes inox Ø 20 soudés aux disques, dépassant de 22 mm ; du côté du moteur, l’axe dépasse de 110 mm, les 78 derniers tournés à Ø 18 h7 avec une rainure et sa clavette de 6 mm ; galvanisation meulée avant soudure puis retouchée ; faux-rond de 1 mm au plus",
+        "prix": {
+          "montant_eur": 13.0,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": true
+        }
+      }
     },
     {
-      "repere": 8,
+      "repere": 9,
       "designation": "Palier",
       "quantite": 6,
       "dimensions": [
         {
-          "section": "Palier à rotule, alésage 20 mm",
-          "longueur_mm": 50,
+          "section": "Palier à semelle ESTM-20, alésage 20",
+          "longueur_mm": 62,
           "quantite": 6
         }
-      ]
+      ],
+      "reference": "PALIER-POLYMERE-20",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Palier à semelle igubal ESTM-20",
+        "vendeur": "igus",
+        "url": "https://www.igus.fr/product/igubal-ESTM?artnr=ESTM-20",
+        "cotes": [
+          "alésage 20 mm",
+          "20 mm de la base à l’axe",
+          "62 × 16 mm au sol, 40 de haut",
+          "2 trous Ø 9, entraxe 46, lamage Ø 14 profond de 8,6",
+          "serrage 4,5 N·m au plus (cotes du catalogue igus)"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 9.7,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
-      "repere": 9,
+      "repere": 10,
       "designation": "Tendeur à vis",
       "quantite": 4,
       "dimensions": [
         {
-          "section": "Tige M12 et patte de tension",
-          "longueur_mm": 39,
+          "section": "Équerre 40×60×60 et tige M10×120",
+          "longueur_mm": 120,
           "quantite": 4
         }
-      ]
+      ],
+      "reference": "EQUERRE-40x60x60",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Équerre de fixation galvanisée 40×60×60, WV003589",
+        "vendeur": "Wovar",
+        "url": "https://www.wovar.fr/equerre-de-fixation-galvanisee-40-x-60-x-60-mm/",
+        "cotes": [
+          "40 mm de large, ailes de 60 mm",
+          "15 trous Ø 4, 6, 9 et 11 mm",
+          "une fente de 11 × 30 mm"
+        ],
+        "a_mesurer": [
+          "épaisseur de la tôle : à mesurer à réception",
+          "position des trous : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 0.69,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
-      "repere": 10,
+      "repere": 11,
       "designation": "Rouleau extérieur",
       "quantite": 1,
       "dimensions": [
@@ -130,43 +358,567 @@
           "longueur_mm": 2666,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "TUBE-GALVA-60",
+      "fiche": {
+        "nature": "sur devis",
+        "produit": "Tube galvanisé Ø60,3×2,9, NF EN 10255, façonné en rouleau par un métallier",
+        "vendeur": "CQFT",
+        "url": "https://www.cqft.fr/produit/tube-acier-galvanise-chaud-rond/",
+        "cotes": [
+          "Ø extérieur 60,3 mm",
+          "paroi 2,9 mm",
+          "barre de 6 m"
+        ],
+        "a_mesurer": [
+          "diamètre intérieur du tube (54,5 mm en théorie), cordon compris : à mesurer à réception"
+        ],
+        "fabrication": "2 tubes de 1278 mm et un de 2666 mm ; deux disques d’acier par bout, au diamètre intérieur mesuré, percés à Ø 20 ; axes inox Ø 20 soudés aux disques, dépassant de 22 mm ; du côté du moteur, l’axe dépasse de 110 mm, les 78 derniers tournés à Ø 18 h7 avec une rainure et sa clavette de 6 mm ; galvanisation meulée avant soudure puis retouchée ; faux-rond de 1 mm au plus",
+        "prix": {
+          "montant_eur": 13.0,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": true
+        }
+      }
     },
     {
-      "repere": 11,
+      "repere": 12,
       "designation": "Motoréducteur du tapis",
       "quantite": 1,
       "dimensions": [
         {
-          "section": "24 V, 25 N·m",
-          "longueur_mm": 200,
+          "section": "24 V, 25 N·m, 30 tr/min",
+          "longueur_mm": 78,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "MOTOREDUCTEUR-CMRV040-24V",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Motoréducteur à vis sans fin CMRV040 DC100-2, 24 V, SKU C040000066001000A213O1",
+        "vendeur": "SEVA-tec",
+        "url": "https://www.seva-tec.de/en/products/cmrv040-dc100-2-0-14-kw-30-rpm-worm-gear-motor",
+        "cotes": [
+          "24 V continu, 8,4 A",
+          "25 N·m à 30 tr/min",
+          "arbre creux Ø 18 mm, clavette de 6",
+          "carter 101 × 78 × 121,5 mm, axe à 50 mm de la base",
+          "pattes : trous Ø 6,5, entraxes 70 et 60",
+          "moteur Ø 81 × 155 mm (cotes des catalogues SEVA-tec)"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 369.18,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
-      "repere": 12,
+      "repere": 13,
       "designation": "Racleur",
       "quantite": 2,
       "dimensions": [
         {
-          "section": "Lame de 1284",
+          "section": "Lame PU 100×10",
           "longueur_mm": 1284,
           "quantite": 2
         }
-      ]
+      ],
+      "reference": "LAME-PU-100x10",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Bande racleuse polyuréthane Profiline, 85 Shore A, 100×10 mm",
+        "vendeur": "diconfa",
+        "url": "https://diconfa.de/fr/bande-racleuse-profiline-sur-mesure/",
+        "cotes": [
+          "hauteur 100 mm",
+          "épaisseur 10 mm (± 10 %)",
+          "longueur sur mesure de 500 à 2 000 mm",
+          "livrée non percée"
+        ],
+        "a_mesurer": [],
+        "fabrication": "2 lames de 1284 mm",
+        "prix": {
+          "montant_eur": 35.72,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     },
     {
-      "repere": 13,
+      "repere": 14,
+      "designation": "Cale du capteur",
+      "quantite": 1,
+      "dimensions": [
+        {
+          "section": "45×95, sciée à 22×46",
+          "longueur_mm": 45,
+          "quantite": 1
+        }
+      ],
+      "reference": "BOIS-C4-45x95",
+      "fiche": {
+        "nature": "débité",
+        "produit": "Chevron pin du Nord traité classe 4 brun, 45×95",
+        "vendeur": "Bois Nature",
+        "url": "https://www.boisnature-shop.com/45-95-mm-chevron-pin-du-nord-traite-classe-brun-xml-355_363_397-2145.html",
+        "cotes": [
+          "45 × 95 mm",
+          "barres de 3,00, 4,20 et 5,10 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 3.58,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": 15,
       "designation": "Capteur de rotation",
       "quantite": 1,
       "dimensions": [
         {
-          "section": "Effet Hall, 24 V",
-          "longueur_mm": 28,
+          "section": "NJK-5002, M12",
+          "longueur_mm": 40,
           "quantite": 1
         }
-      ]
+      ],
+      "reference": "CAPTEUR-HALL",
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Capteur à effet Hall NJK-5002, sortie PNP ou NPN",
+        "vendeur": "Funduino",
+        "url": "https://funduino.com/en/products/njk-5002b-njk-5002c-distance-sensor-hall-effect-proximity-switch-1000hz-pnp-npn",
+        "cotes": [
+          "corps fileté Ø 12 mm, écrous compris",
+          "5 à 24 V",
+          "portée d’environ 5 mm",
+          "câble de 1,10 m"
+        ],
+        "a_mesurer": [
+          "longueur du corps : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 3.6,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    }
+  ],
+  "quincaillerie": [
+    {
+      "repere": "A",
+      "reference": "VIS-INOX-5x60",
+      "article": "Vis inox A2 5×60, tête fraisée TX25",
+      "quantite": 230,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à bois inox A2 5×60, tête fraisée TX25, boîte de 200",
+        "vendeur": "Idéa Bois",
+        "url": "https://www.idea-bois.com/art-vis-a2-inox-5x60-mm-t-te-frais-e-tx25-bo-te-de-200-3709.htm",
+        "cotes": [
+          "Ø 5 mm, longueur 60 mm",
+          "filetée sur 36 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 19.24,
+          "unite": "boîte de 200",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "B",
+      "reference": "VIS-INOX-6x100",
+      "article": "Vis inox A2 6×100, tête fraisée T25",
+      "quantite": 24,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à bois inox A2 6×100, tête fraisée Torx T25, réf. 8231610018",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/vba-vis-bois-agglo-tete-fraisee-tf-torx-filetage-partiel-inox-a2-doc-8231/17691-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-6x100-filetee-sur-60-torx-t25.html",
+        "cotes": [
+          "Ø 6 mm, longueur 100 mm",
+          "filetée sur 60 mm",
+          "boîte de 100"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 18.0,
+          "unite": "boîte de 100",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "C",
+      "reference": "AXE-INOX-20",
+      "article": "Rond plein inox 304L Ø20, 6 tronçons de 160 mm par mètre",
+      "quantite": 6,
+      "fiche": {
+        "nature": "débité",
+        "produit": "Rond plein inox 304L Ø20, RPI20",
+        "vendeur": "Le Comptoir du Métal",
+        "url": "https://le-comptoir-du-metal.fr/inox/barre-inox/rond-plein-inox/rond-plein-inox-o20/",
+        "cotes": [
+          "Ø 20 mm",
+          "barre de 1 à 6 m"
+        ],
+        "a_mesurer": [
+          "diamètre réel (le palier est alésé à 20 mm) : à mesurer à réception"
+        ],
+        "fabrication": "tronçons de 160 mm, à remettre au métallier des rouleaux",
+        "prix": {
+          "montant_eur": 39.05,
+          "unite": "barre de 1 m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "D",
+      "reference": "TIGE-FILETEE-M10",
+      "article": "Tige filetée M10 inox A2, 8 tronçons de 120 mm par barre",
+      "quantite": 4,
+      "fiche": {
+        "nature": "débité",
+        "produit": "Tige filetée M10 inox A2, 1 m, DIN 975",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/tige-filetee-longueur-1-metre-inox-a2-din-975vs3347vs0104/20324-tige-filetee-m10-longueur-1-metre-inox-a2.html",
+        "cotes": [
+          "M10, pas standard",
+          "barre de 1 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "tronçons de 120 mm, bouts ébavurés",
+        "prix": {
+          "montant_eur": 3.78,
+          "unite": "barre de 1 m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "E",
+      "reference": "INOX-ECROU-M10",
+      "article": "Écrou M10 inox A2 (DIN 934)",
+      "quantite": 8,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Écrou hexagonal M10 inox A2, DIN 934",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/19734-ecrou-hexagonal-hu-m10-inox-a2-wax-lubrifie.html",
+        "cotes": [
+          "M10",
+          "clé de 17",
+          "hauteur de 8 à 10 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.2,
+          "unite": "lot de 10",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "F",
+      "reference": "INOX-RONDELLE-M10",
+      "article": "Rondelle large M10×27×2 inox A2",
+      "quantite": 8,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Rondelle large M10×27×2 inox A2",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/19934-rondelle-plate-m10x27x2-l-inox-a2.html",
+        "cotes": [
+          "trou 10,5 mm",
+          "Ø extérieur 27 mm",
+          "épaisseur 2 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.2,
+          "unite": "lot de 10",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "G",
+      "reference": "EQUERRE-40x60x60",
+      "article": "Équerre de fixation galvanisée 40×60×60, trous jusqu’à Ø11 (Wovar WV003589)",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Équerre de fixation galvanisée 40×60×60, WV003589",
+        "vendeur": "Wovar",
+        "url": "https://www.wovar.fr/equerre-de-fixation-galvanisee-40-x-60-x-60-mm/",
+        "cotes": [
+          "40 mm de large, ailes de 60 mm",
+          "15 trous Ø 4, 6, 9 et 11 mm",
+          "une fente de 11 × 30 mm"
+        ],
+        "a_mesurer": [
+          "épaisseur de la tôle : à mesurer à réception",
+          "position des trous : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 0.69,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "H",
+      "reference": "INOX-TH-M6x20",
+      "article": "Vis à métaux M6×20 inox A2, tête hexagonale",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à métaux M6×20 inox A2, tête hexagonale, DIN 933, réf. 8412602018",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/vis-metaux-inox-a2-tete-hexagonale-th-din-933/19040-vis-metaux-inox-a2-tete-hexagonale-th-m6x20.html",
+        "cotes": [
+          "M6, longueur sous tête 20 mm",
+          "clé de 10"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.2,
+          "unite": "lot de 10",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "I",
+      "reference": "INOX-ECROU-FREIN-M6",
+      "article": "Écrou frein M6 inox A2",
+      "quantite": 2,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Écrou frein M6 inox A2, DIN 985, réf. 8434000618",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36856-ecrou-frein-inox-a2-m6-wax-lubrifie.html",
+        "cotes": [
+          "M6",
+          "hauteur de 6 à 6,5 mm",
+          "serrage de 8 à 12 N·m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.2,
+          "unite": "lot de 10",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "J",
+      "reference": "CORNIERE-INOX-40x40x4",
+      "article": "Cornière inox 304L 40×40×4, au mètre",
+      "quantite": 3,
+      "fiche": {
+        "nature": "débité",
+        "produit": "Cornière inox 304L 40×40×4",
+        "vendeur": "Le Comptoir du Métal",
+        "url": "https://le-comptoir-du-metal.fr/inox/barre-inox/corniere/corniere-inox-40x40x4/",
+        "cotes": [
+          "ailes de 40 mm",
+          "épaisseur 4 mm",
+          "barre de 1 à 6 m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "2 longueurs de 1284 mm",
+        "prix": {
+          "montant_eur": 35.85,
+          "unite": "m",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "K",
+      "reference": "CHARNIERE-INOX-40",
+      "article": "Charnière carrée inox 304, 40×40, 4 trous Ø4,5",
+      "quantite": 4,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Charnière carrée inox 304, réf. 2049B",
+        "vendeur": "Accastillage FIPS",
+        "url": "https://accastillage-fips.fr/fr/charniere-carree/13775-charniere-carree-en-inox-304-3701601163138.html",
+        "cotes": [
+          "40 × 40 mm ouverte",
+          "épaisseur 1,5 mm",
+          "4 trous Ø 4,5"
+        ],
+        "a_mesurer": [
+          "entraxes des trous (la page écrit 20 et 24 sans dire entre quoi) : à mesurer à réception"
+        ],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 2.52,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "L",
+      "reference": "RESSORT-TRACTION-10",
+      "article": "Ressort de traction inox Ø10, 50 mm à vide (HPC ET4152)",
+      "quantite": 4,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Ressort de traction inox ET4152",
+        "vendeur": "HPC",
+        "url": "https://shop.hpceurope.com/fr/produit.asp?prid=1381",
+        "cotes": [
+          "Ø extérieur 10 mm, fil 0,9 mm",
+          "50 mm à vide",
+          "0,20 N/mm, allongement de 92 mm au plus",
+          "boucles fermées"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 16.22,
+          "unite": "pièce",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "M",
+      "reference": "INOX-TH-M4x25",
+      "article": "Vis à métaux M4×25 inox A2, tête hexagonale",
+      "quantite": 24,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à métaux M4×25 inox A2, tête hexagonale, DIN 933, réf. 8412402518",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/vis-metaux-inox-a2-tete-hexagonale-th-din-933/36420-vis-metaux-inox-a2-tete-hexagonale-th-m4x25.html",
+        "cotes": [
+          "M4, longueur sous tête 25 mm",
+          "clé de 7"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 12.24,
+          "unite": "lot de 30",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "N",
+      "reference": "INOX-ECROU-FREIN-M4",
+      "article": "Écrou frein M4 inox A2",
+      "quantite": 24,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Écrou frein M4 inox A2, DIN 985, réf. 8434000418",
+        "vendeur": "Vis Express",
+        "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36854-ecrou-frein-inox-a2-m4.html",
+        "cotes": [
+          "M4",
+          "hauteur de 5 à 5,3 mm",
+          "serrage de 2,5 à 4 N·m"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 1.44,
+          "unite": "lot de 30",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "O",
+      "reference": "VIS-INOX-4x30",
+      "article": "Vis inox A2 4×30, tête fraisée TX20",
+      "quantite": 12,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Vis à bois inox A2 4×30, tête fraisée TX20, boîte de 200",
+        "vendeur": "Idéa Bois",
+        "url": "https://www.idea-bois.com/art-vis-a2-inox-4x30-mm-tx20-t-te-frais-e-bo-te-de-200-3594.htm",
+        "cotes": [
+          "Ø 4 mm, longueur 30 mm",
+          "filetée sur 18 mm",
+          "tête Ø 8 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 6.74,
+          "unite": "boîte de 200",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
+    },
+    {
+      "repere": "P",
+      "reference": "AIMANT-10x3",
+      "article": "Aimant néodyme Ø10×3 (S-10-03-N)",
+      "quantite": 1,
+      "fiche": {
+        "nature": "acheté",
+        "produit": "Disque magnétique néodyme Ø10×3, S-10-03-N",
+        "vendeur": "supermagnete",
+        "url": "https://www.supermagnete.fr/aimants-disques-neodyme/disque-magnetique-10mm-3mm_S-10-03-N",
+        "cotes": [
+          "Ø 10 mm",
+          "épaisseur 3 mm"
+        ],
+        "a_mesurer": [],
+        "fabrication": "",
+        "prix": {
+          "montant_eur": 5.1,
+          "unite": "lot de 10",
+          "date": "2026-12-12",
+          "sur_devis": false
+        }
+      }
     }
   ],
   "sous_etapes": [
@@ -189,7 +941,7 @@
         "Niveau à bulle et règle de 1 m"
       ],
       "consignes": [
-        "Tailler chaque tasseau dans un 45×95 de 3295 mm : tracer sur sa longueur une ligne qui va de 10 mm de haut à un bout à 76 mm à l’autre, et le scier le long de cette ligne.",
+        "Tailler chaque tasseau dans un 45×95 de 3289 mm : tracer sur sa longueur une ligne qui va de 10 mm de haut à un bout à 76 mm à l’autre, et le scier le long de cette ligne.",
         "Dans la travée de la bande, poser à plat sur le châssis les 6 tasseaux de la bande, dans le sens de la bande, le bout mince côté pignon technique, espacés régulièrement : 30 cm d’axe en axe au plus.",
         "Ils sortent de l’abri par le passage du pignon et dépassent de 40 cm au-dessus de la console : c’est là que le bac se vide."
       ],
@@ -214,18 +966,40 @@
         {
           "article": "Vis inox A2 5×60, tous les 30 cm sur chaque tasseau",
           "reference": "VIS-INOX-5x60",
-          "quantite": 144
+          "repere": "A",
+          "fournie_avec": "",
+          "quantite": 144,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 5×60, tête fraisée TX25, boîte de 200",
+            "vendeur": "Idéa Bois",
+            "url": "https://www.idea-bois.com/art-vis-a2-inox-5x60-mm-t-te-frais-e-tx25-bo-te-de-200-3709.htm",
+            "cotes": [
+              "Ø 5 mm, longueur 60 mm",
+              "filetée sur 36 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 19.24,
+              "unite": "boîte de 200",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
         "Scie circulaire",
         "Visseuse",
-        "Scie cloche Ø 40",
+        "Scie cloche Ø 54",
+        "Défonceuse",
         "Mètre ruban"
       ],
       "consignes": [
-        "Débiter le fond de la bande dans du contreplaqué CTBX 15 mm : 1338 × 3295 mm.",
-        "Percer le trou de l’évacuation à la scie cloche, Ø 40 mm, au point bas : son centre à 49 mm du bout côté pignon et à 879 mm du bord côté façade, entre deux tasseaux.",
+        "Débiter le fond de la bande (1338 × 3289 mm) dans du contreplaqué CTBX 15 mm : 1338 × 3100 mm et 1338 × 189 mm, la seconde dans la chute ou dans l’autre panneau. Les deux pièces se posent bout à bout, chacune vissée dans tous les tasseaux.",
+        "Percer le trou de l’évacuation à la scie cloche, Ø 54 mm, au point bas : son centre à 69 mm du bout côté pignon et à 879 mm du bord côté façade, entre deux tasseaux.",
+        "Autour du trou, creuser à la défonceuse un logement Ø 80 mm, de l’épaisseur mesurée de la collerette : elle s’y noie, sinon l’eau s’arrêterait contre elle.",
         "Poser le fond sur les tasseaux, le trou côté pignon technique, et le visser dans chaque tasseau tous les 30 cm."
       ],
       "reglage": "Le fond porte partout : appuyé à la main, il ne fléchit nulle part, aucun jour entre lui et un tasseau. Le trou de l’évacuation tombe entre deux tasseaux, au-dessus de la console.",
@@ -236,7 +1010,7 @@
     },
     {
       "numero": 3,
-      "titre": "Poser la bonde de l’évacuation",
+      "titre": "Présenter l’évacuation",
       "pose": true,
       "pieces": [
         {
@@ -250,10 +1024,10 @@
         "Mètre ruban"
       ],
       "consignes": [
-        "Glisser la bonde dans le trou du fond par le dessus, sa collerette à plat sur le fond : son tube sort sous le fond, au-dessus de la console.",
-        "Garder sa bague de serrage pour la sous-étape suivante."
+        "Mesurer la collerette et l’écrou du passe-paroi reçu, et reprendre le logement si elle dépasse du fond.",
+        "Présenter le passe-paroi dans le trou par le dessus, sa collerette dans le logement : son corps sort sous le fond, au-dessus de la console. Puis le retirer : il se serre par-dessus la membrane."
       ],
-      "reglage": "La collerette porte à plat sur le fond, tout autour du trou : aucun jour dessous, aucun rebord qui dépasse du fond.",
+      "reglage": "La collerette porte à plat au fond de son logement, tout autour du trou, et son dessus est au ras du contreplaqué : une règle passée dessus n’accroche rien.",
       "vue": "/plans/guide-tapis-03.svg",
       "reperes": [
         3
@@ -272,20 +1046,25 @@
       ],
       "quincaillerie": [
         {
-          "article": "Bague de serrage de la bonde (fournie avec elle)",
+          "article": "Écrou et joint du passe-paroi",
           "reference": "",
-          "quantite": 2
+          "repere": "",
+          "fournie_avec": "Évacuation de bac",
+          "quantite": 2,
+          "fiche": null
         }
       ],
       "outils": [
         "Cutter",
-        "Ciseaux"
+        "Ciseaux",
+        "Pince multiprise"
       ],
       "consignes": [
-        "Dérouler la membrane EPDM (1472 × 3429 mm) sur le fond sans la tendre, en la laissant dépasser de chaque côté de quoi la relever contre les rives.",
-        "Au droit de la bonde, inciser la membrane en croix au cutter à l’intérieur du tube, puis la serrer sur la collerette avec la bague de serrage de la bonde."
+        "Dérouler la membrane EPDM (1472 × 3423 mm) sur le fond sans la tendre, en la laissant dépasser de chaque côté de quoi la relever contre les rives.",
+        "Pousser la membrane dans le logement de l’évacuation, l’inciser en croix au cutter au milieu du trou, remettre le passe-paroi par-dessus et le serrer par son écrou sous le fond : la collerette pince la membrane.",
+        "Coller un bout de tube Ø 40 sous le passe-paroi s’il ne descend pas jusqu’à 1 cm de la grille filtrante."
       ],
-      "reglage": "Aucun pli de la membrane au point bas, et l’entrée de la bonde au ras de la membrane, sans rebord : un doigt passé dessus n’accroche rien. L’eau ne pourra rester nulle part.",
+      "reglage": "Aucun pli de la membrane au point bas, et l’entrée de l’évacuation au ras de la membrane, sans rebord : un doigt passé dessus n’accroche rien. L’eau ne pourra rester nulle part.",
       "vue": "/plans/guide-tapis-04.svg",
       "reperes": [
         4
@@ -306,7 +1085,27 @@
         {
           "article": "Vis inox A2 5×60, tous les 30 cm sur chaque rive",
           "reference": "VIS-INOX-5x60",
-          "quantite": 72
+          "repere": "A",
+          "fournie_avec": "",
+          "quantite": 72,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 5×60, tête fraisée TX25, boîte de 200",
+            "vendeur": "Idéa Bois",
+            "url": "https://www.idea-bois.com/art-vis-a2-inox-5x60-mm-t-te-frais-e-tx25-bo-te-de-200-3709.htm",
+            "cotes": [
+              "Ø 5 mm, longueur 60 mm",
+              "filetée sur 36 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 19.24,
+              "unite": "boîte de 200",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -315,11 +1114,11 @@
         "Seau d’eau"
       ],
       "consignes": [
-        "Poser les quatre rives du bac sur la membrane, au ras des bords du fond : deux le long de la bande (3295 mm), deux en bout (1284 mm), entre les deux premières.",
+        "Poser les quatre rives du bac sur la membrane, au ras des bords du fond : deux le long de la bande (3289 mm), deux en bout (1284 mm), entre les deux premières.",
         "Les visser à travers la membrane dans le fond, tous les 30 cm.",
         "Relever la membrane contre la face intérieure des rives, sur toute leur hauteur, en pliant les angles en portefeuille sans la couper."
       ],
-      "reglage": "Essai d’eau : verser un seau au bout haut du bac, côté fond de l’abri. L’eau descend jusqu’à la bonde et part toute par l’évacuation : aucune flaque ne reste, aucune goutte ne passe sous une rive.",
+      "reglage": "Essai d’eau : verser un seau au bout haut du bac, côté fond de l’abri. L’eau descend jusqu’au point bas et part toute par l’évacuation : aucune flaque ne reste, aucune goutte ne passe sous une rive.",
       "vue": "/plans/guide-tapis-05.svg",
       "reperes": [
         5
@@ -327,21 +1126,105 @@
     },
     {
       "numero": 6,
-      "titre": "Passer la bande et son rouleau du fond",
+      "titre": "Scier et visser les cales des paliers",
       "pose": true,
       "pieces": [
         {
           "repere": 6,
+          "designation": "Cale de palier",
+          "quantite": 6
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Vis inox A2 6×100, deux par cale",
+          "reference": "VIS-INOX-6x100",
+          "repere": "B",
+          "fournie_avec": "",
+          "quantite": 12,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 6×100, tête fraisée Torx T25, réf. 8231610018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vba-vis-bois-agglo-tete-fraisee-tf-torx-filetage-partiel-inox-a2-doc-8231/17691-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-6x100-filetee-sur-60-torx-t25.html",
+            "cotes": [
+              "Ø 6 mm, longueur 100 mm",
+              "filetée sur 60 mm",
+              "boîte de 100"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 18.0,
+              "unite": "boîte de 100",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        }
+      ],
+      "outils": [
+        "Scie circulaire",
+        "Visseuse",
+        "Mèche à bois Ø 14",
+        "Niveau à bulle"
+      ],
+      "consignes": [
+        "Un palier a son axe à 20 mm de sa semelle : une cale le met à la hauteur du rouleau.",
+        "Dehors, scier deux cales dans un 45×95 : 27 mm de large, 110 de long, 74 mm de haut à un bout et 72 à l’autre, pour que leur dessus soit de niveau. Les visser au bout des deux rives longues extérieures (côté façade de la bande 1, côté arrière de la dernière bande), le bout haut vers la console, deux vis chacune, têtes noyées de 30 mm.",
+        "Au fond, scier deux cales par bande dans un 45×95 : 27 mm de large, 90 de long, 10 mm de haut à un bout et 8 à l’autre, pour que leur dessus soit de niveau ; les visser sur les rives longues, deux vis chacune, le bout haut côté pignon technique."
+      ],
+      "reglage": "Le dessus de chaque cale est de niveau dans les deux sens, et les deux cales d’un même rouleau sont à la même hauteur : une règle posée de l’une à l’autre est de niveau.",
+      "vue": "/plans/guide-tapis-06.svg",
+      "reperes": [
+        6
+      ]
+    },
+    {
+      "numero": 7,
+      "titre": "Passer la bande et son rouleau du fond",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 7,
           "designation": "Bande du tapis",
           "quantite": 2
         },
         {
-          "repere": 7,
+          "repere": 8,
           "designation": "Rouleau du fond",
           "quantite": 2
         }
       ],
-      "quincaillerie": [],
+      "quincaillerie": [
+        {
+          "article": "Axe inox Ø 20, deux, soudés aux bouts du rouleau par le métallier",
+          "reference": "AXE-INOX-20",
+          "repere": "C",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "débité",
+            "produit": "Rond plein inox 304L Ø20, RPI20",
+            "vendeur": "Le Comptoir du Métal",
+            "url": "https://le-comptoir-du-metal.fr/inox/barre-inox/rond-plein-inox/rond-plein-inox-o20/",
+            "cotes": [
+              "Ø 20 mm",
+              "barre de 1 à 6 m"
+            ],
+            "a_mesurer": [
+              "diamètre réel (le palier est alésé à 20 mm) : à mesurer à réception"
+            ],
+            "fabrication": "tronçons de 160 mm, à remettre au métallier des rouleaux",
+            "prix": {
+              "montant_eur": 39.05,
+              "unite": "barre de 1 m",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        }
+      ],
       "outils": [
         "Mètre ruban",
         "Une deuxième personne"
@@ -351,73 +1234,221 @@
         "À deux, étaler la boucle (6,6 m de développé, 1244 mm de large) à plat dans le bac, du fond de l’abri jusqu’au-dessus de la console.",
         "Glisser le rouleau du fond dans la boucle, côté fond de l’abri, ses deux axes dépassant de part et d’autre de la bande."
       ],
-      "reglage": "La bande est centrée sur le rouleau : 20 mm entre chaque bord de la bande et le bout du rouleau, des deux côtés.",
-      "vue": "/plans/guide-tapis-06.svg",
+      "reglage": "La bande est centrée sur le rouleau : 17 mm entre chaque bord de la bande et le bout du rouleau, des deux côtés.",
+      "vue": "/plans/guide-tapis-07.svg",
       "reperes": [
-        6,
-        7
+        7,
+        8
       ]
     },
     {
-      "numero": 7,
+      "numero": 8,
       "titre": "Monter les paliers et les tendeurs du rouleau du fond",
       "pose": true,
       "pieces": [
         {
-          "repere": 8,
+          "repere": 9,
           "designation": "Palier",
           "quantite": 4
         },
         {
-          "repere": 9,
+          "repere": 10,
           "designation": "Tendeur à vis",
           "quantite": 4
         }
       ],
       "quincaillerie": [
         {
-          "article": "Écrou et rondelle M12 de chaque tendeur (fournis avec lui)",
-          "reference": "",
-          "quantite": 4
+          "article": "Vis inox A2 5×60, deux par équerre",
+          "reference": "VIS-INOX-5x60",
+          "repere": "A",
+          "fournie_avec": "",
+          "quantite": 8,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 5×60, tête fraisée TX25, boîte de 200",
+            "vendeur": "Idéa Bois",
+            "url": "https://www.idea-bois.com/art-vis-a2-inox-5x60-mm-t-te-frais-e-tx25-bo-te-de-200-3709.htm",
+            "cotes": [
+              "Ø 5 mm, longueur 60 mm",
+              "filetée sur 36 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 19.24,
+              "unite": "boîte de 200",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Tige filetée M10 de 120 mm, une par équerre",
+          "reference": "TIGE-FILETEE-M10",
+          "repere": "D",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "débité",
+            "produit": "Tige filetée M10 inox A2, 1 m, DIN 975",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/tige-filetee-longueur-1-metre-inox-a2-din-975vs3347vs0104/20324-tige-filetee-m10-longueur-1-metre-inox-a2.html",
+            "cotes": [
+              "M10, pas standard",
+              "barre de 1 m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "tronçons de 120 mm, bouts ébavurés",
+            "prix": {
+              "montant_eur": 3.78,
+              "unite": "barre de 1 m",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Écrou M10, deux par tige",
+          "reference": "INOX-ECROU-M10",
+          "repere": "E",
+          "fournie_avec": "",
+          "quantite": 8,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Écrou hexagonal M10 inox A2, DIN 934",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/19734-ecrou-hexagonal-hu-m10-inox-a2-wax-lubrifie.html",
+            "cotes": [
+              "M10",
+              "clé de 17",
+              "hauteur de 8 à 10 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.2,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Rondelle M10, deux par tige",
+          "reference": "INOX-RONDELLE-M10",
+          "repere": "F",
+          "fournie_avec": "",
+          "quantite": 8,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Rondelle large M10×27×2 inox A2",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/rondelle-plate-l-inox-a2-nfe-25513vs-nfe25513-grade-c/19934-rondelle-plate-m10x27x2-l-inox-a2.html",
+            "cotes": [
+              "trou 10,5 mm",
+              "Ø extérieur 27 mm",
+              "épaisseur 2 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.2,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
+        "Scie circulaire",
         "Visseuse",
+        "Foret métal Ø 11",
+        "Scie à métaux",
         "Mètre ruban"
       ],
       "consignes": [
-        "Enfiler un palier sur chaque axe du rouleau du fond et poser les deux paliers sur les rives longues, près de la rive de bout. Ne pas les visser encore : ils doivent pouvoir reculer pour tendre la bande.",
-        "Visser la patte de chaque tendeur au bout de sa rive longue, au-dessus de la rive de bout.",
-        "Engager la tige filetée du tendeur dans le palier et dans la patte, puis visser son écrou à la main."
+        "Enfiler un palier sur chaque axe du rouleau du fond et les poser sur les rives longues, l’axe à 64 mm du bout du fond. Ne pas les visser encore : ils doivent pouvoir reculer pour tendre la bande.",
+        "Recouper une aile de chaque équerre à 50 mm de haut et y percer un trou Ø 11 à 31 mm du bas, à la hauteur de l’axe. La visser sur la rive, l’aile debout à 95 mm de l’axe, côté pignon technique.",
+        "Passer la tige filetée de 120 mm dans ce trou, un écrou et une rondelle de chaque côté de l’aile, son bout contre le palier : c’est elle qui le pousse vers le fond de l’abri."
       ],
       "reglage": "Les deux paliers sont à la même distance de la rive de bout, à 1 mm près (mesurer des deux côtés) : le rouleau est d’équerre à la bande.",
-      "vue": "/plans/guide-tapis-07.svg",
+      "vue": "/plans/guide-tapis-08.svg",
       "reperes": [
-        8,
-        9
+        9,
+        10
       ]
     },
     {
-      "numero": 8,
+      "numero": 9,
       "titre": "Monter le rouleau extérieur et ses paliers",
       "pose": true,
       "pieces": [
         {
-          "repere": 8,
+          "repere": 9,
           "designation": "Palier",
           "quantite": 2
         },
         {
-          "repere": 10,
+          "repere": 11,
           "designation": "Rouleau extérieur",
           "quantite": 1
         }
       ],
       "quincaillerie": [
         {
-          "article": "Vis inox A2 5×60, deux par palier",
-          "reference": "VIS-INOX-5x60",
-          "quantite": 4
+          "article": "Axe inox Ø 20, deux, soudés aux bouts du rouleau par le métallier",
+          "reference": "AXE-INOX-20",
+          "repere": "C",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "débité",
+            "produit": "Rond plein inox 304L Ø20, RPI20",
+            "vendeur": "Le Comptoir du Métal",
+            "url": "https://le-comptoir-du-metal.fr/inox/barre-inox/rond-plein-inox/rond-plein-inox-o20/",
+            "cotes": [
+              "Ø 20 mm",
+              "barre de 1 à 6 m"
+            ],
+            "a_mesurer": [
+              "diamètre réel (le palier est alésé à 20 mm) : à mesurer à réception"
+            ],
+            "fabrication": "tronçons de 160 mm, à remettre au métallier des rouleaux",
+            "prix": {
+              "montant_eur": 39.05,
+              "unite": "barre de 1 m",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis inox A2 6×100, deux par palier",
+          "reference": "VIS-INOX-6x100",
+          "repere": "B",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 6×100, tête fraisée Torx T25, réf. 8231610018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vba-vis-bois-agglo-tete-fraisee-tf-torx-filetage-partiel-inox-a2-doc-8231/17691-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-6x100-filetee-sur-60-torx-t25.html",
+            "cotes": [
+              "Ø 6 mm, longueur 100 mm",
+              "filetée sur 60 mm",
+              "boîte de 100"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 18.0,
+              "unite": "boîte de 100",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
@@ -427,120 +1458,220 @@
       "consignes": [
         "Le rouleau extérieur est commun à toutes les bandes : toutes les boucles doivent être en place avant lui.",
         "Le glisser dans les boucles, au bout côté pignon technique, au-dessus de la console.",
-        "Enfiler un palier sur chacun de ses axes, les poser sur les deux rives longues extérieures (côté façade de la bande 1, côté arrière de la dernière bande) et les visser, deux vis par palier."
+        "Enfiler un palier sur chacun de ses axes, les poser sur les deux cales extérieures, le long bout d’axe (Ø 18, pour le moteur) côté arrière, et les visser, deux vis par palier, sans les écraser : 4,5 N·m au plus."
       ],
       "reglage": "Le rouleau extérieur est de niveau (la bulle au milieu, le niveau posé dessus) et tourne à la main sans point dur.",
-      "vue": "/plans/guide-tapis-08.svg",
+      "vue": "/plans/guide-tapis-09.svg",
       "reperes": [
-        8,
-        10
+        9,
+        11
       ]
     },
     {
-      "numero": 9,
+      "numero": 10,
       "titre": "Tendre et centrer les bandes",
       "pose": false,
       "pieces": [
         {
-          "repere": 6,
+          "repere": 7,
           "designation": "Bande du tapis",
           "quantite": 2
         },
         {
-          "repere": 8,
+          "repere": 9,
           "designation": "Palier",
           "quantite": 4
         },
         {
-          "repere": 9,
+          "repere": 10,
           "designation": "Tendeur à vis",
           "quantite": 4
         }
       ],
       "quincaillerie": [
         {
-          "article": "Vis inox A2 5×60, deux par palier du fond",
-          "reference": "VIS-INOX-5x60",
-          "quantite": 8
+          "article": "Vis inox A2 6×100, deux par palier du fond",
+          "reference": "VIS-INOX-6x100",
+          "repere": "B",
+          "fournie_avec": "",
+          "quantite": 8,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 6×100, tête fraisée Torx T25, réf. 8231610018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vba-vis-bois-agglo-tete-fraisee-tf-torx-filetage-partiel-inox-a2-doc-8231/17691-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-6x100-filetee-sur-60-torx-t25.html",
+            "cotes": [
+              "Ø 6 mm, longueur 100 mm",
+              "filetée sur 60 mm",
+              "boîte de 100"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 18.0,
+              "unite": "boîte de 100",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
-        "Clé plate de 19 (écrou M12)",
+        "Deux clés plates de 17 (écrous M10)",
         "Visseuse",
         "Mètre ruban"
       ],
       "consignes": [
-        "Serrer l’écrou de chaque tendeur d’un tour à la fois, un côté puis l’autre : le palier recule vers le fond de l’abri et tend la bande.",
+        "Tourner l’écrou qui appuie sur l’aile, côté palier, d’un tour à la fois, un côté puis l’autre : la tige pousse le palier vers le fond de l’abri et tend la bande.",
         "Faire tourner le rouleau extérieur à la main sur quelques tours et regarder la bande : si elle dérive vers un côté, serrer d’un quart de tour le tendeur de ce côté, puis recommencer.",
-        "Quand la bande est tendue et reste centrée, visser chaque palier du fond sur sa rive, deux vis par palier."
+        "Quand la bande est tendue et reste centrée, bloquer l’autre écrou de chaque tige contre l’aile et visser chaque palier du fond, deux vis par palier."
       ],
-      "reglage": "Tension : au milieu, entre les rouleaux, le brin du dessus s’enfonce de 1 à 2 cm sous une main posée à plat, et ne touche jamais la membrane. Centrage : après dix tours, la bande garde 20 mm de rouleau libre de chaque côté.",
-      "vue": "/plans/guide-tapis-09.svg",
+      "reglage": "Tension : au milieu, entre les rouleaux, le brin du dessus s’enfonce de 1 à 2 cm sous une main posée à plat, et ne touche jamais la membrane. Centrage : après dix tours, la bande garde 17 mm de rouleau libre de chaque côté.",
+      "vue": "/plans/guide-tapis-10.svg",
       "reperes": [
-        6,
-        8,
-        9
+        7,
+        9,
+        10
       ]
     },
     {
-      "numero": 10,
+      "numero": 11,
       "titre": "Monter le motoréducteur",
       "pose": true,
       "pieces": [
         {
-          "repere": 11,
+          "repere": 12,
           "designation": "Motoréducteur du tapis",
           "quantite": 1
         }
       ],
       "quincaillerie": [
         {
-          "article": "Fixation du moteur sur l’axe (fournie avec le motoréducteur)",
+          "article": "Clavette de 6 mm du bout d’axe",
           "reference": "",
-          "quantite": 1
+          "repere": "",
+          "fournie_avec": "Rouleau extérieur",
+          "quantite": 1,
+          "fiche": null
+        },
+        {
+          "article": "Équerre galvanisée, deux",
+          "reference": "EQUERRE-40x60x60",
+          "repere": "G",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Équerre de fixation galvanisée 40×60×60, WV003589",
+            "vendeur": "Wovar",
+            "url": "https://www.wovar.fr/equerre-de-fixation-galvanisee-40-x-60-x-60-mm/",
+            "cotes": [
+              "40 mm de large, ailes de 60 mm",
+              "15 trous Ø 4, 6, 9 et 11 mm",
+              "une fente de 11 × 30 mm"
+            ],
+            "a_mesurer": [
+              "épaisseur de la tôle : à mesurer à réception",
+              "position des trous : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 0.69,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis M6×20, une par équerre",
+          "reference": "INOX-TH-M6x20",
+          "repere": "H",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à métaux M6×20 inox A2, tête hexagonale, DIN 933, réf. 8412602018",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vis-metaux-inox-a2-tete-hexagonale-th-din-933/19040-vis-metaux-inox-a2-tete-hexagonale-th-m6x20.html",
+            "cotes": [
+              "M6, longueur sous tête 20 mm",
+              "clé de 10"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.2,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Écrou frein M6, un par équerre",
+          "reference": "INOX-ECROU-FREIN-M6",
+          "repere": "I",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Écrou frein M6 inox A2, DIN 985, réf. 8434000618",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36856-ecrou-frein-inox-a2-m6-wax-lubrifie.html",
+            "cotes": [
+              "M6",
+              "hauteur de 6 à 6,5 mm",
+              "serrage de 8 à 12 N·m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.2,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis inox A2 5×60, deux par équerre",
+          "reference": "VIS-INOX-5x60",
+          "repere": "A",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 5×60, tête fraisée TX25, boîte de 200",
+            "vendeur": "Idéa Bois",
+            "url": "https://www.idea-bois.com/art-vis-a2-inox-5x60-mm-t-te-frais-e-tx25-bo-te-de-200-3709.htm",
+            "cotes": [
+              "Ø 5 mm, longueur 60 mm",
+              "filetée sur 36 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 19.24,
+              "unite": "boîte de 200",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
-        "Clés plates ou six-pans, selon la notice du moteur"
+        "Clés plates de 10",
+        "Visseuse",
+        "Graisse"
       ],
       "consignes": [
         "Le motoréducteur entraîne le rouleau extérieur, donc toutes les bandes : il se monte au bout de son axe, côté arrière, après la dernière bande.",
-        "Emmancher son arbre sur l’axe Ø 20 du rouleau et le fixer selon sa notice (la fixation dépend du modèle livré : la vérifier à réception).",
-        "Il se branche en 24 V au coffret technique, jamais sur le secteur."
+        "Graisser le bout d’axe Ø 18, y poser sa clavette de 6 mm et enfiler dessus l’arbre creux du réducteur, son moteur vers l’extérieur, au-dessus de la console.",
+        "Deux équerres l’empêchent de tourner avec l’axe : une aile boulonnée sous une patte du réducteur, l’autre vissée sur le côté de la cale et de la rive. La fente de 30 mm de l’équerre rattrape l’écart entre les trous.",
+        "Il se branche en 24 V au coffret technique, jamais sur le secteur, par un fusible : il demande 8,4 A."
       ],
       "reglage": "Sens de marche : à la première mise sous tension, le dessus de la bande avance vers le pignon technique, vers le racleur. S’il part dans l’autre sens, inverser les deux fils du moteur.",
-      "vue": "/plans/guide-tapis-10.svg",
-      "reperes": [
-        11
-      ]
-    },
-    {
-      "numero": 11,
-      "titre": "Poser et plaquer les racleurs",
-      "pose": true,
-      "pieces": [
-        {
-          "repere": 12,
-          "designation": "Racleur",
-          "quantite": 2
-        }
-      ],
-      "quincaillerie": [
-        {
-          "article": "Articulations et ressorts (fournis avec le racleur)",
-          "reference": "",
-          "quantite": 2
-        }
-      ],
-      "outils": [
-        "Clés plates",
-        "Mètre ruban"
-      ],
-      "consignes": [
-        "Un racleur par bande, dehors, devant le rouleau extérieur : sa lame appuie sur la bande là où elle s’enroule sur le rouleau, et fait tomber ce que porte la bande sur la grille filtrante de la console.",
-        "Fixer la cornière articulée du racleur entre les rives de la bande, la lame vers le rouleau, puis accrocher les deux ressorts qui la plaquent."
-      ],
-      "reglage": "Plaquage : la lame touche la bande sur toute sa largeur, sans la plisser ni la soulever du rouleau, et les deux ressorts sont tendus de la même longueur. Essai : une poignée de sciure humide posée sur la bande qui avance tombe toute au racleur, rien ne passe sous la lame.",
       "vue": "/plans/guide-tapis-11.svg",
       "reperes": [
         12
@@ -548,35 +1679,287 @@
     },
     {
       "numero": 12,
-      "titre": "Poser le capteur de rotation",
+      "titre": "Poser et plaquer les racleurs",
       "pose": true,
       "pieces": [
         {
           "repere": 13,
+          "designation": "Racleur",
+          "quantite": 2
+        }
+      ],
+      "quincaillerie": [
+        {
+          "article": "Cornière inox 40×40×4, une longueur de lame par racleur (en mètres)",
+          "reference": "CORNIERE-INOX-40x40x4",
+          "repere": "J",
+          "fournie_avec": "",
+          "quantite": 3,
+          "fiche": {
+            "nature": "débité",
+            "produit": "Cornière inox 304L 40×40×4",
+            "vendeur": "Le Comptoir du Métal",
+            "url": "https://le-comptoir-du-metal.fr/inox/barre-inox/corniere/corniere-inox-40x40x4/",
+            "cotes": [
+              "ailes de 40 mm",
+              "épaisseur 4 mm",
+              "barre de 1 à 6 m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "2 longueurs de 1284 mm",
+            "prix": {
+              "montant_eur": 35.85,
+              "unite": "m",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Charnière inox 40×40, deux par racleur",
+          "reference": "CHARNIERE-INOX-40",
+          "repere": "K",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Charnière carrée inox 304, réf. 2049B",
+            "vendeur": "Accastillage FIPS",
+            "url": "https://accastillage-fips.fr/fr/charniere-carree/13775-charniere-carree-en-inox-304-3701601163138.html",
+            "cotes": [
+              "40 × 40 mm ouverte",
+              "épaisseur 1,5 mm",
+              "4 trous Ø 4,5"
+            ],
+            "a_mesurer": [
+              "entraxes des trous (la page écrit 20 et 24 sans dire entre quoi) : à mesurer à réception"
+            ],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 2.52,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Ressort de traction, deux par racleur",
+          "reference": "RESSORT-TRACTION-10",
+          "repere": "L",
+          "fournie_avec": "",
+          "quantite": 4,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Ressort de traction inox ET4152",
+            "vendeur": "HPC",
+            "url": "https://shop.hpceurope.com/fr/produit.asp?prid=1381",
+            "cotes": [
+              "Ø extérieur 10 mm, fil 0,9 mm",
+              "50 mm à vide",
+              "0,20 N/mm, allongement de 92 mm au plus",
+              "boucles fermées"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 16.22,
+              "unite": "pièce",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis M4×25, tous les 20 cm et deux par charnière",
+          "reference": "INOX-TH-M4x25",
+          "repere": "M",
+          "fournie_avec": "",
+          "quantite": 24,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à métaux M4×25 inox A2, tête hexagonale, DIN 933, réf. 8412402518",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/vis-metaux-inox-a2-tete-hexagonale-th-din-933/36420-vis-metaux-inox-a2-tete-hexagonale-th-m4x25.html",
+            "cotes": [
+              "M4, longueur sous tête 25 mm",
+              "clé de 7"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 12.24,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Écrou frein M4, un par vis",
+          "reference": "INOX-ECROU-FREIN-M4",
+          "repere": "N",
+          "fournie_avec": "",
+          "quantite": 24,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Écrou frein M4 inox A2, DIN 985, réf. 8434000418",
+            "vendeur": "Vis Express",
+            "url": "https://www.vis-express.fr/ecrou-frein-inox-a2-din-985/36854-ecrou-frein-inox-a2-m4.html",
+            "cotes": [
+              "M4",
+              "hauteur de 5 à 5,3 mm",
+              "serrage de 2,5 à 4 N·m"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 1.44,
+              "unite": "lot de 30",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Vis inox A2 4×30, deux par charnière et une par ressort",
+          "reference": "VIS-INOX-4x30",
+          "repere": "O",
+          "fournie_avec": "",
+          "quantite": 12,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 4×30, tête fraisée TX20, boîte de 200",
+            "vendeur": "Idéa Bois",
+            "url": "https://www.idea-bois.com/art-vis-a2-inox-4x30-mm-tx20-t-te-frais-e-bo-te-de-200-3594.htm",
+            "cotes": [
+              "Ø 4 mm, longueur 30 mm",
+              "filetée sur 18 mm",
+              "tête Ø 8 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 6.74,
+              "unite": "boîte de 200",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        }
+      ],
+      "outils": [
+        "Perceuse et foret métal Ø 4,5",
+        "Clés plates de 7",
+        "Visseuse",
+        "Mètre ruban"
+      ],
+      "consignes": [
+        "Un racleur par bande, dehors, devant le rouleau extérieur : sa lame appuie sur la bande là où elle s’enroule sur le rouleau, et fait tomber ce que porte la bande sur la grille filtrante de la console.",
+        "Percer la lame (1284 mm) et l’aile debout de la cornière à Ø 4,5 tous les 20 cm, à 25 mm de leur bord du bas, et les boulonner l’une contre l’autre, l’aile à plat en bas, vers l’extérieur.",
+        "À 10 cm de chaque bout, visser une aile de charnière sur la face de la rive de bout, son axe en haut, et boulonner l’autre aile à travers le bas de la lame et la cornière : le racleur bascule vers le rouleau. Abattre l’arête de la rive là où une tête de vis la touche.",
+        "À chaque bout, accrocher un ressort entre un boulon de la cornière et une vis plantée au flanc de la rive longue, vers l’abri, sous le rouleau : il se tend à 12 cm environ et tire la lame contre la bande."
+      ],
+      "reglage": "Plaquage : la lame touche la bande sur toute sa largeur, sans la plisser ni la soulever du rouleau, et les deux ressorts sont tendus de la même longueur. Essai : une poignée de sciure humide posée sur la bande qui avance tombe toute au racleur, rien ne passe sous la lame.",
+      "vue": "/plans/guide-tapis-12.svg",
+      "reperes": [
+        13
+      ]
+    },
+    {
+      "numero": 13,
+      "titre": "Poser le capteur de rotation",
+      "pose": true,
+      "pieces": [
+        {
+          "repere": 14,
+          "designation": "Cale du capteur",
+          "quantite": 1
+        },
+        {
+          "repere": 15,
           "designation": "Capteur de rotation",
           "quantite": 1
         }
       ],
       "quincaillerie": [
         {
-          "article": "Aimant et vis du capteur (fournis avec lui)",
+          "article": "Aimant néodyme Ø 10×3",
+          "reference": "AIMANT-10x3",
+          "repere": "P",
+          "fournie_avec": "",
+          "quantite": 1,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Disque magnétique néodyme Ø10×3, S-10-03-N",
+            "vendeur": "supermagnete",
+            "url": "https://www.supermagnete.fr/aimants-disques-neodyme/disque-magnetique-10mm-3mm_S-10-03-N",
+            "cotes": [
+              "Ø 10 mm",
+              "épaisseur 3 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 5.1,
+              "unite": "lot de 10",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
+        },
+        {
+          "article": "Écrous du capteur",
           "reference": "",
-          "quantite": 1
+          "repere": "",
+          "fournie_avec": "Capteur de rotation",
+          "quantite": 1,
+          "fiche": null
+        },
+        {
+          "article": "Vis inox A2 5×60, deux dans la cale",
+          "reference": "VIS-INOX-5x60",
+          "repere": "A",
+          "fournie_avec": "",
+          "quantite": 2,
+          "fiche": {
+            "nature": "acheté",
+            "produit": "Vis à bois inox A2 5×60, tête fraisée TX25, boîte de 200",
+            "vendeur": "Idéa Bois",
+            "url": "https://www.idea-bois.com/art-vis-a2-inox-5x60-mm-t-te-frais-e-tx25-bo-te-de-200-3709.htm",
+            "cotes": [
+              "Ø 5 mm, longueur 60 mm",
+              "filetée sur 36 mm"
+            ],
+            "a_mesurer": [],
+            "fabrication": "",
+            "prix": {
+              "montant_eur": 19.24,
+              "unite": "boîte de 200",
+              "date": "2026-12-12",
+              "sur_devis": false
+            }
+          }
         }
       ],
       "outils": [
+        "Scie circulaire",
+        "Mèche à bois Ø 12",
         "Visseuse",
         "Colle bi-composant pour l’aimant"
       ],
       "consignes": [
         "Le capteur dit au boîtier que le rouleau du fond tourne : s’il s’arrête alors que le moteur marche, la bande est bloquée ou patine.",
-        "Coller l’aimant sur le bout du rouleau du fond de la bande 1, côté façade, et visser le capteur sur la rive, juste devant le palier, face à l’aimant.",
+        "Coller l’aimant sur la bande de rouleau que le tapis laisse nue, bande 1, côté façade, à 36 mm du bord du bac.",
+        "Scier la cale dans un 45×95 (45 mm de large, 22 d’épaisseur), la percer de deux trous Ø 12 à hauteur d’axe : un où passe la tige du tendeur, un à 36 mm du bord du bac pour le capteur. La visser debout sur la rive, entre le tendeur et le palier.",
+        "Serrer le capteur dans son trou par ses deux écrous, son bout à 4 mm de l’aimant.",
         "Son câble rejoint le coffret technique avec celui du moteur."
       ],
-      "reglage": "L’aimant passe devant le capteur à chaque tour, à la distance de détection de sa notice (quelques millimètres) : en tournant le rouleau à la main, le capteur le voit passer une fois par tour.",
-      "vue": "/plans/guide-tapis-12.svg",
+      "reglage": "L’aimant passe devant le capteur à chaque tour, à 4 mm, sans le toucher : en tournant le rouleau à la main, le capteur le voit passer une fois par tour.",
+      "vue": "/plans/guide-tapis-13.svg",
       "reperes": [
-        13
+        14,
+        15
       ]
     }
   ]

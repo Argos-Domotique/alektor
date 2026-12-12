@@ -36,7 +36,8 @@ JEUX = {
 TAPIS = {
     "Tasseau de bac", "Fond de bac", "Membrane de bac", "Rive de bac", "Évacuation de bac",
     "Bande du tapis", "Rouleau du fond", "Rouleau extérieur", "Palier", "Tendeur à vis",
-    "Racleur", "Motoréducteur du tapis", "Capteur de rotation",
+    "Racleur", "Motoréducteur du tapis", "Capteur de rotation", "Cale de palier",
+    "Cale du capteur",
 }
 BACS = {
     "Traverse de berceau", "Glissière de bac à fientes", "Bac à fientes",
