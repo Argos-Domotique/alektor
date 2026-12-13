@@ -14,6 +14,13 @@ sous-ensemble, au prix de la table tenue à la main (prix.py, plans/prix.csv).
 - **Outils** : ce qu’il faut pour monter chaque sous-ensemble ; un outil n’est
   compté qu’une fois, au premier sous-ensemble qui le demande.
 
+La liste se lit par **rubrique** : Débit, Quincaillerie, **Nettoyage**, Outils,
+chacune avec son sous-total. Le débit et la quincaillerie des sous-ensembles du
+nettoyage (nettoyage.GROUPES) forment la rubrique Nettoyage, et ne sont comptés
+qu’une fois, là ; une ligne garde sa catégorie (sa nature : débit ou
+quincaillerie). Une pièce dont le prix vient d’un devis (type de fournisseur
+« sur devis ») est signalée comme telle, son prix estimé compté.
+
 Une ligne dont la référence manque à la table (ou qu’aucune règle ne relie à
 une référence) reste dans la liste **sans prix** : elle n’est jamais comptée à
 zéro, et le total se dit partiel. Le total est daté du relevé le plus ancien
@@ -28,10 +35,10 @@ import io
 import math
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable, Iterable
 
-from alektor import reservations
+from alektor import nettoyage, pignon, reservations
 from alektor.chassis import ACIER
 from alektor.modele import Modele
 from alektor.piece import Piece
@@ -40,7 +47,9 @@ from alektor.prix import Article
 DEBIT = "Débit"
 QUINCAILLERIE = "Quincaillerie"
 OUTILS = "Outils"
-CATEGORIES = (DEBIT, QUINCAILLERIE, OUTILS)
+NETTOYAGE = "Nettoyage"
+RUBRIQUES = (DEBIT, QUINCAILLERIE, NETTOYAGE, OUTILS)  # les sections de la liste
+SUR_DEVIS = "sur devis"  # type de fournisseur d’un prix venu d’un devis
 
 CHUTES = 0.10  # achat en plus, au mètre et à la surface, pour les chutes
 
@@ -66,6 +75,17 @@ class Ligne:
             return None
         return round(self.quantite_achat * self.article.prix_unitaire, 2)
 
+    @property
+    def rubrique(self) -> str:
+        """La section de la liste où la ligne est rangée et comptée."""
+        if self.categorie != OUTILS and self.groupe in nettoyage.GROUPES:
+            return NETTOYAGE
+        return self.categorie
+
+    @property
+    def sur_devis(self) -> bool:
+        return self.article is not None and self.article.type_fournisseur == SUR_DEVIS
+
 
 @dataclass(frozen=True)
 class Chiffrage:
@@ -77,9 +97,9 @@ class Chiffrage:
 
     @property
     def sous_totaux(self) -> dict[str, float]:
-        return {c: round(sum(l.montant for l in self.lignes
-                             if l.categorie == c and l.montant is not None), 2)
-                for c in CATEGORIES}
+        return {r: round(sum(l.montant for l in self.lignes
+                             if l.rubrique == r and l.montant is not None), 2)
+                for r in RUBRIQUES}
 
     @property
     def total(self) -> float:
@@ -135,6 +155,13 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("VOLET-VENTILATION", "u", designation="Volet de ventilation réglable"),
     RegleDebit("NID-ROULANT", "u", designation="Nid roulant"),
     RegleDebit("PORTILLON", "u", designation="Portillon"),
+    # Bois des Bacs de rétention (ticket #49) : avant les règles générales, pour
+    # que leur produit et son prix ne changent pas ceux de l’Abri.
+    RegleDebit("BOIS-C4-45x95", "m", designation="Tasseau de bac"),
+    RegleDebit("BOIS-C4-45x95", "m", designation="Appui des tasseaux"),
+    RegleDebit("BOIS-C4-45x95", "m", designation="Cale de palier"),
+    RegleDebit("BOIS-C4-45x95", "m", designation="Cale du capteur"),
+    RegleDebit("BOIS-BAC-27x40", "m", designation="Rive de bac"),
     # Bois traité, au mètre
     RegleDebit("BOIS-C3-45x145", "m", materiau=C3, section="(2 × )?45×145"),
     RegleDebit("BOIS-C3-45x95", "m", materiau=C3, section="45×95(, .*)?"),
@@ -166,6 +193,43 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("GRILLAGE-13", "m²", materiau="Grillage soudé galvanisé, maille 13 mm"),
     RegleDebit("GRILLAGE-50x25", "m²", materiau="Grillage soudé galvanisé, maille 50×25"),
     RegleDebit("FILET-25", "m²", designation="Filet"),
+    # Nettoyage
+    RegleDebit("CTBX-15", "m²", designation="Fond de bac"),
+    RegleDebit("MEMBRANE-EPDM-114", "m²", designation="Membrane de bac"),
+    RegleDebit("PASSE-PAROI-PVC-40", "u", designation="Évacuation de bac"),
+    RegleDebit("BANDE-PP-1", "m²", designation="Bande du tapis"),
+    RegleDebit("TUBE-GALVA-60", "m", section="Tube Ø60,3×2,9, axes Ø20"),
+    RegleDebit("PALIER-POLYMERE-20", "u", designation="Palier"),
+    RegleDebit("EQUERRE-40x60x60", "u", designation="Tendeur à vis"),
+    RegleDebit("LAME-PU-100x10", "m", designation="Racleur"),
+    RegleDebit("MOTOREDUCTEUR-CMRV040-24V", "u", designation="Motoréducteur du tapis"),
+    RegleDebit("CAPOT-MOTEUR", "u", designation="Capot du motoréducteur"),
+    RegleDebit("CAPTEUR-HALL", "u", designation="Capteur de rotation"),
+    RegleDebit("ACIER-TC-30x30x2", "m", materiau=ACIER, section="Tube carré 30×30×2"),
+    RegleDebit("ALU-CORNIERE-30x30x3", "m", designation="Glissière de bac à fientes"),
+    RegleDebit("BAC-EUROPE-600x400x120", "u", designation="Bac à fientes"),
+    RegleDebit("CAPOT-BACS-FIENTES", "u", designation="Capot des bacs à fientes"),
+    RegleDebit("GRILLE-INOX-PERFOREE", "u", designation="Grille filtrante"),
+    RegleDebit("DEFLECTEUR-TOLE", "u", designation="Déflecteur de grille"),
+    RegleDebit("CHAUSSETTE-NYLON-200", "u", designation="Chaussette filtrante"),
+    RegleDebit("COLLECTEUR-PEHD", "u", designation="Collecteur d’eau filtrée"),
+    RegleDebit("VANNE-3V-MOTORISEE-DN32", "u", designation="Vanne 3 voies motorisée"),
+    RegleDebit("DRAIN-ANNELE-80", "m", designation="Drain d’épandage"),
+    RegleDebit("PVC-EXPANSE-10", "u", designation="Coffret de la nourrice"),
+    RegleDebit("TUBE-PE-25", "m", designation="Arrivée de la nourrice"),
+    RegleDebit("CTBX-15", "m²", designation="Support des lignes"),
+    RegleDebit("REDUCTEUR-PRESSION-20", "u", designation="Réducteur de pression"),
+    RegleDebit("MANOMETRE-63", "u", designation="Manomètre"),
+    RegleDebit("TE-LAITON-34", "u", designation="Nourrice"),
+    RegleDebit("VANNE-BILLE-34", "u", designation="Vanne à bille motorisée"),
+    RegleDebit("ROBINET-PURGE-15", "u", designation="Robinet de purge"),
+    RegleDebit("BUSE-RAINBIRD-8VAN", "u", designation="Buse 8 VAN"),
+    RegleDebit("ADAPTATEUR-RAINBIRD-PA8S", "u", designation="Adaptateur PA-8S"),
+    RegleDebit("TE-PE-25-M12", "u", designation="Té de la buse"),
+    RegleDebit("TUBE-PE-25", "m", designation="Ligne de lavage"),
+    RegleDebit("COUDE-PE-25", "u", designation="Coude de la ligne"),
+    RegleDebit("RACCORD-PE-25-M34", "u", designation="Raccord de la vanne"),
+    RegleDebit("BOUCHON-PE-25", "u", designation="Bouchon de la ligne"),
 ]
 
 _LARGEURS = (r"largeur(?: utile)? (\d+)", r"hauteur (\d+)", r"^\d+×(\d+)")
@@ -205,6 +269,14 @@ def _achat(article: Article | None, besoin: float | None, chutes: float) -> floa
     return _au_centime_superieur(avec_chutes)
 
 
+def reference_debit(piece: Piece, regles: list[RegleDebit] | None = None) -> str:
+    """La référence de la table de prix d’une pièce du débit ; vide si aucune
+    règle ne l’y relie."""
+    regle = next((r for r in (REGLES_DEBIT if regles is None else regles)
+                  if r.correspond(piece.designation, piece.section, piece.materiau)), None)
+    return regle.reference if regle else ""
+
+
 def _debit(modele: Modele, prix: dict[str, Article],
            regles: list[RegleDebit]) -> list[Ligne]:
     comptes = Counter(
@@ -232,7 +304,25 @@ def _debit(modele: Modele, prix: dict[str, Article],
         lignes.append(Ligne(DEBIT, groupe, designation, section, materiau,
                             longueur, quantite, mesure, besoin, reference,
                             article, _achat(article, besoin, CHUTES)))
-    return lignes
+    return _lots_entiers(lignes)
+
+
+def _lots_entiers(lignes: list[Ligne]) -> list[Ligne]:
+    """Un article vendu par lot s’achète une fois pour toutes ses lignes dans le
+    sous-ensemble : leur besoin s’additionne avant d’arrondir au lot entier. La
+    première ligne porte l’achat, les autres 0 (elles sont dans le même lot)."""
+    besoins: dict[tuple[str, str], float] = {}
+    for l in lignes:
+        if l.article is not None and l.article.conditionnement > 1:
+            cle = (l.groupe, l.reference)
+            besoins[cle] = besoins.get(cle, 0) + l.besoin
+    sortie = []
+    for l in lignes:
+        cle = (l.groupe, l.reference)
+        if l.article is not None and l.article.conditionnement > 1:
+            l = replace(l, quantite_achat=_achat(l.article, besoins.pop(cle), CHUTES) if cle in besoins else 0)
+        sortie.append(l)
+    return sortie
 
 
 # --- Quincaillerie ---------------------------------------------------------
@@ -254,6 +344,49 @@ def _par(pas_mm: float, *designations: str, minimum: int = 0, plus: int = 0,
                    for p in pieces
                    if p.designation in designations and p.longueur_mm >= des_mm)
     return compte
+
+
+def _rangees(designation: str, retrait: float, pas: float) -> Compte:
+    """Une rangée de fixations (nettoyage.rangee) le long de chaque pièce."""
+    return lambda pieces: sum(len(nettoyage.rangee(p.longueur_mm, retrait, pas))
+                              for p in pieces if p.designation == designation)
+
+
+def vis_du_fond(reference: str) -> Compte:
+    """Les vis du fond des Bacs de rétention de cette référence."""
+    return lambda pieces: sum(1 for p in pieces if p.designation == "Tasseau de bac"
+                              for _, r in nettoyage.vis_du_fond(p.longueur_mm) if r == reference)
+
+
+def vis_des_appuis(rang: int) -> Compte:
+    """Les vis du premier appui (dans l’acier) ou du second (dans le premier)."""
+    retrait, pas, decale = nettoyage.APPUI_VIS
+    return lambda pieces: sum(len(nettoyage.rangee(p.longueur_mm - 2 * decale, retrait - decale, pas))
+                              for p in pieces if p.designation == "Appui des tasseaux"
+                              and p.nom.endswith(f" {rang}"))
+
+
+def vis_des_cales(pieces: list[Piece]) -> int:
+    vis = {nettoyage.CALE_PALIER[bout]: len(places) for bout, places in nettoyage.CALE_VIS.items()}
+    return sum(vis[p.longueur_mm] for p in pieces if p.designation == "Cale de palier")
+
+
+def boulons_des_bras(pieces: list[Piece]) -> int:
+    """Un boulon par bras et par file de traverses : sur un bras du milieu, le
+    même serre les équerres des deux traverses qui s’y font face."""
+    au_bras = nettoyage.BERCEAU_EQUERRE[2] + pignon.BRAS[0] / 2
+    places = set()
+    for p in pieces:
+        if p.designation == "Traverse de berceau":
+            b = p.forme.BoundBox
+            places |= {(round(b.XMin), round(y)) for y in (b.YMin - au_bras, b.YMax + au_bras)}
+    return len(places)
+
+
+def boulons_des_deflecteurs(pieces: list[Piece]) -> int:
+    """Deux par pied couché : un pied par pan."""
+    return sum(len(nettoyage.DEFLECTEUR_BOULONS) * (2 if "deux pans" in p.section else 1)
+               for p in pieces if p.designation == "Déflecteur de grille")
 
 
 def _places(reference: str) -> Compte:
@@ -297,6 +430,13 @@ class RegleQuincaillerie:
 
 
 Q = RegleQuincaillerie
+# Les vis du Tapis et des bacs de rétention, que le guide de montage répartit
+# entre ses sous-étapes et qu’alektor/fixations.py place une à une.
+VIS_RIVES = _rangees("Rive de bac", nettoyage.VIS_RIVE_RETRAIT, nettoyage.VIS_PAS)
+AGRAFES = _rangees("Rive de bac", *nettoyage.AGRAFE[1:])
+BOULONS_LAMES = _rangees("Racleur", *nettoyage.LAME_VIS[:2])
+BOULONS_CHARNIERES = _fois(4, _n("Racleur"))
+BOULONS_RACLEUR = _somme(BOULONS_LAMES, BOULONS_CHARNIERES)
 OSSATURE_MONTANTS = ("Montant", "Potelet", "Appui", "Entretoise")
 
 REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
@@ -320,8 +460,128 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "SABOT-45x95", _places("SABOT-45x95")),
     Q("Plancher", "Vis des sabots (12 par sabot)",
       "VIS-CONNECTEUR-5x40", _fois(12, _places("SABOT-45x95"))),
-    Q("Plancher", "Boulons des lisses de rive et d’appui (tous les 60 cm)",
+    Q("Plancher", "Boulons des lisses de rive (tous les 60 cm)",
       "BOULON-M10x160", _places("BOULON-M10x160")),
+    Q("Lisses d’appui", "Boulons des lisses d’appui sur le châssis (tous les 60 cm)",
+      "BOULON-M10x160", _places("BOULON-M10x160")),
+    # Le nettoyage : les mêmes comptes que les guides de montage (guides.py),
+    # qu’un test compare référence par référence.
+    Q(nettoyage.GROUPE_TAPIS, "Vis du fond (bout haut des tasseaux) et des rives, tous les 30 cm, "
+      "des équerres des tendeurs et de la cale du capteur (2 chacune)",
+      "VIS-INOX-5x60", _somme(vis_du_fond("VIS-INOX-5x60"), VIS_RIVES,
+                              _fois(2, _n("Tendeur à vis", "Cale du capteur")))),
+    Q(nettoyage.GROUPE_TAPIS, "Vis des appuis des tasseaux dans le châssis",
+      "VIS-BOIS-ACIER-5.5x60", vis_des_appuis(1)),
+    Q(nettoyage.GROUPE_TAPIS, "Vis du second appui dans le premier",
+      "VIS-INOX-5x60", vis_des_appuis(2)),
+    Q(nettoyage.GROUPE_TAPIS, "Vis des tasseaux dans le châssis (2 chacun)",
+      "VIS-BOIS-ACIER-5.5x60", _fois(2, _n("Tasseau de bac"))),
+    Q(nettoyage.GROUPE_TAPIS, "Agrafes de la membrane sur les rives (tous les 10 cm)",
+      "AGRAFES-INOX-140", AGRAFES),
+    Q(nettoyage.GROUPE_TAPIS, "Vis des paliers (2 chacun) et de leurs cales (2 dehors, 1 au fond)",
+      "VIS-INOX-6x100", _somme(_fois(2, _n("Palier")), vis_des_cales)),
+    Q(nettoyage.GROUPE_TAPIS, "Axes des rouleaux (2 par rouleau)",
+      "AXE-INOX-20", _fois(2, _n("Rouleau du fond", "Rouleau extérieur"))),
+    Q(nettoyage.GROUPE_TAPIS, "Tiges des tendeurs", "TIGE-FILETEE-M10", _n("Tendeur à vis")),
+    Q(nettoyage.GROUPE_TAPIS, "Écrous des tendeurs (2 par tige)",
+      "INOX-ECROU-M10", _fois(2, _n("Tendeur à vis"))),
+    Q(nettoyage.GROUPE_TAPIS, "Rondelles des tendeurs (2 par tige)",
+      "INOX-RONDELLE-M10", _fois(2, _n("Tendeur à vis"))),
+    Q(nettoyage.GROUPE_TAPIS, "Équerres qui retiennent le moteur",
+      "EQUERRE-40x60x60", _fois(2, _n("Motoréducteur du tapis"))),
+    Q(nettoyage.GROUPE_TAPIS, "Vis des pattes du moteur",
+      "INOX-TH-M6x20", _fois(2, _n("Motoréducteur du tapis"))),
+    Q(nettoyage.GROUPE_TAPIS, "Écrous des pattes du moteur",
+      "INOX-ECROU-FREIN-M6", _fois(2, _n("Motoréducteur du tapis"))),
+    Q(nettoyage.GROUPE_TAPIS, "Cornières des racleurs", "CORNIERE-INOX-40x40x4", _metres("Racleur")),
+    Q(nettoyage.GROUPE_TAPIS, "Charnières des racleurs (2 chacun)",
+      "CHARNIERE-INOX-40", _fois(2, _n("Racleur"))),
+    Q(nettoyage.GROUPE_TAPIS, "Ressorts des racleurs (2 chacun)",
+      "RESSORT-TRACTION-10", _fois(2, _n("Racleur"))),
+    Q(nettoyage.GROUPE_TAPIS, "Vis des cornières (tous les 20 cm) et des charnières",
+      "INOX-TH-M4x25", BOULONS_RACLEUR),
+    Q(nettoyage.GROUPE_TAPIS, "Écrous des cornières et des charnières",
+      "INOX-ECROU-FREIN-M4", BOULONS_RACLEUR),
+    Q(nettoyage.GROUPE_TAPIS, "Vis du fond (bout bas des tasseaux), des charnières et des ressorts "
+      "(6 par racleur), des équerres du moteur (4)",
+      "VIS-INOX-4x30", _somme(vis_du_fond("VIS-INOX-4x30"), _fois(6, _n("Racleur")),
+                              _fois(4, _n("Motoréducteur du tapis")))),
+    Q(nettoyage.GROUPE_TAPIS, "Aimant du capteur", "AIMANT-10x3", _n("Capteur de rotation")),
+    Q(nettoyage.GROUPE_BACS, "Équerres des traverses (une par bout)",
+      "EQUERRE-40x60x60", _fois(2, _n("Traverse de berceau"))),
+    Q(nettoyage.GROUPE_BACS, "Boulons des équerres à travers les bras (un par bras et par file de traverses)",
+      "INOX-TH-M8x80", boulons_des_bras),
+    Q(nettoyage.GROUPE_BACS, "Boulons des équerres à travers les traverses",
+      "INOX-TH-M8x50", _fois(2, _n("Traverse de berceau"))),
+    Q(nettoyage.GROUPE_BACS, "Écrous des équerres",
+      "INOX-ECROU-FREIN-M8", _somme(_fois(2, _n("Traverse de berceau")), boulons_des_bras)),
+    Q(nettoyage.GROUPE_BACS, "Rondelles des équerres (2 par boulon)",
+      "INOX-RONDELLE-M8", _fois(2, _somme(_fois(2, _n("Traverse de berceau")), boulons_des_bras))),
+    Q(nettoyage.GROUPE_BACS, "Vis des glissières sur les traverses",
+      "VIS-AUTOFOREUSE-4.8x19", _fois(2, _n("Glissière de bac à fientes"))),
+    Q(nettoyage.GROUPE_BACS, "Rubans des filetages de la vanne 3 voies",
+      "RUBAN-PTFE", _n("Vanne 3 voies motorisée")),
+    Q(nettoyage.GROUPE_BACS, "Embouts des sorties de la vanne 3 voies",
+      "EMBOUT-PVC-40-M33x42", _n("Drain d’épandage")),
+    Q(nettoyage.GROUPE_BACS, "Tronçons de tube entre embout et réduction",
+      "TUBE-PVC-40", _n("Drain d’épandage")),
+    Q(nettoyage.GROUPE_BACS, "Réductions vers les drains",
+      "REDUCTION-PVC-80-40", _n("Drain d’épandage")),
+    Q(nettoyage.GROUPE_BACS, "Manchons des drains", "MANCHON-PVC-80", _n("Drain d’épandage")),
+    Q(nettoyage.GROUPE_BACS, "Colle des raccords PVC",
+      "COLLE-PVC-RIGIDE", _n("Vanne 3 voies motorisée")),
+    Q(nettoyage.GROUPE_BACS, "Vis des déflecteurs sur les grilles (2 par pied)",
+      "INOX-TH-M4x25", boulons_des_deflecteurs),
+    Q(nettoyage.GROUPE_BACS, "Écrous des déflecteurs",
+      "INOX-ECROU-FREIN-M4", boulons_des_deflecteurs),
+    Q(nettoyage.GROUPE_BACS, "Colliers des chaussettes",
+      "COLLIER-INOX-90-110", _n("Chaussette filtrante")),
+    Q(nettoyage.GROUPE_LAVAGE, "Colle du coffret", "COLLE-PVC-RIGIDE", _n("Coffret de la nourrice")),
+    Q(nettoyage.GROUPE_LAVAGE, "Joint de la porte du coffret",
+      "JOINT-EPDM-15x5", _n("Coffret de la nourrice")),
+    Q(nettoyage.GROUPE_LAVAGE, "Charnières de la porte du coffret",
+      "CHARNIERE-INOX-40", _fois(2, _n("Coffret de la nourrice"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Fermetures de la porte du coffret",
+      "GRENOUILLERE-INOX-90", _fois(2, _n("Coffret de la nourrice"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Vis des charnières (8), des grenouillères (8) et des équerres (2 chacune)",
+      "INOX-TH-M4x25", _somme(_fois(20, _n("Coffret de la nourrice")), _fois(2, _n("Support des lignes")))),
+    Q(nettoyage.GROUPE_LAVAGE, "Écrous des charnières, des grenouillères et des équerres",
+      "INOX-ECROU-FREIN-M4", _somme(_fois(20, _n("Coffret de la nourrice")), _fois(2, _n("Support des lignes")))),
+    Q(nettoyage.GROUPE_LAVAGE, "Presse-étoupes du coffret (l’arrivée et chaque ligne)",
+      "PRESSE-ETOUPE-M40", _n("Coffret de la nourrice", "Raccord de la vanne")),
+    Q(nettoyage.GROUPE_LAVAGE, "Équerres du coffret (2) et des supports des lignes sur le pignon",
+      "EQUERRE-40x60x60", _somme(_fois(2, _n("Coffret de la nourrice")), _n("Support des lignes"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Vis des équerres dans l’ossature (2 chacune)",
+      "VIS-INOX-6x100", _fois(2, _somme(_fois(2, _n("Coffret de la nourrice")), _n("Support des lignes")))),
+    Q(nettoyage.GROUPE_LAVAGE, "Raccord de l’arrivée sur le réducteur",
+      "RACCORD-PE-25-M34", _n("Arrivée de la nourrice")),
+    Q(nettoyage.GROUPE_LAVAGE, "Bouchon de l’arrivée, en attente du coffret technique",
+      "BOUCHON-PE-25", _n("Arrivée de la nourrice")),
+    Q(nettoyage.GROUPE_LAVAGE, "Ruban des filetages", "RUBAN-PTFE", _fois(2, _n("Nourrice"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Tés du manomètre et de la purge",
+      "TE-LAITON-34-12", _fois(2, _n("Nourrice"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Coude du second départ", "COUDE-LAITON-34", _n("Nourrice")),
+    Q(nettoyage.GROUPE_LAVAGE, "Mamelon entre les deux départs",
+      "MAMELON-LAITON-34x60", _n("Nourrice")),
+    Q(nettoyage.GROUPE_LAVAGE, "Mamelons de la colonne (3) et sous chaque vanne",
+      "MAMELON-LAITON-34", _somme(_fois(3, _n("Nourrice")), _n("Vanne à bille motorisée"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Colliers de la nourrice sur sa plaque",
+      "COLLIER-ISO-33", _fois(2, _n("Nourrice"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Boulons des colliers de la nourrice",
+      "INOX-TH-M8x50", _fois(2, _n("Nourrice"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Rondelles des colliers de la nourrice (2 par boulon)",
+      "INOX-RONDELLE-M8", _fois(4, _n("Nourrice"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Écrous des boulons des colliers, contre la plaque",
+      "INOX-ECROU-FREIN-M8", _fois(2, _n("Nourrice"))),
+    Q(nettoyage.GROUPE_LAVAGE, "Réduction du manomètre", "REDUCTION-LAITON-12-14", _n("Manomètre")),
+    Q(nettoyage.GROUPE_LAVAGE, "Servomoteurs des vannes de zone",
+      "SERVOMOTEUR-24V-S90", _n("Vanne à bille motorisée")),
+    Q(nettoyage.GROUPE_LAVAGE, "Câbles des servomoteurs",
+      "CABLE-M12-5", _n("Vanne à bille motorisée")),
+    Q(nettoyage.GROUPE_LAVAGE, "Colliers des lignes (tous les 60 cm au plus, et sur les supports)",
+      "COLLIER-PE-25", lambda pieces: len(nettoyage.colliers(pieces))),
+    Q(nettoyage.GROUPE_LAVAGE, "Vis des colliers des lignes",
+      "VIS-INOX-4x30", lambda pieces: len(nettoyage.colliers(pieces))),
     Q("Isolation et doublage", "Vis inox des lames PVC (2 tous les 60 cm)",
       "VIS-INOX-4x30", _fois(2, _par(600, "Lame PVC alvéolaire", plus=1))),
     Q("Isolation et doublage", "Mastic sanitaire des profils d’angle (1 cartouche par 5 m)",
@@ -402,8 +662,10 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
                               "Main courante de palier"))),
     Q("Console du pignon technique", "Boulons des bras sur les poteaux (2 par bras)",
       "BOULON-M12x100", _fois(2, _n("Bras de console"))),
-    Q("Console du pignon technique", "Agrafes du caillebotis sur les bras (4 par bras)",
-      "AGRAFE-CAILLEBOTIS", _fois(4, _n("Bras de console"))),
+    Q("Console du pignon technique", "Boulons des rehausses du plateau sur les bras (2 par rehausse)",
+      "BOULON-M12x200", _fois(2, _n("Rehausse du plateau"))),
+    Q("Console du pignon technique", "Agrafes du caillebotis sur les rehausses (4 par rehausse)",
+      "AGRAFE-CAILLEBOTIS", _fois(4, _n("Rehausse du plateau"))),
 ]
 
 
@@ -481,11 +743,10 @@ def _outils(modele: Modele, prix: dict[str, Article]) -> list[Ligne]:
 def chiffrer(modele: Modele, prix: dict[str, Article],
              regles_debit: list[RegleDebit] | None = None) -> Chiffrage:
     """La liste des pièces chiffrée du modèle, au prix de la table."""
-    return Chiffrage(tuple(
-        _debit(modele, prix, REGLES_DEBIT if regles_debit is None else regles_debit)
-        + _quincaillerie(modele, prix, REGLES_QUINCAILLERIE)
-        + _outils(modele, prix)
-    ))
+    lignes = (_debit(modele, prix, REGLES_DEBIT if regles_debit is None else regles_debit)
+              + _quincaillerie(modele, prix, REGLES_QUINCAILLERIE)
+              + _outils(modele, prix))
+    return Chiffrage(tuple(sorted(lignes, key=lambda l: RUBRIQUES.index(l.rubrique))))
 
 
 # --- CSV -------------------------------------------------------------------
@@ -499,7 +760,7 @@ COLONNES = [
 SANS_PRIX = "sans prix"
 
 
-def _nombre(x: float | None, decimales: int = 2) -> str:
+def nombre(x: float | None, decimales: int = 2) -> str:
     if x is None:
         return ""
     if decimales == 0 or float(x).is_integer():
@@ -507,7 +768,7 @@ def _nombre(x: float | None, decimales: int = 2) -> str:
     return f"{x:.{decimales}f}".replace(".", ",")
 
 
-def _euros(x: float) -> str:
+def euros(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
 
@@ -527,7 +788,9 @@ def unite_accordee(unite: str, quantite: float) -> str:
 
 def csv_chiffrage(chiffrage: Chiffrage) -> str:
     """La liste chiffrée, séparateur « ; », décimales à la virgule : une ligne
-    par débit, quincaillerie et outil, puis un sous-total par catégorie et le
+    par débit, quincaillerie et outil, rangée par rubrique (la colonne
+    « categorie » porte la rubrique : Débit, Quincaillerie, Nettoyage, Outils),
+    puis un sous-total par rubrique et le
     total, daté du relevé le plus ancien. Une ligne sans prix porte
     « sans prix » au lieu d’un montant ; le total se dit alors partiel."""
     sortie = io.StringIO()
@@ -536,25 +799,25 @@ def csv_chiffrage(chiffrage: Chiffrage) -> str:
     for l in chiffrage.lignes:
         a = l.article
         ecrivain.writerow([
-            l.categorie, l.groupe, l.designation, l.section, l.materiau,
+            l.rubrique, l.groupe, l.designation, l.section, l.materiau,
             "" if l.longueur_mm is None else l.longueur_mm, l.quantite, l.mesure,
-            _nombre(l.besoin, 0 if l.mesure == "u" else 2), l.reference,
-            a.article if a else "", _nombre(l.quantite_achat),
-            unite_accordee(a.unite_achat, l.quantite_achat) if a else "", _euros(a.prix_unitaire) if a else "",
-            SANS_PRIX if l.montant is None else _euros(l.montant),
+            nombre(l.besoin, 0 if l.mesure == "u" else 2), l.reference,
+            a.article if a else "", nombre(l.quantite_achat),
+            unite_accordee(a.unite_achat, l.quantite_achat) if a else "", euros(a.prix_unitaire) if a else "",
+            SANS_PRIX if l.montant is None else euros(l.montant),
             a.date_releve.isoformat() if a else "", a.type_fournisseur if a else "",
         ])
     vide = [""] * (len(COLONNES) - 3)
-    for categorie, montant in chiffrage.sous_totaux.items():
-        ligne = ["Sous-total", "", categorie, *vide]
-        ligne[COLONNES.index("montant_eur")] = _euros(montant)
+    for rubrique, montant in chiffrage.sous_totaux.items():
+        ligne = ["Sous-total", "", rubrique, *vide]
+        ligne[COLONNES.index("montant_eur")] = euros(montant)
         ecrivain.writerow(ligne)
     manquants = len(chiffrage.sans_prix)
     titre = "Total" if not manquants else (
         f"Total partiel : {manquants} ligne{'s' if manquants > 1 else ''} {SANS_PRIX}"
     )
     ligne = ["Total", "", titre, *vide]
-    ligne[COLONNES.index("montant_eur")] = _euros(chiffrage.total)
+    ligne[COLONNES.index("montant_eur")] = euros(chiffrage.total)
     date = chiffrage.date_releve
     ligne[COLONNES.index("date_releve")] = date.isoformat() if date else ""
     ecrivain.writerow(ligne)

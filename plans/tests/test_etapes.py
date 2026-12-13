@@ -3,7 +3,7 @@ from collections import Counter
 
 import pytest
 
-from alektor import reservations
+from alektor import nettoyage, reservations
 from alektor.etapes import ETAPES, etape, par_etape
 from alektor.modele import construire
 from parametres import Parametres
@@ -14,8 +14,19 @@ def modele():
     return construire(Parametres())
 
 
+# Le Nettoyage se pose en trois étapes, une par bloc (ticket #37) : on désigne
+# ces étapes par leur nom.
+_PARTIES = {
+    "Nettoyage du plénum": nettoyage.GROUPE_TAPIS,
+    "Nettoyage sur la console": nettoyage.GROUPE_BACS,
+    "Lavage": nettoyage.GROUPE_LAVAGE,
+}
+
+
 def _numero(modele, groupe: str) -> int:
-    numeros = {etape(p).numero for p in modele.groupe(groupe)}
+    pieces = modele.groupe(_PARTIES.get(groupe, groupe))
+    assert pieces, groupe
+    numeros = {etape(p).numero for p in pieces}
     assert len(numeros) == 1, groupe
     return numeros.pop()
 
@@ -31,8 +42,10 @@ def test_etapes_ordonnees_nommees_avec_une_phrase():
 def test_chaque_piece_hors_reservations_appartient_a_exactement_une_etape(modele):
     for piece in modele.pieces:
         # La quincaillerie dessinée se pose avec le sous-ensemble qu’elle fixe.
-        groupe = piece.fixation.sous_ensemble if piece.fixation else piece.groupe
-        dans = [e for e in ETAPES if groupe in e.groupes]
+        if piece.fixation:
+            dans = [e for e in ETAPES if piece.fixation.sous_ensemble in e.groupes]
+        else:
+            dans = [e for e in ETAPES if piece.groupe in e.groupes]
         if piece.groupe == reservations.GROUPE:
             assert dans == [] and etape(piece) is None
         else:
@@ -56,9 +69,15 @@ def test_les_pieux_sont_la_premiere_etape(modele):
 @pytest.mark.parametrize("porteur, porte", [
     ("Pieux", "Châssis"),
     ("Châssis", "Console du pignon technique"),
-    ("Châssis", "Plancher"),
+    ("Châssis", "Lisses d’appui"),
+    ("Console du pignon technique", "Nettoyage sur la console"),
+    ("Lisses d’appui", "Nettoyage du plénum"),
+    ("Nettoyage du plénum", "Plancher"),
     ("Châssis", "Ossature"),
     ("Ossature", "Isolation et doublage"),
+    ("Isolation et doublage", "Lavage"),
+    ("Nettoyage sur la console", "Lavage"),
+    ("Grillage et filet", "Lavage"),
     ("Ossature", "Bardage"),
     ("Ossature", "Toit"),
     ("Ossature", "Ouvertures"),

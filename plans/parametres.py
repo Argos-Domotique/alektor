@@ -71,6 +71,10 @@ class Parametres:
     # Le Tapis à fientes sous le caillebotis.
     bandes_tapis: int = 2
 
+    # L’épandage de l’eau de lavage : un drain annelé perforé Ø 80 par Parc,
+    # de cette longueur (chiffré ; les plans le dessinent jusqu’à la console).
+    longueur_drain: float = 25.0
+
     # Module des panneaux : le côté de l’Abri en est un multiple.
     module_panneaux: float = 0.5
 
@@ -93,6 +97,7 @@ class Parametres:
             "densite",
             "densite_max",
             "bandes_tapis",
+            "longueur_drain",
             "module_panneaux",
             "preau_largeur",
             "preau_profondeur",

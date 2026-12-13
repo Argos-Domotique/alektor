@@ -9,6 +9,12 @@
  * raison` pour une version livrée sous son numéro). Une version bloquante est
  * levée quand elle est dans « Déjà livré », c’est-à-dire fusionnée sur main.
  *
+ * Bloqueur d’un autre dépôt de l’organisation : `- **<dépôt>/<nom>** — raison`
+ * (par exemple `thyra/conception-porte`). Le script ne lit que ce dépôt : il
+ * est levé quand une puce `- **<dépôt>/<nom>** — …` est écrite à la main sous
+ * `## Livré ailleurs`, une fois la version livrée dans son dépôt. Ces puces ne
+ * comptent pas dans l’avancement de ce dépôt.
+ *
  * L’ancienne forme `## Ensuite : X.Y.Z — Titre`, identifiée par son numéro,
  * sans Nom ni Type, reste lue (règle des versions nommées).
  *
@@ -33,6 +39,7 @@ const PUCE_LIVREE = /^- \*\*([^*]+)\*\*/;
 const NOM_DE_PUCE = /^- \*\*[^*]+\*\* — .*?\(`([a-z0-9]+(?:-[a-z0-9]+)*)`(?:,\s*\[|\))/;
 const LIVREE_EN = /Livrée en \*\*(\d+\.\d+\.\d+)\*\*/;
 const SEMVER = /^\d+\.\d+\.\d+$/;
+const EXTERNE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BLOQUEUR = /^- \*\*([^*]+)\*\*\s*[—–-]\s*(.+)$/;
 const ETAT = /^\*\*État\.\*\*/;
 const BLOQUEE_PAR = /^\*\*Bloquée par\.\*\*\s*(.*)$/;
@@ -125,6 +132,15 @@ export function lireFeuille(markdown) {
       }
       continue;
     }
+    if (section === 'Livré ailleurs') {
+      const l = ligne.match(PUCE_LIVREE);
+      if (!l) continue;
+      if (!EXTERNE.test(l[1])) {
+        throw new Error(`Livré ailleurs : « ${l[1]} » attend la forme <dépôt>/<nom> (version d’un autre dépôt).`);
+      }
+      livrees.add(l[1]);
+      continue;
+    }
     if (!courante) continue;
     const n = ligne.match(NOM);
     if (n) {
@@ -199,7 +215,7 @@ export function calculerDeblocages(markdown) {
     if (!v.bloqueurs) throw new Error(`${v.id} : rubrique « Bloquée par. » manquante.`);
     for (const b of v.bloqueurs) {
       if (b.id === v.id) throw new Error(`${v.id} : se bloque elle-même.`);
-      if (!livrees.has(b.id) && !aVenir.has(b.id)) {
+      if (!livrees.has(b.id) && !aVenir.has(b.id) && !EXTERNE.test(b.id)) {
         throw new Error(`${v.id} : bloquée par ${b.id}, absente de la feuille de route.`);
       }
     }

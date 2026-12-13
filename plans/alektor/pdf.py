@@ -1,23 +1,30 @@
-"""Un écrivain PDF vectoriel minimal : des traits et du texte sur des pages A3.
+"""Un écrivain PDF vectoriel minimal : des traits et du texte sur des pages A3
+(les planches) ou A4 (les notices de montage).
 
 Les plans se dessinent en millimètres sur le papier, origine en bas à gauche.
 La sortie est déterministe octet par octet (nombres arrondis au centième de
 point, aucune date, aucune métadonnée, aucune compression) : la CI régénère et
-compare avec les PDF commités. Le texte utilise les polices standard Helvetica
+compare avec les PDF commités (plans/comparer_dessins.py). Le texte utilise les polices standard Helvetica
 (aucune police embarquée) en WinAnsiEncoding : les caractères hors de ce jeu
 sont remplacés par un équivalent lisible.
 
 Pourquoi pas l’export PDF de TechDraw : il demande l’interface graphique de
 FreeCAD (absente de freecadcmd et de la CI) et date chaque fichier. TechDraw
 calcule les vues (voir alektor.dessin) ; ce module ne fait que les écrire.
+
+Chaque page s’écrit aussi en SVG (Page.svg) : l’aperçu de la planche sur la
+page des plans, mêmes traits et mêmes textes, tout aussi déterministe.
 """
 
 from __future__ import annotations
 
 import math
+from xml.sax.saxutils import escape
 
 POINT = 72 / 25.4  # points par millimètre
-A3_PAYSAGE = (420 * POINT, 297 * POINT)
+A3_MM = (420, 297)
+A3_PAYSAGE = (A3_MM[0] * POINT, A3_MM[1] * POINT)
+A4_PORTRAIT = (210 * POINT, 297 * POINT)
 
 # Chasses Helvetica (millièmes de corps) de l’espace au tilde ; les lettres
 # accentuées prennent celle de leur lettre de base.
@@ -68,11 +75,38 @@ def _chaine(texte: str) -> bytes:
         b")", b"\\)") + b")"
 
 
-class Page:
-    """Une page A3 paysage ; coordonnées en millimètres sur le papier."""
+def _gris_svg(gris: float) -> str:
+    niveau = round(gris * 255)
+    return f"#{niveau:02x}{niveau:02x}{niveau:02x}"
 
-    def __init__(self) -> None:
+
+def _chemin_svg(points, ferme: bool = False) -> str:
+    """Le tracé SVG de points sur le papier : l’axe vertical retourné."""
+    hauteur = A3_MM[1]
+    etapes = [f"{'M' if i == 0 else 'L'}{_n(x)} {_n(hauteur - y)}"
+              for i, (x, y) in enumerate(points)]
+    return "".join(etapes) + ("Z" if ferme else "")
+
+
+def couleur_pdf(couleur: tuple[float, float, float], operateur: str) -> str:
+    """Une couleur RVB (0 à 1) en opérateur PDF : « rg » (remplissage) ou
+    « RG » (trait)."""
+    return " ".join(_n(c) for c in couleur) + f" {operateur}"
+
+
+class Page:
+    """Une page, A3 paysage par défaut ; coordonnées en millimètres sur le
+    papier. Seules les pages A3 ont un aperçu SVG."""
+
+    def __init__(self, taille: tuple[float, float] = A3_PAYSAGE) -> None:
+        self.taille = taille
         self._operations: list[bytes] = []
+        self._svg: list[str] = []
+
+    def brut(self, operations: bytes) -> None:
+        """Des opérateurs PDF écrits tels quels (en points), encadrés par q…Q :
+        la notice y dessine ses images. Ils n’entrent pas dans l’aperçu SVG."""
+        self._operations.append(b"q\n" + operations + b"\nQ")
 
     def trait(self, points, epaisseur: float = 0.25, tirets=None,
               ferme: bool = False, gris: float = 0.0) -> None:
@@ -91,6 +125,12 @@ class Page:
             morceaux.append(f"{_n(x * POINT)} {_n(y * POINT)} l")
         morceaux.append("s" if ferme else "S")
         self._operations.append(" ".join(morceaux).encode("ascii"))
+        style = f' stroke-width="{_n(epaisseur)}"'
+        if gris:
+            style += f' stroke="{_gris_svg(gris)}"'
+        if tirets:
+            style += f' stroke-dasharray="{" ".join(_n(t) for t in tirets)}"'
+        self._svg.append(f'<path d="{_chemin_svg(points, ferme)}"{style}/>')
 
     def plein(self, points, gris: float = 0.0) -> None:
         """Un polygone rempli (flèches, repères de niveau)."""
@@ -102,13 +142,16 @@ class Page:
             morceaux.append(f"{_n(x * POINT)} {_n(y * POINT)} l")
         morceaux.append("f")
         self._operations.append(" ".join(morceaux).encode("ascii"))
+        self._svg.append(f'<path d="{_chemin_svg(points, ferme=True)}" stroke="none" '
+                         f'fill="{_gris_svg(gris)}"/>')
 
     def rectangle(self, x, y, largeur, hauteur, epaisseur: float = 0.25) -> None:
         self.trait([(x, y), (x + largeur, y), (x + largeur, y + hauteur),
                     (x, y + hauteur)], epaisseur=epaisseur, ferme=True)
 
     def texte(self, x, y, texte: str, taille: float = 2.5, ancre: str = "gauche",
-              rotation: float = 0.0, gras: bool = False) -> None:
+              rotation: float = 0.0, gras: bool = False,
+              couleur: tuple[float, float, float] | None = None) -> None:
         """Un texte dont la ligne de base passe en (x, y) ; taille en mm
         (hauteur du corps) ; ancre gauche, centre ou droite."""
         decalage = {"gauche": 0.0, "centre": 0.5, "droite": 1.0}[ancre]
@@ -121,14 +164,37 @@ class Page:
             f"BT /{police} {_n(taille * POINT)} Tf "
             f"{_n(cos)} {_n(sin)} {_n(-sin)} {_n(cos)} {_n(x0 * POINT)} {_n(y0 * POINT)} Tm "
         ).encode("ascii") + _chaine(texte) + b" Tj ET"
+        if couleur is not None:
+            operation = f"q {couleur_pdf(couleur, 'rg')} ".encode("ascii") + operation + b" Q"
         self._operations.append(operation)
+        xs, ys = _n(x0), _n(A3_MM[1] - y0)
+        attributs = f'x="{xs}" y="{ys}" font-size="{_n(taille)}"'
+        if gras:
+            attributs += ' font-weight="bold"'
+        if _n(rotation) != "0":
+            attributs += f' transform="rotate({_n(-rotation)} {xs} {ys})"'
+        self._svg.append(f"<text {attributs}>{escape(texte)}</text>")
+
+    def svg(self) -> str:
+        """La page en SVG, en millimètres : l’aperçu de la planche."""
+        largeur, hauteur = A3_MM
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largeur} {hauteur}" '
+            f'width="{largeur}mm" height="{hauteur}mm">\n'
+            f'<rect width="{largeur}" height="{hauteur}" fill="#ffffff"/>\n'
+            '<g fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">\n'
+            + "".join(f"{e}\n" for e in self._svg if e.startswith("<path"))
+            + '</g>\n<g font-family="Helvetica, Arial, sans-serif" fill="#000000">\n'
+            + "".join(f"{e}\n" for e in self._svg if e.startswith("<text"))
+            + "</g>\n</svg>\n"
+        )
 
     def contenu(self) -> bytes:
         return b"0 g 0 G 1 J 1 j\n" + b"\n".join(self._operations) + b"\n"
 
 
 class Document:
-    """Des pages A3 paysage, écrites en un PDF 1.4."""
+    """Des pages écrites en un PDF 1.4."""
 
     def __init__(self) -> None:
         self.pages: list[Page] = []
@@ -139,7 +205,6 @@ class Document:
         return page
 
     def octets(self) -> bytes:
-        largeur, hauteur = A3_PAYSAGE
         objets: list[bytes] = []  # objet n° i + 1
         premier = 5
         kids = " ".join(f"{premier + 2 * i} 0 R" for i in range(len(self.pages)))
@@ -151,6 +216,7 @@ class Document:
                           f"/Encoding /WinAnsiEncoding >>".encode("ascii"))
         for i, page in enumerate(self.pages):
             numero = premier + 2 * i
+            largeur, hauteur = page.taille
             objets.append(
                 f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {largeur:.2f} {hauteur:.2f}] "
                 f"/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> "

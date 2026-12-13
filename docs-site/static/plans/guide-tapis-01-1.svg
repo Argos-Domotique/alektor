@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 803" width="720" height="803" role="img">
+<title>Tapis et bacs de rétention : Couper et creuser les appuis, vue cotée tirée du modèle, en mm</title>
+<defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7048e8"/></marker></defs>
+<rect width="720" height="803" fill="#ffffff"/>
+<path class="deja" d="" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M96 216L96 180M96 216L105 216M96 180L624 180M105 216L115.7 216M110.3 208.4L107 209.5L104.9 212.4L105 216M110.3 185.7L106.4 187.4L104.7 191.4L106.4 195.4L110.3 197.1L114.4 195.4L116 191.4L114.4 187.4L110.3 185.7M115.7 216L115.8 212.4L113.7 209.5L110.3 208.4M115.7 216L604.3 216M604.3 216L615 216M609.6 208.4L606.3 209.5L604.2 212.4L604.3 216M609.6 185.7L605.6 187.4L604 191.4L605.6 195.4L609.6 197.1L613.6 195.4L615.3 191.4L613.6 187.4L609.6 185.7M615 216L615.1 212.4L613 209.5L609.6 208.4M615 216L624 216M624 216L624 180" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="11.3" width="62.8" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="8" y="22.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">← façade</text>
+<rect x="652.8" y="11.3" width="61.2" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="22.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">arrière →</text>
+<rect x="551.7" y="395.3" width="162.3" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="712" y="406.9" class="legende" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">vu depuis le fond de l’abri</text>
+<circle cx="118.7" cy="201" r="60.5" fill="none" stroke="#1864ab" stroke-width="1.4"/>
+<line x1="118.7" y1="261.5" x2="118.7" y2="422" stroke="#1864ab" stroke-width="1.2"/>
+<line x1="96" y1="216" x2="96" y2="256" stroke="#7048e8" stroke-width="0.7"/>
+<line x1="624" y1="216" x2="624" y2="256" stroke="#7048e8" stroke-width="0.7"/>
+<path d="M96 256L624 256" stroke="#7048e8" stroke-width="1.4" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="360" cy="256" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="360" y="261" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">1</text>
+<clipPath id="gros-plan-guide-tapis-1"><rect x="8" y="422" width="458" height="190" rx="8"/></clipPath>
+<g class="gros-plan"><rect x="8" y="422" width="458" height="190" rx="8" fill="#ffffff" stroke="#1864ab" stroke-width="1.6"/>
+<g clip-path="url(#gros-plan-guide-tapis-1)">
+<path class="deja" d="" fill="none" stroke="#9aa5af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="pose" d="M151.1 581.5L151.1 445.6M151.1 581.5L185.3 581.5M151.1 445.6L646.7 445.6M185.3 581.5L225.8 581.5M205.5 552.9L200.4 553.5L195.6 555.3L191.4 558.2L188 562L185.5 566.5L184.2 571.4L184.2 576.5L185.3 581.5M205.5 467L200.2 467.7L195.2 469.7L190.8 472.9L187.4 477L185.1 481.9L184.1 487.2L184.4 492.5L186.1 497.6L189 502.2L192.9 505.9L197.6 508.5L202.8 509.8L208.2 509.8L213.4 508.5L218.1 505.9L222.1 502.2L224.9 497.6L226.6 492.5L226.9 487.2L225.9 481.9L223.6 477L220.2 472.9L215.9 469.7L210.9 467.7L205.5 467M225.8 581.5L226.9 576.5L226.8 571.4L225.5 566.5L223 562L219.6 558.2L215.4 555.3L210.6 553.5L205.5 552.9M225.8 581.5L646.7 581.5M646.7 581.5L646.7 445.6" fill="none" stroke="#d9480f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="430.3" width="64.7" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="16" y="441.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">Gros plan</text>
+<line x1="151.1" y1="574.4" x2="151.1" y2="596.4" stroke="#7048e8" stroke-width="0.7"/>
+<line x1="205.5" y1="574.4" x2="205.5" y2="596.4" stroke="#7048e8" stroke-width="0.7"/>
+<path d="M151.1 596.4L205.5 596.4" stroke="#7048e8" stroke-width="1.4" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<line x1="205.5" y1="581.5" x2="245.5" y2="581.5" stroke="#7048e8" stroke-width="0.7"/>
+<line x1="205.5" y1="574.4" x2="245.5" y2="574.4" stroke="#7048e8" stroke-width="0.7"/>
+<line x1="245.5" y1="581.5" x2="245.5" y2="574.4" stroke="#7048e8" stroke-width="1.4"/>
+<line x1="241.5" y1="585.5" x2="249.5" y2="577.5" stroke="#7048e8" stroke-width="1.8"/>
+<line x1="241.5" y1="578.4" x2="249.5" y2="570.4" stroke="#7048e8" stroke-width="1.8"/>
+<line x1="205.5" y1="574.4" x2="285.5" y2="574.4" stroke="#7048e8" stroke-width="0.7"/>
+<line x1="205.5" y1="488.5" x2="285.5" y2="488.5" stroke="#7048e8" stroke-width="0.7"/>
+<path d="M285.5 574.4L285.5 488.5" stroke="#7048e8" stroke-width="1.4" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="245.5" cy="552.4" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="245.5" y="557.4" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">4</text>
+<circle cx="166" cy="589" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="166" y="594" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">3</text>
+<circle cx="285.5" cy="531.4" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="285.5" y="536.4" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">5</text>
+<circle class="trou" cx="205.5" cy="574.4" r="21.5" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+<line x1="181" y1="574.4" x2="230" y2="574.4" stroke="#7048e8" stroke-width="0.8"/>
+<line x1="205.5" y1="549.9" x2="205.5" y2="598.8" stroke="#7048e8" stroke-width="0.8"/>
+<circle class="trou" cx="205.5" cy="488.5" r="21.5" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+<line x1="181" y1="488.5" x2="230" y2="488.5" stroke="#7048e8" stroke-width="0.8"/>
+<line x1="205.5" y1="464" x2="205.5" y2="513" stroke="#7048e8" stroke-width="0.8"/>
+<circle class="trou" cx="2094.8" cy="574.4" r="21.5" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+<line x1="2070.3" y1="574.4" x2="2119.2" y2="574.4" stroke="#7048e8" stroke-width="0.8"/>
+<line x1="2094.8" y1="549.9" x2="2094.8" y2="598.8" stroke="#7048e8" stroke-width="0.8"/>
+<circle class="trou" cx="2094.8" cy="488.5" r="21.5" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+<line x1="2070.3" y1="488.5" x2="2119.2" y2="488.5" stroke="#7048e8" stroke-width="0.8"/>
+<line x1="2094.8" y1="464" x2="2094.8" y2="513" stroke="#7048e8" stroke-width="0.8"/>
+<line x1="205.5" y1="548.4" x2="205.5" y2="574.4" stroke="#7048e8" stroke-width="1"/>
+<circle cx="205.5" cy="536.4" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="205.5" y="541.4" class="trou" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">2</text>
+</g></g>
+<g class="vignette"><rect x="478" y="422" width="234" height="190" rx="8" fill="#f8f9fa" stroke="#9aa5af" stroke-width="1.2"/>
+<path d="M486 519.8L486 514.4M486 514.4L613.5 468.6M487.8 521.1L486 519.8M487.8 521.1L487.8 515.6M487.8 521.1L488.2 520.9M487.8 515.6L486 514.4M487.8 515.6L615.3 469.9M488.2 520.9L488.2 515.5M488.2 515.5L490.8 514.6M495.9 518.2L550.3 498.6M530.3 551L530.3 545.5M530.3 550.5L488.2 520.9M530.3 545.5L534.6 544M530.8 545.4L488.2 515.5M530.8 545.4L533.3 544.5M532.2 552.2L530.3 551M532.2 552.2L532.2 546.8M532.2 552.2L532.6 552.1M532.2 546.8L530.3 545.5M532.2 546.8L659.7 501M532.6 552.1L532.6 546.7M532.6 546.7L535.1 545.8M533.3 544.5L490.8 514.6M534.6 544.2L534.6 535.4M534.6 535.4L654 492.6M536 545.2L534.6 544.2M536 545.2L536 536.4M536 545.2L655.4 502.3M536 536.4L534.6 535.4M536 536.4L655.4 493.5M540.2 549.3L594.6 529.8M550.3 498.6L550.3 493.2M550.3 493.2L552.9 492.3M558 495.9L609.6 477.3M574.7 582.1L574.7 576.7M574.7 581.7L532.6 552.1M574.7 576.7L702.2 531M575.1 576.6L532.6 546.7M575.1 576.6L577.6 575.7M576.5 583.4L574.7 582.1M576.5 583.4L576.5 578M576.5 583.4L704 537.7M576.5 578L574.7 576.7M576.5 578L704 532.2M577.6 575.7L535.1 545.8M579.7 519.3L550.3 498.6M584.8 517.4L550.3 493.2M587.3 516.5L552.9 492.3M594.6 529.8L594.6 524.4M594.6 524.4L597.2 523.5M602.3 527.1L653.9 508.5M612.4 470.9L614.9 470M615.3 470.3L615.3 469.9M615.3 469.9L613.5 468.6M632 556.1L594.6 529.8M637.1 554.3L594.6 524.4M637.1 554.3L639.7 553.4M639.7 553.4L597.2 523.5M649.4 494.2L614.9 470M655.4 502.3L655.4 493.5M655.4 500.6L657.4 499.9M655.4 500.6L657.8 499.8M655.4 493.5L654 492.6M656.7 502.1L659.2 501.2M657.4 499.9L655.4 498.5M659.7 501.5L659.7 501M659.7 501L657.8 499.8M699.2 532L701.8 531.1M701.8 531.1L659.2 501.2M704 537.7L704 532.2M704 532.2L702.2 531" fill="none" stroke="#9aa5af" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M608.6 476.6L608.6 472.3M608.6 472.3L610.5 471.7M610.5 471.7L612.4 471M612.4 471L612.4 470.9M638.9 498L608.6 476.6M643 496.5L608.6 472.3M644.9 495.8L610.5 471.7M646.8 495.2L612.4 470.9M646.8 495.2L612.4 471M652.9 507.8L652.9 503.5M652.9 503.5L654.8 502.8M654.8 502.8L656.8 502.2M656.7 502.2L656.7 502.1M691.3 534.8L652.9 507.8M695.3 533.4L695.3 533.3M695.3 533.3L652.9 503.5M695.3 533.3L697.2 532.7M697.2 532.7L697.2 532.7M697.2 532.7L654.8 502.8M697.2 532.7L699.1 532M699.1 532L699.1 532M699.1 532L656.8 502.2M699.2 532L656.7 502.1" fill="none" stroke="#d9480f" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="484" y="430.3" width="75.6" height="13.4" fill="#ffffff" fill-opacity="0.9"/><text x="486" y="441.9" class="legende" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#495057">Déjà monté</text>
+</g>
+<g class="tableau-cotes" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#212529"><path d="M16 620L704 620" stroke="#9aa5af" stroke-width="0.8" fill="none"/>
+<text x="16" y="644" font-weight="bold">Cotes de pose, en mm <tspan font-weight="normal" fill="#495057">(chaque cote part d’un bord ou d’un repère visible)</tspan></text>
+<circle cx="28" cy="671.5" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="28" y="676.5" class="numero" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">1</text>
+<text x="50" y="676.5"><tspan font-weight="bold">Appui :</tspan> longueur 1396 mm</text>
+<circle cx="28" cy="698.5" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="28" y="703.5" class="numero" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">2</text>
+<text x="50" y="703.5"><tspan font-weight="bold">Creux des têtes de boulon :</tspan> 4 × Ø 30 mm, 12 mm de profondeur</text>
+<circle cx="28" cy="725.5" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="28" y="730.5" class="numero" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">3</text>
+<text x="50" y="730.5"><tspan font-weight="bold">Creux des têtes de boulon :</tspan> leur centre à 38 mm du bout</text>
+<circle cx="28" cy="752.5" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="28" y="757.5" class="numero" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">4</text>
+<text x="50" y="757.5"><tspan font-weight="bold">Creux des têtes de boulon :</tspan> le premier à 5 mm du dessous</text>
+<circle cx="28" cy="779.5" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="28" y="784.5" class="numero" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">5</text>
+<text x="50" y="784.5"><tspan font-weight="bold">Creux des têtes de boulon :</tspan> 60 mm de l’un à l’autre, en hauteur</text>
+</g>
+</svg>

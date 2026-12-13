@@ -1,0 +1,2139 @@
+{
+  "bloc": "Tapis et bacs de rétention",
+  "titre": "Tapis et bacs de rétention",
+  "etape_du_chantier": {
+    "numero": 6,
+    "nom": "Nettoyage du plénum"
+  },
+  "introduction": "Ce bloc se monte à l’étape « Nettoyage du plénum », plénum encore ouvert par-dessus : les lisses d’appui sont posées, les lambourdes pas encore. Dans chaque travée du plénum, entre deux lisses d’appui, on monte d’abord le bac de rétention (une sécurité qui recueille les gouttes et se vide par son point bas), puis le tapis par-dessus : la bande en boucle et ses deux rouleaux, le moteur, le racleur et le capteur. Une sous-étape ne fait qu’une opération. Les consignes valent pour chacune des 2 bandes ; les images montrent la bande 1, côté façade. Toutes les cotes sont en millimètres, chacune depuis un bord qu’on voit sur l’image. La vignette « Déjà monté » situe la sous-étape dans le bloc entier.",
+  "pdf": "guide-tapis.pdf",
+  "liste": "guide-tapis-pieces.csv",
+  "etapes": [
+    {
+      "numero": 1,
+      "titre": "L’appui des tasseaux",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-01-1.svg",
+          "titre": "Couper et creuser les appuis",
+          "consignes": [
+            "Outils : scie à onglet ou scie circulaire, perceuse et mèche plate à bois Ø 30, mètre ruban et crayon.",
+            "Côté fond de l’abri, la lisse basse couvre la dernière traverse du châssis : les tasseaux s’arrêtent juste avant elle. Deux bois vissés contre cette traverse porteront leur bout.",
+            "Par travée du châssis, couper dans le 45×95 deux longueurs de 1396 mm.",
+            "Dans la première seulement, creuser à chaque bout deux logements Ø 30 : les têtes des boulons de la traverse s’y noient.",
+            "C’est bon quand : présentée contre la traverse, la première longueur la touche partout."
+          ],
+          "cotes": [
+            "Appui : longueur 1396 mm",
+            "Creux des têtes de boulon : 4 × Ø 30 mm, 12 mm de profondeur",
+            "Creux des têtes de boulon : leur centre à 38 mm du bout",
+            "Creux des têtes de boulon : le premier à 5 mm du dessous",
+            "Creux des têtes de boulon : 60 mm de l’un à l’autre, en hauteur"
+          ],
+          "pieces": [
+            {
+              "designation": "Appui des tasseaux",
+              "section": "45×95",
+              "quantite": 4,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-01-2.svg",
+          "titre": "Visser les appuis contre la traverse",
+          "consignes": [
+            "Outils : visseuse à petite vitesse et embout Pozidriv n° 3, puis embout TX25, serre-joints, perceuse, foret à bois Ø 6 et mèche à bois Ø 12.",
+            "Serrer la première longueur contre la face intérieure de la dernière traverse, son dessus au ras de celui de l’acier. La percer à Ø 6, agrandir l’entrée au Ø 12 sur 10 mm, et la visser dans l’acier.",
+            "Visser la seconde longueur contre la première, dessus au ras aussi, ses vis décalées de celles du premier rang.",
+            "C’est bon quand : une règle posée à cheval sur l’acier et sur les deux bois les touche tous les trois."
+          ],
+          "cotes": [
+            "Appui : ce qui dépasse de la traverse, pour porter les tasseaux : 90 mm",
+            "Vis du premier : la première à 150 mm du bout",
+            "Vis du premier : 400 mm de l’une à la suivante",
+            "Vis du second : la première à 210 mm du bout"
+          ],
+          "pieces": [
+            {
+              "designation": "Appui des tasseaux",
+              "section": "45×95",
+              "quantite": 4,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis autoperceuse bois sur acier 5,5×60, du premier bois dans la traverse",
+              "article": "Vis autoperceuse bois sur acier 5,5×60 zinguée, tête fraisée (Faynot P5)",
+              "reference": "VIS-BOIS-ACIER-5.5x60",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis inox A2 5×60, du second bois dans le premier",
+              "article": "Vis inox A2 5×60, tête fraisée TX25",
+              "reference": "VIS-INOX-5x60",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Les tasseaux",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-02-1.svg",
+          "titre": "Tracer la pente des tasseaux",
+          "consignes": [
+            "Outils : mètre ruban et crayon, règle de 2 m, équerre.",
+            "Les tasseaux donnent au bac sa pente : il en faut 12, dans le 45×95 posé sur chant. Sur chaque barre, tracer la longueur, 3289 mm, à l’équerre.",
+            "Sur sa face, marquer 10 mm depuis le bas à un bout et 76 mm depuis le bas à l’autre, et relier les deux marques à la règle.",
+            "C’est bon quand : les deux marques sont mesurées depuis la même face, celle qui reposera sur le châssis."
+          ],
+          "cotes": [
+            "Tasseau : longueur 3289 mm",
+            "Tasseau : hauteur du bout côté pignon technique 10 mm",
+            "Tasseau : hauteur du bout côté fond de l’abri 76 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Tasseau de bac",
+              "section": "45×95, taillé à 2 %",
+              "quantite": 12,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-02-2.svg",
+          "titre": "Scier les tasseaux le long du trait",
+          "consignes": [
+            "Outils : scie circulaire, lame à bois, serre-joints.",
+            "Serrer la barre sur deux tréteaux, la couper à longueur, puis la scier le long du trait en pente, lame réglée à 50 mm de profondeur. La pièce du bas est le tasseau.",
+            "Écrire « pignon » sur le bout mince de chaque tasseau.",
+            "C’est bon quand : tous les tasseaux côte à côte sont pareils : une règle posée en travers les touche tous, à chaque bout."
+          ],
+          "cotes": [
+            "Tasseau : longueur 3289 mm",
+            "Tasseau : hauteur du bout côté pignon technique 10 mm",
+            "Tasseau : hauteur du bout côté fond de l’abri 76 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Tasseau de bac",
+              "section": "45×95, taillé à 2 %",
+              "quantite": 12,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-02-3.svg",
+          "titre": "Percer les tasseaux",
+          "consignes": [
+            "Outils : perceuse, foret à bois Ø 6 et mèche à bois Ø 12, ruban adhésif sur la mèche, mètre ruban et crayon.",
+            "Chaque tasseau se visse au châssis par deux vis : une sur la première traverse, côté pignon technique, une sur la dernière qui passe sous lui. Marquer les deux trous, au milieu de sa largeur.",
+            "Percer à Ø 6 de part en part, puis agrandir le haut du trou au Ø 12 à la profondeur dite sur l’image : il doit rester 35 mm de bois au plus sous la tête, pour que la pointe traverse l’acier.",
+            "C’est bon quand : la tête de la vis disparaît dans son logement : rien ne dépasse du dessus du tasseau."
+          ],
+          "cotes": [
+            "Trous des vis : 2 × Ø 6 mm, de part en part, puis une fraisure pour la tête du premier, puis un logement Ø 12 de 13 mm pour la tête du second",
+            "Trous des vis : le premier à 440 mm du bout côté pignon technique",
+            "Trous des vis : leur ligne à 22,5 mm d’un flanc du tasseau",
+            "Trous des vis : 1460 mm du premier au second"
+          ],
+          "pieces": [
+            {
+              "designation": "Tasseau de bac",
+              "section": "45×95, taillé à 2 %",
+              "quantite": 12,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-02-4.svg",
+          "titre": "Poser les tasseaux sur le châssis",
+          "consignes": [
+            "Outils : mètre ruban et crayon.",
+            "Poser à plat les 6 tasseaux de la bande, dans le sens de la bande, le bout mince côté pignon technique.",
+            "Les espacer de 258,5 mm d’axe en axe ; le dernier touche la lisse d’appui. Leur bout haut repose sur l’appui, côté fond de l’abri.",
+            "Ils sortent de l’abri par le passage du pignon et dépassent le châssis de 400 mm : c’est là que le bac se vide, au-dessus de la console.",
+            "C’est bon quand : les bouts minces sont alignés : une règle posée contre eux les touche tous."
+          ],
+          "cotes": [
+            "Premier tasseau : 45 mm de la lisse basse de la façade à son bord",
+            "Tasseaux : 258,5 mm d’axe en axe",
+            "Tasseaux : dépassement au-delà du châssis, côté pignon technique : 400 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Tasseau de bac",
+              "section": "45×95, taillé à 2 %",
+              "quantite": 12,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 5,
+          "image": "guide-tapis-02-5.svg",
+          "titre": "Vérifier la pente",
+          "consignes": [
+            "Outils : niveau à bulle, règle de 1 m, mètre ruban.",
+            "Poser une règle de 1 m sur un tasseau, dans sa longueur, et le niveau dessus.",
+            "Relever le bout de la règle côté pignon technique jusqu’à ce que la bulle soit au milieu, et mesurer le jour dessous. Recommencer sur chaque tasseau.",
+            "C’est bon quand : pente de 2 % vers le pignon technique : 20 mm de jour sous le bout de la règle de 1 m ; sur toute la longueur, le bout côté pignon est 66 mm plus bas que celui du fond."
+          ],
+          "cotes": [
+            "Pente : longueur des tasseaux 3289 mm",
+            "Tasseau : hauteur du bout côté pignon technique 10 mm",
+            "Tasseau : hauteur du bout côté fond de l’abri 76 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Tasseau de bac",
+              "section": "45×95, taillé à 2 %",
+              "quantite": 12,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-02-6.svg",
+          "titre": "Visser les tasseaux au châssis",
+          "consignes": [
+            "Outils : visseuse à petite vitesse et embout Pozidriv n° 3.",
+            "La pente vérifiée, visser chaque tasseau par ses deux trous dans les traverses d’acier du châssis. Ces vis percent elles-mêmes l’acier : appuyer fort, à petite vitesse, jusqu’à ce que la pointe passe.",
+            "Reculer d’un tour si la vis force, et ne pas la serrer au-delà du contact : le filet s’arracherait dans la tôle.",
+            "C’est bon quand : aucun tasseau ne bouge quand on le pousse du pied, et la pente n’a pas changé."
+          ],
+          "cotes": [
+            "Vis côté pignon technique : 40 mm du bord du châssis à son axe",
+            "Vis côté pignon technique : à 440 mm du bout du tasseau",
+            "Vis côté fond de l’abri : à 1389 mm du bout du tasseau"
+          ],
+          "pieces": [
+            {
+              "designation": "Tasseau de bac",
+              "section": "45×95, taillé à 2 %",
+              "quantite": 12,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis autoperceuse bois sur acier 5,5×60, deux par tasseau",
+              "article": "Vis autoperceuse bois sur acier 5,5×60 zinguée, tête fraisée (Faynot P5)",
+              "reference": "VIS-BOIS-ACIER-5.5x60",
+              "fournie_avec": "",
+              "quantite": 24,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Le fond",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-03-1.svg",
+          "titre": "Débiter le fond",
+          "consignes": [
+            "Outils : scie circulaire, lame fine pour contreplaqué, règle de guidage, mètre ruban et crayon.",
+            "Scier le fond de chaque bande dans le contreplaqué CTBX 15 mm : 1338 × 3100 mm et 1338 × 189 mm, la seconde dans la chute ou dans l’autre panneau.",
+            "Scier la belle face dessous, pour ne pas l’éclater.",
+            "C’est bon quand : les deux diagonales de chaque panneau sont égales, à 2 mm près : il est d’équerre."
+          ],
+          "cotes": [
+            "Grand panneau : longueur 3100 mm",
+            "Petit panneau : longueur 189 mm",
+            "Fond : largeur 1338 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Fond de bac",
+              "section": "CTBX 15 mm, largeur 1338",
+              "quantite": 2,
+              "references": [
+                "CTBX-15"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-03-2.svg",
+          "titre": "Percer le trou de l’évacuation",
+          "consignes": [
+            "Outils : perceuse et scie cloche Ø 54, serre-joints, mètre ruban et crayon.",
+            "Tracer le centre du trou à 68,5 mm du bout côté pignon technique et à 1121 mm du bord côté façade.",
+            "Percer à la scie cloche Ø 54, une cale de bois serrée dessous pour ne pas éclater le contreplaqué.",
+            "C’est bon quand : le passe-paroi entre dans le trou à la main, sans forcer."
+          ],
+          "cotes": [
+            "Fond : longueur 3289 mm",
+            "Fond : largeur 1338 mm",
+            "Trou de l’évacuation : Ø 54 mm, de part en part",
+            "Trou de l’évacuation : centre à 68,5 mm du bout côté pignon technique",
+            "Trou de l’évacuation : centre à 1121 mm du bord côté façade"
+          ],
+          "pieces": [
+            {
+              "designation": "Fond de bac",
+              "section": "CTBX 15 mm, largeur 1338",
+              "quantite": 2,
+              "references": [
+                "CTBX-15"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-03-3.svg",
+          "titre": "Creuser le logement de la collerette",
+          "consignes": [
+            "Outils : défonceuse, fraise droite Ø 12 et guide à compas, pied à coulisse.",
+            "Mesurer l’épaisseur de la collerette du passe-paroi reçu et régler la défonceuse à cette profondeur.",
+            "Sur la face du dessus, creuser autour du trou un logement Ø 80, de même centre : la collerette s’y noie, sinon l’eau s’arrêterait contre elle.",
+            "C’est bon quand : la collerette posée dans son logement est au ras du contreplaqué : une règle passée dessus n’accroche rien."
+          ],
+          "cotes": [
+            "Logement de la collerette : Ø 80 mm, 5 mm de profondeur (l’épaisseur mesurée de la collerette)",
+            "Logement de la collerette : centre à 68,5 mm du bout côté pignon technique",
+            "Logement de la collerette : centre à 1121 mm du bord côté façade"
+          ],
+          "pieces": [
+            {
+              "designation": "Fond de bac",
+              "section": "CTBX 15 mm, largeur 1338",
+              "quantite": 2,
+              "references": [
+                "CTBX-15"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-03-4.svg",
+          "titre": "Poser le fond sur les tasseaux",
+          "consignes": [
+            "Outils : mètre ruban et crayon.",
+            "Poser le grand panneau, le trou côté pignon technique et le logement dessus, au ras du bout mince des tasseaux.",
+            "Poser le petit panneau contre lui, bout à bout, jusqu’au bout haut des tasseaux.",
+            "C’est bon quand : le trou tombe entre deux tasseaux, au-dessus de la console. Appuyé à la main, le fond ne fléchit nulle part : aucun jour entre lui et un tasseau."
+          ],
+          "cotes": [
+            "Grand panneau : longueur 3100 mm",
+            "Petit panneau : longueur 189 mm",
+            "Fond : 45 mm de la lisse basse de la façade à son bord",
+            "Fond : dépassement au-delà du châssis, côté pignon technique : 400 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Fond de bac",
+              "section": "CTBX 15 mm, largeur 1338",
+              "quantite": 2,
+              "references": [
+                "CTBX-15"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 5,
+          "image": "guide-tapis-03-5.svg",
+          "titre": "Visser le fond",
+          "consignes": [
+            "Outils : visseuse, embouts TX25 (5×60) et TX20 (4×30), cordeau ou règle de 2 m, mètre ruban et crayon.",
+            "Tracer une ligne au crayon au-dessus de l’axe de chaque tasseau, puis une marque tous les 300 mm : la première à 50 mm du bout côté pignon technique, et à 50 mm de chaque côté de la jointure des panneaux.",
+            "Visser les 6 premières vis de chaque ligne, côté pignon technique, en 4×30 : les tasseaux y sont trop minces, une vis de 60 ressortirait dessous. Les suivantes en 5×60.",
+            "Noyer chaque tête au ras du bois : la membrane passe dessus.",
+            "C’est bon quand : aucune tête ne dépasse : la main passée à plat sur le fond n’accroche rien."
+          ],
+          "cotes": [
+            "Fond : longueur 3289 mm",
+            "Fond : largeur 1338 mm",
+            "Ligne de vissage : la première à 22,5 mm du bord côté façade",
+            "Lignes de vissage : 258,5 mm de l’une à l’autre, sur l’axe des tasseaux",
+            "Vis : la première à 50 mm du bout côté pignon technique",
+            "Vis : 300 mm de l’une à la suivante, sur chaque ligne",
+            "Trou de l’évacuation : Ø 54 mm, déjà percé",
+            "Trou de l’évacuation : centre à 68,5 mm du bout côté pignon technique",
+            "Trou de l’évacuation : centre à 1121 mm du bord côté façade"
+          ],
+          "pieces": [
+            {
+              "designation": "Fond de bac",
+              "section": "CTBX 15 mm, largeur 1338",
+              "quantite": 2,
+              "references": [
+                "CTBX-15"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 5×60, là où le tasseau est assez haut",
+              "article": "Vis inox A2 5×60, tête fraisée TX25",
+              "reference": "VIS-INOX-5x60",
+              "fournie_avec": "",
+              "quantite": 84,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis inox A2 4×30, au bout bas des tasseaux",
+              "article": "Vis inox A2 4×30, tête fraisée TX20",
+              "reference": "VIS-INOX-4x30",
+              "fournie_avec": "",
+              "quantite": 72,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-03-6.svg",
+          "titre": "Présenter l’évacuation",
+          "consignes": [
+            "Outils : règle.",
+            "Descendre le passe-paroi dans le trou par le dessus, sa collerette dans son logement : son corps sort sous le fond, au-dessus de la console.",
+            "Le retirer : il se serre plus tard, par-dessus la membrane.",
+            "C’est bon quand : la collerette porte à plat au fond de son logement, tout autour du trou, et son dessus est au ras du contreplaqué. Sinon, reprendre le logement."
+          ],
+          "cotes": [
+            "Collerette : diamètre 80 mm",
+            "Collerette : son bord à 28,5 mm du bout côté pignon technique du fond"
+          ],
+          "pieces": [
+            {
+              "designation": "Évacuation de bac",
+              "section": "Passe-paroi PVC Ø40, collerette Ø80 noyée, au point bas, sans seuil",
+              "quantite": 2,
+              "references": [
+                "PASSE-PAROI-PVC-40"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Les rives",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-04-1.svg",
+          "titre": "Couper les rives",
+          "consignes": [
+            "Outils : scie à onglet ou scie égoïne, mètre ruban et crayon, équerre.",
+            "Par bande, couper dans le 27×40 deux rives longues de 3289 mm et deux rives de bout de 1284 mm. Une rive longue peut se faire en deux morceaux bout à bout.",
+            "C’est bon quand : les deux rives longues ont la même longueur, à 1 mm près ; les deux rives de bout aussi."
+          ],
+          "cotes": [
+            "Rive longue : longueur 3289 mm",
+            "Rive de bout : longueur, entre les deux rives longues : 1284 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Rive de bac",
+              "section": "27×40",
+              "quantite": 8,
+              "references": [
+                "BOIS-BAC-27x40"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-04-2.svg",
+          "titre": "Percer les rives",
+          "consignes": [
+            "Outils : perceuse et foret à bois Ø 3, mètre ruban et crayon.",
+            "Tracer une ligne au milieu de la face de 27 mm de chaque rive, puis une marque à 100 mm d’un bout, une tous les 300 mm, et la dernière à 100 mm de l’autre bout.",
+            "Percer chaque marque à Ø 3, d’aplomb : sans avant-trou, une rive aussi étroite se fend.",
+            "C’est bon quand : les trous ressortent au milieu de l’autre face, à 2 mm près."
+          ],
+          "cotes": [
+            "Trous d’une rive longue : 12 × Ø 3 mm, de part en part",
+            "Trous d’une rive longue : le premier à 100 mm du bout côté pignon technique",
+            "Trous d’une rive longue : leur ligne à 13,5 mm du bord extérieur de la rive",
+            "Trous d’une rive longue : 300 mm du premier au suivant, et ainsi de suite",
+            "Trous d’une rive de bout : 5 × Ø 3 mm, de part en part",
+            "Trous d’une rive de bout : le premier à 100 mm du bout de la rive",
+            "Trous d’une rive de bout : leur ligne à 13,5 mm du bord extérieur de la rive",
+            "Trous d’une rive de bout : 300 mm du premier au suivant, et ainsi de suite"
+          ],
+          "pieces": [
+            {
+              "designation": "Rive de bac",
+              "section": "27×40",
+              "quantite": 8,
+              "references": [
+                "BOIS-BAC-27x40"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-04-3.svg",
+          "titre": "Visser les rives",
+          "consignes": [
+            "Outils : visseuse et embout TX25.",
+            "Poser les rives sur le fond, au ras de ses bords : les deux longues le long de la bande, les deux de bout entre elles.",
+            "Les visser par leurs avant-trous dans le fond et les tasseaux, les têtes au ras du bois : la membrane passera par-dessus.",
+            "C’est bon quand : chaque rive touche le fond sur toute sa longueur : une feuille de papier ne passe pas dessous."
+          ],
+          "cotes": [
+            "Rives longues : la première vis à 100 mm du bout côté pignon technique",
+            "Rives longues : 300 mm d’une vis à la suivante",
+            "Rives de bout : 300 mm d’une vis à la suivante",
+            "Rives de bout : longueur, entre les deux rives longues : 1284 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Rive de bac",
+              "section": "27×40",
+              "quantite": 8,
+              "references": [
+                "BOIS-BAC-27x40"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 5×60, par les trous des rives",
+              "article": "Vis inox A2 5×60, tête fraisée TX25",
+              "reference": "VIS-INOX-5x60",
+              "fournie_avec": "",
+              "quantite": 68,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "La membrane et l’évacuation",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-05-1.svg",
+          "titre": "Couper la membrane",
+          "consignes": [
+            "Outils : ciseaux ou cutter, règle de 2 m, mètre ruban et crayon.",
+            "Dérouler l’EPDM au sol, sur une surface propre, et y couper une pièce de 1418 × 3424 mm par bande : le bac, plus 40 mm de chaque côté, et 95 mm au bout côté pignon technique.",
+            "C’est bon quand : la pièce est d’un seul morceau, sans trou ni pli marqué."
+          ],
+          "cotes": [
+            "Membrane : longueur 3424 mm",
+            "Membrane : largeur 1418 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-05-2.svg",
+          "titre": "Dérouler la membrane par-dessus les rives",
+          "consignes": [
+            "Outils : balai, papier de verre, mètre ruban.",
+            "Balayer le bac, abattre d’un coup de papier de verre l’arête du dessus des rives, puis poser la membrane à plat par-dessus. Les tirets sont le bord du bac, dessous.",
+            "La centrer : elle dépasse de 40 mm de trois côtés, et de 95 mm au bout côté pignon technique.",
+            "C’est bon quand : les débords sont ceux de l’image, à 5 mm près."
+          ],
+          "cotes": [
+            "Membrane : débord côté façade, le même côté arrière : 40 mm",
+            "Membrane : débord au bout côté pignon technique 95 mm",
+            "Membrane : débord au bout côté fond de l’abri 40 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-05-3.svg",
+          "titre": "Plaquer la membrane dans le bac",
+          "consignes": [
+            "Outils : roulette ou chiffon sec.",
+            "Pousser la membrane au fond du bac, bien à plat, puis la plaquer contre la face intérieure des rives et la rabattre sur leur dessus : le bois est couvert, il ne verra jamais l’eau.",
+            "Dans les angles, plier l’excédent en portefeuille, sans jamais couper : une coupe fuirait.",
+            "Au bout côté pignon technique, la laisser retomber de 55 mm devant la rive et le bord du fond. L’image montre le bac coupé en travers.",
+            "C’est bon quand : la membrane touche le fond et les rives partout : aucun vide derrière elle, aucun pli au point bas."
+          ],
+          "cotes": [
+            "Membrane : ce qui monte contre la rive : 40 mm",
+            "Membrane : ce qui couvre son dessus : 27 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-05-4.svg",
+          "titre": "Agrafer la membrane sur les rives",
+          "consignes": [
+            "Outils : agrafeuse pour agrafes n° 140, cutter, mètre ruban et crayon.",
+            "Agrafer la membrane sur le dessus des rives, tous les 100 mm, à 7 mm de leur bord extérieur. Commencer au milieu de chaque côté et finir par les angles.",
+            "Jamais d’agrafe dans le bac, sur le fond ou contre la face intérieure d’une rive : chaque trou y fuirait. Sur le dessus des rives, l’eau ne monte pas.",
+            "Araser au cutter ce qui dépasse du bord extérieur, sauf au bout côté pignon technique.",
+            "C’est bon quand : les agrafes sont à plat, sans couper la membrane, et elle ne se décolle pas quand on la tire à la main."
+          ],
+          "cotes": [
+            "Agrafes : la première à 50 mm du bout côté pignon technique",
+            "Agrafes : 100 mm de l’une à la suivante",
+            "Agrafes : leur ligne à 7 mm du bord extérieur de la rive",
+            "Agrafes : 100 mm de l’une à la suivante, sur les rives de bout"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Agrafe inox à fil plat, pattes de 10 mm",
+              "article": "Agrafes inox n° 140 à fil plat, pattes de 10 mm (Rapid)",
+              "reference": "AGRAFES-INOX-140",
+              "fournie_avec": "",
+              "quantite": 184,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "image": "guide-tapis-05-5.svg",
+          "titre": "Inciser la membrane au-dessus du trou",
+          "consignes": [
+            "Outils : cutter, lame neuve.",
+            "Pousser la membrane du doigt dans le logement de l’évacuation, pour sentir le bord du trou.",
+            "L’inciser en croix au milieu du trou, chaque entaille d’un bord à l’autre du trou et pas plus loin : la collerette doit pincer une membrane entière.",
+            "C’est bon quand : aucune entaille ne sort du trou : le fond du logement reste couvert tout autour."
+          ],
+          "cotes": [
+            "Croix : son centre à 68,5 mm du bout côté pignon technique du fond",
+            "Croix : son centre à 1121 mm du bord côté façade du fond",
+            "Croix : longueur de chaque entaille 54 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-05-6.svg",
+          "titre": "Serrer l’évacuation sur la membrane",
+          "consignes": [
+            "Outils : pince multiprise, ouverture 80 mm.",
+            "Passer le passe-paroi par-dessus la membrane, à travers la croix, sa collerette dans son logement.",
+            "Dessous, enfiler le joint et visser l’écrou à la main, puis d’un demi-tour à la pince : la collerette pince la membrane.",
+            "Si le passe-paroi reçu descend moins bas que sur le gros plan, coller dessous un bout de tube Ø 40.",
+            "C’est bon quand : l’entrée de l’évacuation est au ras de la membrane, sans rebord : un doigt passé dessus n’accroche rien. L’eau ne pourra rester nulle part."
+          ],
+          "cotes": [
+            "Évacuation : sortie sous le fond 20 mm",
+            "Évacuation : son axe à 68,5 mm du bout côté pignon technique du fond",
+            "Évacuation : son axe à 1121 mm du bord côté façade du fond"
+          ],
+          "pieces": [
+            {
+              "designation": "Évacuation de bac",
+              "section": "Passe-paroi PVC Ø40, collerette Ø80 noyée, au point bas, sans seuil",
+              "quantite": 2,
+              "references": [
+                "PASSE-PAROI-PVC-40"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Écrou et joint du passe-paroi",
+              "article": "Écrou et joint du passe-paroi",
+              "reference": "",
+              "fournie_avec": "Évacuation de bac",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "image": "guide-tapis-05-7.svg",
+          "titre": "Essayer le bac à l’eau",
+          "consignes": [
+            "Outils : seau d’eau, lampe.",
+            "Poser un récipient sous l’évacuation, puis verser un seau d’eau au bout haut du bac, côté fond de l’abri.",
+            "Suivre l’eau jusqu’au point bas, et regarder sous le bac.",
+            "C’est bon quand : l’eau descend jusqu’au point bas et part toute par l’évacuation : aucune flaque ne reste, aucune goutte ne tombe sous le bac, et le bois des rives est sec."
+          ],
+          "cotes": [
+            "Évacuation : son centre à 1121 mm du bord côté façade du bac"
+          ],
+          "pieces": [
+            {
+              "designation": "Évacuation de bac",
+              "section": "Passe-paroi PVC Ø40, collerette Ø80 noyée, au point bas, sans seuil",
+              "quantite": 2,
+              "references": [
+                "PASSE-PAROI-PVC-40"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Les cales des paliers",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-06-1.svg",
+          "titre": "Scier les cales extérieures",
+          "consignes": [
+            "Outils : scie à onglet ou scie circulaire, pied à coulisse, équerre.",
+            "Une cale met le palier à la hauteur du rouleau. Dans un 45×95, en scier deux : 27 mm de large, 120 de long, 74 mm de haut à un bout et 71,5 à l’autre. Cette différence rattrape la pente du bac.",
+            "Écrire « pignon » sur le bout haut.",
+            "C’est bon quand : posée sur sa rive, le bout haut côté pignon technique, la cale a son dessus de niveau."
+          ],
+          "cotes": [
+            "Cale : longueur 120 mm",
+            "Cale : hauteur du bout côté pignon technique 74 mm",
+            "Cale : hauteur du bout côté fond de l’abri 71,5 mm",
+            "Cale : largeur, celle de la rive : 27 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale de palier",
+              "section": "45×95, sciée à 27×74",
+              "quantite": 2,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-06-2.svg",
+          "titre": "Percer les cales extérieures",
+          "consignes": [
+            "Outils : perceuse, mèche à bois Ø 14 et foret à bois Ø 4, ruban adhésif sur la mèche, à 30 mm.",
+            "Tout percer sur l’axe de la cale, depuis le dessus.",
+            "Aux deux marques des vis de la cale : un logement Ø 14 de 30 mm de profondeur, où la tête se noie, puis un trou Ø 4 jusqu’en bas.",
+            "Aux deux marques du palier : un avant-trou Ø 4.",
+            "C’est bon quand : le palier posé sur la cale a ses deux trous juste au-dessus des avant-trous Ø 4."
+          ],
+          "cotes": [
+            "Logements des têtes : 2 × Ø 14 mm, 30 mm de profondeur, puis Ø 4 de part en part",
+            "Logements des têtes : le premier à 40 mm du bout côté pignon technique",
+            "Logements des têtes : leur ligne à 13,5 mm du bord extérieur",
+            "Logements des têtes : 45 mm du premier au second",
+            "Avant-trous du palier : 2 × Ø 4 mm, de part en part",
+            "Avant-trous du palier : le premier à 14 mm du bout côté pignon technique",
+            "Avant-trous du palier : leur ligne à 13,5 mm du bord extérieur",
+            "Avant-trous du palier : 46 mm du premier au second"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale de palier",
+              "section": "45×95, sciée à 27×74",
+              "quantite": 2,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-06-3.svg",
+          "titre": "Visser les cales extérieures",
+          "consignes": [
+            "Outils : visseuse et embout TX25, longueur 100 mm, niveau à bulle.",
+            "Les poser au bout des deux rives longues extérieures (côté façade de la bande 1, côté arrière de la dernière bande), le bout haut côté pignon technique, dépassant de 10 mm le bout de la rive. Elles se posent sur la membrane, qu’elles serrent.",
+            "Visser les deux vis de chaque cale au fond de leur logement.",
+            "C’est bon quand : le dessus de chaque cale est de niveau dans les deux sens, et les deux cales sont à la même hauteur : une règle posée de l’une à l’autre est de niveau."
+          ],
+          "cotes": [
+            "Cale : ce qu’elle dépasse du bout de la rive : 10 mm",
+            "Vis : la première à 40 mm du bout côté pignon technique",
+            "Vis : 45 mm de la première à la seconde"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale de palier",
+              "section": "45×95, sciée à 27×74",
+              "quantite": 2,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 6×100, deux par cale",
+              "article": "Vis inox A2 6×100, tête fraisée T25",
+              "reference": "VIS-INOX-6x100",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-06-4.svg",
+          "titre": "Scier les cales du fond",
+          "consignes": [
+            "Outils : scie à onglet ou scie égoïne, pied à coulisse.",
+            "Scier dans un 45×95 deux cales par bande, aux cotes de l’image : 27 mm de large, 90 de long, 10 mm de haut côté pignon technique et 8,5 côté fond de l’abri.",
+            "C’est bon quand : les deux assises d’un même rouleau sont de niveau et à la même hauteur."
+          ],
+          "cotes": [
+            "Cale : longueur 90 mm",
+            "Cale : hauteur du bout côté pignon technique 10 mm",
+            "Cale : hauteur du bout côté fond de l’abri 8,5 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale de palier",
+              "section": "45×95, sciée à 27×11",
+              "quantite": 4,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 5,
+          "image": "guide-tapis-06-5.svg",
+          "titre": "Percer les cales du fond",
+          "consignes": [
+            "Outils : perceuse et foret à bois Ø 4.",
+            "Percer chaque cale en son milieu. Un seul trou : les deux vis du palier la traverseront aussi.",
+            "C’est bon quand : le trou est d’aplomb, au milieu de la cale, et le bois n’est pas fendu."
+          ],
+          "cotes": [
+            "Avant-trou de la cale : Ø 4 mm, de part en part",
+            "Avant-trou de la cale : à 45 mm du bout côté pignon technique",
+            "Avant-trou de la cale : à 13,5 mm du bord extérieur"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale de palier",
+              "section": "45×95, sciée à 27×11",
+              "quantite": 4,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-06-6.svg",
+          "titre": "Visser les cales du fond",
+          "consignes": [
+            "Outils : visseuse et embout TX25, niveau à bulle.",
+            "Poser une cale au bout de chaque rive longue, le bout haut côté pignon technique, et la visser par son avant-trou, la tête au ras du bois.",
+            "C’est bon quand : une règle posée d’une cale à l’autre, en travers de la bande, est de niveau."
+          ],
+          "cotes": [
+            "Cale : longueur 90 mm",
+            "Cale : 19 mm de son bout à celui de la rive"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale de palier",
+              "section": "45×95, sciée à 27×11",
+              "quantite": 4,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 6×100, une par cale",
+              "article": "Vis inox A2 6×100, tête fraisée T25",
+              "reference": "VIS-INOX-6x100",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titre": "La bande et le rouleau du fond",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-07-1.svg",
+          "titre": "Étaler la bande dans le bac",
+          "consignes": [
+            "Outils : une deuxième personne, mètre ruban.",
+            "La bande est une boucle fermée, soudée en usine : elle ne s’ouvre pas. Les rouleaux se glissent à l’intérieur.",
+            "À deux, étaler la boucle (6,6 m de développé, 1244 mm de large) à plat dans le bac, du fond de l’abri jusqu’au-dessus de la console.",
+            "C’est bon quand : la bande est à plat, sans vrille, à 20 mm de la rive de chaque côté."
+          ],
+          "cotes": [
+            "Bande : largeur 1244 mm",
+            "Bande : 20 mm de son bord à la face intérieure de la rive"
+          ],
+          "pieces": [
+            {
+              "designation": "Bande du tapis",
+              "section": "PP 1 mm, largeur 1244",
+              "quantite": 2,
+              "references": [
+                "BANDE-PP-1"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-07-2.svg",
+          "titre": "Glisser le rouleau du fond dans la boucle",
+          "consignes": [
+            "Outils : une deuxième personne, mètre ruban.",
+            "Glisser le rouleau dans la boucle par le côté, au bout côté fond de l’abri.",
+            "Ses deux axes, soudés par le métallier, dépassent de 22 mm de part et d’autre.",
+            "C’est bon quand : la bande est centrée sur le rouleau : 17 mm entre son bord et le bout du tube, des deux côtés."
+          ],
+          "cotes": [
+            "Rouleau du fond : longueur du tube 1278 mm",
+            "Rouleau du fond : ce que son axe dépasse du tube : 22 mm",
+            "Bande : 17 mm du bord de la bande au bout du tube"
+          ],
+          "pieces": [
+            {
+              "designation": "Rouleau du fond",
+              "section": "Tube Ø60,3×2,9, axes Ø20",
+              "quantite": 2,
+              "references": [
+                "TUBE-GALVA-60"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Axe inox Ø 20, deux, soudés aux bouts du rouleau par le métallier",
+              "article": "Rond plein inox 304L Ø20, 6 tronçons de 160 mm par mètre",
+              "reference": "AXE-INOX-20",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "titre": "Les paliers et les tendeurs du fond",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-08-1.svg",
+          "titre": "Enfiler les paliers du rouleau du fond",
+          "consignes": [
+            "Outils : mètre ruban.",
+            "Enfiler un palier sur chaque axe du rouleau et le poser sur sa cale, au milieu de la largeur de la rive, son axe à 64 mm du bout du fond.",
+            "Ne pas le visser : il doit pouvoir reculer pour tendre la bande.",
+            "C’est bon quand : les deux paliers sont à la même distance du bout du fond, à 1 mm près : le rouleau est d’équerre à la bande."
+          ],
+          "cotes": [
+            "Palier : son axe à 64 mm du bout du fond",
+            "Palier : 5,5 mm de son bord à celui de la rive, des deux côtés"
+          ],
+          "pieces": [
+            {
+              "designation": "Palier",
+              "section": "Palier à semelle ESTM-20, alésage 20",
+              "quantite": 4,
+              "references": [
+                "PALIER-POLYMERE-20"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-08-2.svg",
+          "titre": "Scier la cale du capteur",
+          "consignes": [
+            "Outils : scie à onglet ou scie égoïne, mètre ruban et crayon.",
+            "Une seule cale pour tout le bloc, sur la bande 1, côté façade. La scier dans un 45×95 : 45 mm de large, 22 d’épaisseur, 45 de haut.",
+            "C’est bon quand : la cale tient debout toute seule sur sa petite face : son bas est d’équerre."
+          ],
+          "cotes": [
+            "Cale du capteur : largeur 45 mm",
+            "Cale du capteur : épaisseur 22 mm",
+            "Cale du capteur : hauteur 45 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale du capteur",
+              "section": "45×95, sciée à 22×46",
+              "quantite": 1,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-08-3.svg",
+          "titre": "Percer la cale du capteur",
+          "consignes": [
+            "Outils : perceuse, mèche à bois Ø 12 et foret à bois Ø 3, équerre à 45°.",
+            "Percer d’abord les deux trous Ø 12 : celui côté façade laisse passer la tige du tendeur, l’autre porte le capteur.",
+            "Puis les deux avant-trous Ø 3, sous les premiers, la perceuse penchée à 45° vers le bas.",
+            "C’est bon quand : les avant-trous ressortent par le dessous de la cale, pas par son autre face."
+          ],
+          "cotes": [
+            "Trous de la tige et du capteur : 2 × Ø 12 mm, de part en part",
+            "Trous de la tige et du capteur : le premier à 13,5 mm du bord côté façade",
+            "Trous de la tige et du capteur : leur ligne à 30 mm du bas de la cale",
+            "Trous de la tige et du capteur : 22,5 mm du premier au second",
+            "Avant-trous des vis : 2 × Ø 3 mm, en biais, à 45° vers le bas, de part en part",
+            "Avant-trous des vis : le premier à 7 mm du bord côté façade",
+            "Avant-trous des vis : leur ligne à 15 mm du bas de la cale",
+            "Avant-trous des vis : 13 mm du premier au second"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale du capteur",
+              "section": "45×95, sciée à 22×46",
+              "quantite": 1,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-08-4.svg",
+          "titre": "Visser la cale du capteur sur la rive",
+          "consignes": [
+            "Outils : visseuse et embout TX25, mètre ruban.",
+            "Poser la cale debout sur la rive longue côté façade de la bande 1, au ras du bord extérieur, ses avant-trous côté pignon technique.",
+            "La visser en biais, par ses deux avant-trous. La visser avant l’équerre du tendeur, qui gênerait la visseuse.",
+            "C’est bon quand : la cale ne bouge pas quand on la pousse du pouce, et son trou côté façade est en face de l’axe du rouleau."
+          ],
+          "cotes": [
+            "Cale du capteur : 112 mm de sa face côté fond au bout de la rive",
+            "Vis : leur hauteur au-dessus de la rive 15 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Cale du capteur",
+              "section": "45×95, sciée à 22×46",
+              "quantite": 1,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 5×60, deux en biais",
+              "article": "Vis inox A2 5×60, tête fraisée TX25",
+              "reference": "VIS-INOX-5x60",
+              "fournie_avec": "",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "image": "guide-tapis-08-5.svg",
+          "titre": "Recouper l’aile des équerres",
+          "consignes": [
+            "Outils : scie à métaux, lime, étau.",
+            "Sur chaque équerre de tendeur, scier le haut d’une aile à 50 mm, mesurés depuis le dessous de l’autre aile : plus haute, elle toucherait les lambourdes.",
+            "Ébavurer, et passer une couche de galvanisation à froid sur la coupe.",
+            "C’est bon quand : l’aile recoupée fait 50 mm aux deux bords, et la coupe ne griffe pas le doigt."
+          ],
+          "cotes": [
+            "Équerre : aile recoupée, hauteur à 50 mm du dessous",
+            "Équerre : aile à plat, gardée entière : 60 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Tendeur à vis",
+              "section": "Équerre 40×60×60 et tige M10×120",
+              "quantite": 4,
+              "references": [
+                "EQUERRE-40x60x60"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-08-6.svg",
+          "titre": "Percer les équerres des tendeurs",
+          "consignes": [
+            "Outils : perceuse, forets à métaux Ø 5,5 et Ø 11, pointeau, huile de coupe, étau.",
+            "Dans l’aile recoupée, percer le trou de la tige, Ø 11, à 31 mm du dessous : la hauteur de l’axe du rouleau.",
+            "Dans l’aile à plat, percer les deux trous des vis, Ø 5,5.",
+            "Percer l’autre équerre de la bande en miroir. Si un trou d’origine est déjà à la bonne place, s’en servir.",
+            "C’est bon quand : la tige M10 passe dans le trou de 11 sans forcer."
+          ],
+          "cotes": [
+            "Trous des vis : 2 × Ø 5,5 mm, de part en part",
+            "Trous des vis : le premier à 15 mm du pli",
+            "Trous des vis : leur ligne à 13,5 mm du bord extérieur",
+            "Trous des vis : 30 mm du premier au second",
+            "Trou de la tige : Ø 11 mm, de part en part",
+            "Trou de la tige : son centre à 31 mm du dessous de l’équerre",
+            "Trou de la tige : son centre à 13,5 mm du bord extérieur"
+          ],
+          "pieces": [
+            {
+              "designation": "Tendeur à vis",
+              "section": "Équerre 40×60×60 et tige M10×120",
+              "quantite": 4,
+              "references": [
+                "EQUERRE-40x60x60"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 7,
+          "image": "guide-tapis-08-7.svg",
+          "titre": "Visser les équerres des tendeurs",
+          "consignes": [
+            "Outils : visseuse et embout TX25, mètre ruban.",
+            "Poser chaque équerre sur sa rive longue, au ras du bord extérieur, son aile debout à 95 mm de l’axe du rouleau, son aile à plat vers le pignon technique.",
+            "La visser par ses deux trous.",
+            "C’est bon quand : le trou de l’aile debout est en face de l’axe du rouleau, et l’aile est d’équerre à la rive."
+          ],
+          "cotes": [
+            "Équerre : 95 mm de l’axe du rouleau à son aile debout"
+          ],
+          "pieces": [
+            {
+              "designation": "Tendeur à vis",
+              "section": "Équerre 40×60×60 et tige M10×120",
+              "quantite": 4,
+              "references": [
+                "EQUERRE-40x60x60"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 5×60, deux par équerre",
+              "article": "Vis inox A2 5×60, tête fraisée TX25",
+              "reference": "VIS-INOX-5x60",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "image": "guide-tapis-08-8.svg",
+          "titre": "Couper les tiges filetées",
+          "consignes": [
+            "Outils : scie à métaux, lime, étau.",
+            "Visser un écrou sur la barre M10, puis couper un tronçon de 120 mm par tendeur.",
+            "Limer le bout en biais, et dévisser l’écrou : il remet le filet en forme.",
+            "C’est bon quand : un écrou se visse à la main aux deux bouts de chaque tronçon."
+          ],
+          "cotes": [
+            "Tige filetée : longueur 120 mm",
+            "Tige filetée : diamètre (M10) 10 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Tendeur à vis",
+              "section": "Équerre 40×60×60 et tige M10×120",
+              "quantite": 4,
+              "references": [
+                "EQUERRE-40x60x60"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 9,
+          "image": "guide-tapis-08-9.svg",
+          "titre": "Monter les tiges des tendeurs",
+          "consignes": [
+            "Outils : à la main, sans clé.",
+            "Passer la tige dans l’aile debout depuis le pignon technique, en enfilant au passage, de part et d’autre de l’aile, une rondelle et un écrou : la rondelle contre l’aile.",
+            "Côté façade de la bande 1, la tige traverse aussi la cale du capteur.",
+            "Avancer la tige jusqu’à toucher le palier, et serrer les écrous à la main.",
+            "C’est bon quand : le bout de chaque tige touche le milieu du palier, à la hauteur de l’axe."
+          ],
+          "cotes": [
+            "Tige : longueur, son bout contre le palier : 120 mm",
+            "Tige : 75 mm de l’aile debout au palier"
+          ],
+          "pieces": [
+            {
+              "designation": "Tendeur à vis",
+              "section": "Équerre 40×60×60 et tige M10×120",
+              "quantite": 4,
+              "references": [
+                "EQUERRE-40x60x60"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Tige filetée M10 de 120 mm, une par équerre",
+              "article": "Tige filetée M10 inox A2, 8 tronçons de 120 mm par barre",
+              "reference": "TIGE-FILETEE-M10",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrou M10, deux par tige",
+              "article": "Écrou M10 inox A2 (DIN 934)",
+              "reference": "INOX-ECROU-M10",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            },
+            {
+              "designation": "Rondelle M10, deux par tige",
+              "article": "Rondelle large M10×27×2 inox A2",
+              "reference": "INOX-RONDELLE-M10",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "titre": "Le rouleau extérieur",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-09-1.svg",
+          "titre": "Glisser le rouleau extérieur dans les boucles",
+          "consignes": [
+            "Outils : une deuxième personne, mètre ruban.",
+            "Il est commun à toutes les bandes : toutes les boucles doivent être en place avant lui.",
+            "Le glisser dans les boucles, au bout côté pignon technique, au-dessus de la console, son long bout d’axe (Ø 18, pour le moteur) côté arrière.",
+            "C’est bon quand : le bout court de l’axe est côté façade, et chaque boucle est à plat sur le rouleau."
+          ],
+          "cotes": [
+            "Rouleau extérieur : longueur du tube 2666 mm",
+            "Rouleau extérieur : long bout d’axe, côté arrière, pour le moteur : 110 mm",
+            "Rouleau extérieur : son axe à 27 mm du bout des rives"
+          ],
+          "pieces": [
+            {
+              "designation": "Rouleau extérieur",
+              "section": "Tube Ø60,3×2,9, axes Ø20",
+              "quantite": 1,
+              "references": [
+                "TUBE-GALVA-60"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Axe inox Ø 20, deux, soudés aux bouts du rouleau par le métallier",
+              "article": "Rond plein inox 304L Ø20, 6 tronçons de 160 mm par mètre",
+              "reference": "AXE-INOX-20",
+              "fournie_avec": "",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-09-2.svg",
+          "titre": "Visser les paliers extérieurs",
+          "consignes": [
+            "Outils : visseuse réglée à 4 N·m et embout TX25, niveau à bulle.",
+            "Enfiler un palier sur chaque axe et le poser sur sa cale, au milieu de la largeur, son axe à 27 mm du bout de la rive.",
+            "Le visser par ses deux trous dans les avant-trous de la cale, sans l’écraser : 4,5 N·m au plus.",
+            "C’est bon quand : le rouleau extérieur est de niveau (la bulle au milieu, le niveau posé dessus) et tourne à la main sans point dur."
+          ],
+          "cotes": [
+            "Palier : son axe à 27 mm du bout de la rive",
+            "Vis : 46 mm d’un trou du palier à l’autre",
+            "Palier : 5,5 mm de son bord à celui de la rive, des deux côtés"
+          ],
+          "pieces": [
+            {
+              "designation": "Palier",
+              "section": "Palier à semelle ESTM-20, alésage 20",
+              "quantite": 2,
+              "references": [
+                "PALIER-POLYMERE-20"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 6×100, deux par palier",
+              "article": "Vis inox A2 6×100, tête fraisée T25",
+              "reference": "VIS-INOX-6x100",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "titre": "La tension de la bande",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-10-1.svg",
+          "titre": "Tendre et centrer les bandes",
+          "consignes": [
+            "Outils : deux clés plates de 17, mètre ruban.",
+            "Tourner l’écrou qui appuie sur l’aile, côté palier, d’un tour à la fois, un côté puis l’autre : la tige pousse le palier vers le fond de l’abri et tend la bande.",
+            "Faire tourner le rouleau extérieur à la main sur quelques tours et regarder la bande : si elle dérive vers un côté, serrer d’un quart de tour le tendeur de ce côté, puis recommencer.",
+            "Quand elle reste centrée, bloquer l’autre écrou de chaque tige contre l’aile.",
+            "C’est bon quand : tension : au milieu, entre les rouleaux, le brin du dessus s’enfonce de 1 à 2 cm sous une main posée à plat, et ne touche jamais la membrane. Centrage : après dix tours, la bande garde 17 mm de rouleau libre de chaque côté."
+          ],
+          "cotes": [
+            "Bande : 17 mm du bord de la bande au bout du tube, des deux côtés"
+          ],
+          "pieces": [
+            {
+              "designation": "Tendeur à vis",
+              "section": "Équerre 40×60×60 et tige M10×120",
+              "quantite": 4,
+              "references": [
+                "EQUERRE-40x60x60"
+              ]
+            },
+            {
+              "designation": "Palier",
+              "section": "Palier à semelle ESTM-20, alésage 20",
+              "quantite": 4,
+              "references": [
+                "PALIER-POLYMERE-20"
+              ]
+            },
+            {
+              "designation": "Bande du tapis",
+              "section": "PP 1 mm, largeur 1244",
+              "quantite": 2,
+              "references": [
+                "BANDE-PP-1"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-10-2.svg",
+          "titre": "Percer sous les paliers du fond",
+          "consignes": [
+            "Outils : perceuse et foret à bois Ø 4, longueur 100 mm.",
+            "La bande tendue, percer un avant-trou Ø 4 à travers chacun des deux trous du palier, sans le déplacer. Les cotes de l’image valent avant la tension : le palier a reculé de quelques mm.",
+            "C’est bon quand : le palier n’a pas bougé, et la bande est toujours tendue."
+          ],
+          "cotes": [
+            "Avant-trous du palier : 2 × Ø 4 mm, jusqu’au tasseau, 90 mm",
+            "Avant-trous du palier : le premier à 41 mm du bout de la rive",
+            "Avant-trous du palier : leur ligne à 13,5 mm du bord extérieur de la rive",
+            "Avant-trous du palier : 46 mm du premier au second, par les trous du palier"
+          ],
+          "pieces": [
+            {
+              "designation": "Palier",
+              "section": "Palier à semelle ESTM-20, alésage 20",
+              "quantite": 4,
+              "references": [
+                "PALIER-POLYMERE-20"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-10-3.svg",
+          "titre": "Visser les paliers du fond",
+          "consignes": [
+            "Outils : visseuse réglée à 4 N·m et embout TX25.",
+            "Visser chaque palier par ses deux trous, à travers la cale et la rive, jusque dans le tasseau, sans l’écraser : 4,5 N·m au plus.",
+            "C’est bon quand : le rouleau du fond tourne à la main sans point dur, et la bande reste centrée."
+          ],
+          "cotes": [
+            "Vis : 46 mm d’un trou du palier à l’autre",
+            "Palier : son axe à 64 mm du bout du fond (avant la tension)"
+          ],
+          "pieces": [
+            {
+              "designation": "Palier",
+              "section": "Palier à semelle ESTM-20, alésage 20",
+              "quantite": 4,
+              "references": [
+                "PALIER-POLYMERE-20"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 6×100, deux par palier du fond",
+              "article": "Vis inox A2 6×100, tête fraisée T25",
+              "reference": "VIS-INOX-6x100",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "titre": "Le motoréducteur",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-11-1.svg",
+          "titre": "Percer les équerres du moteur",
+          "consignes": [
+            "Outils : perceuse, forets à métaux Ø 4,5 et Ø 6,5, pointeau, huile de coupe, étau.",
+            "Deux équerres empêcheront le réducteur de tourner avec l’axe. Dans une aile, percer le trou de la patte, Ø 6,5.",
+            "Dans l’autre aile, percer les deux trous des vis, Ø 4,5. Les deux équerres sont pareilles.",
+            "C’est bon quand : posées l’une sur l’autre, les deux équerres ont leurs trous en face."
+          ],
+          "cotes": [
+            "Trou de la patte : Ø 6,5 mm, de part en part",
+            "Trou de la patte : son centre à 10 mm d’un bord de l’équerre",
+            "Trou de la patte : son centre à 14 mm du pli",
+            "Trous des vis : 2 × Ø 4,5 mm, de part en part",
+            "Trous des vis : leur ligne à 10 mm de l’autre bord de l’équerre",
+            "Trous des vis : le premier à 15 mm du pli",
+            "Trous des vis : 17 mm du premier au second"
+          ],
+          "pieces": [
+            {
+              "designation": "Motoréducteur du tapis",
+              "section": "24 V, 25 N·m, 30 tr/min",
+              "quantite": 1,
+              "references": [
+                "MOTOREDUCTEUR-CMRV040-24V"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-11-2.svg",
+          "titre": "Boulonner les équerres sous le réducteur",
+          "consignes": [
+            "Outils : deux clés plates de 10.",
+            "À l’établi, plaquer l’aile percée d’un trou sous la patte du réducteur, l’autre aile vers le bas, du côté par où entrera l’axe. L’image est vue de dessous.",
+            "Passer une vis M6 par-dessous dans chaque patte et serrer l’écrou frein dessus.",
+            "C’est bon quand : les deux ailes debout sont dans le même plan : une règle posée contre elles les touche toutes les deux."
+          ],
+          "cotes": [
+            "Boulons : 70 mm d’une patte du réducteur à l’autre"
+          ],
+          "pieces": [
+            {
+              "designation": "Motoréducteur du tapis",
+              "section": "24 V, 25 N·m, 30 tr/min",
+              "quantite": 1,
+              "references": [
+                "MOTOREDUCTEUR-CMRV040-24V"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Équerre galvanisée, deux",
+              "article": "Équerre de fixation galvanisée 40×60×60, trous jusqu’à Ø11 (Wovar WV003589)",
+              "reference": "EQUERRE-40x60x60",
+              "fournie_avec": "",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis M6×20, une par équerre",
+              "article": "Vis à métaux M6×20 inox A2, tête hexagonale",
+              "reference": "INOX-TH-M6x20",
+              "fournie_avec": "",
+              "quantite": 2,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrou frein M6, un par équerre",
+              "article": "Écrou frein M6 inox A2",
+              "reference": "INOX-ECROU-FREIN-M6",
+              "fournie_avec": "",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-11-3.svg",
+          "titre": "Enfiler le motoréducteur sur l’axe",
+          "consignes": [
+            "Outils : graisse, maillet en caoutchouc.",
+            "Il entraîne le rouleau extérieur, donc toutes les bandes : il se monte au bout de son axe, côté arrière, après la dernière bande.",
+            "Graisser le bout d’axe Ø 18, y poser sa clavette de 6 mm et enfiler dessus l’arbre creux, le moteur vers l’extérieur, jusqu’à ce que les équerres touchent la cale.",
+            "C’est bon quand : les deux équerres touchent la cale, et 5 mm restent entre le réducteur et la rive."
+          ],
+          "cotes": [
+            "Réducteur : 5 mm de sa face à la rive",
+            "Réducteur : longueur de l’arbre creux, sur le bout d’axe : 78 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Motoréducteur du tapis",
+              "section": "24 V, 25 N·m, 30 tr/min",
+              "quantite": 1,
+              "references": [
+                "MOTOREDUCTEUR-CMRV040-24V"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Clavette de 6 mm du bout d’axe",
+              "article": "Clavette de 6 mm du bout d’axe",
+              "reference": "",
+              "fournie_avec": "Rouleau extérieur",
+              "quantite": 1,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-11-4.svg",
+          "titre": "Visser les équerres du moteur sur la cale",
+          "consignes": [
+            "Outils : visseuse et embout TX20 court.",
+            "Le moteur n’est pas dessiné sur l’image, pour laisser voir les vis.",
+            "Visser chaque équerre par ses deux trous dans le flanc de la cale, en 4×30 et sans avant-trou : une vis plus longue toucherait le rouleau.",
+            "C’est bon quand : le réducteur ne bouge plus quand on le pousse, et le rouleau tourne toujours sans point dur."
+          ],
+          "cotes": [
+            "Vis : la première ligne à 12 mm du bout côté pignon technique de la cale",
+            "Vis : 70 mm d’une équerre à l’autre",
+            "Vis : la première à 45 mm sous le dessus de la cale",
+            "Vis : 17 mm de la première à la seconde"
+          ],
+          "pieces": [
+            {
+              "designation": "Motoréducteur du tapis",
+              "section": "24 V, 25 N·m, 30 tr/min",
+              "quantite": 1,
+              "references": [
+                "MOTOREDUCTEUR-CMRV040-24V"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 4×30, deux par équerre",
+              "article": "Vis inox A2 4×30, tête fraisée TX20",
+              "reference": "VIS-INOX-4x30",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "image": "guide-tapis-11-5.svg",
+          "titre": "Vérifier le sens de marche",
+          "consignes": [
+            "Outils : alimentation 24 V continu de 10 A à fusible, tournevis isolé, multimètre.",
+            "Le coffret technique n’est pas encore posé : brancher le moteur sur une alimentation 24 V continu provisoire, tenue au sec, par un fusible, jamais directement sur le secteur. Il demande 8,4 A.",
+            "Sans cette alimentation, laisser le câble roulé au sec et faire cet essai à la pose du coffret.",
+            "Le mettre sous tension quelques secondes, les mains loin de la bande.",
+            "C’est bon quand : le dessus de la bande avance vers le pignon technique, vers le futur racleur. S’il part dans l’autre sens, inverser les deux fils du moteur."
+          ],
+          "cotes": [
+            "Bande : 20 mm de son bord à la face intérieure de la rive"
+          ],
+          "pieces": [
+            {
+              "designation": "Motoréducteur du tapis",
+              "section": "24 V, 25 N·m, 30 tr/min",
+              "quantite": 1,
+              "references": [
+                "MOTOREDUCTEUR-CMRV040-24V"
+              ]
+            },
+            {
+              "designation": "Bande du tapis",
+              "section": "PP 1 mm, largeur 1244",
+              "quantite": 2,
+              "references": [
+                "BANDE-PP-1"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-11-6.svg",
+          "titre": "Poser le capot du moteur",
+          "consignes": [
+            "Outils : deux clés plates de 10.",
+            "Le moteur est donné IP40 : il ne craint pas la poussière grossière, mais rien ne le protège de la pluie. Le capot est donc obligatoire, il n’est pas un confort.",
+            "Retirer les deux vis M6 des pattes. Glisser le capot depuis l’arrière, toit dessus, son petit fond sous les équerres, et remettre les deux vis par-dessous, à travers lui.",
+            "Faire sortir le câble par le dessous, resté ouvert côté moteur, avec une boucle plus basse que l’entrée : l’eau qui coule le long du câble goutte avant le moteur.",
+            "C’est bon quand : le capot ne touche pas le moteur et ne vibre pas quand il tourne. Vu de dessus, on ne voit plus ni le moteur ni le bout d’axe."
+          ],
+          "cotes": [
+            "Capot : longueur 280 mm",
+            "Capot : hauteur 137,5 mm",
+            "Boulons : 70 mm d’une patte à l’autre"
+          ],
+          "pieces": [
+            {
+              "designation": "Capot du motoréducteur",
+              "section": "Tôle galvanisée pliée",
+              "quantite": 1,
+              "references": [
+                "CAPOT-MOTEUR"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "titre": "Les racleurs",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-12-1.svg",
+          "titre": "Couper les cornières des racleurs",
+          "consignes": [
+            "Outils : scie à métaux ou meuleuse, disque inox, lime, mètre ruban et crayon.",
+            "Couper une longueur de 1284 mm de cornière inox 40×40×4 par bande. Les lames, elles, sont livrées à cette longueur.",
+            "C’est bon quand : la cornière et la lame posées côte à côte ont la même longueur, à 1 mm près."
+          ],
+          "cotes": [
+            "Cornière : longueur, celle de la lame : 1284 mm",
+            "Cornière : aile 40 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Cornière inox 40×40×4, une longueur de lame par racleur (en mètres)",
+              "article": "Cornière inox 304L 40×40×4, au mètre",
+              "reference": "CORNIERE-INOX-40x40x4",
+              "fournie_avec": "",
+              "quantite": 3,
+              "mesure": "m"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-12-2.svg",
+          "titre": "Percer les trous des ressorts",
+          "consignes": [
+            "Outils : perceuse et foret à métaux Ø 5, au cobalt, pointeau, huile de coupe.",
+            "À chaque bout d’une aile de la cornière, près de son bord, percer un trou Ø 5 : le crochet du ressort y passera.",
+            "C’est bon quand : les deux trous sont dans la même aile, à la même distance de chaque bout."
+          ],
+          "cotes": [
+            "Trous des ressorts : 2 × Ø 5 mm, de part en part, dans une seule aile",
+            "Trous des ressorts : leur centre à 50 mm du bout",
+            "Trous des ressorts : leur centre à 8 mm du bord de l’aile",
+            "Trous des ressorts : 1184 mm d’un trou à l’autre"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-12-3.svg",
+          "titre": "Percer la lame et la cornière",
+          "consignes": [
+            "Outils : perceuse et foret à métaux Ø 4,5, au cobalt, serre-joints, pointeau, huile de coupe.",
+            "Serrer la cornière au dos de la lame, leurs bouts au ras : une aile contre la lame, l’autre en bas, son dessous à 27 mm du bas de la lame. Percer la ligne du haut à travers les deux, à Ø 4,5.",
+            "Percer la ligne du bas dans la lame seule : deux trous à chaque bout, pour les charnières, qui se logent sous la cornière. Présenter la charnière reçue avant de percer : ses entraxes sont à mesurer.",
+            "C’est bon quand : une vis M4 passe à la main dans chaque trou."
+          ],
+          "cotes": [
+            "Trous de la lame et de la cornière : 7 × Ø 4,5 mm, de part en part",
+            "Trous de la lame et de la cornière : le premier à 50 mm du bout",
+            "Trous de la lame et de la cornière : leur ligne à 49 mm du bas",
+            "Trous de la lame et de la cornière : 200 mm d’un trou au suivant",
+            "Trous des charnières : 4 × Ø 4,5 mm, de part en part",
+            "Trous des charnières : le premier à 88 mm du bout",
+            "Trous des charnières : leur ligne à 15,5 mm du bas",
+            "Trous des charnières : 24 mm entre les deux trous d’une charnière"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-12-4.svg",
+          "titre": "Boulonner la lame sur la cornière",
+          "consignes": [
+            "Outils : deux clés plates de 7.",
+            "Passer les vis de la ligne du haut, la tête devant, côté lame, l’écrou frein derrière, côté cornière. Serrer jusqu’à ce que la lame commence à s’écraser, pas plus.",
+            "La cornière est derrière, sous le rouleau : devant, la lame est lisse et rien ne retient les fientes.",
+            "C’est bon quand : la lame est droite : une règle posée sur son bord du haut la touche partout."
+          ],
+          "cotes": [
+            "Racleur : longueur 1284 mm",
+            "Boulons : le premier à 50 mm du bout",
+            "Boulons : 200 mm d’un boulon au suivant",
+            "Cornière : 27 mm du bas de la lame à son dessous"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis M4×25 de la lame",
+              "article": "Vis à métaux M4×25 inox A2, tête hexagonale",
+              "reference": "INOX-TH-M4x25",
+              "fournie_avec": "",
+              "quantite": 14,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrou frein M4, un par vis",
+              "article": "Écrou frein M4 inox A2",
+              "reference": "INOX-ECROU-FREIN-M4",
+              "fournie_avec": "",
+              "quantite": 14,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "image": "guide-tapis-12-5.svg",
+          "titre": "Boulonner les charnières au dos des lames",
+          "consignes": [
+            "Outils : deux clés plates de 7.",
+            "Au dos de la lame, sous la cornière, présenter une charnière à chaque bout : l’aile du haut sur la lame, l’aile du bas pendante, la broche à l’horizontale.",
+            "La boulonner par ses deux trous du haut.",
+            "C’est bon quand : les deux ailes du bas pivotent librement, et les deux broches sont sur la même ligne."
+          ],
+          "cotes": [
+            "Charnière : son milieu à 100 mm du bout du racleur",
+            "Charnière : 5,5 mm de sa broche au bas de la lame"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Charnière inox 40×40, deux par racleur",
+              "article": "Charnière carrée inox 304, 40×40, 4 trous Ø4,5",
+              "reference": "CHARNIERE-INOX-40",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis M4×25 des charnières",
+              "article": "Vis à métaux M4×25 inox A2, tête hexagonale",
+              "reference": "INOX-TH-M4x25",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrou frein M4, un par vis",
+              "article": "Écrou frein M4 inox A2",
+              "reference": "INOX-ECROU-FREIN-M4",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-12-6.svg",
+          "titre": "Visser les racleurs sur la rive de bout",
+          "consignes": [
+            "Outils : visseuse et embout TX20, mètre ruban.",
+            "Un racleur par bande, dehors, devant le rouleau extérieur : sa lame fait tomber sur la grille filtrante ce que porte la bande.",
+            "Poser l’aile pendante de chaque charnière contre la face de la rive de bout, et la visser par ses deux trous, sans avant-trou. La pointe peut affleurer derrière la rive : l’eau du bac ne monte pas jusque-là.",
+            "C’est bon quand : le racleur bascule librement vers le rouleau. Si une tête de vis touche la rive, en abattre l’arête au ciseau à bois."
+          ],
+          "cotes": [
+            "Racleur : le milieu de la charnière à 100 mm du bout de la rive de bout",
+            "Vis : leur ligne à 11 mm sous le dessus de la rive de bout"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis inox A2 4×30, deux par charnière",
+              "article": "Vis inox A2 4×30, tête fraisée TX20",
+              "reference": "VIS-INOX-4x30",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "image": "guide-tapis-12-7.svg",
+          "titre": "Accrocher les ressorts",
+          "consignes": [
+            "Outils : visseuse et embout TX20, pince à bec.",
+            "À chaque bout du racleur, planter une vis dans la face intérieure de la rive longue, vers l’abri, à 125 mm du bout : la laisser dépasser de 10 mm.",
+            "Accrocher le ressort à cette vis et au trou de la cornière : il passe sous la bande et tire la lame contre elle. La bande et le rouleau ne sont pas dessinés.",
+            "C’est bon quand : les deux ressorts sont tendus de la même longueur et ne touchent ni la bande ni le rouleau."
+          ],
+          "cotes": [
+            "Vis du ressort : à 125 mm du bout de la rive longue",
+            "Ressort : longueur tendue, du trou de la cornière à la vis : 108 mm",
+            "Vis du ressort : à 10 mm sous le dessus de la rive longue"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Ressort de traction, deux par racleur",
+              "article": "Ressort de traction inox Ø10, 50 mm à vide (HPC ET4152)",
+              "reference": "RESSORT-TRACTION-10",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis inox A2 4×30, une par ressort",
+              "article": "Vis inox A2 4×30, tête fraisée TX20",
+              "reference": "VIS-INOX-4x30",
+              "fournie_avec": "",
+              "quantite": 4,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "image": "guide-tapis-12-8.svg",
+          "titre": "Régler le plaquage des racleurs",
+          "consignes": [
+            "Outils : tournevis TX20, une poignée de sciure humide.",
+            "Faire avancer la bande et regarder la lame : elle doit la toucher partout.",
+            "Si elle décolle d’un côté, avancer la vis du ressort de ce côté de 10 mm vers l’abri.",
+            "C’est bon quand : la lame touche la bande sur toute sa largeur, sans la plisser ni la soulever du rouleau. Essai : une poignée de sciure humide posée sur la bande qui avance tombe toute devant la lame, rien ne passe dessous et rien ne reste accroché au racleur."
+          ],
+          "cotes": [
+            "Lame : ce qu’elle dépasse de la bande, des deux côtés : 20 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "titre": "Le capteur de rotation",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-13-1.svg",
+          "titre": "Coller l’aimant sur le rouleau du fond",
+          "consignes": [
+            "Outils : colle époxy bi-composant, chiffon et alcool.",
+            "Dégraisser le bout de rouleau que la bande laisse nu, bande 1, côté façade.",
+            "Y coller l’aimant à plat, à 36 mm du bord extérieur de la rive. Laisser prendre une nuit sans faire tourner le rouleau.",
+            "C’est bon quand : l’aimant ne touche pas la bande et ne se décolle pas à l’ongle."
+          ],
+          "cotes": [
+            "Aimant : son centre à 36 mm du bord extérieur de la rive",
+            "Aimant : son centre à 6 mm du bout du tube"
+          ],
+          "pieces": [
+            {
+              "designation": "Rouleau du fond",
+              "section": "Tube Ø60,3×2,9, axes Ø20",
+              "quantite": 2,
+              "references": [
+                "TUBE-GALVA-60"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Aimant néodyme Ø 10×3",
+              "article": "Aimant néodyme Ø10×3 (S-10-03-N)",
+              "reference": "AIMANT-10x3",
+              "fournie_avec": "",
+              "quantite": 1,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-13-2.svg",
+          "titre": "Serrer le capteur dans sa cale",
+          "consignes": [
+            "Outils : deux clés plates de 17, cale d’épaisseur de 4 mm.",
+            "Le capteur dit au boîtier que le rouleau du fond tourne : s’il s’arrête alors que le moteur marche, la bande est bloquée ou patine.",
+            "Tourner le rouleau pour amener l’aimant en face de la cale, passer le capteur dans son trou et régler son bout à 4 mm de l’aimant.",
+            "Serrer ses deux écrous, un de chaque côté de la cale, puis mener son câble au coffret technique avec celui du moteur.",
+            "C’est bon quand : la cale d’épaisseur passe juste entre le capteur et l’aimant."
+          ],
+          "cotes": [
+            "Capteur : 4 mm de son bout à l’aimant",
+            "Capteur : son axe à 36 mm du bord extérieur de la rive"
+          ],
+          "pieces": [
+            {
+              "designation": "Capteur de rotation",
+              "section": "NJK-5002, M12",
+              "quantite": 1,
+              "references": [
+                "CAPTEUR-HALL"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Écrous du capteur",
+              "article": "Écrous du capteur",
+              "reference": "",
+              "fournie_avec": "Capteur de rotation",
+              "quantite": 1,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-13-3.svg",
+          "titre": "Vérifier que le capteur voit l’aimant",
+          "consignes": [
+            "Outils : multimètre.",
+            "Alimenter le capteur, puis tourner le rouleau du fond à la main, d’un tour complet.",
+            "C’est bon quand : l’aimant passe à 4 mm du capteur sans le toucher, et le capteur le voit une fois par tour. Sinon, retourner l’aimant ou rapprocher le capteur."
+          ],
+          "cotes": [
+            "Capteur : 4 mm de son bout à l’aimant, qui passe devant lui"
+          ],
+          "pieces": [
+            {
+              "designation": "Capteur de rotation",
+              "section": "NJK-5002, M12",
+              "quantite": 1,
+              "references": [
+                "CAPTEUR-HALL"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    }
+  ]
+}

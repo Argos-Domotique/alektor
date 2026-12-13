@@ -14,3 +14,16 @@ export const GROUPE_RESERVATIONS = 'Réservations';
 export function visibleAOuverture(groupe: string): boolean {
   return groupe !== GROUPE_RESERVATIONS;
 }
+
+/**
+ * L’élément du Lavage qui ne porte que le coffret de la nourrice
+ * (nettoyage.ELEMENTS_LAVAGE, ticket #41) : sa case « Ouvrir » le rend
+ * transparent pour montrer le réducteur, le manomètre, les vannes et la purge.
+ */
+export const ELEMENT_COFFRET = 'Coffret de la nourrice';
+
+/** Un élément d’un groupe, dans le .glb : un nœud sans données de pièce
+ *  (le Lavage a ses pièces sous un nœud par élément). */
+export function estUnElement(n: {userData?: Record<string, unknown>}): boolean {
+  return typeof n.userData?.nom !== 'string';
+}

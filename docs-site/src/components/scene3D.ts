@@ -75,16 +75,32 @@ export async function chargerGlb(src: string): Promise<GLTF> {
   return new GLTFLoader().loadAsync(src);
 }
 
-/** Vise le centre de l’objet et recule la caméra de `recul` fois sa taille
+// Un .glb n’est lu qu’une fois par page, quelle que soit la vue qui le
+// demande : les vues en copient les nœuds sans toucher au fichier chargé.
+const fichiers = new Map<string, Promise<GLTF>>();
+
+/** Le .glb lu une seule fois par page (relu après un échec). */
+export function chargerGlbUneFois(url: string): Promise<GLTF> {
+  let promesse = fichiers.get(url);
+  if (!promesse) {
+    promesse = chargerGlb(url);
+    promesse.catch(() => fichiers.delete(url));
+    fichiers.set(url, promesse);
+  }
+  return promesse;
+}
+
+/** Vise le centre de l’objet (ou des objets) et recule la caméra de `recul` fois sa taille
  *  dans la direction donnée (depuis le centre). Rend le centre et la taille
  *  (diagonale de la boîte englobante). */
 export function cadrer(
   {THREE, camera, controles}: Scene3D,
-  objet: Object3D,
+  objet: Object3D | Object3D[],
   direction: [number, number, number],
   recul = 1,
 ): {centre: InstanceType<typeof THREE.Vector3>; taille: number} {
-  const boite = new THREE.Box3().setFromObject(objet);
+  const boite = new THREE.Box3();
+  for (const o of [objet].flat()) boite.expandByObject(o);
   const centre = boite.getCenter(new THREE.Vector3());
   const taille = boite.getSize(new THREE.Vector3()).length();
   controles.target.copy(centre);
@@ -96,4 +112,36 @@ export function cadrer(
   camera.updateProjectionMatrix();
   controles.update();
   return {centre, taille};
+}
+
+/** La première pièce dont les extras glTF conviennent, sa place calculée. */
+export function trouverLaPiece(
+  scene: Object3D,
+  garder: (donnees: Record<string, unknown>) => boolean,
+): Object3D | undefined {
+  scene.updateMatrixWorld(true);
+  const trouvees: Object3D[] = [];
+  scene.traverse((n) => {
+    if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) trouvees.push(n);
+  });
+  return trouvees[0];
+}
+
+/** Une pièce posée comme dans le modèle, avec la quincaillerie dessinée pour elle
+ *  (les nœuds voisins dont les extras « fixe » la nomment : charnières,
+ *  grenouillères et joint du coffret de la nourrice, qui seul n’est qu’un cube).
+ *  Des copies, géométrie et matériaux partagés : le fichier chargé reste intact. */
+export function copieDeLaPiece(THREE: typeof import('three'), noeud: Object3D): Object3D {
+  const groupe = new THREE.Group();
+  const nom = noeud.userData?.nom;
+  const voisins = (noeud.parent?.children ?? []).filter((n) => {
+    const fixe: unknown = n.userData?.fixe;
+    return n !== noeud && Array.isArray(fixe) && fixe.includes(nom);
+  });
+  for (const n of [noeud, ...voisins]) {
+    const copie = n.clone();
+    n.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
+    groupe.add(copie);
+  }
+  return groupe;
 }

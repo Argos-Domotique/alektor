@@ -29,7 +29,8 @@ AVANT = {
     ("Pieux", "BOULON-M12x40"): _fois(4, _n("Pieu vissé")),
     ("Ossature", "BOULON-M10x160"): _par(600, "Lisse basse", minimum=2, des_mm=300),
     ("Plancher", "SABOT-45x95"): _fois(2, _n("Lambourde")),
-    ("Plancher", "BOULON-M10x160"): _par(600, "Lisse de rive", "Lisse d’appui", minimum=2),
+    ("Plancher", "BOULON-M10x160"): _par(600, "Lisse de rive", minimum=2),
+    ("Lisses d’appui", "BOULON-M10x160"): _par(600, "Lisse d’appui", minimum=2),
     ("Toit", "EQUERRE-90"): _fois(4, _n("Panne")),
     ("Charpente du préau", "PIED-POTEAU-U120"): _n("Poteau du préau"),
     ("Charpente du préau", "BOULON-M12x160"): _somme(

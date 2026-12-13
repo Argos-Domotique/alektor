@@ -1,0 +1,45 @@
+.fiche {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+}
+
+.dessin {
+  flex: 0 0 12rem;
+  width: 12rem;
+  max-height: 9rem;
+  object-fit: contain;
+  padding: 0.25rem;
+  border-radius: var(--ifm-global-radius);
+  /* Le trait du dessin est sombre : fond clair aussi en thème sombre. */
+  background: #f4f7fa;
+}
+
+.texte {
+  flex: 1;
+  min-width: 0;
+}
+
+.texte > p {
+  margin-bottom: 0.4rem;
+}
+
+.nom {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+@media (max-width: 600px) {
+  .fiche {
+    flex-direction: column;
+  }
+
+  .dessin {
+    width: 100%;
+    flex-basis: auto;
+  }
+}

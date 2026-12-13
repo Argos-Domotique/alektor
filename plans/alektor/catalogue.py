@@ -63,6 +63,7 @@ TORX = "Torx"
 
 ZINGUE = "Acier zingué"
 INOX = "Inox A2"
+INOX_410 = "Inox AISI 410"
 GALVANISE = "Acier galvanisé"
 LAQUE = "Acier laqué"
 ALUMINIUM = "Aluminium"
@@ -70,9 +71,13 @@ MOUSSE = "Mousse polyéthylène"
 POLYAMIDE = "Polyamide noir"
 PLASTIQUE = "Plastique blanc"
 FER_BLANC = "Fer-blanc peint"
+LAITON = "Laiton"
+PVC_GRIS = "PVC gris"
+CAOUTCHOUC = "Mousse EPDM noire"
 FINITIONS = {
     ZINGUE: Rendu((0.80, 0.80, 0.70), 0.9, 0.30),
     INOX: Rendu((0.86, 0.87, 0.88), 1.0, 0.20),
+    INOX_410: Rendu((0.80, 0.81, 0.82), 1.0, 0.25),
     GALVANISE: Rendu((0.78, 0.80, 0.82), 0.9, 0.30),
     LAQUE: Rendu((0.12, 0.13, 0.14), 0.3, 0.50),
     ALUMINIUM: Rendu((0.91, 0.92, 0.92), 1.0, 0.35),
@@ -80,6 +85,9 @@ FINITIONS = {
     POLYAMIDE: Rendu((0.02, 0.02, 0.02), 0.0, 0.60),
     PLASTIQUE: Rendu((0.85, 0.85, 0.83), 0.0, 0.50),
     FER_BLANC: Rendu((0.55, 0.57, 0.60), 0.6, 0.40),
+    LAITON: Rendu((0.80, 0.64, 0.32), 0.9, 0.30),
+    PVC_GRIS: Rendu((0.55, 0.57, 0.58), 0.0, 0.50),
+    CAOUTCHOUC: Rendu((0.04, 0.04, 0.04), 0.0, 0.95),
 }
 
 
@@ -173,10 +181,12 @@ VISSERIE: dict[str, Vis | Boulon] = {
     "VIS-6x120": Vis(6, 120, FRAISEE, ZINGUE, filetage_mm=72),
     "VIS-6x80": Vis(6, 80, FRAISEE, ZINGUE, filetage_mm=50),
     "VIS-CONNECTEUR-5x40": Vis(5, 40, CYLINDRIQUE, ZINGUE),
-    "VIS-INOX-4x30": Vis(4, 30, FRAISEE, INOX),
-    "VIS-INOX-5x60": Vis(5, 60, FRAISEE_REDUITE, INOX, filetage_mm=36),
+    "VIS-INOX-4x30": Vis(4, 30, FRAISEE, INOX, filetage_mm=18),
+    "VIS-INOX-5x60": Vis(5, 60, FRAISEE, INOX, filetage_mm=36),
     "VIS-INOX-6x100": Vis(6, 100, FRAISEE, INOX, filetage_mm=60),
     "VIS-BARDAGE-4x50": Vis(4, 50, FRAISEE_REDUITE, INOX, filetage_mm=30),
+    "VIS-BOIS-ACIER-5.5x60": Vis(5.5, 60, FRAISEE, ZINGUE, autoforeuse=True, empreinte="Pozidriv n° 3"),
+    "VIS-AUTOFOREUSE-4.8x19": Vis(4.8, 19, FRAISEE, INOX_410, autoforeuse=True),
     "VIS-SANDWICH-6x120": Vis(6.3, 120, HEXAGONALE_CAVALIER, ZINGUE, filetage_mm=60,
                               autoforeuse=True, empreinte="aucune (clé de 8)"),
 }
@@ -530,15 +540,14 @@ def _cavalier() -> Part.Shape:
     return _fusion([*pattes, _arc_de_fil(5, r, V(0, 0, 25), 0, 180)])
 
 
-def _barrette_d_agrafes() -> Part.Shape:
-    """Une barrette de 20 agrafes inox de 10 mm : fil plat de 0,5 × 0,7,
-    dos de 11,4 mm."""
-    agrafes = []
+def _barrette_d_agrafes(dos: float = 11.4) -> Part.Shape:
+    """Une barrette de 20 agrafes inox de 10 mm : fil plat de 0,5 × 0,7."""
+    agrafes, c = [], dos / 2
     for i in range(20):
         y = i * 0.8
-        agrafes.append(_fusion([_boite(-5.7, 5.7, y, y + 0.7, 9.5, 10),
-                                _boite(-5.7, -5.2, y, y + 0.7, 0, 9.5),
-                                _boite(5.2, 5.7, y, y + 0.7, 0, 9.5)]))
+        agrafes.append(_fusion([_boite(-c, c, y, y + 0.7, 9.5, 10),
+                                _boite(-c, 0.5 - c, y, y + 0.7, 0, 9.5),
+                                _boite(c - 0.5, c, y, y + 0.7, 0, 9.5)]))
     return Part.makeCompound(agrafes)
 
 
@@ -710,6 +719,258 @@ def forme(c) -> Part.Shape:
     return c.forme()
 
 
+# --- La quincaillerie du nettoyage (ticket #49) ----------------------------------
+# Les cotes lues sur les fiches de plans/produits.csv ; celles qu’elles ne
+# donnent pas, « à mesurer à réception » dans les guides, sont figurées ici.
+
+# Pas, surplat, hauteur de tête, hauteur d’écrou frein, par diamètre.
+_METAUX = {4: (0.7, 7, 2.8, 5), 6: (1.0, 10, 4, 6), 8: (1.25, 13, 5.3, 8), 10: (1.5, 17, 6.4, 8)}
+
+
+def _cylindre(diametre: float, longueur: float, debut=(0, 0, 0), axe=(0, 0, 1)) -> Part.Shape:
+    return Part.makeCylinder(diametre / 2, longueur, V(*debut), V(*axe))
+
+
+def _tige(d: float, longueur: float, lisse: float = 0) -> Part.Shape:
+    """Une tige filetée debout, lisse sur sa partie haute."""
+    pas = _METAUX[d][0]
+    profil = _filet(0, longueur - lisse, pas, d / 2, d / 2 - 0.61 * pas)
+    return _revolution([(0, 0)] + profil + [(profil[-1][0], longueur - lisse), (d / 2, longueur - lisse),
+                                            (d / 2, longueur), (0, longueur)])
+
+
+def _vis_metaux(d: float, longueur: float, lisse: float = 0) -> Part.Shape:
+    _, surplat, tete, _ = _METAUX[d]
+    return Part.makeCompound([_tige(d, longueur, lisse), _hexagone(surplat, longueur, tete)])
+
+
+def _ecrou(d: float, frein: bool = True) -> Part.Shape:
+    pas, surplat, _, hauteur = _METAUX[d]
+    corps = _hexagone(surplat, 0, hauteur * (0.7 if frein else 1))
+    if frein:
+        corps = corps.fuse(_cylindre(0.85 * surplat, hauteur)).removeSplitter()
+    trou = _filet(-pas, hauteur + pas, pas, d / 2, d / 2 - 0.61 * pas)
+    return corps.cut(_revolution([(0, -pas)] + trou + [(0, trou[-1][1])]))
+
+
+def _rondelle_seule(trou: float, exterieur: float, epaisseur: float) -> Part.Shape:
+    c = 0.15 * epaisseur
+    return _revolution([(trou / 2, 0), (exterieur / 2 - c, 0), (exterieur / 2, c),
+                        (exterieur / 2, epaisseur - c), (exterieur / 2 - c, epaisseur),
+                        (trou / 2, epaisseur)])
+
+
+def _equerre_de_fixation() -> Part.Shape:
+    """L’équerre 40×60×60 : des trous Ø6, 9 et 11 et une fente 11×30 dans
+    l’aile à plat, les mêmes trous dans l’aile debout."""
+    t = 2.5
+    forme = _fusion([_boite(-20, 20, 0, 60, 0, t), _boite(-20, 20, 0, t, 0, 60)])
+    for xc, d, trou in ((-12, 15, 6), (12, 15, 6), (0, 24, 9), (-12, 33, 6), (12, 33, 6), (0, 46, 11)):
+        forme = _percer(forme, trou, V(xc, -1, d), V(0, 1, 0), t + 2)
+    for xc, d, trou in ((-12, 12, 4), (12, 12, 4), (-13, 50, 6), (13, 50, 6)):
+        forme = _percer(forme, trou, V(xc, d, -1), V(0, 0, 1), t + 2)
+    fente = _fusion([_boite(-5.5, 5.5, 23.5, 42.5, -1, t + 1), _cylindre(11, t + 2, (0, 23.5, -1)),
+                     _cylindre(11, t + 2, (0, 42.5, -1))])
+    return forme.cut(fente)
+
+
+def _charniere() -> Part.Shape:
+    """La charnière 40×40 ouverte à plat : deux ailes, cinq charnons, son axe."""
+    e = 1.5
+    morceaux = []
+    for k in range(5):
+        y0 = -20 + 8 * k
+        signe = 1 if k % 2 else -1
+        charnon = _cylindre(4, 7.6, (0, y0, 2), (0, 1, 0))
+        patte = _boite(*sorted((0, signe * 3)), y0, y0 + 7.6, 0, e)
+        morceaux.append(charnon.fuse(patte))
+    ailes = _fusion([_boite(-20, -2.4, -20, 20, 0, e), _boite(2.4, 20, -20, 20, 0, e), *morceaux])
+    for x in (-12, 12):
+        for y in (-10, 10):
+            ailes = _percer(ailes, 4.5, V(x, y, -1), V(0, 0, 1), e + 2)
+    return ailes
+
+
+def _ressort() -> Part.Shape:
+    """Un ressort de traction : ses spires jointives figurées par des nervures
+    de révolution, ses deux boucles."""
+    crete, fil = 5, 0.9
+    dents = [(rayon, round(10 + fil * (k + part), 3)) for k in range(33)
+             for rayon, part in ((crete - 0.35, 0), (crete, 0.5))]
+    haut = round(10 + 33 * fil, 3)
+    spires = _revolution([(4.1, 10)] + dents + [(crete - 0.35, haut), (4.1, haut)])
+    boucles = [Part.makeTorus(crete - fil / 2, fil / 2, V(0, 0, z), V(0, 1, 0)) for z in (5, 45)]
+    return Part.makeCompound([spires, *boucles])
+
+
+def _corniere() -> Part.Shape:
+    """Un tronçon de la cornière du racleur, percé pour sa lame."""
+    forme = _fusion([_boite(0, 40, 0, TRONCON_MM, 0, 4), _boite(0, 4, 0, TRONCON_MM, 0, 40)])
+    for y in (25, 225):
+        forme = _percer(forme, 4.5, V(-1, y, 24), V(1, 0, 0), 6)
+    return forme
+
+
+def _axe_de_rouleau() -> Part.Shape:
+    return _revolution([(0, 0), (9, 0), (10, 1), (10, 159), (9, 160), (0, 160)])
+
+
+def _collier_a_vis() -> Part.Shape:
+    """Un collier à bande de 12 mm, serré à 100, sa tête et sa vis."""
+    bande = _revolution([(50, 0), (50.8, 0), (50.8, 12), (50, 12)])
+    return Part.makeCompound([bande, _boite(50.8, 62, -11, 11, 0, 12),
+                              _cylindre(6, 34, (57, -20, 6), (0, 1, 0)),
+                              _cylindre(9, 6, (57, 14, 6), (0, 1, 0))])
+
+
+def _tube(exterieur: float, interieur: float, longueur: float, z0: float = 0) -> Part.Shape:
+    return _revolution([(interieur / 2, z0), (exterieur / 2, z0), (exterieur / 2, z0 + longueur),
+                        (interieur / 2, z0 + longueur)])
+
+
+def _embout_pvc() -> Part.Shape:
+    """Femelle à coller Ø40 en bas, six-pans, filetage 33×42 en haut."""
+    filet = _filet(34, 54, 2.31, 20.95, 19.5)
+    corps = _fusion([_cylindre(48, 28), _hexagone(50, 26, 9),
+                     _revolution([(0, 33)] + [(19.5, 33)] + filet + [(0, filet[-1][1])])])
+    return corps.cut([_cylindre(40, 26, (0, 0, -1)), _cylindre(32, 80, (0, 0, -1))])
+
+
+def _reduction_pvc() -> Part.Shape:
+    """Mâle Ø80 en bas, femelle Ø40 excentrée en haut."""
+    bas, haut = _cylindre(80, 45), _cylindre(47, 40, (14, 0, 45))
+    return _fusion([bas, haut]).cut([_cylindre(74, 42, (0, 0, -1)), _cylindre(40, 60, (14, 0, 30))])
+
+
+def _manchon_pvc() -> Part.Shape:
+    return _revolution([(40, 0), (43, 0), (43, 100), (40, 100), (40, 52), (38, 52), (38, 48), (40, 48)])
+
+
+def _rouleau_de_ruban(exterieur: float, interieur: float, largeur: float) -> Part.Shape:
+    """Un ruban ou une bande en rouleau : des spires en léger relief."""
+    n, r0, r1 = 4, interieur / 2, exterieur / 2
+    pas = (r1 - r0) / n
+    dessus = []
+    for k in range(n):
+        dessus += [(r0 + k * pas, largeur), (r0 + (k + 0.8) * pas, largeur),
+                   (r0 + (k + 0.9) * pas, largeur - 0.5)]
+    return _revolution([(r0, 0), (r1, 0), (r1, largeur - 0.5)] + dessus[:-1][::-1])
+
+
+def _grenouillere() -> Part.Shape:
+    """Une fermeture à levier : platine, levier, étrier et gâche."""
+    platine = _boite(0, 48, -6.75, 6.75, 0, 1.5)
+    gache = _fusion([_boite(72, 90, -6.75, 6.75, 0, 1.5), _boite(72, 74, -6.75, 6.75, 1.5, 7)])
+    for x in (6, 22):
+        platine = _percer(platine, 4, V(x, 0, -1), V(0, 0, 1), 4)
+    gache = _percer(gache, 4, V(84, 0, -1), V(0, 0, 1), 4)
+    levier = _fusion([_boite(4, 46, -6, 6, 8, 9.5), _boite(36, 46, -6, -4.5, 1.5, 9.5),
+                      _boite(36, 46, 4.5, 6, 1.5, 9.5)])
+    etrier = [_cylindre(2, 34, (40, y, 6), (1, 0, 0)) for y in (-3.5, 3.5)]
+    etrier.append(_cylindre(2, 9, (74, -4.5, 6), (0, 1, 0)))
+    return Part.makeCompound([platine, gache, levier, *etrier])
+
+
+def _presse_etoupe() -> Part.Shape:
+    """Écrou borgne, corps six-pans, filetage M40 et contre-écrou."""
+    filet = _filet(0, 15, 1.5, 20, 19.1)
+    corps = _fusion([_revolution([(0, 0)] + filet + [(0, filet[-1][1])]), _hexagone(46, 15, 10),
+                     _hexagone(46, 27, 18), _cylindre(42, 4, (0, 0, 24))])
+    return Part.makeCompound([corps.cut(_cylindre(28, 60, (0, 0, -1))),
+                              _hexagone(50, 2, 7).cut(_cylindre(40, 20, (0, 0, -1)))])
+
+
+def _raccord_pe() -> Part.Shape:
+    """L’écrou nervuré d’un raccord à compression Ø25, son corps six-pans et son
+    filetage ¾″ mâle, 81 mm hors tout."""
+    ecrou = _cylindre(54, 40)
+    nervures = [_boite(-28, 28, -2, 2, 4, 36).rotate(V(0, 0, 0), V(0, 0, 1), 30 * k) for k in range(6)]
+    filet = _filet(66, 81, 1.81, 13.2, 12.1)
+    corps = [_cylindre(40, 12, (0, 0, 40)), _hexagone(42, 52, 13),
+             _revolution([(0, 64), (12.1, 64)] + filet + [(0, filet[-1][1])])]
+    bout = _cylindre(24, 81 - filet[-1][1] + 1, (0, 0, filet[-1][1] - 1))
+    return _fusion([ecrou, *nervures, *corps, bout]).cut(
+        [_cylindre(25, 50, (0, 0, -1)), _cylindre(19, 90, (0, 0, -1))])
+
+
+def _bouchon_pe() -> Part.Shape:
+    """L’écrou nervuré d’un raccord à compression Ø25, fermé d’un côté, 65 mm."""
+    ecrou = _cylindre(54, 40)
+    nervures = [_boite(-28, 28, -2, 2, 4, 36).rotate(V(0, 0, 0), V(0, 0, 1), 30 * k) for k in range(6)]
+    return _fusion([ecrou, *nervures, _cylindre(40, 25, (0, 0, 40))]).cut(_cylindre(25, 51, (0, 0, -1)))
+
+
+def _collier_clip() -> Part.Shape:
+    """Un clip ouvert vers le haut pour un tube Ø25, une vis dans son pied."""
+    anneau = _fusion([_cylindre(31, 16, (0, 0, 21.5), (0, 1, 0)), _boite(-10, 10, 0, 16, 0, 12)])
+    anneau = anneau.cut([_cylindre(25, 18, (0, -1, 21.5), (0, 1, 0)), _boite(-9, 9, -1, 17, 28, 40)])
+    return _percer(_percer(anneau, 5.5, V(0, 8, -1), V(0, 0, 1), 15), 10.5, V(0, 8, 6), V(0, 0, 1), 7)
+
+
+def _raccord_laiton(bouts, diametre_corps: float = 27) -> Part.Shape:
+    """Un té ou un coude : pour chaque bout (direction, longueur depuis l’axe,
+    Ø du collet, Ø du trou), un bras et son collet percés."""
+    morceaux, trous = [Part.makeSphere(diametre_corps / 2, V(0, 0, 0))], []
+    for axe, longueur, collet, trou in bouts:
+        morceaux.append(_cylindre(diametre_corps, longueur, (0, 0, 0), axe))
+        debut = tuple(a * (longueur - 11) for a in axe)
+        morceaux.append(_cylindre(collet, 11, debut, axe))
+        trous.append(_cylindre(trou, longueur + 1, (0, 0, 0), axe))
+    return _fusion(morceaux).cut(trous)
+
+
+_HAUT, _BAS, _COTE = (0, 0, 1), (0, 0, -1), (1, 0, 0)
+
+
+def _te_reduit() -> Part.Shape:
+    return _raccord_laiton([(_HAUT, 24, 33, 24), (_BAS, 24, 33, 24), (_COTE, 25, 26, 19)])
+
+
+def _coude_laiton() -> Part.Shape:
+    return _raccord_laiton([(_HAUT, 31.5, 33, 24), (_COTE, 31.5, 33, 24)])
+
+
+def _mamelon(longueur: float, filet: float, cle: float | None) -> Part.Shape:
+    """Deux filetages ¾″ (Ø26,4) et, entre eux, un six-pans ou le tube."""
+    def bout(z0):
+        profil = _filet(z0, z0 + filet, 1.81, 13.2, 12.1)
+        return _revolution([(0, z0)] + profil + [(12.1, z0 + filet), (0, z0 + filet)])
+    milieu = (_cylindre(24.4, longueur - 2 * filet, (0, 0, filet)) if cle is None
+              else _hexagone(cle, filet, longueur - 2 * filet))
+    return _fusion([bout(0), milieu, bout(longueur - filet)]).cut(
+        _cylindre(19.5, longueur + 2, (0, 0, -1)))
+
+
+def _reduction_laiton() -> Part.Shape:
+    profil = _filet(0, 12, 1.81, 10.5, 9.4)
+    return _fusion([_revolution([(0, 0)] + profil + [(9.4, 12), (0, 12)]), _hexagone(23, 12, 9)]).cut(
+        [_cylindre(11.5, 16, (0, 0, 6)), _cylindre(8, 30, (0, 0, -1))])
+
+
+def _collier_isophonique() -> Part.Shape:
+    """Deux demi-colliers garnis de caoutchouc, deux vis, l’embase taraudée."""
+    anneau = _revolution([(17, -10), (20.5, -10), (20.5, 10), (17, 10)])
+    oreilles = [_boite(*sorted((s * 19.5, s * 32)), -2.5, 2.5, -10, 10) for s in (-1, 1)]
+    vis = [_cylindre(5, 16, (s * 27, -8, 0), (0, 1, 0)) for s in (-1, 1)]
+    embase = _cylindre(14, 14, (0, -34, 0), (0, 1, 0)).cut(_cylindre(8, 12, (0, -35, 0), (0, 1, 0)))
+    return Part.makeCompound([_fusion([anneau, *oreilles]), *vis, embase])
+
+
+def _servomoteur() -> Part.Shape:
+    """Boîtier 82×65×85, sa collerette de montage et son connecteur M12."""
+    boitier = _boite(-41, 41, -32.5, 32.5, 0, 85)
+    boitier = boitier.makeFillet(6, [e for e in boitier.Edges if abs(e.BoundBox.ZLength - 85) < 0.1])
+    return _fusion([boitier]).cut([_cylindre(30, 6, (0, 0, -1)), _cylindre(10, 12, (25, 0, 76))])
+
+
+def _cable_m12() -> Part.Shape:
+    """Le connecteur M12 à bague moletée et les premiers centimètres du câble."""
+    bague = [(0, 0), (6, 0)]
+    for z in range(2, 16, 2):
+        bague += [(7.25, z), (6.9, z + 1)]
+    return _revolution(bague + [(5.5, 17), (5.5, 38), (2.6, 46), (2.6, 120), (0, 120)])
+
+
 AUTRES: dict[str, Sabot | Equerre | PiedDePoteau | Modele] = {
     "SABOT-45x95": Sabot("Sabot", 45, 85, 60, INTERIEURES),
     "SABOT-45x145": Sabot("Sabot", 45, 100, 60, EXTERIEURES),
@@ -724,6 +985,158 @@ AUTRES: dict[str, Sabot | Equerre | PiedDePoteau | Modele] = {
         "Support de perchoir : platine murale, 4 trous Ø5, berceau en U pour 40 × 40 mm, "
         "tôle 2 mm, acier galvanisé", GALVANISE, _support_de_perchoir, (50, 45, 90),
         ((DIAMETRE_VIS_CONNECTEUR, 4),)),
+    "EQUERRE-40x60x60": Modele(
+        "Équerre de fixation 40 × 60 × 60 mm : trous Ø4, 6, 9 et 11 et une fente de 11 × 30 mm (places figurées), acier galvanisé",
+        GALVANISE, _equerre_de_fixation,
+        (40, 60, 60)),
+    "TIGE-FILETEE-M10": Modele(
+        "Tige filetée M10, tronçon de 120 mm scié dans une barre de 1 m, inox A2",
+        INOX, lambda: _tige(10, 120),
+        (10, 10, 120)),
+    "INOX-TH-M4x25": Modele(
+        "Vis à métaux M4 × 25 mm, tête hexagonale, clé de 7, inox A2",
+        INOX, lambda: _vis_metaux(4, 25),
+        (8.08, 7, 27.8)),
+    "INOX-TH-M6x20": Modele(
+        "Vis à métaux M6 × 20 mm, tête hexagonale, clé de 10, inox A2",
+        INOX, lambda: _vis_metaux(6, 20),
+        (11.55, 10, 24)),
+    "INOX-TH-M8x50": Modele(
+        "Vis à métaux M8 × 50 mm, tête hexagonale, clé de 13, filetage partiel, inox A2",
+        INOX, lambda: _vis_metaux(8, 50, 28),
+        (15.01, 13, 55.3)),
+    "INOX-TH-M8x80": Modele(
+        "Vis à métaux M8 × 80 mm, tête hexagonale, clé de 13, filetage partiel, inox A2",
+        INOX, lambda: _vis_metaux(8, 80, 58),
+        (15.01, 13, 85.3)),
+    "INOX-ECROU-FREIN-M4": Modele(
+        "Écrou frein M4 à bague nylon, clé de 7, inox A2",
+        INOX, lambda: _ecrou(4),
+        (8.08, 7, 5)),
+    "INOX-ECROU-FREIN-M6": Modele(
+        "Écrou frein M6 à bague nylon, clé de 10, inox A2",
+        INOX, lambda: _ecrou(6),
+        (11.55, 10, 6)),
+    "INOX-ECROU-FREIN-M8": Modele(
+        "Écrou frein M8 à bague nylon, clé de 13, inox A2",
+        INOX, lambda: _ecrou(8),
+        (15.01, 13, 8)),
+    "INOX-ECROU-M10": Modele(
+        "Écrou hexagonal M10, clé de 17, inox A2",
+        INOX, lambda: _ecrou(10, frein=False),
+        (19.63, 17, 8)),
+    "INOX-RONDELLE-M8": Modele(
+        "Rondelle large M8, Ø22, épaisseur 1,5 mm, inox A2",
+        INOX, lambda: _rondelle_seule(8.5, 22, 1.5),
+        (22, 21.99, 1.5)),
+    "INOX-RONDELLE-M10": Modele(
+        "Rondelle large M10, Ø27, épaisseur 2 mm, inox A2",
+        INOX, lambda: _rondelle_seule(10.5, 27, 2),
+        (27, 26.99, 2)),
+    "AXE-INOX-20": Modele(
+        "Axe de rouleau : rond plein inox 304L Ø20, tronçon de 160 mm",
+        INOX, _axe_de_rouleau,
+        (20, 19.99, 160)),
+    "CORNIERE-INOX-40x40x4": Modele(
+        "Cornière inox 304L 40 × 40 × 4 mm ; tronçon de 250 mm, percé pour la lame",
+        INOX, _corniere,
+        (40, 250, 40)),
+    "CHARNIERE-INOX-40": Modele(
+        "Charnière carrée 40 × 40 mm ouverte, 4 trous Ø4,5, inox 304",
+        INOX, _charniere,
+        (40, 40, 4)),
+    "RESSORT-TRACTION-10": Modele(
+        "Ressort de traction Ø10, fil 0,9 mm, 50 mm à vide, boucles fermées, inox",
+        INOX, _ressort,
+        (10, 10, 50)),
+    "AIMANT-10x3": Modele(
+        "Aimant néodyme, disque Ø10 × 3 mm",
+        INOX, lambda: _revolution([(0, 0), (4.8, 0), (5, 0.2), (5, 2.8), (4.8, 3), (0, 3)]),
+        (10, 10, 3)),
+    "COLLIER-INOX-90-110": Modele(
+        "Collier de serrage à bande de 12 mm, de 90 à 110 mm, serré à 100, inox 316",
+        INOX, _collier_a_vis,
+        (112.8, 101.57, 12)),
+    "EMBOUT-PVC-40-M33x42": Modele(
+        "Embout PVC Ø40 à coller, filetage 33×42 mâle",
+        PVC_GRIS, _embout_pvc,
+        (57.74, 50, 52.48)),
+    "TUBE-PVC-40": Modele(
+        "Tronçon de 200 mm de tube PVC Ø40",
+        PVC_GRIS, lambda: _tube(40, 34, 200),
+        (40, 39.99, 200)),
+    "REDUCTION-PVC-80-40": Modele(
+        "Réduction excentrée PVC, Ø80 mâle, Ø40 femelle (longueur figurée)",
+        PVC_GRIS, _reduction_pvc,
+        (80, 79.98, 85)),
+    "MANCHON-PVC-80": Modele(
+        "Manchon PVC Ø80, deux bouts femelles (longueur figurée)",
+        PVC_GRIS, _manchon_pvc,
+        (86, 85.97, 100)),
+    "COLLE-PVC-RIGIDE": Modele(
+        "Pot de colle gel pour PVC rigide, son bouchon (contenant figuré)",
+        FER_BLANC, lambda: _revolution([(0, 0), (30, 0), (31, 2), (31, 78), (30, 80), (17, 80), (17, 84)] + [(x, z + 84) for x, z in _filet(0, 10, 2, 18, 17)] + [(18, 96), (0, 96)]),
+        (62, 61.98, 96)),
+    "RUBAN-PTFE": Modele(
+        "Rouleau de ruban PTFE 12 mm × 12 m",
+        PLASTIQUE, lambda: _rouleau_de_ruban(52, 22, 12),
+        (52, 51.98, 12)),
+    "JOINT-EPDM-15x5": Modele(
+        "Rouleau de mousse EPDM adhésive 15 × 5 mm, 10 m",
+        CAOUTCHOUC, lambda: _rouleau_de_ruban(260, 60, 15),
+        (260, 259.92, 15)),
+    "GRENOUILLERE-INOX-90": Modele(
+        "Grenouillère de 90 × 13,5 mm, levier, étrier et gâche, inox 304",
+        INOX, _grenouillere,
+        (90, 13.5, 9.5)),
+    "PRESSE-ETOUPE-M40": Modele(
+        "Presse-étoupe M40 et son contre-écrou, pour un tube de 24 à 32 mm, polyamide",
+        POLYAMIDE, _presse_etoupe,
+        (57.74, 50, 45)),
+    "RACCORD-PE-25-M34": Modele(
+        "Raccord à compression pour tube PE Ø25, ¾″ mâle, Ø56, 81 mm de long, polypropylène",
+        POLYAMIDE, _raccord_pe,
+        (56, 56, 81)),
+    "BOUCHON-PE-25": Modele(
+        "Bouchon à compression pour tube PE Ø25, Ø56, 65 mm de long, polypropylène",
+        POLYAMIDE, _bouchon_pe,
+        (56, 56, 65)),
+    "COLLIER-PE-25": Modele(
+        "Collier clip pour tube Ø25, une vis dans son pied, polypropylène",
+        POLYAMIDE, _collier_clip,
+        (31, 16, 34.12)),
+    "TE-LAITON-34-12": Modele(
+        "Té réduit ¾″ × ½″ × ¾″ femelle, 48 mm entre bouts, laiton",
+        LAITON, _te_reduit,
+        (41.5, 33, 48)),
+    "COUDE-LAITON-34": Modele(
+        "Coude ¾″ femelle, 31,5 mm de l’axe au bout, laiton",
+        LAITON, _coude_laiton,
+        (48, 32.99, 48)),
+    "MAMELON-LAITON-34x60": Modele(
+        "Tube fileté ¾″ mâle de 60 mm, laiton",
+        LAITON, lambda: _mamelon(60, 16, None),
+        (26.4, 26.39, 60)),
+    "MAMELON-LAITON-34": Modele(
+        "Mamelon ¾″ mâle de 29 mm, clé de 28, laiton",
+        LAITON, lambda: _mamelon(29, 13, 28),
+        (26.4, 26.39, 29)),
+    "REDUCTION-LAITON-12-14": Modele(
+        "Réduction ½″ mâle × ¼″ femelle, 21 mm, clé de 23, laiton",
+        LAITON, _reduction_laiton,
+        (26.56, 23, 21)),
+    "COLLIER-ISO-33": Modele(
+        "Collier isophonique de 32 à 36 mm, embase taraudée M8, acier zingué",
+        ZINGUE, _collier_isophonique,
+        (64, 54.5, 20)),
+    "SERVOMOTEUR-24V-S90": Modele(
+        "Servomoteur 24 V pour vanne à bille, 82 × 65 × 85 mm",
+        POLYAMIDE, _servomoteur,
+        (82, 65, 85)),
+    "CABLE-M12-5": Modele(
+        "Câble M12 5 pôles : son connecteur et le départ de ses 5 m",
+        POLYAMIDE, _cable_m12,
+        (14.5, 14.5, 120)),
     "AGRAFE-CAILLEBOTIS": Modele(
         "Agrafe de caillebotis : selle, crochet et vis M8 à tête hexagonale, acier galvanisé",
         GALVANISE, _agrafe_de_caillebotis, (60, 25, 45.3)),
@@ -733,6 +1146,9 @@ AUTRES: dict[str, Sabot | Equerre | PiedDePoteau | Modele] = {
     "AGRAFES-INOX": Modele(
         "Barrette de 20 agrafes de 10 mm, dos de 11,4 mm, fil plat inox ; vendues en boîte",
         INOX, _barrette_d_agrafes, (11.4, 15.9, 10)),
+    "AGRAFES-INOX-140": Modele(
+        "Barrette de 20 agrafes n° 140 de 10 mm, dos de 10,6 mm, fil plat inox ; vendues en boîte",
+        INOX, lambda: _barrette_d_agrafes(10.6), (10.6, 15.9, 10)),
     "AGRAFES-SOL": Modele(
         "Agrafe de sol en U 150 × 25 mm, fil Ø3,5 appointé, acier galvanisé ; vendue en lot",
         GALVANISE, _agrafe_de_sol, (28.5, 3.5, 151.75)),

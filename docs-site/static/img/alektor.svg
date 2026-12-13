@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titre">
+  <title id="titre">Alektor</title>
+  <!-- Tête de coq de profil (ἀλέκτωρ, « coq »), aux couleurs du thème. -->
+  <path fill="#c4473a" d="M21 23C18 16 22 10 26 14C26 6 33 5 34 12C36 6 44 7 41 15C45 14 47 19 43 22Z"/>
+  <path fill="#3c3844" d="M20 61C18 49 15 40 18 30C20 21 28 16 35 17C42 18 46 23 46 29L46 32C44 38 40 42 40 48C40 53 44 58 49 61Z"/>
+  <path fill="#e0a33a" d="M45.5 24.5L57 29L45.5 32.5Z"/>
+  <path fill="#c4473a" d="M42 33C46 33 47.5 38 45.5 42C43.5 45.5 39 43.5 40 38Z"/>
+  <circle cx="38" cy="24" r="2.6" fill="#ffffff"/>
+  <circle cx="38.6" cy="24" r="1.2" fill="#2c2930"/>
+</svg>

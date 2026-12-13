@@ -7,7 +7,7 @@ sidebar_position: 8
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Portes automatiques](./portes-automatiques.md), [Nettoyage automatique](./nettoyage-automatique.md) et [Guide de montage de l’abri et du préau](./guide-montage.md).
+**État.** Bloquée : il reste [Portes automatiques](./portes-automatiques.md), [Nettoyage automatique](./nettoyage-automatique.md) et [Guide de montage par bloc](./guide-montage.md).
 
 **Nom.** `mise-en-service`
 
@@ -21,7 +21,7 @@ sidebar_position: 8
 
 - [Portes automatiques](./portes-automatiques.md) — sans portes automatiques, rien n’est construit.
 - [Nettoyage automatique](./nettoyage-automatique.md) — sans nettoyage automatique, rien n’est construit.
-- [Guide de montage de l’abri et du préau](./guide-montage.md) — l’abri et le préau se construisent en suivant le guide de montage.
+- [Guide de montage par bloc](./guide-montage.md) — l’abri et le préau se construisent en suivant le guide de montage.
 
 **À trancher au grilling.** La cote PHE retenue pour la hauteur du plancher, l’ordre du chantier, la clôture provisoire tant que les parcs ne sont pas faits.
 

@@ -18,6 +18,13 @@ const config: Config = {
   tagline: TAGLINE,
   url: `https://${OWNER}.github.io`,
   baseUrl: `/${REPO}/`,
+  // Un PNG d’abord : certains navigateurs ignorent un favicon SVG et gardent
+  // alors celui d’un autre site servi à la même adresse (127.0.0.1).
+  favicon: 'img/favicon-alektor.png',
+  headTags: [
+    {tagName: 'link', attributes: {rel: 'icon', type: 'image/svg+xml', href: `/${REPO}/img/alektor.svg`}},
+    {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: `/${REPO}/img/apple-touch-icon.png`}},
+  ],
 
   organizationName: OWNER,
   projectName: REPO,
@@ -70,6 +77,10 @@ const config: Config = {
     },
     navbar: {
       title: TITLE,
+      logo: {
+        alt: 'Alektor',
+        src: 'img/alektor.svg',
+      },
       items: [
         {
           to: '/',
@@ -81,24 +92,6 @@ const config: Config = {
           sidebarId: 'featuresSidebar',
           position: 'left',
           label: 'Features',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'changelogSidebar',
-          position: 'left',
-          label: 'Changelog',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'bugsSidebar',
-          position: 'left',
-          label: 'Bugs',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'adrSidebar',
-          position: 'left',
-          label: 'ADR',
         },
         {
           type: 'doc',

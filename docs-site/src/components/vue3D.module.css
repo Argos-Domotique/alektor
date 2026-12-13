@@ -35,6 +35,20 @@
   cursor: pointer;
 }
 
+/* Les cases des éléments d’un groupe (le Lavage), en retrait sous la sienne. */
+.elements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  padding-left: 1.4rem;
+}
+
+.groupes .ouvrir {
+  margin-top: 0.25rem;
+  padding-left: 1.4rem;
+}
+
 .etat {
   position: absolute;
   inset: 0;
@@ -144,10 +158,17 @@
   font-size: 0.8125rem;
 }
 
-.capture {
+.boutons {
   position: absolute;
   bottom: 0.75rem;
   right: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.boutons button,
+.arreter,
+.etapes select {
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--ifm-global-radius);
@@ -157,8 +178,17 @@
   cursor: pointer;
 }
 
-.capture:hover {
+.boutons button:hover {
   background: #fff;
+}
+
+.curseur button.arreter {
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.curseur button.lecture {
+  font-size: 0.9rem;
 }
 
 .lienFiche {

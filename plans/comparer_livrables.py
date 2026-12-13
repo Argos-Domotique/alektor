@@ -2,11 +2,19 @@
 
     python3 plans/comparer_livrables.py <dossier commité> <dossier régénéré>
 
-Les CSV et les PDF se comparent octet pour octet. Les .glb non : OCC ne découpe
-pas une même forme en triangles de la même façon sous macOS (où l’on génère) et
-sous Linux (la CI), même à version de FreeCAD égale. Un .glb se compare donc par
-ce qu’il dit du modèle : les nœuds et les données de chaque pièce, le nom et
-les matériaux de son mesh, la scène et ses étapes, les matériaux, les textures
+Les CSV et les JSON (guides de montage) se comparent octet pour octet. Les
+dessins et les .glb non : OCC ne découpe pas une même forme, en lignes vues ou
+en triangles, de la même façon sous macOS (où l’on génère) et sous Linux (la
+CI), même à version de FreeCAD égale.
+
+Les SVG (aperçus des planches, dessins, vues des guides) et les PDF se comparent
+par ce qu’ils montrent (comparer_dessins.py) : les mêmes textes et les mêmes
+cotes, et des traits qui se superposent à TOLERANCE_DESSIN près.
+
+Un .glb se compare par ce qu’il dit du modèle : les nœuds et les données de
+chaque pièce, le nom et
+les matériaux de son mesh, la scène, ses étapes et le scénario du nettoyage
+(phases, pièces actives, trajets), les matériaux, les textures
 (octet pour octet), et la boîte englobante de chaque pièce à TOLERANCE_POSITION_M
 près. Le nombre de sommets, l’agencement du buffer et le partage des meshes
 entre pièces, qui ne dépendent que de la tessellation, sont ignorés.
@@ -21,9 +29,17 @@ import struct
 import sys
 from pathlib import Path
 
+from comparer_dessins import comparer_pdf, comparer_svg
+
 # La tessellation suit une flèche de 1 mm (export.TOLERANCE_MAILLAGE) ; une
 # boîte englobante bouge donc d’au plus 1 mm d’un système à l’autre. En mètres.
 TOLERANCE_POSITION_M = 0.002
+
+# Dans l’unité du dessin : un pixel d’une vue de guide (540 de large), un point
+# de PDF, mais 0,35 mm (un point) d’une planche A3, dont l’aperçu est en mm.
+# L’écart constaté entre les deux systèmes reste sous 0,8 pixel.
+TOLERANCE_DESSIN = 1.0
+TOLERANCE_APERCU_MM = 0.35
 
 
 def _lire(octets: bytes) -> tuple[dict, bytes]:
@@ -79,6 +95,15 @@ def _sans_tessellation(document: dict) -> dict:
     return reste
 
 
+def _scenario(document: dict):
+    """Le scénario du nettoyage, retiré des extras de la scène du document
+    (sans tessellation) : il a son propre écart, plus lisible que
+    « scenes : différent »."""
+    scenes = [dict(s, extras=dict(s.get("extras", {}))) for s in document.get("scenes", [])]
+    document["scenes"] = scenes
+    return scenes[0]["extras"].pop("nettoyage", None) if scenes else None
+
+
 def comparer_glb(commite: bytes, regenere: bytes) -> list[str]:
     """Les écarts de modèle entre deux .glb ; vide s’ils disent la même chose."""
     doc_a, bin_a = _lire(commite)
@@ -86,6 +111,8 @@ def comparer_glb(commite: bytes, regenere: bytes) -> list[str]:
     ecarts = []
 
     sans_a, sans_b = _sans_tessellation(doc_a), _sans_tessellation(doc_b)
+    if _scenario(sans_a) != _scenario(sans_b):
+        ecarts.append("scénario du nettoyage : différent")
     for cle in sorted(set(sans_a) | set(sans_b)):
         if sans_a.get(cle) != sans_b.get(cle):
             ecarts.append(f"{cle} : différent")
@@ -119,6 +146,11 @@ def comparer_dossiers(commites: Path, regeneres: Path) -> list[str]:
             continue
         if nom.endswith(".glb"):
             ecarts += [f"{nom} : {e}" for e in comparer_glb(a, b)]
+        elif nom.endswith(".svg"):
+            tolerance = TOLERANCE_APERCU_MM if nom.startswith("apercu-") else TOLERANCE_DESSIN
+            ecarts += [f"{nom} : {e}" for e in comparer_svg(a.decode("utf-8"), b.decode("utf-8"), tolerance)]
+        elif nom.endswith(".pdf"):
+            ecarts += [f"{nom} : {e}" for e in comparer_pdf(a, b, TOLERANCE_DESSIN)]
         else:
             ecarts.append(f"{nom} : contenu différent")
     return ecarts

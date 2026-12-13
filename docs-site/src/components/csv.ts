@@ -32,3 +32,10 @@ export function useCsv(src: string): Ligne[] | null | 'erreur' {
   }, [url]);
   return etat;
 }
+
+/** L’achat d’une ligne : « 2 boîtes de 200 ». Zéro : un article vendu par lot,
+ *  déjà acheté sur la ligne de même repère (_lots_entiers, plans/alektor/chiffrage.py). */
+export function achat(l: Ligne): string {
+  if (l.quantite_achat === '0') return 'déjà dans le lot';
+  return l.quantite_achat ? `${l.quantite_achat} ${l.unite_achat}` : '';
+}

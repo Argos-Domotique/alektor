@@ -9,6 +9,7 @@ import FreeCAD
 from alektor.abri import abri
 from alektor.acces import acces
 from alektor.chassis import boulons_des_pieux, chassis
+from alektor.nettoyage import nettoyage
 from alektor.pignon import console
 from alektor.piece import Piece
 from alektor.preau import preau
@@ -49,6 +50,7 @@ def construire(parametres: Parametres) -> Modele:
     pieces += preau(p)
     pieces += acces(p)
     pieces += console(p)
+    pieces += nettoyage(p)
     pieces += reservations(p)
     pieces += boulons_des_pieux([x for x in pieces if x.designation == "Pieu vissé"])
     # La quincaillerie dessinée en dernier : son groupe ferme la liste.

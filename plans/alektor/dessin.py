@@ -166,6 +166,12 @@ def echelle_pour(vue: Vue, largeur: float, hauteur: float) -> int:
     return ECHELLES[-1]
 
 
+def nombre_svg(valeur: float) -> str:
+    """Un nombre au dixième, sans « .0 » : les coordonnées des SVG."""
+    texte = f"{round(valeur, 1) + 0.0:.1f}"
+    return texte[:-2] if texte.endswith(".0") else texte
+
+
 def niveau(mm: float) -> str:
     """Une altitude depuis le terrain naturel : 800 → « +0,80 m »."""
     if abs(mm) < 0.5:
