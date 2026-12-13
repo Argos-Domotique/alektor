@@ -18,11 +18,13 @@ from array import array
 from collections import Counter
 from dataclasses import dataclass
 
-from alektor import nettoyage, reservations
+import Part
+
+from alektor import fixations, nettoyage, reservations
 from alektor.chassis import ACIER
 from alektor.etapes import etape, par_etape
 from alektor.modele import Modele
-from alektor.piece import Piece
+from alektor.piece import Fixation, Piece, depuis_forme
 from alektor.scenario import scenario
 
 # Écart de corde de la triangulation (mm) : assez fin pour des tubes ronds.
@@ -119,6 +121,10 @@ MATERIAUX = {
     "Buse Rain Bird : plastique, vis de réglage inox": Rendu((0.20, 0.55, 0.85), 0.0, 0.45),
     "Plastique noir, adaptateur Rain Bird": Rendu((0.10, 0.10, 0.11), 0.0, 0.50),
     "Polypropylène noir, raccord à compression": Rendu((0.14, 0.14, 0.16), 0.0, 0.55),
+    # Sa quincaillerie, dessinée dans la vue 3D seulement.
+    "Inox 304": Rendu((0.50, 0.52, 0.55), 1.0, 0.25),
+    "Mousse EPDM noire": Rendu((0.04, 0.04, 0.04), 0.0, 0.95),
+    "Polyamide noir": Rendu((0.03, 0.03, 0.03), 0.0, 0.60),
 }
 COULEUR_RESERVATION_PAR_DEFAUT = (0.8, 0.8, 0.8)
 PREFIXE_RESERVATION = "Réservation : "
@@ -279,6 +285,56 @@ def _chunk(type_: bytes, contenu: bytes, bourrage: bytes) -> bytes:
 # chaque élément et ses désignations, dans l’ordre de leurs cases.
 _ELEMENTS = {nettoyage.GROUPE_LAVAGE: nettoyage.ELEMENTS_LAVAGE}
 
+# La quincaillerie du Lavage que la vue 3D dessine en plus des pièces : sans elle,
+# le coffret fermé n’est qu’un cube. Par lot et référence : élément, désignation,
+# section, matériau. Le reste (tés, servomoteurs) est déjà dans la forme des pièces.
+_QUINCAILLERIE_LAVAGE = {
+    ("charnières", "CHARNIERE-INOX-40"):
+        ("Coffret de la nourrice", "Charnière du coffret", "40×40 mm", "Inox 304"),
+    ("grenouillères", "GRENOUILLERE-INOX-90"):
+        ("Coffret de la nourrice", "Grenouillère du coffret", "90 mm", "Inox 304"),
+    ("joint", "JOINT-EPDM-15x5"):
+        ("Coffret de la nourrice", "Joint de la porte du coffret", "15×5 mm", "Mousse EPDM noire"),
+    ("presse-étoupes", "PRESSE-ETOUPE-M40"):
+        ("Coffret de la nourrice", "Presse-étoupe du coffret", "M40", "Polyamide noir"),
+    ("équerres du coffret", "EQUERRE-40x60x60"):
+        ("Coffret de la nourrice", "Équerre du coffret", "40×60×60 mm", "Acier galvanisé, quincaillerie"),
+    ("colliers de la nourrice", "COLLIER-ISO-33"):
+        ("Nourrice", "Collier de la nourrice", "32 à 36 mm", "Acier galvanisé, quincaillerie"),
+    ("raccord du réducteur", "RACCORD-PE-25-M34"):
+        ("Nourrice", "Raccord du réducteur", "PE 25 × ¾″", "Polypropylène noir, raccord à compression"),
+    ("bouchon de l’arrivée", "BOUCHON-PE-25"):
+        ("Nourrice", "Bouchon de l’arrivée", "PE 25", "Polypropylène noir, raccord à compression"),
+}
+
+
+def quincaillerie_lavage(modele: Modele) -> list[tuple[str, Piece]]:
+    """La quincaillerie dessinée en plus, avec l’élément qui la porte. Elle n’est
+    pas une pièce du modèle : la liste chiffrée la compte déjà, par ses emplacements."""
+    dessinee, rangs = [], Counter()
+    lots = fixations.lavage(modele)
+    for (lot, reference), (element, designation, section, materiau) in _QUINCAILLERIE_LAVAGE.items():
+        for e in lots[lot]:
+            if e.reference != reference or e.forme is None:
+                continue
+            rangs[designation] += 1
+            dessinee.append((element, depuis_forme(
+                f"{designation} {rangs[designation]}", nettoyage.GROUPE_LAVAGE, designation, materiau, section,
+                0, e.forme, Fixation(reference, nettoyage.GROUPE_LAVAGE, (e.sur,)))))
+    return dessinee
+
+
+def _sans_son_joint(piece: Piece, dessinee) -> Part.Shape:
+    """Le coffret de la nourrice, dessiné d’un bloc, sans la bande de son joint :
+    deux faces confondues se disputeraient les pixels de la vue 3D."""
+    joints = [q.forme for _, q in dessinee
+              if q.designation == "Joint de la porte du coffret" and piece.nom in q.fixation.fixe]
+    if not joints:
+        return piece.locale
+    forme = piece.forme.cut(joints)
+    forme.translate(-piece.position)
+    return forme
+
 
 def glb(modele: Modele) -> bytes:
     """Le modèle en glTF 2.0 binaire (.glb) : un nœud par groupe, un nœud
@@ -288,14 +344,16 @@ def glb(modele: Modele) -> bytes:
     scénario du nettoyage dans les siennes. Les pièces identiques partagent un même
     maillage, placé par la translation du nœud. Un matériau 3D par matériau
     réel (et par Réservation) ; grillage, filet et grilles portent une texture
-    de maille embarquée."""
+    de maille embarquée. Le Lavage y a sa quincaillerie en plus de ses pièces."""
+    groupes = modele.groupes()
+    en_plus = {g: quincaillerie_lavage(modele) for g in groupes if g == nettoyage.GROUPE_LAVAGE}
     identiques = Counter(_cle_identique(p) for p in modele.pieces)
+    identiques.update(_cle_identique(p) for ps in en_plus.values() for _, p in ps)
     donnees = bytearray()
     par_contenu: dict[tuple[bytes, int], int] = {}
     vues, accesseurs, maillages, noeuds, racines = [], [], [], [], []
-    groupes = modele.groupes()
     cles = list(dict.fromkeys(_cle_materiau(piece) for g in groupes
-                              for piece in modele.groupe(g)))
+                              for piece in [*modele.groupe(g), *(p for _, p in en_plus.get(g, ()))]))
     mailles = [m for m in MAILLES if any(_rendu(c).maille == m for c in cles)]
     materiaux = [_materiau(cle, mailles) for cle in cles]
 
@@ -323,8 +381,9 @@ def glb(modele: Modele) -> bytes:
     for groupe in groupes:
         enfants = []
         par_element: dict[str, list[int]] = {}
-        for piece in modele.groupe(groupe):
-            positions, normales = _triangles(piece.locale)
+        portees = {p.nom: element for element, p in en_plus.get(groupe, ())}
+        for piece in [*modele.groupe(groupe), *(p for _, p in en_plus.get(groupe, ()))]:
+            positions, normales = _triangles(_sans_son_joint(piece, en_plus.get(groupe, ())))
             g = cles.index(_cle_materiau(piece))
             cle = (positions.tobytes(), g)
             if cle not in par_contenu:
@@ -348,8 +407,10 @@ def glb(modele: Modele) -> bytes:
                 "extras": _extras(piece, identiques),
             })
             if groupe in _ELEMENTS:
-                (element,) = [e for e, ds in _ELEMENTS[groupe].items()
-                              if piece.designation in ds]
+                element = portees.get(piece.nom)
+                if element is None:
+                    (element,) = [e for e, ds in _ELEMENTS[groupe].items()
+                                  if piece.designation in ds]
                 par_element.setdefault(element, []).append(len(noeuds) - 1)
             else:
                 enfants.append(len(noeuds) - 1)

@@ -3,7 +3,7 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import type {Object3D} from 'three';
 
-import {cadrer, chargerGlbUneFois as charger, ouvrirScene} from './scene3D';
+import {cadrer, chargerGlbUneFois as charger, copieDeLaPiece, ouvrirScene} from './scene3D';
 import styles from './apercu3D.module.css';
 
 /** Les extras glTF d’un nœud (userData de three.js). */
@@ -63,8 +63,7 @@ function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
         }
         // Une copie (géométrie et matériaux partagés), orientée comme posée : le
         // fichier chargé reste intact pour l’aperçu suivant.
-        const copie = noeud.clone();
-        noeud.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
+        const copie = copieDeLaPiece(THREE, noeud);
         scene.add(copie);
         cadrer(vue, copie, [0.55, 0.4, 0.75], 1.4);
         controles.autoRotate = true;

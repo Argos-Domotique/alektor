@@ -5,7 +5,7 @@
     "numero": 18,
     "nom": "Lavage"
   },
-  "introduction": "Ce bloc se monte à l’étape « Lavage », une fois le préau clos et l’intérieur doublé. On fabrique d’abord le coffret de la nourrice et on le fixe au pignon technique ; on y amène l’eau, on monte la nourrice, on règle son réducteur et on l’éprouve avant de lui raccorder quoi que ce soit. Puis les deux lignes, une par zone (arrière, façade), et enfin les 8 buses. Les images de la nourrice la montrent dans son coffret ouvert, sa plaque de montage derrière elle : leurs cotes partent des bords de cette plaque. La vignette « Déjà monté » situe le coffret sur le mur.",
+  "introduction": "Ce bloc se monte à l’étape « Lavage », une fois le préau clos et l’intérieur doublé. On fabrique d’abord le coffret de la nourrice et on le fixe au pignon technique ; on y entre le tube d’arrivée, laissé en attente dessous, on monte la nourrice, on règle son réducteur et on l’éprouve avant de lui raccorder quoi que ce soit. Puis les deux lignes, une par zone (arrière, façade), et enfin les 8 buses. Les images de la nourrice la montrent dans son coffret ouvert, sa plaque de montage derrière elle : leurs cotes partent des bords de cette plaque. La vignette « Déjà monté » situe le coffret sur le mur.",
   "pdf": "guide-lavage.pdf",
   "liste": "guide-lavage-pieces.csv",
   "etapes": [
@@ -787,23 +787,21 @@
         {
           "numero": 1,
           "image": "guide-lavage-03-1.svg",
-          "titre": "Couper les tubes de l’arrivée",
+          "titre": "Couper le tube de l’arrivée",
           "consignes": [
             "Outils : coupe-tube PE, ébavureur ou couteau, feutre, mètre ruban et crayon.",
-            "L’arrivée va du coffret technique au coffret de la nourrice, en trois tubes PE 25 et deux coudes : 2,40 m en tout.",
+            "L’arrivée s’arrête sous le coffret, en attente : un seul tube PE 25 de 282 mm. Elle sera reliée au coffret technique quand celui-ci sera choisi ; rien ne court sur la console.",
             "Couper d’équerre, ébavurer l’intérieur, puis tracer au feutre, à chaque bout, ce qui entrera dans le raccord : 50 mm. Aucune fiche ne donne cette profondeur : la mesurer sur un raccord avant de couper, et si elle diffère, changer la longueur d’autant à chaque bout.",
             "C’est bon quand : chaque bout est coupé droit, sans bavure, son trait de feutre à 50 mm."
           ],
           "cotes": [
-            "Tube 1 : longueur à couper 1107 mm",
-            "Tube 2 : longueur à couper 1130 mm",
-            "Tube 3 : longueur à couper 168 mm"
+            "Tube : longueur à couper 282 mm"
           ],
           "pieces": [
             {
               "designation": "Arrivée de la nourrice",
               "section": "Tube PE 25",
-              "quantite": 3,
+              "quantite": 1,
               "references": [
                 "TUBE-PE-25"
               ]
@@ -814,89 +812,17 @@
         {
           "numero": 2,
           "image": "guide-lavage-03-2.svg",
-          "titre": "Raccorder le premier tube au coffret technique",
-          "consignes": [
-            "Outils : deux clés à molette, ruban PTFE, mètre ruban et crayon.",
-            "Fermer la vanne générale : elle le reste jusqu’au réglage du réducteur.",
-            "Visser le raccord au dos du coffret technique, sur la sortie du compteur. Cinq tours de ruban PTFE sur le filetage mâle, dans le sens du vissage, puis visser à la clé.",
-            "Enfoncer chaque tube à travers l’écrou du raccord jusqu’au trait de feutre, serrer l’écrou à la main, puis d’un quart de tour à la clé.",
-            "C’est bon quand : le tube court au-dessus du plateau, à 35 mm de son dessus, et ne glisse pas quand on le tire."
-          ],
-          "cotes": [
-            "Raccord : son axe à 35 mm au-dessus du plateau",
-            "Raccord : son axe à 125 mm du bout des bras de la console",
-            "Tube : ce qui entre dans le raccord : 50 mm"
-          ],
-          "pieces": [
-            {
-              "designation": "Arrivée de la nourrice",
-              "section": "Tube PE 25",
-              "quantite": 1,
-              "references": [
-                "TUBE-PE-25"
-              ]
-            }
-          ],
-          "quincaillerie": [
-            {
-              "designation": "Raccord à compression PE 25 × ¾″ mâle",
-              "article": "Raccord à compression PE 25 × ¾″ mâle, PN16",
-              "reference": "RACCORD-PE-25-M34",
-              "fournie_avec": "",
-              "quantite": 1,
-              "mesure": "u"
-            }
-          ]
-        },
-        {
-          "numero": 3,
-          "image": "guide-lavage-03-3.svg",
-          "titre": "Monter les coudes de l’arrivée",
-          "consignes": [
-            "Outils : clé à molette, niveau à bulle, mètre ruban et crayon.",
-            "Serrer le premier coude au bout du premier tube, couché, puis le deuxième tube, puis le second coude, sa sortie vers le haut.",
-            "Enfoncer chaque tube à travers l’écrou du raccord jusqu’au trait de feutre, serrer l’écrou à la main, puis d’un quart de tour à la clé.",
-            "C’est bon quand : le second coude est à l’aplomb du presse-étoupe du dessous du coffret."
-          ],
-          "cotes": [
-            "Premier coude : son axe à 1144 mm du dos du coffret technique",
-            "Premier coude : son axe à 1226 mm du bardage du pignon",
-            "Second coude : son axe à 57,5 mm du bardage du pignon"
-          ],
-          "pieces": [
-            {
-              "designation": "Arrivée de la nourrice",
-              "section": "Tube PE 25",
-              "quantite": 1,
-              "references": [
-                "TUBE-PE-25"
-              ]
-            },
-            {
-              "designation": "Coude de l’arrivée",
-              "section": "Coude à compression PE 25",
-              "quantite": 2,
-              "references": [
-                "COUDE-PE-25"
-              ]
-            }
-          ],
-          "quincaillerie": []
-        },
-        {
-          "numero": 4,
-          "image": "guide-lavage-03-4.svg",
-          "titre": "Entrer l’arrivée dans le coffret",
+          "titre": "Entrer l’arrivée dans le coffret et la boucher",
           "consignes": [
             "Outils : clé à molette, mètre ruban et crayon.",
-            "Porte ouverte, descendre le troisième tube par le presse-étoupe et le serrer dans le coude.",
-            "Laisser le presse-étoupe desserré : en appuyant sur le coude, le tube doit pouvoir descendre de 6 cm, pour laisser entrer la nourrice au-dessus de lui.",
-            "C’est bon quand : le coude relâché, le bout du tube revient à sa hauteur, d’aplomb sous les colliers."
+            "Porte ouverte, passer le tube par le presse-étoupe du dessous, sans serrer celui-ci : le tube doit pouvoir descendre de 6 cm, pour laisser entrer la nourrice au-dessus de lui.",
+            "Dessous, serrer le bouchon au bout du tube : il garde le tube propre, sans insectes, jusqu’au raccordement.",
+            "C’est bon quand : le tube dépasse de 200 mm sous le coffret, d’aplomb sous les colliers, et son bouchon ne glisse pas quand on le tire."
           ],
           "cotes": [
             "Tube : son bout à 72 mm du bas de la plaque",
             "Tube : son axe à 39,5 mm du bord de la plaque côté pignon technique",
-            "Second coude : son axe à 105 mm sous le dessous du coffret"
+            "Tube : son bout bas à 200 mm sous le coffret"
           ],
           "pieces": [
             {
@@ -908,40 +834,13 @@
               ]
             }
           ],
-          "quincaillerie": []
-        },
-        {
-          "numero": 5,
-          "image": "guide-lavage-03-5.svg",
-          "titre": "Attacher l’arrivée au plateau",
-          "consignes": [
-            "Outils : pince coupante, mètre ruban et crayon.",
-            "Passer chaque attache autour du tube et d’un barreau du caillebotis, et la serrer sans pincer le tube.",
-            "Entre le plateau et le coffret, le tube reste libre : il doit pouvoir descendre avec son coude.",
-            "C’est bon quand : le tube ne bouge plus sur le plateau, sans pli ni point haut."
-          ],
-          "cotes": [
-            "Attaches : la première à 236 mm du dos du coffret technique",
-            "Attaches : 335,5 mm de l’une à la suivante",
-            "Dernière attache : après le coude à 117 mm de l’axe du premier tube"
-          ],
-          "pieces": [
-            {
-              "designation": "Arrivée de la nourrice",
-              "section": "Tube PE 25",
-              "quantite": 3,
-              "references": [
-                "TUBE-PE-25"
-              ]
-            }
-          ],
           "quincaillerie": [
             {
-              "designation": "Attache résistante aux UV",
-              "article": "Collier de serrage noir 9×185 mm résistant aux UV",
-              "reference": "ATTACHE-UV-9x185",
+              "designation": "Bouchon à compression PE 25",
+              "article": "Bouchon à compression PE 25, PN16",
+              "reference": "BOUCHON-PE-25",
               "fournie_avec": "",
-              "quantite": 4,
+              "quantite": 1,
               "mesure": "u"
             }
           ]
@@ -1246,7 +1145,7 @@
           "titre": "Loger la nourrice dans ses colliers",
           "consignes": [
             "Outils : tournevis plat, niveau à bulle, mètre ruban et crayon.",
-            "Appuyer sur le coude de l’arrivée pour descendre son tube, entrer la nourrice par la porte et la poser dans les deux colliers ouverts.",
+            "Descendre le tube de l’arrivée, entrer la nourrice par la porte et la poser dans les deux colliers ouverts.",
             "Les fermer sur les jonctions des tés, sans serrer à fond, et mettre la nourrice d’aplomb.",
             "Serrer les colliers. Ils prennent de 32 à 36 mm : mesurer la pièce serrée avant.",
             "C’est bon quand : la nourrice est d’aplomb, son tube de 60 de niveau, et elle ne bouge plus."
@@ -1353,8 +1252,8 @@
           "consignes": [
             "Outils : cutter, tournevis d’électricien.",
             "Visser le connecteur d’un câble sur chaque servomoteur, faire sortir le câble par un des deux trous du dessous, puis boucher le trou autour de lui avec une chute du joint en mousse.",
-            "Mener les câbles au coffret technique avec l’arrivée. Ils se branchent en 24 V, jamais sur le secteur : demander au vendeur le rôle de chaque fil avant.",
-            "C’est bon quand : commandée depuis le coffret technique, chaque vanne s’ouvre puis se referme."
+            "Laisser les câbles roulés sous le coffret jusqu’à la pose du coffret technique. Ils se branchent en 24 V, jamais sur le secteur : demander au vendeur le rôle de chaque fil avant.",
+            "C’est bon quand : alimentée en 24 V, chaque vanne s’ouvre puis se referme."
           ],
           "cotes": [
             "Trous des câbles : le premier à 25 mm du bord de la plaque opposé au pignon",
@@ -1393,7 +1292,8 @@
           "titre": "Régler le réducteur",
           "consignes": [
             "Outils : clé à molette.",
-            "Vannes de zone et purge fermées, ouvrir la vanne générale au coffret technique : la nourrice se remplit.",
+            "Pour mettre en eau avant la pose du coffret technique : retirer le bouchon de l’arrivée et y raccorder un tuyau d’arrosage, par un raccord PE 25 et un nez de robinet. Le bouchon se remet après l’essai.",
+            "Vannes de zone et purge fermées, ouvrir l’eau : la nourrice se remplit.",
             "Desserrer le contre-écrou du réducteur, s’il en a un, et tourner sa vis (vers la droite pour monter, vers la gauche pour baisser) jusqu’à lire 2,4 bar au manomètre, puis resserrer.",
             "Ce réglage donne 2,1 bar aux buses : il compense la montée de 1,98 m jusqu’aux buses de la façade (0,19 bar) et les pertes du tube et de ses coudes (0,07 bar).",
             "C’est bon quand : le manomètre affiche 2,4 bar, et n’en bouge plus."
@@ -1428,7 +1328,7 @@
           "titre": "Éprouver l’étanchéité de la nourrice",
           "consignes": [
             "Outils : montre, chiffon sec.",
-            "Refermer la vanne générale, lire le manomètre et attendre quinze minutes.",
+            "Refermer l’arrivée d’eau, lire le manomètre et attendre quinze minutes.",
             "Passer un chiffon sec sur chaque raccord.",
             "C’est bon quand : l’aiguille du manomètre n’a pas bougé et le chiffon reste sec : la nourrice est étanche."
           ],
@@ -2503,7 +2403,7 @@
           "titre": "Essayer chaque zone",
           "consignes": [
             "Outils : chiffon sec, escabeau.",
-            "Rouvrir la vanne générale, puis la vanne de la zone façade depuis le coffret technique : ses 4 buses arrosent. La refermer, puis faire de même avec l’arrière.",
+            "Rouvrir l’arrivée d’eau, puis la vanne de la zone façade, alimentée en 24 V : ses 4 buses arrosent. La refermer, puis faire de même avec l’arrière.",
             "Pendant l’essai, suivre chaque ligne du coffret au bouchon, un chiffon sec à la main.",
             "C’est bon quand : zone ouverte, l’aiguille du manomètre reste près de 2,4 bar, chaque buse arrose son demi-cercle et aucun raccord ne goutte."
           ],
@@ -2534,7 +2434,7 @@
           "titre": "Purger avant le gel",
           "consignes": [
             "Outils : seau, clé à molette.",
-            "Avant le gel, fermer la vanne générale, ouvrir les deux vannes de zone, puis le robinet de purge, un seau dessous. Le laisser ouvert jusqu’à la dernière goutte : les lignes se vident vers la nourrice.",
+            "Avant le gel, fermer l’arrivée d’eau, ouvrir les deux vannes de zone, puis le robinet de purge, un seau dessous. Le laisser ouvert jusqu’à la dernière goutte : les lignes se vident vers la nourrice.",
             "Le réducteur, sous la purge, garde son eau : desserrer le raccord de l’arrivée sous lui pour le vider.",
             "C’est bon quand : plus rien ne coule, ni de la purge ni des buses."
           ],

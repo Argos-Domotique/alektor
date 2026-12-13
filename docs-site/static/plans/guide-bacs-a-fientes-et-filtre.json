@@ -70,10 +70,39 @@
         {
           "numero": 3,
           "image": "guide-bacs-01-3.svg",
+          "titre": "Repérer la place des équerres",
+          "consignes": [
+            "Outils : aucun.",
+            "Chaque équerre joint deux pièces : le bout d’une traverse et le flanc d’un bras de la console. Il y en a une à chaque bout de chaque traverse, 8 en tout. L’image montre la première, côté façade, vue d’en bas ; les autres se placent pareil, en miroir à l’autre bout.",
+            "L’aile à plat va sous la traverse : un boulon M8×50 l’y tient, de haut en bas. L’aile debout monte entre le bout de la traverse et le bras : un boulon M8×80 la tient, à travers le bras.",
+            "On peut aussi souder les traverses aux bras, sans équerres ni boulons : c’est acier sur acier. Il faut alors meuler le zinc sur 3 cm autour de chaque joint, souder dehors avec un masque à fumées (le zinc brûlé est toxique), puis repeindre le joint à la galvanisation à froid. C’est plus raide, mais le berceau ne se démonte plus. Les équerres restent la solution prévue ici.",
+            "C’est bon quand : l’équerre tenue en place touche la traverse par une aile et le bras par l’autre, sans jour."
+          ],
+          "cotes": [
+            "Aile à plat : ce qui touche le dessous de la traverse : 57 mm",
+            "Aile debout : ce qui touche le flanc du bras : 60 mm",
+            "Traverse : largeur du tube 30 mm",
+            "Bras : largeur du tube 60 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Traverse de berceau",
+              "section": "Tube carré 30×30×2",
+              "quantite": 4,
+              "references": [
+                "ACIER-TC-30x30x2"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-bacs-01-4.svg",
           "titre": "Percer les équerres",
           "consignes": [
             "Outils : perceuse et foret à métaux Ø 9, pointeau, étau, mètre ruban et crayon.",
-            "Une équerre par bout de traverse, 8 en tout, toutes pareilles. Dans l’aile à plat, marquer un trou à 19 mm du dos de l’aile debout ; dans l’aile debout, un trou à 48 mm du dessous de l’aile à plat ; tous deux au milieu de la largeur.",
+            "Les 8 équerres sont toutes pareilles. Dans l’aile à plat, celle qui ira sous la traverse, marquer un trou à 19 mm du dos de l’aile debout ; dans l’aile debout, celle qui ira contre le bras, un trou à 48 mm du dessous de l’aile à plat ; tous deux au milieu de la largeur.",
             "Percer à Ø 9. Si un trou Ø 9 de l’équerre tombe déjà à cette place, s’en servir.",
             "C’est bon quand : posées l’une sur l’autre, les équerres ont leurs trous en face."
           ],
@@ -98,8 +127,8 @@
           "quincaillerie": []
         },
         {
-          "numero": 4,
-          "image": "guide-bacs-01-4.svg",
+          "numero": 5,
+          "image": "guide-bacs-01-5.svg",
           "titre": "Tracer les trous sur les bras",
           "consignes": [
             "Outils : mètre ruban et crayon, équerre, pointeau.",
@@ -125,8 +154,8 @@
           "quincaillerie": []
         },
         {
-          "numero": 5,
-          "image": "guide-bacs-01-5.svg",
+          "numero": 6,
+          "image": "guide-bacs-01-6.svg",
           "titre": "Percer les bras",
           "consignes": [
             "Outils : perceuse et foret à métaux Ø 9, huile de coupe, lime.",
@@ -153,8 +182,8 @@
           "quincaillerie": []
         },
         {
-          "numero": 6,
-          "image": "guide-bacs-01-6.svg",
+          "numero": 7,
+          "image": "guide-bacs-01-7.svg",
           "titre": "Boulonner les équerres sous les traverses",
           "consignes": [
             "Outils : deux clés plates de 13.",
@@ -164,8 +193,7 @@
           ],
           "cotes": [
             "Traverse et ses équerres : 1400 mm d’un dos d’équerre à l’autre",
-            "Boulon : son axe à 16 mm du bout de la traverse",
-            "Équerre : 3 mm du bout de la traverse au dos de l’aile debout"
+            "Boulon : son axe à 16 mm du bout de la traverse"
           ],
           "pieces": [
             {
@@ -213,8 +241,8 @@
           ]
         },
         {
-          "numero": 7,
-          "image": "guide-bacs-01-7.svg",
+          "numero": 8,
+          "image": "guide-bacs-01-8.svg",
           "titre": "Boulonner les traverses entre les bras",
           "consignes": [
             "Outils : deux clés plates de 13, niveau à bulle.",
@@ -278,7 +306,7 @@
           "titre": "Couper les glissières",
           "consignes": [
             "Outils : scie à métaux, lime, mètre ruban et crayon.",
-            "Chaque bac glisse sur deux cornières d’aluminium 30×30×3. En couper 8, de 600 mm, la longueur d’un bac.",
+            "Chaque bac glisse sur deux cornières d’aluminium 30×30×3. En couper 12, de 600 mm, la longueur d’un bac.",
             "Limer les bouts : une bavure rayerait les bacs.",
             "C’est bon quand : toutes les glissières côte à côte sont de la même longueur, à 1 mm près."
           ],
@@ -290,7 +318,7 @@
             {
               "designation": "Glissière de bac à fientes",
               "section": "Cornière aluminium 30×30×3",
-              "quantite": 8,
+              "quantite": 12,
               "references": [
                 "ALU-CORNIERE-30x30x3"
               ]
@@ -318,7 +346,7 @@
             {
               "designation": "Glissière de bac à fientes",
               "section": "Cornière aluminium 30×30×3",
-              "quantite": 8,
+              "quantite": 12,
               "references": [
                 "ALU-CORNIERE-30x30x3"
               ]
@@ -346,7 +374,7 @@
             {
               "designation": "Glissière de bac à fientes",
               "section": "Cornière aluminium 30×30×3",
-              "quantite": 8,
+              "quantite": 12,
               "references": [
                 "ALU-CORNIERE-30x30x3"
               ]
@@ -361,15 +389,17 @@
           "consignes": [
             "Outils : mètre ruban et crayon, règle de 1 m.",
             "Sur les deux traverses, marquer le dos de chaque glissière, en mesurant depuis le flanc du bras côté façade : les cotes sont sur l’image.",
-            "Pour l’autre bande, la première glissière de chaque bac est à une autre distance du bras qui la précède côté façade : bande 2, 248 mm et 668 mm ; la seconde est toujours à la même distance de la première.",
+            "Pour l’autre bande, la première glissière de chaque bac est à une autre distance du bras qui la précède côté façade : bande 2, 62 mm et 482 mm et 902 mm ; la seconde est toujours à la même distance de la première.",
             "Tirer chaque trait d’une traverse à l’autre, à la règle.",
             "C’est bon quand : chaque trait est à la même distance du bras sur les deux traverses, à 1 mm près."
           ],
           "cotes": [
-            "Bac 1 : dos de sa première glissière à 326 mm du flanc du bras côté façade",
+            "Bac 1 : dos de sa première glissière à 92 mm du flanc du bras côté façade",
             "Bac 1 : 406 mm du dos d’une glissière au dos de l’autre",
-            "Bac 2 : dos de sa première glissière à 746 mm du flanc du bras côté façade",
-            "Bac 2 : 406 mm du dos d’une glissière au dos de l’autre"
+            "Bac 2 : dos de sa première glissière à 512 mm du flanc du bras côté façade",
+            "Bac 2 : 406 mm du dos d’une glissière au dos de l’autre",
+            "Bac 3 : dos de sa première glissière à 932 mm du flanc du bras côté façade",
+            "Bac 3 : 406 mm du dos d’une glissière au dos de l’autre"
           ],
           "pieces": [
             {
@@ -394,8 +424,9 @@
             "C’est bon quand : 400 mm entre les deux ailes debout d’un bac, aux deux bouts, à 1 mm près. Aucune tête ne dépasse : le bac glissera dessus."
           ],
           "cotes": [
-            "Bac 1 : dos de sa première glissière à 326 mm du flanc du bras côté façade",
-            "Bac 2 : dos de sa première glissière à 746 mm du flanc du bras côté façade",
+            "Bac 1 : dos de sa première glissière à 92 mm du flanc du bras côté façade",
+            "Bac 2 : dos de sa première glissière à 512 mm du flanc du bras côté façade",
+            "Bac 3 : dos de sa première glissière à 932 mm du flanc du bras côté façade",
             "Glissières d’un bac : 400 mm entre leurs ailes debout, à chaque bout",
             "Glissière : ce que son bout dépasse de la traverse : 10 mm",
             "Vis : son axe à 25 mm du bout de la glissière"
@@ -404,7 +435,7 @@
             {
               "designation": "Glissière de bac à fientes",
               "section": "Cornière aluminium 30×30×3",
-              "quantite": 8,
+              "quantite": 12,
               "references": [
                 "ALU-CORNIERE-30x30x3"
               ]
@@ -416,7 +447,7 @@
               "article": "Vis autoperceuse 4,8×19 inox 410, tête fraisée T25",
               "reference": "VIS-AUTOFOREUSE-4.8x19",
               "fournie_avec": "",
-              "quantite": 16,
+              "quantite": 24,
               "mesure": "u"
             }
           ]
@@ -433,7 +464,7 @@
           "titre": "Glisser les bacs à fientes",
           "consignes": [
             "Outils : mètre ruban et crayon.",
-            "Deux bacs 600 × 400 × 120 mm par bande, 4 en tout, le grand côté le long des bras.",
+            "Trois bacs par bande, 6 en tout, de 600 × 400 × 120 mm, le grand côté le long des bras. Ils couvrent toute la largeur de la grille qu’ils peuvent ; des déflecteurs, posés plus loin, font le reste.",
             "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser jusqu’au bout des glissières, côté pignon technique.",
             "C’est bon quand : le bout du bac est au ras de celui des glissières, à 325 mm du bout des bras."
           ],
@@ -446,7 +477,7 @@
             {
               "designation": "Bac à fientes",
               "section": "Norme Europe 600×400×120",
-              "quantite": 4,
+              "quantite": 6,
               "references": [
                 "BAC-EUROPE-600x400x120"
               ]
@@ -471,7 +502,7 @@
             {
               "designation": "Bac à fientes",
               "section": "Norme Europe 600×400×120",
-              "quantite": 4,
+              "quantite": 6,
               "references": [
                 "BAC-EUROPE-600x400x120"
               ]
@@ -485,12 +516,12 @@
           "titre": "Présenter le capot",
           "consignes": [
             "Outils : mètre ruban et crayon.",
-            "Le capot couvre les deux bacs d’une bande. Le descendre par-dessus, sa fente du côté du pignon technique : le bout bas de la grille viendra au-dessus.",
+            "Le capot couvre tous les bacs d’une bande. Le descendre par-dessus, sa fente du côté du pignon technique : le bout bas de la grille viendra au-dessus.",
             "Poser le pied de ses quatre pattes sur les traverses, une jupe de chaque côté des bacs.",
             "C’est bon quand : les quatre pieds portent sur les traverses, et les deux jupes laissent le même jour le long des bacs."
           ],
           "cotes": [
-            "Capot : sa jupe à 317 mm du flanc du bras côté façade",
+            "Capot : sa jupe à 83,5 mm du flanc du bras côté façade",
             "Fente : largeur 60 mm",
             "Capot : ce qu’il dépasse du bout des bacs : 11,5 mm",
             "Capot : 11,5 mm du flanc des bacs au dehors de sa jupe"
@@ -949,7 +980,7 @@
             "C’est bon quand : tirée à la main, la chaussette ne glisse pas. Aucun pli sous le collier : l’eau y passerait à côté."
           ],
           "cotes": [
-            "Virole : son axe à 852 mm du bord de la grille côté façade",
+            "Virole : son axe à 1094 mm du bord de la grille côté façade",
             "Virole : son axe à 128 mm du bout haut, mesuré sur la tôle",
             "Collier : 14 mm du haut de la chaussette au bas du collier"
           ],
@@ -977,6 +1008,96 @@
         {
           "numero": 3,
           "image": "guide-bacs-06-3.svg",
+          "titre": "Percer la grille pour les déflecteurs",
+          "consignes": [
+            "Outils : perceuse et foret à métaux Ø 4,5, au cobalt, serre-joints, mètre ruban et crayon.",
+            "Entre deux bacs, et sur un bord, il reste un jour où les fientes tomberaient par terre. Un déflecteur, petit toit de tôle posé sur la grille, les renvoie au-dessus d’un bac.",
+            "À l’établi, poser les déflecteurs sur la grille, au ras de son bout bas, aux cotes de l’image. Pour l’autre bande, mesurés de même depuis le bord de sa grille côté façade : bande 2, à 0, 405,5, 825,5 mm.",
+            "Percer la grille à Ø 4,5 par les trous de leurs pieds.",
+            "C’est bon quand : chaque pied est à plat sur la grille, et les bouts bas sont au ras du sien."
+          ],
+          "cotes": [
+            "Déflecteur 1 : son bord à 358 mm du bord de la grille côté façade",
+            "Déflecteur 2 : son bord à 778 mm du bord de la grille côté façade",
+            "Déflecteur 3 : son bord à 1198 mm du bord de la grille côté façade",
+            "Trous des pieds : 4 × Ø 4,5 mm, à travers la grille, par les trous du pied",
+            "Trous des pieds : le premier, le long de la pente à 29,5 mm du bout bas de la grille",
+            "Trous des pieds : leur ligne à 10 mm du bord du pied",
+            "Trous des pieds : 71 mm du premier au second, le long de la pente"
+          ],
+          "pieces": [
+            {
+              "designation": "Déflecteur de grille",
+              "section": "Tôle galvanisée pliée, deux pans sur 60",
+              "quantite": 4,
+              "references": [
+                "DEFLECTEUR-TOLE"
+              ]
+            },
+            {
+              "designation": "Déflecteur de grille",
+              "section": "Tôle galvanisée pliée, un pan sur 66",
+              "quantite": 2,
+              "references": [
+                "DEFLECTEUR-TOLE"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-bacs-06-4.svg",
+          "titre": "Boulonner les déflecteurs",
+          "consignes": [
+            "Outils : deux clés plates de 7.",
+            "Passer une vis M4 dans chaque trou par le dessus, l’écrou frein sous la grille, et serrer.",
+            "C’est bon quand : aucun jour sous les pieds : rien ne peut glisser dessous. Une fois la grille en place, le pied de chaque pan tombe au-dessus d’un bac, jamais au-dessus d’un jour."
+          ],
+          "cotes": [
+            "Déflecteur : 20 mm du bord du bac au pied du pan",
+            "Déflecteur : longueur, à l’horizontale : 101 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Déflecteur de grille",
+              "section": "Tôle galvanisée pliée, deux pans sur 60",
+              "quantite": 4,
+              "references": [
+                "DEFLECTEUR-TOLE"
+              ]
+            },
+            {
+              "designation": "Déflecteur de grille",
+              "section": "Tôle galvanisée pliée, un pan sur 66",
+              "quantite": 2,
+              "references": [
+                "DEFLECTEUR-TOLE"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis M4×25, deux par pied",
+              "article": "Vis à métaux M4×25 inox A2, tête hexagonale",
+              "reference": "INOX-TH-M4x25",
+              "fournie_avec": "",
+              "quantite": 20,
+              "mesure": "u"
+            },
+            {
+              "designation": "Écrou frein M4, un par vis",
+              "article": "Écrou frein M4 inox A2",
+              "reference": "INOX-ECROU-FREIN-M4",
+              "fournie_avec": "",
+              "quantite": 20,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "image": "guide-bacs-06-5.svg",
           "titre": "Accrocher les grilles au collecteur",
           "consignes": [
             "Outils : mètre ruban et crayon.",
@@ -1020,8 +1141,8 @@
           ]
         },
         {
-          "numero": 4,
-          "image": "guide-bacs-06-4.svg",
+          "numero": 6,
+          "image": "guide-bacs-06-6.svg",
           "titre": "Percer le bord du collecteur",
           "consignes": [
             "Outils : perceuse et foret à métaux Ø 5, mètre ruban et crayon.",
@@ -1048,8 +1169,8 @@
           "quincaillerie": []
         },
         {
-          "numero": 5,
-          "image": "guide-bacs-06-5.svg",
+          "numero": 7,
+          "image": "guide-bacs-06-7.svg",
           "titre": "Boulonner les grilles",
           "consignes": [
             "Outils : deux clés plates de 8.",
@@ -1084,8 +1205,8 @@
           ]
         },
         {
-          "numero": 6,
-          "image": "guide-bacs-06-6.svg",
+          "numero": 8,
+          "image": "guide-bacs-06-8.svg",
           "titre": "Vérifier la pente des grilles",
           "consignes": [
             "Outils : niveau numérique ou rapporteur d’angle, mètre ruban et crayon.",
@@ -1109,12 +1230,12 @@
           "quincaillerie": []
         },
         {
-          "numero": 7,
-          "image": "guide-bacs-06-7.svg",
+          "numero": 9,
+          "image": "guide-bacs-06-9.svg",
           "titre": "Essayer le filtre",
           "consignes": [
             "Outils : seau d’eau, sciure.",
-            "Verser un seau d’eau mêlée d’une poignée de sciure humide sur le haut de chaque grille.",
+            "Verser un seau d’eau mêlée d’une poignée de sciure humide sur le haut de chaque grille, d’un bord à l’autre.",
             "Regarder où tout va : la sciure dans les bacs, l’eau dans le drain.",
             "C’est bon quand : la sciure glisse jusqu’au bout bas de la grille et tombe par la fente dans un bac. L’eau traverse la grille, la chaussette et le collecteur, et sort toute par le drain du parc au repos : rien ne déborde, rien ne coule à côté des bacs."
           ],

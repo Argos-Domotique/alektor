@@ -37,12 +37,13 @@ TAPIS = {
     "Tasseau de bac", "Fond de bac", "Membrane de bac", "Rive de bac", "Évacuation de bac",
     "Bande du tapis", "Rouleau du fond", "Rouleau extérieur", "Palier", "Tendeur à vis",
     "Racleur", "Motoréducteur du tapis", "Capteur de rotation", "Cale de palier",
-    "Cale du capteur",
+    "Cale du capteur", "Appui des tasseaux", "Capot du motoréducteur",
 }
 BACS = {
     "Traverse de berceau", "Glissière de bac à fientes", "Bac à fientes",
     "Capot des bacs à fientes", "Grille filtrante", "Chaussette filtrante",
     "Collecteur d’eau filtrée", "Vanne 3 voies motorisée", "Drain d’épandage",
+    "Déflecteur de grille",
 }
 TOL = 1e-6
 
@@ -168,12 +169,12 @@ def test_un_bac_sorti_vers_l_exterieur_ne_touche_rien(jeu):
 
 
 def test_le_capot_reste_ouvert_du_cote_ou_sortent_les_bacs(jeu):
-    _, modele = jeu
+    p, modele = jeu
     for capot in _de(modele, "Capot des bacs à fientes"):
         c = capot.forme.BoundBox
         bacs = [x for x in _de(modele, "Bac à fientes")
                 if c.YMin < x.forme.BoundBox.YMin and x.forme.BoundBox.YMax < c.YMax]
-        assert len(bacs) == 2, capot.nom
+        assert len(bacs) == (2 if p.nombre_poules == 20 else 3), capot.nom
         # Le capot couvre les bacs par-dessus.
         assert all(c.ZMax > x.forme.BoundBox.ZMax for x in bacs)
 

@@ -69,7 +69,7 @@ La nourrice n’est ni sur la console (ticket #35) ni sur le Préau (ticket
 du Pignon technique dans son angle arrière, sa porte tournée vers l’arrière :
 on l’ouvre debout derrière l’Abri, hors de l’enclos, sans console devant soi.
 Il ne dépasse pas de la face gauche du Préau. De bas en haut, dans le sens de
-l’eau : l’**arrivée** depuis le coffret technique par le fond, le **réducteur
+l’eau : l’**arrivée** par le fond, en attente dessous, le **réducteur
 de pression**, le **manomètre**, le **robinet de purge** au point bas de la
 nourrice, puis une **vanne à bille motorisée** 24 V par zone (façade, arrière)
 sur sa barre ; manomètre, purge et vannes entre 0,9 et 1,6 m du sol tant que
@@ -105,13 +105,14 @@ et placés entre les bras ; le plateau s’arrête avant eux (pignon.py).
 
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import dataclass
 
 import FreeCAD
 import Part
 
-from alektor import abri, pignon, reservations
+from alektor import abri, chassis, pignon, reservations
 from alektor.chassis import ACIER
 from alektor.piece import Collecte, Piece
 from parametres import Parametres
@@ -163,6 +164,20 @@ TASSEAU_PAS = 300  # entraxe au plus, sous le fond
 FOND = 15
 MEMBRANE = 1.14
 RIVE = (27, 40)  # largeur, hauteur
+# Chaque tasseau est vissé au châssis : une vis bois sur acier par traverse du bout,
+# sa tête noyée pour qu’il reste au plus 35 mm de bois sous elle.
+VIS_CHASSIS = (60, 35, 12)  # longueur, bois traversé au plus, diamètre du logement
+# Les tasseaux s’arrêtent avant la dernière traverse, que la lisse basse couvre : deux
+# 45×95 debout contre elle, au ras de son dessus, portent leur bout haut.
+APPUI = (45, 95)  # épaisseur, hauteur
+APPUI_JEU = 2  # à chaque bout, entre les poutres
+APPUI_VIS = (150, 400, 60)  # du bout, pas ; décalage des vis du second sur celles du premier
+APPUI_LOGEMENT = (30, 12)  # Ø, profondeur : où se noient les têtes des boulons du châssis
+# La membrane passe par-dessus les rives, vissées avant elle : aucune vis ne la perce
+# sous le niveau de l’eau, et le bois des rives reste au sec. Elle finit au ras de
+# leur bord extérieur, agrafée sur leur dessus ; au bout pignon, elle retombe devant
+# la rive et le chant du fond.
+AGRAFE = (7, 50, 100)  # du bord extérieur de la rive ; du bout, pas
 # L’évacuation (ticket #40) : un passe-paroi PVC Ø40 au point bas, sa collerette
 # noyée dans le fond, son entrée au ras du point le plus bas de la membrane :
 # sans seuil.
@@ -198,11 +213,13 @@ PALIER_LARGEUR = 16  # la semelle, sur une rive de 27
 PALIER_AXE = 20  # de la base à l’axe
 PALIER_HAUT = 40
 PALIER_TROUS = (46, 9, 14, 8.6)  # entraxe, diamètre, lamage : diamètre, profondeur
-# Les cales qui mettent les paliers à hauteur d’axe, sciées dans un 45×95.
-CALE_PALIER = {"extérieur": 110, "fond": 90}  # longueur, le long de x
+# Les cales qui mettent les paliers à hauteur d’axe, sciées dans un 45×95. Celles du
+# dehors dépassent le bout de la rive : la vis du palier n’en fend pas le bout.
+CALE_DEPASSE = 10
+CALE_PALIER = {"extérieur": 120, "fond": 90}  # longueur, le long de x
 # Leurs vis, depuis le bout de la cale côté pignon ; au fond une seule, car les
 # deux vis du palier traversent aussi la cale. Celles des cales hautes sont noyées.
-CALE_VIS = {"extérieur": (30, 75), "fond": (45,)}
+CALE_VIS = {"extérieur": (40, 85), "fond": (45,)}
 CALE_VIS_NOYEE = {"extérieur": 30, "fond": 0}
 CALE_MINIMUM = 5  # plus mince, c’est la rive qu’on entaille
 # Le tendeur : une équerre vissée sur la rive, côté Pignon technique du palier,
@@ -212,17 +229,21 @@ TENDEUR_VIS = (15, 45)  # du pli de l’équerre à ses deux vis
 TENDEUR_RECUL = 95  # de l’axe du rouleau à l’aile debout
 TENDEUR_TIGE = (10, 120)  # diamètre, longueur
 
-# Le racleur : lame et cornière, devant le rouleau extérieur. Ses charnières
-# et ses ressorts, hors du dessin, sont comptés en quincaillerie.
+# Le racleur : une lame devant le rouleau extérieur, et sa cornière au dos, sous le
+# rouleau : devant, rien ne dépasse où les fientes s’arrêteraient. Ses charnières et
+# ses ressorts sont placés par fixations.py.
+RACLEUR_JEU = 3  # de la rive de bout à la bande : la membrane et les charnières y tiennent
 LAME = (10, 100)  # épaisseur, hauteur (le haut à l’axe, le bas devant la rive de bout)
 CORNIERE = (40, 4)
-LAME_VIS = (50, 200, 25)  # des boulons : du bout, pas, au-dessus du bas de la lame
+CORNIERE_BAS = 27  # du bas de la lame au dessous de la cornière : au-dessus des charnières
+LAME_VIS = (50, 200, 49)  # des boulons : du bout, pas, au-dessus du bas de la lame
 CHARNIERE = (40, 1.5)  # ouverte, épaisseur
 CHARNIERE_BOUT = 100  # du bout du racleur au milieu d’une charnière
 CHARNIERE_TROUS = (24, 20)  # entraxes, le long de la broche et en travers (à mesurer)
 CHARNIERE_SOUS = 1  # du dessus de la rive de bout à la broche, dessous
 RESSORT = 10  # diamètre
-RESSORT_VIS = (90, 10)  # sur le flanc de la rive longue : du bout, sous son dessus
+RESSORT_VIS = (125, 10)  # sur le flanc de la rive longue : du bout, sous son dessus
+RESSORT_TROU = 8  # du bord de l’aile couchée de la cornière au trou où il s’accroche
 
 # Le motoréducteur CMRV040, enfilé sur l’axe du rouleau extérieur.
 MOTEUR_CARTER = (101, 78, 121.5)  # le long de x, de y (l’arbre creux), hauteur
@@ -236,6 +257,10 @@ MOTEUR_PATTES = (70, 60)  # entraxes de ses trous Ø6,5 : le long de x, de y
 # contre la cale. Des vis de 30 : plus longues, elles toucheraient le rouleau.
 MOTEUR_EQUERRE_BORD = 10  # du bord de l’équerre à ses trous
 MOTEUR_EQUERRE_VIS = (15, 32)  # sous le pli
+# Son capot (le moteur est donné IP40 : rien contre la pluie) : un toit, trois côtés
+# et un fond sous le réducteur, pincé par les deux boulons des pattes ; ouvert dessous
+# côté moteur, pour l’air et les câbles.
+CAPOT_MOTEUR = (12, 10, 40)  # jeu autour ; au-dessus ; ce que le toit couvre de la cale
 # Le capteur NJK-5002, couché face à l’aimant collé sur la bande nue du rouleau.
 CAPTEUR_CORPS = (12, 40)  # diamètre ; longueur à mesurer à réception
 CAPTEUR_Y = 36  # du bord du Bac à l’axe du capteur
@@ -251,6 +276,15 @@ BAC_FIENTES = (600, 400, 120)  # le long de x, de y, hauteur (norme Europe)
 BAC_RECUL = 75  # du bout du fond au bout des bacs : le collecteur est entre
 BAC_PAROI = (15, 5)  # côtés (rebord compris : intérieur 570×370), fond
 BAC_JEU = 20  # entre deux bacs
+# Les bacs d’une bande couvrent toute la largeur qu’ils peuvent entre les bras ; là où
+# ils ne vont pas (bord, jour entre deux bacs, bras de la console), un déflecteur
+# boulonné sur la grille renvoie les fientes au-dessus du bac voisin.
+DEFLECTEUR = 1.5  # la tôle
+DEFLECTEUR_PIED = 20  # l’aile couchée sur la grille, du côté du bac
+DEFLECTEUR_DANS_LE_BAC = 20  # du dehors du bac au pied du pan : au-delà de son rebord
+DEFLECTEUR_PENTE = 50.0  # degrés, sauf si le racleur est trop près
+DEFLECTEUR_JEU = 5  # sous la lame du racleur
+DEFLECTEUR_BOULONS = (-5, 55)  # du bord des bacs de la grille à ses boulons, à l’horizontale
 BAC_DESSOUS = 30  # au-dessus de la PHE : le dessus des traverses
 # Entre un bac et un bras de la console : le boulon de la traverse et le pied du
 # capot (ticket #51 ; 10 mm n’y laissaient pas la place d’une tête de boulon).
@@ -287,7 +321,7 @@ GRILLE_EPAISSEUR = 1
 GRILLE_HAUT = 25  # de l’axe de l’évacuation au bout haut, vers l’Abri
 GRILLE_DEBORD = 30  # du bout des bacs au bout bas, au-dessus d’eux
 GRILLE_JEU = 3  # sous l’évacuation
-CHUTE_JEU = 3  # de la cornière du racleur à la chute de ce que porte la bande
+CHUTE_JEU = 3  # de la lame du racleur à la chute de ce que porte la bande
 CHAUSSETTE = (100, 90)  # diamètre, longueur une fois l’ourlet replié
 CHAUSSETTE_DEPUIS = 15  # de x_bas à son axe, vers l’extérieur : sous la chute
 COLLECTEUR_RECUL = 5  # du bout des bacs (vers l’Abri) à la paroi du collecteur
@@ -384,12 +418,9 @@ PURGE = (45, 12, 24, 22)  # longueur, filetage vissé, corps, manette depuis l�
 NOURRICE_Z = 330.5  # axe du té égal et du coude : l’axe de la nourrice
 NOURRICE_DEPART = 31.5  # de cet axe au bout d’un départ
 NOURRICE_ENTRAXE = 91  # 31,5 + (60 − 2 × 16) + 31,5, filets vissés à fond
-# De l’arrivée, sous le coffret : elle quitte le coffret technique au-dessus de
-# son plateau, rehaussé au ticket #37 (dessus à PHE + 230, voir pignon.py), assez
-# bas pour qu’un coude tienne sous le presse-étoupe, assez haut pour que l’autre
-# passe au-dessus du plateau (ticket #52).
-ARRIVEE_SOUS = 105
-ATTACHE_PAS = 500  # au plus, entre deux attaches de l’arrivée sur le plateau
+# L’arrivée est laissée en attente sous le coffret, bouchée : son raccordement au
+# coffret technique viendra avec lui (`choix-coffret`), et rien ne court sur la console.
+ARRIVEE_ATTENTE = 200  # ce qu’elle dépasse sous le coffret
 # Les vannes de zone sur les deux départs : x depuis le milieu du coffret. La
 # façade, plus près du Pignon technique, entre plus bas : les lignes ne se
 # croisent pas.
@@ -473,7 +504,11 @@ class Plenum:
         return self.dessous_fond(x) + FOND + MEMBRANE
 
     def dessus_rive(self, x: float) -> float:
+        """Le dessus de la membrane qui couvre la rive : ce qui se pose dessus."""
         return self.dessus_membrane(x) + RIVE[1]
+
+    def dessus_bois_rive(self, x: float) -> float:
+        return self.dessus_rive(x) - MEMBRANE
 
     @property
     def assise_palier(self) -> float:
@@ -490,7 +525,12 @@ class Plenum:
     @property
     def x_exterieur(self) -> float:
         """Axe du rouleau extérieur, au-dessus du bout du fond."""
-        return self.x_bas + ROULEAU / 2
+        return self.x_bas + ROULEAU / 2 - RACLEUR_JEU
+
+    @property
+    def x_lame(self) -> float:
+        """La face de la lame du racleur qui touche la bande."""
+        return self.x_exterieur - ROULEAU / 2 - BANDE
 
     @property
     def x_point_bas(self) -> float:
@@ -505,9 +545,9 @@ class Plenum:
 
     @property
     def x_chute(self) -> float:
-        """Là où tombe ce que le racleur fait quitter la bande : passé la lame
-        et sa cornière (voir _tapis)."""
-        return self.x_exterieur - ROULEAU / 2 - BANDE - LAME[0] - CORNIERE[0] - CHUTE_JEU
+        """Là où tombe ce que le racleur fait quitter la bande : passé la lame,
+        seule devant (voir _tapis)."""
+        return self.x_lame - LAME[0] - CHUTE_JEU
 
     @property
     def x_fond(self) -> float:
@@ -522,6 +562,44 @@ def rangee(longueur: float, retrait: float, pas: float) -> tuple[float, ...]:
     utile = longueur - 2 * retrait
     n = max(1, math.ceil(utile / pas - 0.1 - 1e-9))
     return tuple(retrait + k * pas for k in range(n)) + (longueur - retrait,)
+
+
+def vis_du_chassis(pl: Plenum, largeur: float) -> tuple[tuple[float, float], ...]:
+    """Les vis d’un tasseau dans le châssis : x, et la profondeur où sa tête est
+    noyée ; sur la première et la dernière traverse qui passent sous lui."""
+    demi = chassis.POUTRE[0] / 2
+    axes = [min(max(x, demi), largeur - demi) for x in chassis.positions(largeur)]
+    sous = [x for x in axes if pl.x_bas + demi < x < pl.x_haut - demi]
+    return tuple((x, max(0.0, pl.dessous_fond(x) - pl.z_chassis - VIS_CHASSIS[1]))
+                 for x in dict.fromkeys((sous[0], sous[-1])))
+
+
+def travees_du_chassis(p: Parametres) -> tuple[tuple[float, float], ...]:
+    """(y0, y1) entre les poutres du châssis, là où tient un appui des tasseaux."""
+    largeur, demi = p.abri_profondeur * 1000, chassis.POUTRE[0] / 2
+    axes = [min(max(y, chassis.POTEAU / 2), largeur - chassis.POTEAU / 2)
+            for y in chassis.positions(largeur)]
+    return tuple((a + demi + APPUI_JEU, b - demi - APPUI_JEU) for a, b in zip(axes, axes[1:]))
+
+
+def x_des_appuis(p: Parametres) -> float:
+    """La face de la dernière traverse contre laquelle l’appui est vissé."""
+    return p.abri_largeur * 1000 - chassis.POTEAU / 2 - chassis.POUTRE[0] / 2
+
+
+def _appuis(p: Parametres, pl: Plenum, pieces: Collecte) -> None:
+    ep, haut = APPUI
+    d, creux = APPUI_LOGEMENT
+    x = x_des_appuis(p)
+    for k, (y0, y1) in enumerate(travees_du_chassis(p), 1):
+        tetes = [_cylindre((x - creux, y, pl.z_chassis - chassis.POUTRE[1] + z),
+                           (x, y, pl.z_chassis - chassis.POUTRE[1] + z), d)
+                 for y in (y0 - APPUI_JEU + chassis.BOULON_DU_BOUT, y1 + APPUI_JEU - chassis.BOULON_DU_BOUT)
+                 for z in chassis.BOULONS_POUTRE_Z]
+        for rang in (1, 2):
+            forme = _boite(x - rang * ep, x - (rang - 1) * ep, y0, y1, pl.z_chassis - haut, pl.z_chassis)
+            pieces.ajouter(GROUPE_TAPIS, "Appui des tasseaux", BOIS, "45×95", y1 - y0,
+                           forme.cut(tetes) if rang == 1 else forme, f"travée {k}")
 
 
 def panneaux_du_fond(longueur: float) -> tuple[tuple[float, float], ...]:
@@ -579,6 +657,29 @@ def y_evacuation(y0: float, y1: float, y_cible: float) -> float:
                      key=lambda y: abs(y - y_cible)), 3)
 
 
+def decoupe_membrane(longueur: float, largeur: float) -> tuple[float, float]:
+    """La pièce à découper dans le rouleau pour un bac de longueur × largeur."""
+    h = RIVE[1]
+    return longueur + 2 * h + h + FOND, largeur + 2 * h
+
+
+def _membrane(pl: Plenum, y0: float, y1: float) -> Part.Shape:
+    """Sur le fond, contre les rives, par-dessus elles jusqu’à leur bord extérieur,
+    et devant le bout pignon jusqu’au bas du fond."""
+    r, h, m = RIVE[0], RIVE[1], MEMBRANE
+    xa, xb = pl.x_bas, pl.x_haut
+
+    def dessus_fond(x):
+        return pl.dessous_fond(x) + FOND
+
+    cuvette = _rampe(pl, xa, xb, y0, y1, dessus_fond, h + m).cut(
+        _rampe(pl, xa + r + m, xb - r - m, y0 + r + m, y1 - r - m, pl.dessus_membrane, 2 * h))
+    bois = [_rampe(pl, xa, xb, ya, yb, dessus_fond, h) for ya, yb in ((y0, y0 + r), (y1 - r, y1))]
+    bois += [_rampe(pl, x0, x1, y0, y1, dessus_fond, h) for x0, x1 in ((xa, xa + r), (xb - r, xb))]
+    retombee = _boite(xa - m, xa, y0, y1, pl.dessous_fond(xa), pl.dessus_rive(xa))
+    return cuvette.cut(bois).fuse(retombee)
+
+
 def _bac(pl: Plenum, y0: float, y1: float, y_ev: float, lieu: str,
          pieces: Collecte) -> None:
     longueur = pl.x_haut - pl.x_bas
@@ -602,37 +703,28 @@ def _bac(pl: Plenum, y0: float, y1: float, y_ev: float, lieu: str,
     pieces.ajouter(GROUPE_TAPIS, "Fond de bac", CONTREPLAQUE,
                    f"CTBX 15 mm, largeur {round(y1 - y0)}", longueur, fond, lieu)
 
-    # La membrane : sur tout le fond, relevée contre les rives.
-    r, h = RIVE
-    nappe = _rampe(pl, pl.x_bas, pl.x_haut, y0, y1, dessus_fond, MEMBRANE)
-    releves = [
-        _rampe(pl, pl.x_bas + r, pl.x_haut - r, y0 + r, y0 + r + MEMBRANE,
-               pl.dessus_membrane, h),
-        _rampe(pl, pl.x_bas + r, pl.x_haut - r, y1 - r - MEMBRANE, y1 - r,
-               pl.dessus_membrane, h),
-        _rampe(pl, pl.x_bas + r, pl.x_bas + r + MEMBRANE, y0 + r, y1 - r,
-               pl.dessus_membrane, h),
-        _rampe(pl, pl.x_haut - r - MEMBRANE, pl.x_haut - r, y0 + r, y1 - r,
-               pl.dessus_membrane, h),
-    ]
-    membrane = nappe.fuse(releves).removeSplitter().cut(lamage)
-    developpe = 2 * (r + h)
-    pieces.ajouter(GROUPE_TAPIS, "Membrane de bac", EPDM,
-                   f"EPDM 1,14 mm, largeur {round(y1 - y0 + developpe)}",
-                   longueur + developpe, membrane, lieu)
-
-    # Les rives, posées sur la membrane : deux le long, deux en bout. Là où la
-    # place manque sous un palier du fond, la rive est entaillée à sa hauteur.
+    # L’entaille d’un palier du fond, là où la place manque sous lui.
     entaille = _boite(pl.x_fond - CALE_PALIER["fond"] / 2, pl.x_fond + CALE_PALIER["fond"] / 2,
                       y0, y1, pl.assise_palier, pl.z_lambourdes)
+    r, h = RIVE
+    membrane = _membrane(pl, y0, y1).cut(lamage)
+    if not pl.cale_au_fond:  # la rive entaillée, la membrane suit l’entaille
+        membrane = membrane.cut(entaille)
+    decoupe = decoupe_membrane(longueur, y1 - y0)
+    pieces.ajouter(GROUPE_TAPIS, "Membrane de bac", EPDM,
+                   f"EPDM 1,14 mm, largeur {round(decoupe[1])}", decoupe[0],
+                   membrane.removeSplitter(), lieu)
+
+    # Les rives, vissées sur le fond, sous la membrane : deux le long, deux en
+    # bout. Là où la place manque sous un palier du fond, la rive est entaillée.
     for ya, yb in ((y0, y0 + r), (y1 - r, y1)):
-        rive = _rampe(pl, pl.x_bas, pl.x_haut, ya, yb, pl.dessus_membrane, h)
+        rive = _rampe(pl, pl.x_bas, pl.x_haut, ya, yb, dessus_fond, h)
         if not pl.cale_au_fond:
             rive = rive.cut(entaille)
         pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", longueur, rive, lieu)
     for xa, xb in ((pl.x_bas, pl.x_bas + r), (pl.x_haut - r, pl.x_haut)):
         pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", y1 - y0 - 2 * r,
-                       _rampe(pl, xa, xb, y0 + r, y1 - r, pl.dessus_membrane, h), lieu)
+                       _rampe(pl, xa, xb, y0 + r, y1 - r, dessus_fond, h), lieu)
 
     # Le passe-paroi : collerette, corps fileté, écrou sous le fond, sortie Ø40.
     z_fond = pl.dessous_fond(x_ev - collerette / 2)
@@ -725,16 +817,21 @@ def _tapis(pl: Plenum, y0: float, y1: float, lieu: str, pieces: Collecte) -> Non
                        f"Équerre 40×60×60 et tige M{diametre}×{longueur}", longueur,
                        Part.makeCompound([equerre, tige]), lieu)
 
-    # Le racleur, devant la bande sur le rouleau extérieur.
-    devant = xe - rayon - BANDE
+    pieces.ajouter(GROUPE_TAPIS, "Racleur", RACLEUR, f"Lame PU {LAME[1]}×{LAME[0]}",
+                   y1 - y0 - 2 * r, Part.makeCompound(parties_du_racleur(pl, y0, y1)), lieu)
+
+
+def parties_du_racleur(pl: Plenum, y0: float, y1: float) -> tuple[Part.Shape, Part.Shape]:
+    """La lame, devant la bande, et la cornière à son dos, l’aile couchée en bas,
+    sous le rouleau."""
+    ya, yb = y0 + RIVE[0], y1 - RIVE[0]
     epaisseur, hauteur = LAME
     aile, ep = CORNIERE
-    lame = _boite(devant - epaisseur, devant, y0 + r, y1 - r, z - hauteur, z)
-    x_c = devant - epaisseur
-    corniere = _boite(x_c - aile, x_c, y0 + r, y1 - r, z - hauteur, z - hauteur + ep).fuse(
-        _boite(x_c - ep, x_c, y0 + r, y1 - r, z - hauteur, z - hauteur + aile))
-    pieces.ajouter(GROUPE_TAPIS, "Racleur", RACLEUR, f"Lame PU {hauteur}×{epaisseur}",
-                   y1 - y0 - 2 * r, lame.fuse(corniere).removeSplitter(), lieu)
+    x, bas = pl.x_lame, pl.axe - hauteur
+    z = bas + CORNIERE_BAS
+    return (_boite(x - epaisseur, x, ya, yb, bas, pl.axe),
+            _boite(x, x + aile, ya, yb, z, z + ep).fuse(
+                _boite(x, x + ep, ya, yb, z, z + aile)).removeSplitter())
 
 
 def _moteur(pl: Plenum, y0: float) -> Part.Shape:
@@ -749,6 +846,23 @@ def _moteur(pl: Plenum, y0: float) -> Part.Shape:
         _cylindre_y(x, y0 - 1, y0 + ly + 1, z, MOTEUR_ARBRE))
 
 
+def _capot_moteur(pl: Plenum, y0: float) -> Part.Shape:
+    """Le capot de tôle autour du motoréducteur posé à partir de y0 : un toit, le
+    dehors, les deux bouts, et sous le réducteur un fond que ses boulons pincent."""
+    jeu, dessus, couvre = CAPOT_MOTEUR
+    e = CAPOT
+    lx, ly, lz = MOTEUR_CARTER
+    xa, xb = pl.x_exterieur - lx / 2 - MOTEUR_CORPS[1] - jeu, pl.x_exterieur + lx / 2 + jeu
+    yb = y0 + ly + jeu
+    # Le fond est sous les équerres, elles-mêmes sous les pattes.
+    zf = pl.axe - MOTEUR_AXE - TENDEUR_EQUERRE[3] - e
+    z1 = pl.axe - MOTEUR_AXE + lz + dessus
+    return _boite(xa, xb, y0 - MOTEUR_JEU - couvre, yb, z1, z1 + e).fuse([
+        _boite(xa, xb, yb - e, yb, zf, z1),
+        _boite(xa, xa + e, y0, yb, zf, z1), _boite(xb - e, xb, y0, yb, zf, z1),
+        _boite(pl.x_exterieur - lx / 2, xb, y0, yb, zf, zf + e)]).removeSplitter()
+
+
 def _commun(pl: Plenum, pieces: Collecte) -> None:
     r = RIVE[0]
     y_a, y_b = pl.bandes[0][0], pl.bandes[-1][1]
@@ -761,11 +875,14 @@ def _commun(pl: Plenum, pieces: Collecte) -> None:
     pieces.ajouter(GROUPE_TAPIS, "Rouleau extérieur", ACIER, ROULEAU_SECTION,
                    y_b - y_a - 2 * r, rouleau)
     for ya, yb in ((y_a, y_a + r), (y_b - r, y_b)):
-        _cale_de_palier(pl, pl.x_bas, "extérieur", ya, yb, "extérieur", pieces)
+        _cale_de_palier(pl, pl.x_bas - CALE_DEPASSE, "extérieur", ya, yb, "extérieur", pieces)
         pieces.ajouter(GROUPE_TAPIS, "Palier", POLYMERE, PALIER_SECTION, PALIER,
                        _palier(pl, xe, ya, yb), "extérieur")
     pieces.ajouter(GROUPE_TAPIS, "Motoréducteur du tapis", MOTEUR, "24 V, 25 N·m, 30 tr/min",
                    MOTEUR_CARTER[1], _moteur(pl, y_m))
+    capot = _capot_moteur(pl, y_m)
+    pieces.ajouter(GROUPE_TAPIS, "Capot du motoréducteur", TOLE, "Tôle galvanisée pliée",
+                   capot.BoundBox.XLength, capot)
     # Le capteur, couché face à l’aimant collé sur la bande nue du rouleau du
     # fond de la bande 1 ; sa cale, sur la rive, laisse passer la tige du
     # tendeur.
@@ -789,14 +906,14 @@ def _commun(pl: Plenum, pieces: Collecte) -> None:
 # Les désignations posées à l’étape « Nettoyage sur la console » (etapes.py).
 SUR_LA_CONSOLE = frozenset({
     "Traverse de berceau", "Glissière de bac à fientes", "Bac à fientes",
-    "Capot des bacs à fientes", "Grille filtrante", "Chaussette filtrante",
+    "Capot des bacs à fientes", "Grille filtrante", "Déflecteur de grille", "Chaussette filtrante",
     "Collecteur d’eau filtrée",
     "Vanne 3 voies motorisée", "Drain d’épandage",
 })
 # Les désignations posées à l’étape « Lavage » (etapes.py) : la nourrice dans
 # son coffret sur le Pignon technique, puis les lignes et les buses.
 NOURRICE = frozenset({
-    "Coffret de la nourrice", "Arrivée de la nourrice", "Coude de l’arrivée",
+    "Coffret de la nourrice", "Arrivée de la nourrice",
     "Réducteur de pression", "Manomètre", "Nourrice", "Vanne à bille motorisée", "Robinet de purge",
 })
 LAVAGE = frozenset({
@@ -830,6 +947,8 @@ class Console:
     x_evacuation: float
     x_chute: float
     z_chassis: float
+    x_racleur: float  # la face de la lame des racleurs côté bande
+    z_racleur: float  # leur bas
     coffret: tuple[float, float, float, float]  # x0, x1, y0, y1
     longueur_drain_mm: float
 
@@ -852,6 +971,7 @@ class Console:
             bacs=bacs, sous_grille=sous_grille, evacuations=evacuations, x_bas=pl.x_bas,
             racleurs=tuple((y0 + r, y1 - r) for y0, y1 in pl.bandes),
             x_evacuation=pl.x_evacuation, x_chute=pl.x_chute, z_chassis=pl.z_chassis,
+            x_racleur=pl.x_lame, z_racleur=pl.axe - LAME[1],
             coffret=(c.x0, c.x0 + px, milieu - py / 2, milieu + py / 2),
             longueur_drain_mm=p.longueur_drain * 1000,
         )
@@ -876,7 +996,7 @@ class Console:
     def grille(self, k: int) -> tuple[float, float, float, float]:
         """(x0, x1, y0, y1) de la grille de la bande k (à partir de 0) : de la
         largeur du racleur, sous lui et sous l’évacuation ; son bout bas
-        au-dessus des deux bacs de la bande."""
+        au-dessus des bacs de la bande."""
         y0, y1 = self.racleurs[k]
         return (*self.x_grille, y0, y1)
 
@@ -886,6 +1006,18 @@ class Console:
         x1 = self.x_grille[1]
         haut = self.z_chassis - EVACUATION_DESSOUS - GRILLE_JEU - GRILLE_EPAISSEUR
         return haut - (x1 - x) * math.tan(math.radians(PENTE_GRILLE))
+
+    @property
+    def hauteur_deflecteur(self) -> float:
+        """La plus grande qui tienne sous la lame du racleur."""
+        return (self.z_racleur - DEFLECTEUR_JEU - DEFLECTEUR - GRILLE_EPAISSEUR
+                - self.dessous_grille(self.x_racleur))
+
+    def deflecteurs(self, k: int) -> tuple[tuple[float, float, int], ...]:
+        """(y0, y1, sens) de ce qu’aucun bac de la bande k ne couvre : `sens` 1 au bord
+        côté façade (le pan descend vers l’arrière), -1 au bord côté arrière, 0 entre
+        deux bacs (deux pans)."""
+        return _deflecteurs(*self.racleurs[k], self.bacs[k])
 
     @property
     def x_collecteur(self) -> tuple[float, float]:
@@ -936,36 +1068,71 @@ class Console:
         return self.z_vanne - REDUCTION[4]
 
 
+def _deflecteurs(r0, r1, bacs) -> tuple[tuple[float, float, int], ...]:
+    d = DEFLECTEUR_DANS_LE_BAC
+    places = []
+    # Au bord, la bande s’arrête BANDE_RETRAIT avant le racleur : rien n’y tombe.
+    if bacs[0][0] + d > r0 + BANDE_RETRAIT:
+        places.append((r0, bacs[0][0] + d, 1))
+    places += [(a1 - d, b0 + d, 0) for (_, a1), (b0, _) in zip(bacs, bacs[1:])]
+    if bacs[-1][1] - d < r1 - BANDE_RETRAIT:
+        places.append((bacs[-1][1] - d, r1, -1))
+    return tuple(tuple(round(v, 3) for v in p) for p in places)
+
+
+def _pan(place) -> float:
+    """La largeur d’un pan du déflecteur : entière au bord, la moitié entre deux bacs."""
+    y0, y1, sens = place
+    return (y1 - y0) / (1 if sens else 2)
+
+
 def _places_des_bacs(r0: float, r1: float,
                      bras: tuple[tuple[float, float], ...]) -> tuple[tuple[float, float], ...]:
-    """(y0, y1) des deux bacs d’une bande, sous son racleur (r0, r1), hors des
-    bras, au plus près du milieu de la bande."""
-    largeur = BAC_FIENTES[1]
-    libres, debut = [], r0
-    for a, b in sorted(bras):
-        a, b = a - JEU_BRAS, b + JEU_BRAS
-        if b <= debut or a >= r1:
+    """(y0, y1) des bacs d’une bande, sous son racleur (r0, r1) : autant qu’il en
+    tient entre les bras, placés pour que le plus large des déflecteurs, donc le
+    moins raide, soit le plus étroit possible."""
+    largeur, pas = BAC_FIENTES[1], BAC_FIENTES[1] + BAC_JEU
+    deborde = CAPOT_JEU[1] + CAPOT  # au-delà du racleur, la place de la jupe du capot
+    rangees = []  # par intervalle entre deux bras : les départs possibles de sa rangée
+    for (_, a), (b, _) in zip(bras, bras[1:]):
+        y0, y1 = max(a + JEU_BRAS, r0 - deborde), min(b - JEU_BRAS, r1 + deborde)
+        n = math.floor((y1 - y0 + BAC_JEU) / pas + 1e-9)
+        if n < 1:
             continue
-        libres.append((debut, min(a, r1)))
-        debut = max(debut, b)
-    libres.append((debut, r1))
-    departs = [(a, b - largeur) for a, b in libres if b - a >= largeur]
-    milieu, ideal = (r0 + r1) / 2, (r0 + r1) / 2 - largeur - BAC_JEU / 2
-    meilleur = None
-    for i, (a1, b1) in enumerate(departs):
-        for a2, b2 in departs[i:]:
-            s1 = min(max(ideal, a1), b1)
-            s2 = min(max(s1 + largeur + BAC_JEU, a2), b2)
-            if s2 < s1 + largeur + BAC_JEU - 1e-9:
-                continue
-            ecart = abs((s1 + s2 + largeur) / 2 - milieu)
-            if meilleur is None or ecart < meilleur[0] - 1e-9:
-                meilleur = (ecart, s1, s2)
-    if meilleur is None:
-        raise ValueError(f"deux bacs à fientes ne tiennent pas sous le racleur "
-                         f"({r0:.0f} à {r1:.0f}) entre les bras de la console")
-    _, s1, s2 = meilleur
-    return tuple((round(s, 3), round(s + largeur, 3)) for s in (s1, s2))
+        jeu = y1 - y0 - (n * pas - BAC_JEU)
+        crans = max(1, round(jeu / 5))
+        rangees.append([tuple((y0 + jeu * c / crans + j * pas, y0 + jeu * c / crans + j * pas + largeur)
+                              for j in range(n)) for c in range(crans + 1)])
+    if not rangees:
+        raise ValueError(f"aucun bac à fientes ne tient sous le racleur ({r0:.0f} à {r1:.0f}) "
+                         "entre les bras de la console")
+
+    def cout(choix):
+        bacs = tuple(b for rangee in choix for b in rangee)
+        pans = [round(_pan(p), 1) for p in _deflecteurs(r0, r1, bacs)] or [0.0]
+        ecart = abs(sum(bacs[0] + bacs[-1]) - 2 * (r0 + r1)) if len(bacs) > 1 else 0.0
+        return max(pans), round(sum(pans), 1), round(ecart, 1)
+
+    meilleur = min(itertools.product(*rangees), key=cout)
+    return tuple((round(a, 3), round(b, 3)) for rangee in meilleur for a, b in rangee)
+
+
+def forme_deflecteur(co: Console, place) -> Part.Shape:
+    """Un déflecteur sur sa grille, du bord bas de celle-ci jusque sous la lame."""
+    y0, y1, sens = place
+    largeur = _pan(place)
+    h = min(largeur * math.tan(math.radians(DEFLECTEUR_PENTE)), co.hauteur_deflecteur)
+    if math.degrees(math.atan2(h, largeur)) < PENTE_GRILLE:
+        raise ValueError(f"un déflecteur de {largeur:.0f} mm serait moins raide que la grille : les "
+                         "bacs à fientes laissent trop de place à côté d’eux")
+    pied, e = DEFLECTEUR_PIED, DEFLECTEUR
+    ligne = {1: [(y0, h), (y1, 0), (y1 + pied, 0)], -1: [(y0 - pied, 0), (y0, 0), (y1, h)],
+             0: [(y0 - pied, 0), (y0, 0), ((y0 + y1) / 2, h), (y1, 0), (y1 + pied, 0)]}[sens]
+    xa, xb = co.x_grille[0], co.x_racleur
+    za, zb = (co.dessous_grille(x) + GRILLE_EPAISSEUR for x in (xa, xb))
+    contour = ligne + [(y, z + e) for y, z in reversed(ligne)]
+    points = [V(xa, y, za + z) for y, z in contour]
+    return Part.Face(Part.makePolygon(points + points[:1])).extrude(V(xb - xa, 0, zb - za))
 
 
 def _bac_ouvert(x0, x1, y0, y1, z0, z1, paroi, fond=None) -> Part.Shape:
@@ -1035,6 +1202,12 @@ def _filtre(co: Console, pieces: Collecte) -> None:
         lieu = f"bande {k + 1}"
         pieces.ajouter(GROUPE_BACS, "Grille filtrante", INOX_PERFORE,
                        f"Inox perforé, largeur {round(y1 - y0)}", longueur, grille, lieu)
+        for place in co.deflecteurs(k):
+            pieces.ajouter(GROUPE_BACS, "Déflecteur de grille", TOLE,
+                           f"Tôle galvanisée pliée, {'un pan' if place[2] else 'deux pans'} sur "
+                           f"{round(place[1] - place[0])}",
+                           (co.x_racleur - x0) / math.cos(math.radians(PENTE_GRILLE)),
+                           forme_deflecteur(co, place), lieu)
     # Le collecteur, commun aux bandes, posé sur les bras sous toute la partie
     # des grilles qui n’est pas au-dessus des bacs ; une chaussette pend sous
     # chaque grille, sous la chute du racleur, au droit de l’évacuation.
@@ -1108,7 +1281,6 @@ class Nourrice:
     x: float  # milieu du coffret, entre les deux départs
     y: float
     z: float  # axe du té égal et du coude des départs : l’axe de la nourrice
-    technique: tuple[float, float, float]  # x, y0, z : où l’arrivée quitte le coffret technique
 
     @staticmethod
     def depuis(p: Parametres, co: Console) -> Nourrice:
@@ -1118,13 +1290,11 @@ class Nourrice:
         # plancher : rien du Tapis ne passe là.
         y0 = co.racleurs[-1][1] + RIVE[0] + COFFRET_JEU
         z0 = co.phe + COFFRET_DESSOUS
-        cx0, cx1, _, cy1 = co.coffret
         return Nourrice(
             coffret=(x1 - larg, x1, y0, y0 + prof, z0, z0 + haut),
             x=x1 - larg / 2,
             y=y0 + COFFRET_PAROI + COFFRET_PLAQUE + NOURRICE_AXE,
             z=z0 + NOURRICE_Z,
-            technique=((cx0 + cx1) / 2, cy1, z0 - ARRIVEE_SOUS),
         )
 
     @property
@@ -1147,13 +1317,10 @@ class Nourrice:
         return [(self.coffret[0] + flanc + k * pas, self.coffret[2] + dos) for k in range(2)]
 
     def arrivee(self) -> list[tuple[float, float, float]]:
-        """Le chemin de l’arrivée : du dos du coffret technique, au-dessus de son
-        plateau et des bras, jusque sous le coffret de la nourrice, puis par son
-        fond jusqu’au réducteur ; un coude à chaque angle."""
-        xt, yt, za = self.technique
-        xc = self.x_colonne
-        return [(xt, yt, za), (xt, self.y, za), (xc, self.y, za),
-                (xc, self.y, self.dessous + REDUCTEUR_Z[0])]
+        """Le chemin de l’arrivée : en attente sous le coffret, droit par son fond
+        jusqu’au réducteur."""
+        return [(self.x_colonne, self.y, self.dessous - ARRIVEE_ATTENTE),
+                (self.x_colonne, self.y, self.dessous + REDUCTEUR_Z[0])]
 
 
 def troncons(chemin, depart: float, arrivee: float) -> list[tuple]:
@@ -1182,23 +1349,6 @@ def _places(visible: float, pas: float) -> list[float]:
         return []
     combien = math.ceil(visible / pas - 1e-9)
     return [visible * (k + 0.5) / combien for k in range(combien)]
-
-
-def attaches(pieces: list[Piece]) -> list[tuple]:
-    """(point de l’axe, nom du tube) de chaque attache de l’arrivée, là où elle passe
-    sur le plateau de la console."""
-    places = []
-    for p in pieces:
-        if p.designation != "Arrivée de la nourrice":
-            continue
-        b = p.forme.BoundBox
-        if b.YLength > b.XLength and b.YLength > b.ZLength:
-            places += [((b.Center.x, b.YMin + EMBOITEMENT + s, b.Center.z), p.nom)
-                       for s in _places(b.YLength - 2 * EMBOITEMENT, ATTACHE_PAS)]
-        elif b.XLength > b.ZLength:  # du premier coude au bord du plateau
-            debut, bord = b.XMin + EMBOITEMENT, pignon.PLATEAU_LARGEUR - pignon.PORTEE
-            places.append((((debut + bord) / 2, b.Center.y, b.Center.z), p.nom))
-    return places
 
 
 def colliers(pieces: list[Piece]) -> list[tuple]:
@@ -1288,15 +1438,12 @@ def _nourrice(nr: Nourrice, reglage: float, pieces: Collecte) -> None:
     def vers_la_porte(diametre, ya, yb, zc):
         return Part.makeCylinder(diametre / 2, yb - ya, V(xc, y + ya, zc), V(0, 1, 0))
 
-    # L’arrivée vient du coffret technique (vanne générale et compteur :
-    # choix-coffret) et entre par le fond du coffret.
-    # Un raccord à chaque bout (fixations.py), un coude à chaque angle.
-    chemin = nr.arrivee()
-    butee = RACCORD[1] - EMBOITEMENT
-    for a, b in troncons(chemin, butee, butee):
-        pieces.ajouter(GROUPE_LAVAGE, "Arrivée de la nourrice", PE, "Tube PE 25",
-                       _longueur((a, b)), _cylindre(a, b, LIGNE))
-    _coudes(chemin, "Coude de l’arrivée", "", pieces)
+    # L’arrivée entre par le fond du coffret ; dessous, elle est en attente, bouchée,
+    # jusqu’à ce que le coffret technique l’alimente (choix-coffret).
+    a, b = nr.arrivee()
+    b = (*b[:2], b[2] - (RACCORD[1] - EMBOITEMENT))
+    pieces.ajouter(GROUPE_LAVAGE, "Arrivée de la nourrice", PE, "Tube PE 25",
+                   _longueur((a, b)), _cylindre(a, b, LIGNE))
     za, zb = (z0 + h for h in REDUCTEUR_Z)
     bouton, encombrement = REDUCTEUR_CORPS
     reducteur = debout(40, za, zb).fuse(
@@ -1470,6 +1617,7 @@ def nettoyage(p: Parametres) -> list[Piece]:
     pl = Plenum.depuis(p)
     co = Console.depuis(p, pl)
     pieces = Collecte(GROUPES)
+    _appuis(p, pl, pieces)
     for k, (y0, y1) in enumerate(pl.bandes, 1):
         lieu = f"bande {k}"
         _bac(pl, y0, y1, co.evacuations[k - 1], lieu, pieces)

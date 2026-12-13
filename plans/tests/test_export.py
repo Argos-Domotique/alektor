@@ -11,7 +11,7 @@ from alektor.etapes import etape, par_etape
 from pathlib import Path
 
 from alektor import nettoyage, reservations
-from alektor.export import PREFIXE_RESERVATION, csv_pieces, glb
+from alektor.export import PREFIXE_RESERVATION, csv_pieces, glb, quincaillerie_lavage
 from alektor.modele import construire
 from lecture_glb import lire
 from parametres import Parametres
@@ -57,7 +57,8 @@ def test_gltf_2_0_avec_un_noeud_par_groupe_et_par_piece(modele, document):
                   for j in (document["nodes"][i].get("children") or [i])]
         attendu = [p.nom for p in modele.groupe(racine["name"])]
         if racine["name"] == nettoyage.GROUPE_LAVAGE:
-            assert sorted(pieces) == sorted(attendu)
+            # Sa quincaillerie y est dessinée en plus.
+            assert sorted(pieces) == sorted(attendu + [p.nom for _, p in quincaillerie_lavage(modele)])
         else:
             assert pieces == attendu
 
@@ -106,10 +107,11 @@ def test_glb_identique_octet_par_octet_d_une_generation_a_l_autre(modele):
 def test_chaque_piece_porte_ses_donnees_dans_ses_extras(modele, document):
     """Ouvert dans un logiciel 3D, chaque pièce dit ce qu’elle est et combien
     il y en a d’identiques (même désignation, section et longueur)."""
-    identiques = Counter((p.designation, p.section, p.longueur_mm) for p in modele.pieces)
+    dessinees = [*modele.pieces, *(p for _, p in quincaillerie_lavage(modele))]
+    identiques = Counter((p.designation, p.section, p.longueur_mm) for p in dessinees)
     par_nom = {n["name"]: n for n in document["nodes"] if "mesh" in n}
-    assert len(par_nom) == len(modele.pieces)
-    for piece in modele.pieces:
+    assert len(par_nom) == len(dessinees)
+    for piece in dessinees:
         attendu = {
             "nom": piece.nom,
             "designation": piece.designation,
@@ -218,7 +220,7 @@ def test_les_materiaux_du_glb_se_lisent_en_legende(modele, document):
     for designation, couleur in lues.items():
         assert tuple(couleur) == reservations.COULEURS[designation]
     reels = {p.materiau for g in modele.groupes() if g != reservations.GROUPE
-             for p in modele.groupe(g)}
+             for p in modele.groupe(g)} | {p.materiau for _, p in quincaillerie_lavage(modele)}
     assert {n for n in noms if not n.startswith(PREFIXE_RESERVATION)} == reels
 
 

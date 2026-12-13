@@ -12,8 +12,8 @@ from __future__ import annotations
 import FreeCAD
 import Part
 
-from alektor import fixations, nettoyage as n
-from alektor.chiffrage import (BOULONS_CHARNIERES, BOULONS_LAMES, VIS_RIVES, _metres, _n,
+from alektor import chassis, fixations, nettoyage as n
+from alektor.chiffrage import (AGRAFES, BOULONS_CHARNIERES, BOULONS_LAMES, VIS_RIVES, _metres, _n, vis_des_appuis,
                                vis_du_fond)
 from alektor.illustrations import _n as _nombre
 from alektor.modele import Modele
@@ -83,17 +83,39 @@ def _fond(modele, trou=True, logement=True):
     return {"Fond de bac": forme}
 
 
-DEBORD = n.RIVE[0] + n.RIVE[1]  # de la membrane à plat au-delà du fond
+DEBORD = n.RIVE[1]  # de la membrane à plat au-delà du bac : la hauteur d’une rive
+DEBORD_PIGNON = 2 * n.RIVE[1] + n.FOND  # là, elle retombe en plus devant la rive et le fond
 
 
-def _membrane_a_plat(modele):
+def _membrane_a_plat(modele, sur_les_rives=False):
+    b = _Bande1(modele)
+    dessus = b.pl.dessus_bois_rive if sur_les_rives else b.dessus_fond
+
+    def forme(piece):
+        boite = piece.forme.BoundBox
+        return n._rampe(b.pl, b.x0 - DEBORD_PIGNON, b.x1 + DEBORD, boite.YMin - DEBORD, boite.YMax + DEBORD,
+                        dessus, n.MEMBRANE)
+    return {"Membrane de bac": forme}
+
+
+def _membrane_entiere(modele):
+    """La membrane en place, pas encore incisée au-dessus du trou."""
     b = _Bande1(modele)
 
     def forme(piece):
         boite = piece.forme.BoundBox
-        return n._rampe(b.pl, b.x0 - DEBORD, b.x1 + DEBORD, boite.YMin - DEBORD, boite.YMax + DEBORD,
-                        b.dessus_fond, n.MEMBRANE)
+        return n._membrane(b.pl, boite.YMin, boite.YMax)
     return {"Membrane de bac": forme}
+
+
+def _coupe(modele, x):
+    """Le bac coupé en travers à x, son bout pignon retiré : on voit la membrane
+    passer par-dessus la rive."""
+    b = _Bande1(modele)
+    garde = Part.makeBox(5000, 5000, 5000, V(x, -1000, -1000))
+    entiere = _membrane_entiere(modele)["Membrane de bac"]
+    return {"Membrane de bac": lambda p: entiere(p).common(garde),
+            **{d: lambda p: p.forme.common(garde) for d in ("Rive de bac", "Fond de bac", "Tasseau de bac")}}
 
 
 def _seulement(indice):
@@ -109,17 +131,50 @@ def _cale_capteur_brute(piece):
 def _parties_racleur(modele):
     """La lame et la cornière du racleur de la bande 1."""
     b = _Bande1(modele)
-    ep, hauteur = n.LAME
-    dos = b.pl.x_exterieur - n.ROULEAU / 2 - n.BANDE
-    y, largeur, z = b.y0 + b.r, b.largeur - 2 * b.r, b.pl.axe - hauteur
-    aile, e = n.CORNIERE
-    lame = Part.makeBox(ep, largeur, hauteur, V(dos - ep, y, z))
-    corniere = Part.makeBox(aile, largeur, e, V(dos - ep - aile, y, z)).fuse(
-        Part.makeBox(e, largeur, aile, V(dos - ep - e, y, z))).removeSplitter()
-    return lame, corniere
+    return n.parties_du_racleur(b.pl, b.y0, b.y1)
 
 
 # --- Les tasseaux ---------------------------------------------------------------------
+
+
+_APPUI_1, _APPUI_2 = "Appui des tasseaux travée 1 1", "Appui des tasseaux travée 1 2"
+
+
+def _d_percer_appuis(modele):
+    """Les creux où se noient les têtes des boulons de la traverse."""
+    b = _Bande1(modele)
+    a = b.boite(_APPUI_1)
+    d, creux = n.APPUI_LOGEMENT
+    bas = b.pl.z_chassis - chassis.POUTRE[1]
+    zs = [bas + z for z in chassis.BOULONS_POUTRE_Z]
+    ys = (a.YMin - n.APPUI_JEU + chassis.BOULON_DU_BOUT, a.YMax + n.APPUI_JEU - chassis.BOULON_DU_BOUT)
+    centres = tuple((a.XMax, y, z) for y in ys for z in zs)
+    o = "Creux des têtes de boulon"
+    return Detail(
+        cotes=(Cote("Appui", "longueur", (a.XMax, a.YMin, a.ZMin), (a.XMax, a.YMax, a.ZMin), SOUS, 40),),
+        trous=(Trou(o, _APPUI_1, d, centres, GAUCHE, (
+            depuis(o, "leur centre, depuis le bout", centres[0], 1, a.YMin, SOUS, 22, True),
+            depuis(o, "le premier, depuis le dessous", centres[0], 2, a.ZMin, DERRIERE, 40, True)),
+            (entraxe(o, "de l’un à l’autre, en hauteur", centres[0], centres[1], 2, DERRIERE, 80, True),),
+            f"{creux} mm de profondeur", loupe=True),),
+        loupe=Loupe((a.XMax, a.YMin + 60, a.Center.z - 8), 320))
+
+
+def _d_visser_appuis(modele):
+    b = _Bande1(modele)
+    a = b.boite(_APPUI_2)
+    z = b.pl.z_chassis
+    un = b.points("appuis 1", fixations.VIS_ACIER, _APPUI_1)
+    deux = b.points("appuis 2", _VIS_60, _APPUI_2)
+    t = b.boite("Tasseau de bac " + _B1 + "1")
+    return Detail(cotes=(
+        Cote("Appui", "ce qui dépasse de la traverse, pour porter les tasseaux", (a.XMin, a.YMin, z),
+             (n.x_des_appuis(modele.parametres), a.YMin, z), AVANT, 40),
+        depuis("Vis du premier", "la première, depuis le bout", avec(un[0], 2, z), 1, a.YMin, GAUCHE, 60),
+        entraxe("Vis du premier", "de l’une à la suivante", avec(un[0], 2, z), avec(un[1], 2, z), 1, GAUCHE, 60),
+        depuis("Vis du second", "la première, depuis le bout", avec(deux[0], 2, z), 1, a.YMin, GAUCHE, 110)),
+        lots=("appuis 1", "appuis 2"),
+        loupe=Loupe((a.XMin + 60, a.YMin, z - 45), 260, FACADE, "Les deux bois contre la traverse, vus de la façade"))
 
 
 def _hauteurs_tasseau(b, y, loupe):
@@ -174,6 +229,43 @@ def _d_pente(modele):
         Cote("Pente", "longueur des tasseaux", (b.x0, y, b.pl.z_chassis), (b.x1, y, b.pl.z_chassis), AVANT, 34),
         *_hauteurs_tasseau(b, y, True)),
         loupe=Loupe((b.x0 + 60, y, b.pl.z_chassis + 20), 260, FACADE, "Le bout mince, vu de la façade"))
+
+
+def _logements_tasseau(b):
+    """Les vis d’un tasseau dans le châssis : (point sous la tête, dessus du bois)."""
+    vis = b.points("tasseaux", fixations.VIS_ACIER, "Tasseau de bac " + _B1 + "1")
+    return vis, tuple(avec(p, 2, b.pl.dessous_fond(p[0])) for p in vis)
+
+
+def _d_percer_tasseaux(modele):
+    b = _Bande1(modele)
+    tetes, dessus = _logements_tasseau(b)
+    sur = "Tasseau de bac " + _B1 + "1"
+    o, y = "Trous des vis", b.tasseaux[0]
+    logements = [round(p[2] - tete[2]) for p, tete in zip(dessus, tetes)]
+    noyee = "".join(f", puis un logement Ø {n.VIS_CHASSIS[2]} de {h} mm pour la tête {ou}"
+                    if h else f", puis une fraisure pour la tête {ou}"
+                    for h, ou in zip(logements, ("du premier", "du second")))
+    return Detail(trous=(Trou(o, sur, 6, dessus, SOUS, (
+        depuis(o, "le premier, " + BOUT_PIGNON, dessus[0], 0, b.x0, AVANT, 60),
+        depuis(o, "leur ligne, depuis un flanc du tasseau", dessus[0], 1, y, GAUCHE, 40, True)),
+        (entraxe(o, "du premier au second", dessus[0], dessus[1], 0, AVANT, 60),),
+        "de part en part" + noyee),),
+        loupe=Loupe((dessus[0][0] + 10, y + n.TASSEAU / 2, dessus[0][2]), 240, DESSUS, "Le premier trou, vu de dessus"))
+
+
+def _d_visser_tasseaux(modele):
+    b = _Bande1(modele)
+    tetes, dessus = _logements_tasseau(b)
+    x, y, z = tetes[0]
+    bord = b.boite("Poutre y1").XMin
+    z0 = b.pl.z_chassis
+    return Detail(cotes=(
+        Cote("Vis côté pignon technique", "du bord du châssis à son axe", (bord, y, z0), (x, y, z0), SOUS, 24, True),
+        depuis("Vis côté pignon technique", "depuis le bout du tasseau", (x, y, z0), 0, b.x0, AVANT, 60),
+        depuis("Vis côté fond de l’abri", "depuis le bout du tasseau", (tetes[1][0], y, z0), 0, b.x1, AVANT, 60)),
+        lots=("tasseaux",),
+        loupe=Loupe((x + 10, b.tasseaux[0], z0 + 5), 230, FACADE, "Le tasseau sur la traverse, vu de la façade"))
 
 
 # --- Le fond --------------------------------------------------------------------------
@@ -276,7 +368,7 @@ def _d_presenter_evacuation(modele):
 def _d_couper_membrane(modele):
     b = _Bande1(modele)
     z = b.dessus_fond(b.x0)
-    xa, xb, ya, yb = b.x0 - DEBORD, b.x1 + DEBORD, b.y0 - DEBORD, b.y1 + DEBORD
+    xa, xb, ya, yb = b.x0 - DEBORD_PIGNON, b.x1 + DEBORD, b.y0 - DEBORD, b.y1 + DEBORD
     return Detail(cotes=(Cote("Membrane", "longueur", (xa, ya, z), (xb, ya, z), AVANT, 34),
                          Cote("Membrane", "largeur", (xb, ya, z), (xb, yb, z), DROITE, 34)),
                   retouches=_membrane_a_plat(modele))
@@ -284,21 +376,51 @@ def _d_couper_membrane(modele):
 
 def _d_derouler_membrane(modele):
     b = _Bande1(modele)
-    z = b.dessus_fond(b.x1)
+    z = b.pl.dessus_rive(b.x1)
     coins = [(b.x0, b.y0, z), (b.x1, b.y0, z), (b.x1, b.y1, z), (b.x0, b.y1, z)]
     return Detail(cotes=(
-        Cote("Membrane", "débord côté façade", (b.x0 + 700, b.y0 - DEBORD, z), (b.x0 + 700, b.y0, z)),
-        Cote("Membrane", "débord côté arrière", (b.x0 + 700, b.y1, z), (b.x0 + 700, b.y1 + DEBORD, z)),
-        Cote("Membrane", "débord au bout côté pignon technique", (b.x0 - DEBORD, b.y0 + 500, z),
+        Cote("Membrane", "débord côté façade, le même côté arrière", (b.x1 - 60, b.y0 - DEBORD, z),
+             (b.x1 - 60, b.y0, z), GAUCHE, 40, True),
+        Cote("Membrane", "débord au bout côté pignon technique", (b.x0 - DEBORD_PIGNON, b.y0 + 500, z),
              (b.x0, b.y0 + 500, z)),
-        Cote("Membrane", "débord au bout côté fond de l’abri", (b.x1, b.y0 + 500, z),
-             (b.x1 + DEBORD, b.y0 + 500, z))),
-        axes=tuple(zip(coins, coins[1:] + coins[:1])), retouches=_membrane_a_plat(modele))
+        Cote("Membrane", "débord au bout côté fond de l’abri", (b.x1, b.y0 + 30, z),
+             (b.x1 + DEBORD, b.y0 + 30, z), SUR, 20, True)),
+        loupe=Loupe((b.x1 - 10, b.y0 + 5, z), 330, DESSUS, "Le coin côté façade et fond de l’abri"),
+        axes=tuple(zip(coins, coins[1:] + coins[:1])), retouches=_membrane_a_plat(modele, True))
+
+
+X_COUPE = 420  # du bout pignon, où l’image coupe le bac
+
+
+def _d_relever_membrane(modele):
+    b = _Bande1(modele)
+    x = b.x0 + X_COUPE
+    z = b.pl.dessus_rive(x)
+    yi = b.y0 + b.r + n.MEMBRANE
+    return Detail(cotes=(
+        Cote("Membrane", "ce qui monte contre la rive", (x, yi, b.pl.dessus_membrane(x)), (x, yi, z), DROITE, 60, True),
+        Cote("Membrane", "ce qui couvre son dessus", (x, b.y0, z), (x, b.y0 + b.r, z), SUR, 40, True)),
+        retouches=_coupe(modele, x),
+        loupe=Loupe((x, b.y0 + 45, z - 15), 220, PIGNON, "La coupe : la membrane passe par-dessus la rive"))
+
+
+def _d_agrafer_membrane(modele):
+    b = _Bande1(modele)
+    agrafes = b.points("agrafes", fixations.AGRAFE, "Membrane de bac " + _B1 + "1")
+    longue = [p for p in agrafes if abs(p[1] - b.y0 - n.AGRAFE[0]) < 1]
+    bout = [p for p in agrafes if abs(p[0] - b.x1 + n.AGRAFE[0]) < 1]
+    return Detail(cotes=(
+        depuis("Agrafes", "la première, " + BOUT_PIGNON, longue[0], 0, b.x0, AVANT, 34, True),
+        entraxe("Agrafes", "de l’une à la suivante", longue[2], longue[3], 0, AVANT, 34),
+        depuis("Agrafes", "leur ligne, depuis le bord extérieur de la rive", longue[0], 1, b.y0, GAUCHE, 40, True),
+        entraxe("Agrafes", "de l’une à la suivante, sur les rives de bout", bout[2], bout[3], 1, DROITE, 34)),
+        lots=("agrafes",), retouches=_membrane_entiere(modele),
+        loupe=Loupe((b.x0 + 70, b.y0 + 30, b.pl.dessus_rive(b.x0)), 300))
 
 
 def _d_inciser_membrane(modele):
     b = _Bande1(modele)
-    z = b.dessus_fond(b.ev.x)
+    z = b.pl.dessus_membrane(b.ev.x)
     rayon = n.EVACUATION_PERCAGE / 2
     k = rayon * 0.7071
     centre = (b.ev.x, b.ev.y, z)
@@ -308,9 +430,8 @@ def _d_inciser_membrane(modele):
         Cote("Croix", "longueur de chaque entaille", (b.ev.x - k, b.ev.y - k, z), (b.ev.x + k, b.ev.y + k, z),
              loupe=True)),
         axes=(((b.ev.x - k, b.ev.y - k, z), (b.ev.x + k, b.ev.y + k, z)),
-              ((b.ev.x - k, b.ev.y + k, z), (b.ev.x + k, b.ev.y - k, z)),
-              ((b.x0, b.y0, z), (b.x0, b.y1, z)), ((b.x0, b.y0, z), (b.x1, b.y0, z))),
-        retouches=_membrane_a_plat(modele), loupe=Loupe(centre, 200))
+              ((b.ev.x - k, b.ev.y + k, z), (b.ev.x + k, b.ev.y - k, z))),
+        retouches=_membrane_entiere(modele), loupe=Loupe(centre, 200))
 
 
 def _d_serrer_evacuation(modele):
@@ -333,7 +454,7 @@ def _d_serrer_evacuation(modele):
 
 def _d_couper_rives(modele):
     b = _Bande1(modele)
-    zb, zh = b.pl.dessus_rive(b.x0), b.pl.dessus_rive(b.x1)
+    zb, zh = b.pl.dessus_bois_rive(b.x0), b.pl.dessus_bois_rive(b.x1)
     return Detail(cotes=(
         Cote("Rive longue", "longueur", (b.x0, b.y0, zb), (b.x1, b.y0, zb), AVANT, 34),
         Cote("Rive de bout", "longueur, entre les deux rives longues", (b.x1 - b.r, b.y0 + b.r, zh),
@@ -362,7 +483,7 @@ def _trous_rives(b, diametre, fait):
 def _d_percer_rives(modele):
     b = _Bande1(modele)
     return Detail(trous=_trous_rives(b, 3, "de part en part"),
-                  loupe=Loupe((b.x0 + 130, b.y0 + 55, b.pl.dessus_rive(b.x0)), 460))
+                  loupe=Loupe((b.x0 + 130, b.y0 + 55, b.pl.dessus_bois_rive(b.x0)), 460))
 
 
 def _d_visser_rives(modele):
@@ -373,16 +494,8 @@ def _d_visser_rives(modele):
         depuis("Rives longues", "la première vis, " + BOUT_PIGNON, longue[0], 0, b.x0, AVANT, 34),
         entraxe("Rives longues", "d’une vis à la suivante", longue[2], longue[3], 0, AVANT, 34),
         entraxe("Rives de bout", "d’une vis à la suivante", bout[1], bout[2], 1, GAUCHE, 34),
-        Cote("Rives de bout", "longueur, entre les deux rives longues", (b.x1, b.y0 + b.r, b.pl.dessus_rive(b.x1)),
-             (b.x1, b.y1 - b.r, b.pl.dessus_rive(b.x1)), DROITE, 34)), lots=("rives",))
-
-
-def _d_relever_membrane(modele):
-    b = _Bande1(modele)
-    x = b.x0 + 300
-    y = b.y1 - b.r - n.MEMBRANE
-    return Detail(cotes=(Cote("Membrane", "hauteur du relevé, jusqu’au dessus des rives",
-                              (x, y, b.pl.dessus_membrane(x)), (x, y, b.pl.dessus_rive(x)), DROITE, 120),))
+        Cote("Rives de bout", "longueur, entre les deux rives longues", (b.x1, b.y0 + b.r, b.pl.dessus_bois_rive(b.x1)),
+             (b.x1, b.y1 - b.r, b.pl.dessus_bois_rive(b.x1)), DROITE, 34)), lots=("rives",))
 
 
 def _d_essai_eau(modele):
@@ -408,9 +521,10 @@ def _hauteurs_cale(b, xa, xb, y, loupe=False):
 
 def _d_couper_cales_ext(modele):
     b = _Bande1(modele)
-    xb = b.x0 + n.CALE_PALIER["extérieur"]
+    xa = b.x0 - n.CALE_DEPASSE
+    xb = xa + n.CALE_PALIER["extérieur"]
     z = b.pl.assise_palier
-    return Detail(cotes=(*_hauteurs_cale(b, b.x0, xb, b.y0),
+    return Detail(cotes=(*_hauteurs_cale(b, xa, xb, b.y0),
                          Cote("Cale", "largeur, celle de la rive", (b.x0 + 40, b.y0, z), (b.x0 + 40, b.y0 + b.r, z),
                               GAUCHE, 130, True)),
                   loupe=Loupe((b.x0 + 55, b.y0 + b.r / 2, z), 200, DESSUS, "La cale, vue de dessus"))
@@ -418,6 +532,7 @@ def _d_couper_cales_ext(modele):
 
 def _d_percer_cales_ext(modele):
     b = _Bande1(modele)
+    xa = b.x0 - n.CALE_DEPASSE
     vis = b.points("cales extérieur", _VIS_100, _CALE_EXT)
     paliers = tuple(avec(p, 2, b.pl.assise_palier) for p in b.points("paliers extérieurs", _VIS_100,
                                                                       "Palier extérieur 1"))
@@ -425,12 +540,12 @@ def _d_percer_cales_ext(modele):
     logement, avant_trou = "Logements des têtes", "Avant-trous du palier"
     return Detail(trous=(
         Trou(logement, _CALE_EXT, 14, vis, SOUS, (
-            depuis(logement, "le premier, " + BOUT_PIGNON, vis[0], 0, b.x0, AVANT, 100),
+            depuis(logement, "le premier, " + BOUT_PIGNON, vis[0], 0, xa, AVANT, 100),
             depuis(logement, "leur ligne, depuis le bord extérieur", vis[0], 1, b.y0, GAUCHE, 180)),
             (entraxe(logement, "du premier au second", vis[0], vis[1], 0, AVANT, 100),),
             f"{n.CALE_VIS_NOYEE['extérieur']} mm de profondeur, puis Ø 4 de part en part"),
         Trou(avant_trou, _CALE_EXT, 4, paliers, SOUS, (
-            depuis(avant_trou, "le premier, " + BOUT_PIGNON, paliers[0], 0, b.x0, DERRIERE, 95),
+            depuis(avant_trou, "le premier, " + BOUT_PIGNON, paliers[0], 0, xa, DERRIERE, 95),
             depuis(avant_trou, "leur ligne, depuis le bord extérieur", paliers[1], 1, b.y0, DROITE, 180)),
             (entraxe(avant_trou, "du premier au second", paliers[0], paliers[1], 0, DERRIERE, 95),),
             "de part en part")))
@@ -438,12 +553,13 @@ def _d_percer_cales_ext(modele):
 
 def _d_visser_cales_ext(modele):
     b = _Bande1(modele)
-    xb = b.x0 + n.CALE_PALIER["extérieur"]
+    xa = b.x0 - n.CALE_DEPASSE
+    xb = xa + n.CALE_PALIER["extérieur"]
     z = b.pl.assise_palier
     vis = [avec(p, 2, z) for p in b.points("cales extérieur", _VIS_100, _CALE_EXT)]
     return Detail(cotes=(
-        Cote("Cale", "longueur, son bout au ras de celui de la rive", (b.x0, b.y0, z), (xb, b.y0, z), SOUS, 190),
-        depuis("Vis", "la première, " + BOUT_PIGNON, vis[0], 0, b.x0, SUR, 40),
+        Cote("Cale", "ce qu’elle dépasse du bout de la rive", (xa, b.y0, z), (b.x0, b.y0, z), SOUS, 190),
+        depuis("Vis", "la première, " + BOUT_PIGNON, vis[0], 0, xa, SUR, 40),
         entraxe("Vis", "de la première à la seconde", vis[0], vis[1], 0, SUR, 40)), lots=("cales extérieur",))
 
 
@@ -770,6 +886,24 @@ def _d_essai_moteur(modele):
              (x, r2.YMin, t.ZMax), DROITE, 60),), lots_poses=("pattes du moteur",))
 
 
+_CAPOT_MOTEUR = "Capot du motoréducteur 1"
+
+
+def _d_capot_moteur(modele):
+    b = _Bande1(modele)
+    c = b.boite(_CAPOT_MOTEUR)
+    boulons = b.points("pattes du moteur", "INOX-TH-M6x20", _MOTEUR)
+    return Detail(cotes=(
+        Cote("Capot", "longueur", (c.XMin, c.YMax, c.ZMin), (c.XMax, c.YMax, c.ZMin), SOUS, 40),
+        Cote("Capot", "hauteur", (c.XMax, c.YMax, c.ZMin), (c.XMax, c.YMax, c.ZMax), DROITE, 40),
+        entraxe("Boulons", "d’une patte à l’autre", boulons[0], boulons[1], 0, AVANT, 40, True)),
+        # Les deux vis retirées puis remises : leur tête, sous le petit fond.
+        formes=tuple(Part.makeCylinder(5.8, 4, V(p[0], p[1], c.ZMin - 4)) for p in boulons),
+        lots_poses=("pattes du moteur",),
+        loupe=Loupe((boulons[0][0] + 25, c.Center.y - 20, c.ZMin), 280, SOUS_LE_MOTEUR,
+                    "Dessous : les boulons des pattes le tiennent"))
+
+
 # --- Les racleurs ------------------------------------------------------------------------------------------
 
 _RACLEUR = "Racleur bande 1 1"
@@ -805,8 +939,24 @@ def _trous_lame(b, fait, loupe=True):
 def _d_percer_racleur(modele):
     b = _Bande1(modele)
     r = b.boite(_RACLEUR)
-    return Detail(trous=_trous_lame(b, "de part en part, lame et cornière ensemble"),
+    return Detail(trous=_trous_lame(b, "de part en part"),
                   loupe=Loupe((r.XMin, r.YMin + 75, r.ZMin + 22), 270))
+
+
+def _d_percer_ressorts(modele):
+    _, corniere = _parties_racleur(modele)
+    b = _Bande1(modele)
+    c = corniere.BoundBox
+    trous = tuple(e.point for e in b.lots["ressorts"] if e.forme is not None and e.sur == _RACLEUR)
+    trous = tuple(avec(p, 2, c.ZMin + n.CORNIERE[1]) for p in trous)
+    o = "Trous des ressorts"
+    return Detail(trous=(Trou(o, _RACLEUR, 5, trous, SOUS, (
+        depuis(o, "leur centre, depuis le bout", trous[0], 1, c.YMin, DROITE, 60, True),
+        depuis(o, "leur centre, depuis le bord de l’aile", trous[0], 0, c.XMax, SUR, 40, True)),
+        (entraxe(o, "d’un trou à l’autre", trous[0], trous[1], 1, GAUCHE, 40),),
+        profondeur="de part en part, dans une seule aile", loupe=True),),
+        retouches={"Racleur": lambda p: corniere},
+        loupe=Loupe((c.Center.x, c.YMin + 32, c.ZMax), 250, DESSUS, "Un bout de la cornière, vu de dessus"))
 
 
 def _d_boulonner_lame(modele):
@@ -816,7 +966,11 @@ def _d_boulonner_lame(modele):
     return Detail(cotes=(
         Cote("Racleur", "longueur", (r.XMin, r.YMin, r.ZMin), (r.XMin, r.YMax, r.ZMin), SOUS, 40),
         depuis("Boulons", "le premier, depuis le bout", ecrous[0], 1, r.YMin, SUR, 60),
-        entraxe("Boulons", "d’un boulon au suivant", ecrous[2], ecrous[3], 1, SUR, 60)), lots=("lames",))
+        entraxe("Boulons", "d’un boulon au suivant", ecrous[2], ecrous[3], 1, SUR, 60),
+        Cote("Cornière", "du bas de la lame à son dessous", (r.XMin, r.YMin, r.ZMin),
+             (r.XMin, r.YMin, r.ZMin + n.CORNIERE_BAS), GAUCHE, 30, True)),
+        lots=("lames",), loupe=Loupe((b.pl.x_lame + 15, r.YMin, r.ZMin + 35), 260, FACADE,
+                                     "Le racleur vu par son bout, la bande à droite"))
 
 
 def _d_boulonner_charnieres(modele):
@@ -854,7 +1008,7 @@ def _d_accrocher_ressorts(modele):
     haut = b.pl.dessus_rive(vis[0])
     return Detail(cotes=(
         depuis("Vis du ressort", "depuis le bout de la rive longue", flanc, 0, b.x0, AVANT, 70),
-        Cote("Ressort", "longueur tendue, d’un crochet à l’autre", ressort.point, vis, DERRIERE, 70),
+        Cote("Ressort", "longueur tendue, du trou de la cornière à la vis", ressort.point, vis, DERRIERE, 70),
         depuis("Vis du ressort", "sous le dessus de la rive longue", flanc, 2, haut, DROITE, 60, True)),
         lots=("ressorts",), lots_poses=("charnières",),
         loupe=Loupe((vis[0] - 40, b.y0 + b.r, haut), 260, ARRIERE, "La rive longue, vue de l’intérieur"))
@@ -864,7 +1018,7 @@ def _d_regler_racleur(modele):
     b = _Bande1(modele)
     r = b.boite(_RACLEUR)
     t = b.boite("Bande du tapis " + _B1 + "1")
-    x = r.XMax
+    x = b.pl.x_lame
     return Detail(cotes=(
         Cote("Lame", "ce qu’elle dépasse de la bande, des deux côtés", (x, r.YMin, r.ZMax), (x, t.YMin, r.ZMax),
              GAUCHE, 110),), lots_poses=("ressorts", "charnières"))
@@ -920,6 +1074,7 @@ def _cotes_tapis(modele: Modele) -> dict[str, object]:
     rives = sorted(p.longueur_mm for p in pieces(modele, _RIVES_B1))
     exterieur = pieces(modele, ("Rouleau extérieur ",))[0]
     racleur = pieces(modele, ("Racleur " + _B1,))[0]
+    capot = b.boite(_CAPOT_MOTEUR)
     largeur = section_largeur(fond.section)
     chute = round(n.PENTE * tasseau.longueur_mm)
     morceaux = [round(w - u) for u, w in n.panneaux_du_fond(fond.longueur_mm)]
@@ -969,6 +1124,18 @@ def _cotes_tapis(modele: Modele) -> dict[str, object]:
         "membrane_largeur": section_largeur(membrane.section),
         "membrane_long": membrane.longueur_mm,
         "debord": DEBORD,
+        "appui_long": round(b.boite(_APPUI_1).YLength),
+        "appui_creux": n.APPUI_LOGEMENT[0],
+        "appui_noyee": n.APPUI[0] - n.VIS_CHASSIS[1],
+        "debord_pignon": DEBORD_PIGNON,
+        "retombee": n.RIVE[1] + n.FOND,
+        "agrafe_pas": n.AGRAFE[2],
+        "agrafe_bord": n.AGRAFE[0],
+        "vis_chassis_bois": n.VIS_CHASSIS[1],
+        "logement": n.VIS_CHASSIS[2],
+        "corniere_bas": n.CORNIERE_BAS,
+        "capot_moteur": " × ".join(str(round(v)) for v in (capot.XLength, capot.YMax - capot.YMin, capot.ZLength)),
+        "capot_moteur_fond": mm(capot.XMax - pl.x_exterieur + n.MOTEUR_CARTER[0] / 2),
         "rive": b.r,
         "rive_haut": n.RIVE[1],
         "rive_long": rives[-1],
@@ -977,8 +1144,9 @@ def _cotes_tapis(modele: Modele) -> dict[str, object]:
         "cale_fond_pose": cale_fond_pose,
         "cale_fond_percage": cale_fond_percage,
         "cale_ext_long": n.CALE_PALIER["extérieur"],
-        "cale_ext_haut": mm(pl.assise_palier - pl.dessus_rive(b.x0)),
-        "cale_ext_bas": mm(pl.assise_palier - pl.dessus_rive(b.x0 + n.CALE_PALIER["extérieur"])),
+        "cale_ext_haut": mm(pl.assise_palier - pl.dessus_rive(b.x0 - n.CALE_DEPASSE)),
+        "cale_depasse": n.CALE_DEPASSE,
+        "cale_ext_bas": mm(pl.assise_palier - pl.dessus_rive(b.x0 - n.CALE_DEPASSE + n.CALE_PALIER["extérieur"])),
         "cale_noyee": n.CALE_VIS_NOYEE["extérieur"],
         "bande_long": _nombre(bande.longueur_mm / 1000).replace(".", ","),
         "bande_largeur": section_largeur(bande.section),
@@ -1015,12 +1183,14 @@ _EVACUATION_B1 = ("Évacuation de bac " + _B1,)
 _BANDE_B1 = ("Bande du tapis " + _B1,)
 _ROULEAU_FOND_B1 = ("Rouleau du fond " + _B1,)
 _CHASSIS = ("Poutre y1", "Poutre y2", "Traverse x1 travée 1", "Traverse x2 travée 1", "Traverse x3 travée 1")
+_APPUIS = ("Appui des tasseaux ",)
 _BAC_B1 = _MEMBRANE_B1 + _RIVES_B1
 _FOND_DE_BANDE = (_RIVE_LONGUE, _RIVE_FOND, "Cale de palier bande 1 1?")
 _BOUT_MOTEUR = ("Rouleau extérieur 1", "Palier extérieur 2", "Cale de palier extérieur 2",
                 "Rive de bac bande 2 ", "Bande du tapis bande 2 ")
 
 _TX25 = "Visseuse et embout TX25"
+_PZ3 = "Visseuse à petite vitesse et embout Pozidriv n° 3"
 _TX20 = "Visseuse et embout TX20"
 _METRE = "Mètre ruban et crayon"
 
@@ -1042,6 +1212,45 @@ TAPIS = Guide(
     ),
     sous_etapes=(
         # --- Les tasseaux
+        SousEtape(
+            partie="L’appui des tasseaux", operation="couper", pose=False,
+            titre="Couper et creuser les appuis",
+            consignes=(
+                "Côté fond de l’abri, la lisse basse couvre la dernière traverse du châssis : les tasseaux "
+                "s’arrêtent juste avant elle. Deux bois vissés contre cette traverse porteront leur bout.",
+                "Par travée du châssis, couper dans le 45×95 deux longueurs de {appui_long} mm.",
+                "Dans la première seulement, creuser à chaque bout deux logements Ø {appui_creux} : les têtes des "
+                "boulons de la traverse s’y noient.",
+            ),
+            pieces=("Appui des tasseaux ",),
+            outils=("Scie à onglet ou scie circulaire", "Perceuse et mèche plate à bois Ø 30", _METRE),
+            reglage="Présentée contre la traverse, la première longueur la touche partout.",
+            vue=Vue(montrees=(_APPUI_1,), direction=FOND),
+            detail=_d_percer_appuis,
+        ),
+        SousEtape(
+            partie="L’appui des tasseaux", operation="fixer",
+            titre="Visser les appuis contre la traverse",
+            consignes=(
+                "Serrer la première longueur contre la face intérieure de la dernière traverse, son dessus au "
+                "ras de celui de l’acier. La percer à Ø 6, agrandir l’entrée au Ø {logement} sur {appui_noyee} mm, "
+                "et la visser dans l’acier.",
+                "Visser la seconde longueur contre la première, dessus au ras aussi, ses vis décalées de celles "
+                "du premier rang.",
+            ),
+            pieces=("Appui des tasseaux ",),
+            quincaillerie=(
+                Quincaillerie("Vis autoperceuse bois sur acier 5,5×60, du premier bois dans la traverse",
+                              fixations.VIS_ACIER, vis_des_appuis(1)),
+                Quincaillerie("Vis inox A2 5×60, du second bois dans le premier", _VIS_60, vis_des_appuis(2)),
+            ),
+            outils=(_PZ3 + ", puis embout TX25", "Serre-joints",
+                    "Perceuse, foret à bois Ø 6 et mèche à bois Ø 12"),
+            reglage="Une règle posée à cheval sur l’acier et sur les deux bois les touche tous les trois.",
+            vue=Vue(montrees=(_APPUI_1, _APPUI_2), contexte=("Poutre y2", "Traverse x3 travée 1"), cadre=(_APPUI_1, _APPUI_2), marge=160,
+                    direction=DESSUS),
+            detail=_d_visser_appuis,
+        ),
         SousEtape(
             partie="Les tasseaux", operation="tracer", pose=False,
             titre="Tracer la pente des tasseaux",
@@ -1075,19 +1284,36 @@ TAPIS = Guide(
             detail=_d_scier_tasseaux,
         ),
         SousEtape(
+            partie="Les tasseaux", operation="percer", pose=False,
+            titre="Percer les tasseaux",
+            consignes=(
+                "Chaque tasseau se visse au châssis par deux vis : une sur la première traverse, côté pignon "
+                "technique, une sur la dernière qui passe sous lui. Marquer les deux trous, au milieu de sa largeur.",
+                "Percer à Ø 6 de part en part, puis agrandir le haut du trou au Ø {logement} à la profondeur "
+                "dite sur l’image : il doit rester {vis_chassis_bois} mm de bois au plus sous la tête, pour que "
+                "la pointe traverse l’acier.",
+            ),
+            pieces=("Tasseau de bac ",),
+            outils=("Perceuse, foret à bois Ø 6 et mèche à bois Ø 12", "Ruban adhésif sur la mèche", _METRE),
+            reglage="La tête de la vis disparaît dans son logement : rien ne dépasse du dessus du tasseau.",
+            vue=Vue(montrees=("Tasseau de bac bande 1 1",), direction=DESSUS),
+            detail=_d_percer_tasseaux,
+        ),
+        SousEtape(
             partie="Les tasseaux", operation="poser",
             titre="Poser les tasseaux sur le châssis",
             consignes=(
                 "Poser à plat les {tasseaux} tasseaux de la bande, dans le sens de la bande, le bout mince "
                 "côté pignon technique.",
-                "Les espacer de {entraxe} mm d’axe en axe ; le dernier touche la lisse d’appui.",
+                "Les espacer de {entraxe} mm d’axe en axe ; le dernier touche la lisse d’appui. Leur bout haut "
+                "repose sur l’appui, côté fond de l’abri.",
                 "Ils sortent de l’abri par le passage du pignon et dépassent le châssis de "
                 "{porte_a_faux} mm : c’est là que le bac se vide, au-dessus de la console.",
             ),
             pieces=("Tasseau de bac ",),
             outils=(_METRE,),
             reglage="Les bouts minces sont alignés : une règle posée contre eux les touche tous.",
-            vue=Vue(montrees=_TASSEAUX_B1, contexte=_LISSES + _CHASSIS, cadre=_TASSEAUX_B1, marge=60,
+            vue=Vue(montrees=_TASSEAUX_B1, contexte=_LISSES + _CHASSIS + _APPUIS, cadre=_TASSEAUX_B1, marge=60,
                     direction=DESSUS),
             detail=_d_poser_tasseaux,
         ),
@@ -1105,8 +1331,26 @@ TAPIS = Guide(
                 "Pente de 2 % vers le pignon technique : 20 mm de jour sous le bout de la règle de 1 m ; sur "
                 "toute la longueur, le bout côté pignon est {chute} mm plus bas que celui du fond."
             ),
-            vue=Vue(montrees=_TASSEAUX_B1, contexte=_CHASSIS, cadre=_TASSEAUX_B1, marge=40),
+            vue=Vue(montrees=_TASSEAUX_B1, contexte=_CHASSIS + _APPUIS, cadre=_TASSEAUX_B1, marge=40),
             detail=_d_pente,
+        ),
+        SousEtape(
+            partie="Les tasseaux", operation="fixer", pose=False,
+            titre="Visser les tasseaux au châssis",
+            consignes=(
+                "La pente vérifiée, visser chaque tasseau par ses deux trous dans les traverses d’acier du "
+                "châssis. Ces vis percent elles-mêmes l’acier : appuyer fort, à petite vitesse, jusqu’à ce que "
+                "la pointe passe.",
+                "Reculer d’un tour si la vis force, et ne pas la serrer au-delà du contact : le filet "
+                "s’arracherait dans la tôle.",
+            ),
+            pieces=("Tasseau de bac ",),
+            quincaillerie=(Quincaillerie("Vis autoperceuse bois sur acier 5,5×60, deux par tasseau",
+                                         fixations.VIS_ACIER, fois(2, _n("Tasseau de bac"))),),
+            outils=(_PZ3,),
+            reglage="Aucun tasseau ne bouge quand on le pousse du pied, et la pente n’a pas changé.",
+            vue=Vue(montrees=_TASSEAUX_B1, contexte=_CHASSIS + _APPUIS, cadre=_TASSEAUX_B1, marge=60, direction=DESSUS),
+            detail=_d_visser_tasseaux,
         ),
         # --- Le fond
         SousEtape(
@@ -1191,9 +1435,8 @@ TAPIS = Guide(
             vue=Vue(montrees=_FOND_B1, direction=DESSUS),
             detail=_d_visser_fond,
         ),
-        # --- L’évacuation et la membrane
         SousEtape(
-            partie="La membrane et l’évacuation", operation="présenter", pose=False,
+            partie="Le fond", operation="présenter", pose=False,
             titre="Présenter l’évacuation",
             consignes=(
                 "Descendre le passe-paroi dans le trou par le dessus, sa collerette dans son logement : son "
@@ -1209,12 +1452,60 @@ TAPIS = Guide(
             vue=Vue(montrees=_EVACUATION_B1, contexte=_FOND_B1 + _TASSEAUX_B1, cadre=_EVACUATION_B1, marge=110),
             detail=_d_presenter_evacuation,
         ),
+        # --- Les rives
+        SousEtape(
+            partie="Les rives", operation="couper", pose=False,
+            titre="Couper les rives",
+            consignes=(
+                "Par bande, couper dans le 27×40 deux rives longues de {rive_long} mm et deux rives de bout de "
+                "{rive_court} mm. Une rive longue peut se faire en deux morceaux bout à bout.",
+            ),
+            pieces=("Rive de bac ",),
+            outils=("Scie à onglet ou scie égoïne", _METRE, "Équerre"),
+            reglage="Les deux rives longues ont la même longueur, à 1 mm près ; les deux rives de bout aussi.",
+            vue=Vue(montrees=_RIVES_B1, direction=DESSUS),
+            detail=_d_couper_rives,
+        ),
+        SousEtape(
+            partie="Les rives", operation="percer", pose=False,
+            titre="Percer les rives",
+            consignes=(
+                "Tracer une ligne au milieu de la face de {rive} mm de chaque rive, puis une marque à "
+                "{vis_rive_bout} mm d’un bout, une tous les {vis_pas} mm, et la dernière à {vis_rive_bout} mm de "
+                "l’autre bout.",
+                "Percer chaque marque à Ø 3, d’aplomb : sans avant-trou, une rive aussi étroite se fend.",
+            ),
+            pieces=("Rive de bac ",),
+            outils=("Perceuse et foret à bois Ø 3", _METRE),
+            reglage="Les trous ressortent au milieu de l’autre face, à 2 mm près.",
+            vue=Vue(montrees=_RIVES_B1, direction=DESSUS),
+            detail=_d_percer_rives,
+        ),
+        SousEtape(
+            partie="Les rives", operation="fixer",
+            titre="Visser les rives",
+            consignes=(
+                "Poser les rives sur le fond, au ras de ses bords : les deux longues le long de la bande, les "
+                "deux de bout entre elles.",
+                "Les visser par leurs avant-trous dans le fond et les tasseaux, les têtes au ras du bois : la "
+                "membrane passera par-dessus.",
+            ),
+            pieces=("Rive de bac ",),
+            quincaillerie=(Quincaillerie("Vis inox A2 5×60, par les trous des rives", _VIS_60, VIS_RIVES),),
+            outils=(_TX25,),
+            reglage="Chaque rive touche le fond sur toute sa longueur : une feuille de papier ne passe pas "
+                    "dessous.",
+            vue=Vue(montrees=_RIVES_B1, contexte=_FOND_B1, direction=DESSUS),
+            detail=_d_visser_rives,
+        ),
+        # --- La membrane, par-dessus les rives, et l’évacuation
         SousEtape(
             partie="La membrane et l’évacuation", operation="couper", pose=False,
             titre="Couper la membrane",
             consignes=(
                 "Dérouler l’EPDM au sol, sur une surface propre, et y couper une pièce de {membrane_largeur} × "
-                "{membrane_long} mm par bande : le fond, plus {debord} mm de chaque côté.",
+                "{membrane_long} mm par bande : le bac, plus {debord} mm de chaque côté, et "
+                "{debord_pignon} mm au bout côté pignon technique.",
             ),
             pieces=("Membrane de bac ",),
             outils=("Ciseaux ou cutter", "Règle de 2 m", _METRE),
@@ -1224,18 +1515,56 @@ TAPIS = Guide(
         ),
         SousEtape(
             partie="La membrane et l’évacuation", operation="poser",
-            titre="Dérouler la membrane sur le fond",
+            titre="Dérouler la membrane par-dessus les rives",
             consignes=(
-                "Balayer le fond, puis y poser la membrane sans la tendre. Le trait en tirets est le bord du "
-                "fond, dessous.",
-                "La centrer : elle dépasse de {debord} mm des quatre côtés, de quoi passer sous les rives et "
-                "remonter contre elles.",
+                "Balayer le bac, abattre d’un coup de papier de verre l’arête du dessus des rives, puis poser la "
+                "membrane à plat par-dessus. Les tirets sont le bord du bac, dessous.",
+                "La centrer : elle dépasse de {debord} mm de trois côtés, et de {debord_pignon} mm au bout côté "
+                "pignon technique.",
             ),
             pieces=("Membrane de bac ",),
-            outils=("Balai", "Mètre ruban"),
-            reglage="Le même débord des quatre côtés, à 5 mm près, et aucun pli au point bas.",
-            vue=Vue(montrees=_MEMBRANE_B1, contexte=_FOND_B1, direction=DESSUS),
+            outils=("Balai", "Papier de verre", "Mètre ruban"),
+            reglage="Les débords sont ceux de l’image, à 5 mm près.",
+            vue=Vue(montrees=_MEMBRANE_B1, contexte=_FOND_B1 + _RIVES_B1, direction=DESSUS),
             detail=_d_derouler_membrane,
+        ),
+        SousEtape(
+            partie="La membrane et l’évacuation", operation="poser", pose=False,
+            titre="Plaquer la membrane dans le bac",
+            consignes=(
+                "Pousser la membrane au fond du bac, bien à plat, puis la plaquer contre la face intérieure des "
+                "rives et la rabattre sur leur dessus : le bois est couvert, il ne verra jamais l’eau.",
+                "Dans les angles, plier l’excédent en portefeuille, sans jamais couper : une coupe fuirait.",
+                "Au bout côté pignon technique, la laisser retomber de {retombee} mm devant la rive et le bord du "
+                "fond. L’image montre le bac coupé en travers.",
+            ),
+            pieces=("Membrane de bac ",),
+            outils=("Roulette ou chiffon sec",),
+            reglage="La membrane touche le fond et les rives partout : aucun vide derrière elle, aucun pli au "
+                    "point bas.",
+            vue=Vue(montrees=_MEMBRANE_B1,
+                    contexte=_FOND_B1 + (_RIVE_LONGUE, "Rive de bac bande 1 2") + _TASSEAUX_B1, cadre=_EVACUATION_B1,
+                    marge=900),
+            detail=_d_relever_membrane,
+        ),
+        SousEtape(
+            partie="La membrane et l’évacuation", operation="fixer", pose=False,
+            titre="Agrafer la membrane sur les rives",
+            consignes=(
+                "Agrafer la membrane sur le dessus des rives, tous les {agrafe_pas} mm, à {agrafe_bord} mm de leur "
+                "bord extérieur. Commencer au milieu de chaque côté et finir par les angles.",
+                "Jamais d’agrafe dans le bac, sur le fond ou contre la face intérieure d’une rive : chaque trou y "
+                "fuirait. Sur le dessus des rives, l’eau ne monte pas.",
+                "Araser au cutter ce qui dépasse du bord extérieur, sauf au bout côté pignon technique.",
+            ),
+            pieces=("Membrane de bac ",),
+            quincaillerie=(Quincaillerie("Agrafe inox à fil plat, pattes de 10 mm", fixations.AGRAFE,
+                                         AGRAFES),),
+            outils=("Agrafeuse pour agrafes n° 140", "Cutter", _METRE),
+            reglage="Les agrafes sont à plat, sans couper la membrane, et elle ne se décolle pas quand on la tire "
+                    "à la main.",
+            vue=Vue(montrees=_MEMBRANE_B1, contexte=_RIVES_B1, direction=DESSUS),
+            detail=_d_agrafer_membrane,
         ),
         SousEtape(
             partie="La membrane et l’évacuation", operation="couper", pose=False,
@@ -1276,68 +1605,8 @@ TAPIS = Guide(
                     cadre=_EVACUATION_B1, marge=1400),
             detail=_d_serrer_evacuation,
         ),
-        # --- Les rives
         SousEtape(
-            partie="Les rives", operation="couper", pose=False,
-            titre="Couper les rives",
-            consignes=(
-                "Par bande, couper dans le 27×40 deux rives longues de {rive_long} mm et deux rives de bout de "
-                "{rive_court} mm. Une rive longue peut se faire en deux morceaux bout à bout.",
-            ),
-            pieces=("Rive de bac ",),
-            outils=("Scie à onglet ou scie égoïne", _METRE, "Équerre"),
-            reglage="Les deux rives longues ont la même longueur, à 1 mm près ; les deux rives de bout aussi.",
-            vue=Vue(montrees=_RIVES_B1, direction=DESSUS),
-            detail=_d_couper_rives,
-        ),
-        SousEtape(
-            partie="Les rives", operation="percer", pose=False,
-            titre="Percer les rives",
-            consignes=(
-                "Tracer une ligne au milieu de la face de {rive} mm de chaque rive, puis une marque à "
-                "{vis_rive_bout} mm d’un bout, une tous les {vis_pas} mm, et la dernière à {vis_rive_bout} mm de "
-                "l’autre bout.",
-                "Percer chaque marque à Ø 3, d’aplomb : sans avant-trou, une rive aussi étroite se fend.",
-            ),
-            pieces=("Rive de bac ",),
-            outils=("Perceuse et foret à bois Ø 3", _METRE),
-            reglage="Les trous ressortent au milieu de l’autre face, à 2 mm près.",
-            vue=Vue(montrees=_RIVES_B1, direction=DESSUS),
-            detail=_d_percer_rives,
-        ),
-        SousEtape(
-            partie="Les rives", operation="fixer",
-            titre="Visser les rives",
-            consignes=(
-                "Poser les rives sur la membrane, au ras des bords du fond : les deux longues le long de la "
-                "bande, les deux de bout entre elles.",
-                "Les visser par leurs avant-trous, à travers la membrane, dans le fond et les tasseaux.",
-            ),
-            pieces=("Rive de bac ",),
-            quincaillerie=(Quincaillerie("Vis inox A2 5×60, par les trous des rives", _VIS_60, VIS_RIVES),),
-            outils=(_TX25,),
-            reglage="Chaque rive serre la membrane sur toute sa longueur : une feuille de papier ne passe pas "
-                    "dessous.",
-            vue=Vue(montrees=_RIVES_B1, contexte=_MEMBRANE_B1 + _EVACUATION_B1, direction=DESSUS),
-            detail=_d_visser_rives,
-        ),
-        SousEtape(
-            partie="Les rives", operation="poser", pose=False,
-            titre="Relever la membrane contre les rives",
-            consignes=(
-                "Rabattre vers l’intérieur la membrane qui dépasse sous les rives et la plaquer contre leur "
-                "face intérieure, sur les {rive_haut} mm de leur hauteur.",
-                "Plier les angles en portefeuille, sans les couper.",
-            ),
-            pieces=("Membrane de bac ",),
-            outils=("Roulette ou chiffon sec",),
-            reglage="La membrane monte jusqu’au dessus des rives tout autour du bac, sans coupure dans les "
-                    "angles.",
-            vue=Vue(montrees=_MEMBRANE_B1, contexte=_RIVES_B1, cadre=_EVACUATION_B1, marge=560),
-            detail=_d_relever_membrane,
-        ),
-        SousEtape(
-            partie="Les rives", operation="vérifier", pose=False,
+            partie="La membrane et l’évacuation", operation="vérifier", pose=False,
             titre="Essayer le bac à l’eau",
             consignes=(
                 "Poser un récipient sous l’évacuation, puis verser un seau d’eau au bout haut du bac, côté "
@@ -1348,7 +1617,7 @@ TAPIS = Guide(
             outils=("Seau d’eau", "Lampe"),
             reglage=(
                 "L’eau descend jusqu’au point bas et part toute par l’évacuation : aucune flaque ne reste, "
-                "aucune goutte ne passe sous une rive."
+                "aucune goutte ne tombe sous le bac, et le bois des rives est sec."
             ),
             vue=Vue(montrees=_EVACUATION_B1, contexte=_BAC_B1, cadre=_MEMBRANE_B1, marge=10),
             detail=_d_essai_eau,
@@ -1389,7 +1658,8 @@ TAPIS = Guide(
             titre="Visser les cales extérieures",
             consignes=(
                 "Les poser au bout des deux rives longues extérieures (côté façade de la bande 1, côté arrière "
-                "de la dernière bande), le bout haut côté pignon technique, au ras du bout de la rive.",
+                "de la dernière bande), le bout haut côté pignon technique, dépassant de {cale_depasse} mm le bout de "
+                "la rive. Elles se posent sur la membrane, qu’elles serrent.",
                 "Visser les deux vis de chaque cale au fond de leur logement.",
             ),
             pieces=("Cale de palier extérieur ",),
@@ -1804,6 +2074,25 @@ TAPIS = Guide(
                     marge=260),
             detail=_d_essai_moteur,
         ),
+        SousEtape(
+            partie="Le motoréducteur", operation="fixer",
+            titre="Poser le capot du moteur",
+            consignes=(
+                "Le moteur est donné IP40 : il ne craint pas la poussière grossière, mais rien ne le protège de "
+                "la pluie. Le capot est donc obligatoire, il n’est pas un confort.",
+                "Retirer les deux vis M6 des pattes. Glisser le capot depuis l’arrière, toit dessus, son petit "
+                "fond sous les équerres, et remettre les deux vis par-dessous, à travers lui.",
+                "Faire sortir le câble par le dessous, resté ouvert côté moteur, avec une boucle plus basse que "
+                "l’entrée : l’eau qui coule le long du câble goutte avant le moteur.",
+            ),
+            pieces=("Capot du motoréducteur ",),
+            outils=("Deux clés plates de 10",),
+            reglage="Le capot ne touche pas le moteur et ne vibre pas quand il tourne. Vu de dessus, on ne voit "
+                    "plus ni le moteur ni le bout d’axe.",
+            vue=Vue(montrees=(_CAPOT_MOTEUR,), contexte=_BOUT_MOTEUR + (_MOTEUR,), cadre=(_CAPOT_MOTEUR,), marge=90,
+                    direction=(-1.0, 1.4, 1.0)),
+            detail=_d_capot_moteur,
+        ),
         # --- Les racleurs
         SousEtape(
             partie="Les racleurs", operation="couper", pose=False,
@@ -1824,16 +2113,31 @@ TAPIS = Guide(
         ),
         SousEtape(
             partie="Les racleurs", operation="percer", pose=False,
+            titre="Percer les trous des ressorts",
+            consignes=(
+                "À chaque bout d’une aile de la cornière, près de son bord, percer un trou Ø 5 : le crochet du "
+                "ressort y passera.",
+            ),
+            pieces=("Racleur ",),
+            outils=("Perceuse et foret à métaux Ø 5, au cobalt", "Pointeau", "Huile de coupe"),
+            reglage="Les deux trous sont dans la même aile, à la même distance de chaque bout.",
+            vue=Vue(montrees=(_RACLEUR,), direction=DESSUS),
+            detail=_d_percer_ressorts,
+        ),
+        SousEtape(
+            partie="Les racleurs", operation="percer", pose=False,
             titre="Percer la lame et la cornière",
             consignes=(
-                "Serrer la lame contre une aile de la cornière, leurs bas et leurs bouts au ras, et percer les "
-                "deux ensemble, à Ø 4,5.",
-                "Percer d’abord la ligne du haut, puis la ligne du bas : deux trous à chaque bout, pour les "
-                "charnières. Présenter la charnière reçue avant de percer : ses entraxes sont à mesurer.",
+                "Serrer la cornière au dos de la lame, leurs bouts au ras : une aile contre la lame, l’autre en "
+                "bas, son dessous à {corniere_bas} mm du bas de la lame. Percer la ligne du haut à travers les "
+                "deux, à Ø 4,5.",
+                "Percer la ligne du bas dans la lame seule : deux trous à chaque bout, pour les charnières, qui se "
+                "logent sous la cornière. Présenter la charnière reçue avant de percer : ses entraxes sont à "
+                "mesurer.",
             ),
             pieces=("Racleur ",),
             outils=("Perceuse et foret à métaux Ø 4,5, au cobalt", "Serre-joints", "Pointeau", "Huile de coupe"),
-            reglage="Une vis M4 passe à la main dans chaque trou, à travers la lame et la cornière.",
+            reglage="Une vis M4 passe à la main dans chaque trou.",
             vue=Vue(montrees=(_RACLEUR,), direction=PIGNON),
             detail=_d_percer_racleur,
         ),
@@ -1841,8 +2145,10 @@ TAPIS = Guide(
             partie="Les racleurs", operation="fixer", pose=False,
             titre="Boulonner la lame sur la cornière",
             consignes=(
-                "Passer les vis de la ligne du haut, la tête côté lame, l’écrou frein côté cornière.",
-                "Serrer jusqu’à ce que la lame commence à s’écraser, pas plus.",
+                "Passer les vis de la ligne du haut, la tête devant, côté lame, l’écrou frein derrière, côté "
+                "cornière. Serrer jusqu’à ce que la lame commence à s’écraser, pas plus.",
+                "La cornière est derrière, sous le rouleau : devant, la lame est lisse et rien ne retient les "
+                "fientes.",
             ),
             pieces=("Racleur ",),
             quincaillerie=(
@@ -1858,8 +2164,8 @@ TAPIS = Guide(
             partie="Les racleurs", operation="fixer", pose=False,
             titre="Boulonner les charnières au dos des lames",
             consignes=(
-                "Au dos de la lame, du côté de la bande, présenter une charnière à chaque bout : l’aile du haut "
-                "sur la lame, l’aile du bas pendante, la broche à l’horizontale.",
+                "Au dos de la lame, sous la cornière, présenter une charnière à chaque bout : l’aile du haut sur la "
+                "lame, l’aile du bas pendante, la broche à l’horizontale.",
                 "La boulonner par ses deux trous du haut.",
             ),
             pieces=("Racleur ",),
@@ -1898,7 +2204,7 @@ TAPIS = Guide(
             consignes=(
                 "À chaque bout du racleur, planter une vis dans la face intérieure de la rive longue, vers "
                 "l’abri, à {ressort_bout} mm du bout : la laisser dépasser de 10 mm.",
-                "Accrocher le ressort à cette vis et au premier boulon de la cornière : il passe sous la bande "
+                "Accrocher le ressort à cette vis et au trou de la cornière : il passe sous la bande "
                 "et tire la lame contre elle. La bande et le rouleau ne sont pas dessinés.",
             ),
             pieces=("Racleur ",),
@@ -1923,8 +2229,8 @@ TAPIS = Guide(
             outils=("Tournevis TX20", "Une poignée de sciure humide"),
             reglage=(
                 "La lame touche la bande sur toute sa largeur, sans la plisser ni la soulever du rouleau. Essai : "
-                "une poignée de sciure humide posée sur la bande qui avance tombe toute au racleur, rien ne "
-                "passe sous la lame."
+                "une poignée de sciure humide posée sur la bande qui avance tombe toute devant la lame, rien ne "
+                "passe dessous et rien ne reste accroché au racleur."
             ),
             vue=Vue(montrees=(_RACLEUR,),
                     contexte=("Rouleau extérieur 1", "Palier extérieur 1", _CALE_EXT) + _BANDE_B1 + _RIVES_B1,

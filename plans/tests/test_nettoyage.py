@@ -132,8 +132,10 @@ def test_la_bande_sort_par_le_pignon_technique_jusqu_au_racleur(jeu):
         b = bande.forme.BoundBox
         assert b.XMin < -abri.EXT, bande.nom
         (racleur,) = [r for r in racleurs if _dans(r.forme.BoundBox, b, tol=50)]
-        r = racleur.forme.BoundBox
-        assert r.XMax <= b.XMin + TOL and b.XMin - r.XMax < 5, racleur.nom
+        # La lame, la première vue du dehors, touche la bande ; la cornière et les
+        # ressorts sont derrière, sous la bande.
+        lame = racleur.forme.BoundBox.XMin + nettoyage.LAME[0]
+        assert lame <= b.XMin + TOL and b.XMin - lame < 5, racleur.nom
 
 
 def test_le_fond_des_bacs_descend_de_2_pourcent_vers_le_pignon_technique(jeu):
@@ -167,7 +169,8 @@ def test_chaque_bac_de_retention_s_evacue_a_son_point_bas_sans_seuil(jeu):
         (membrane,) = [x for x in _de(modele, "Membrane de bac") if lieu in x.nom + " "]
         m = membrane.forme.BoundBox
         # Le point bas : au pied du relevé de la rive de bout, côté console.
-        x_pied = m.XMin + nettoyage.RIVE[0] + nettoyage.MEMBRANE
+        # La membrane passe par-dessus la rive et retombe devant elle.
+        x_pied = m.XMin + nettoyage.MEMBRANE + nettoyage.RIVE[0] + nettoyage.MEMBRANE
         assert e.XMin - x_pied <= 1, evacuation.nom
         # Le plus bas de la membrane, à côté du trou, au pied de ce relevé.
         y_cote = e.YMax + 10
@@ -270,3 +273,50 @@ def test_la_legende_donne_les_materiaux_du_nettoyage():
     noms = {m["name"] for m in document["materials"]}
     for piece in nettoyage.pieces(modele):
         assert piece.materiau in noms, piece.nom
+
+
+def test_le_bout_des_tasseaux_cote_fond_porte_sur_son_appui(jeu):
+    """Le bout côté fond s’arrêtait 41 mm avant la dernière traverse, dans le
+    vide : un appui vissé contre elle le porte (relecture du 13 décembre 2026)."""
+    _, modele = jeu
+    porteurs = [x.forme for x in modele.groupe("Châssis")]
+    porteurs += [x.forme for x in _de(modele, "Appui des tasseaux")]
+    for tasseau in _de(modele, "Tasseau de bac"):
+        b = tasseau.forme.BoundBox
+        bout = tasseau.forme.common(Part.makeBox(150, b.YLength + 2, b.ZLength + 2,
+                                                 V(b.XMax - 150, b.YMin - 1, b.ZMin - 1)))
+        assert min(bout.distToShape(f)[0] for f in porteurs) < 0.01, tasseau.nom
+
+
+def test_la_membrane_passe_par_dessus_les_rives(jeu):
+    """Elle étanche et protège leur bois : elle couvre leur dessus."""
+    _, modele = jeu
+    membranes = _de(modele, "Membrane de bac")
+    for rive in _de(modele, "Rive de bac"):
+        b = rive.forme.BoundBox
+        (membrane,) = [m for m in membranes if m.nom.split("bande ")[1].split()[0]
+                       == rive.nom.split("bande ")[1].split()[0]]
+        x, y = b.Center.x, b.Center.y
+        bois = _membrane_dessus(rive, x, y)
+        assert _membrane_dessus(membrane, x, y) == pytest.approx(bois + nettoyage.MEMBRANE, abs=0.05), rive.nom
+
+
+def test_rien_n_arrete_les_fientes_sous_la_lame_du_racleur(jeu):
+    """La cornière passe derrière la lame : devant, elle faisait une tablette de 40 mm."""
+    _, modele = jeu
+    for racleur in _de(modele, "Racleur"):
+        b = racleur.forme.BoundBox
+        # Du côté où tombent les fientes, une seule face, d’un bout à l’autre de la
+        # lame : rien ne dépasse devant que la tête des boulons, à part.
+        face = Part.makeBox(1, b.YLength - 2, b.ZLength - 2, V(b.XMin, b.YMin + 1, b.ZMin + 1))
+        assert racleur.forme.common(face).Volume == pytest.approx(face.Volume, rel=0.02), racleur.nom
+
+
+def test_le_motoreducteur_est_sous_son_capot(jeu):
+    """Son moteur n’est donné que pour IP40 : la pluie ne doit pas l’atteindre."""
+    _, modele = jeu
+    (moteur,) = _de(modele, "Motoréducteur du tapis")
+    (capot,) = _de(modele, "Capot du motoréducteur")
+    m, c = moteur.forme.BoundBox, capot.forme.BoundBox
+    assert c.XMin < m.XMin and m.XMax < c.XMax and c.ZMax > m.ZMax
+    assert capot.forme.common(moteur.forme).Volume < 1.0

@@ -4,7 +4,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import type {Object3D} from 'three';
 
 import {rendreSur, renduPartage, vuesMontees} from './renduPartage';
-import {chargerGlbUneFois} from './scene3D';
+import {chargerGlbUneFois, copieDeLaPiece} from './scene3D';
 import styles from './vuePiece.module.css';
 
 type Props = {
@@ -49,8 +49,7 @@ function Vue({url, garder, titre}: Omit<Props, 'src'> & {url: string}): ReactNod
         const soleil = new THREE.DirectionalLight(0xfff4e0, 1.6);
         soleil.position.set(1, 2, 1.5);
         // Une copie (géométrie et matériaux partagés), orientée comme posée.
-        const copie = noeud.clone();
-        noeud.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
+        const copie = copieDeLaPiece(THREE, noeud);
         scene.add(soleil, copie);
 
         // Recul calé sur la sphère qui l’entoure : la pièce reste entière

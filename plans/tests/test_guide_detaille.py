@@ -92,7 +92,7 @@ def test_visser_nomme_l_embout_et_boulonner_la_cle(guide):
         references = [q.reference or "" for q in s.quincaillerie]
         outils = " ".join(s.outils)
         if any(r.startswith("VIS-") for r in references):
-            assert re.search(r"TX\d\d", outils), s.titre
+            assert re.search(r"TX\d\d|Pozidriv n° \d", outils), s.titre
         if any("INOX-TH" in r for r in references):
             assert re.search(r"clés plates de \d", outils), s.titre
 
@@ -436,8 +436,8 @@ def test_ce_qui_se_passe_dans_le_coffret_le_montre_ouvert(modele, guide, details
     concernees = 0
     for i, (s, d, im) in enumerate(zip(guide.sous_etapes, details, images)):
         dedans = [p for p in pieces(modele, s.vue.montrees) if p.designation in ORGANES
-                  or p.nom == "Arrivée de la nourrice 3"]
-        if not dedans or s.titre == "Couper les tubes de l’arrivée":
+                  or p.nom == "Arrivée de la nourrice 1"]
+        if not dedans or s.titre == "Couper le tube de l’arrivée":
             continue
         concernees += 1
         assert "Coffret de la nourrice " in s.vue.contexte, titre(i)

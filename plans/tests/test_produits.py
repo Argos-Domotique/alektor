@@ -57,6 +57,12 @@ def test_refuse_une_reference_en_double():
         lire_produits(ENTETE + LIGNE + LIGNE)
 
 
+def test_chaque_produit_a_son_lien():
+    """Même une pièce sur devis : la page d’un façonnier qui la fabrique."""
+    sans = [r for r, p in produits_versionnes().items() if not p.url]
+    assert not sans
+
+
 def test_chaque_produit_a_son_prix():
     assert set(produits_versionnes()) <= set(table_versionnee())
 

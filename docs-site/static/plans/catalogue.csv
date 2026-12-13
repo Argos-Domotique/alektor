@@ -8,9 +8,10 @@ BOULON-M12x160;Boulon HM12×160 galvanisé, écrou et 2 rondelles;Boulon M12 × 
 BOULON-M12x200;Boulon HM12×200 galvanisé, écrou et 2 rondelles;Boulon M12 × 200 mm, tête hexagonale, filetage 36 mm, écrou et 2 rondelles, acier galvanisé;18;18;pièces;1;2,40;43,20;Charpente du préau, Console du pignon technique
 VIS-INOX-4x30;Vis inox A2 4×30, tête fraisée TX20;Vis 4 × 30 mm, tête fraisée, empreinte Torx, filetage 18 mm, inox a2;623;5;boîtes de 200;200;6,74;33,70;Isolation et doublage, Tapis et bacs de rétention, Lavage
 VIS-BARDAGE-4x50;Vis inox A2 de bardage 4×50;Vis 4 × 50 mm, tête fraisée réduite, empreinte Torx, filetage 30 mm, inox a2;1204;3;boîtes de 500;500;35,00;105,00;Bardage
-VIS-AUTOFOREUSE-4.8x19;Vis autoperceuse 4,8×19 inox 410, tête fraisée T25;Vis 4,8 × 19 mm, tête fraisée, empreinte Torx, filetage total, pointe foret, inox aisi 410;16;1;boîte de 100;100;7,08;7,08;Bacs à fientes et filtre
+VIS-AUTOFOREUSE-4.8x19;Vis autoperceuse 4,8×19 inox 410, tête fraisée T25;Vis 4,8 × 19 mm, tête fraisée, empreinte Torx, filetage total, pointe foret, inox aisi 410;24;1;boîte de 100;100;7,08;7,08;Bacs à fientes et filtre
 VIS-CONNECTEUR-5x40;Vis pour connecteurs 5×40;Vis 5 × 40 mm, tête cylindrique, empreinte Torx, filetage total, acier zingué;616;4;boîtes de 250;250;16,00;64,00;Plancher, Toit, Charpente du préau, Accès
-VIS-INOX-5x60;Vis inox A2 5×60, tête fraisée TX25;Vis 5 × 60 mm, tête fraisée, empreinte Torx, filetage 36 mm, inox a2;280;2;boîtes de 200;200;19,24;38,48;Accès, Tapis et bacs de rétention
+VIS-INOX-5x60;Vis inox A2 5×60, tête fraisée TX25;Vis 5 × 60 mm, tête fraisée, empreinte Torx, filetage 36 mm, inox a2;288;2;boîtes de 200;200;19,24;38,48;Accès, Tapis et bacs de rétention
+VIS-BOIS-ACIER-5.5x60;Vis autoperceuse bois sur acier 5,5×60 zinguée, tête fraisée (Faynot P5);Vis 5,5 × 60 mm, tête fraisée, empreinte Pozidriv n° 3, filetage total, pointe foret, acier zingué;32;1;boîte de 100;100;27,71;27,71;Tapis et bacs de rétention
 VIS-6x80;Vis bois tête fraisée 6×80 zinguée;Vis 6 × 80 mm, tête fraisée, empreinte Torx, filetage 50 mm, acier zingué;288;5;boîtes de 100;100;13,00;65,00;Bardage, Aménagement, Accès
 VIS-INOX-6x100;Vis inox A2 6×100, tête fraisée T25;Vis 6 × 100 mm, tête fraisée, empreinte Torx, filetage 60 mm, inox a2;102;3;boîtes de 100;100;18,00;54,00;Couverture du préau, Tapis et bacs de rétention, Lavage
 VIS-6x120;Vis bois tête fraisée 6×120 zinguée;Vis 6 × 120 mm, tête fraisée, empreinte Torx, filetage 72 mm, acier zingué;440;7;boîtes de 100;100;18,00;126,00;Ossature, Ouvertures, Charpente du préau, Clôture du préau
@@ -25,11 +26,11 @@ GONDS-LOQUET;Paire de gonds et loquet galvanisés;Paire de gonds à platine (piv
 SUPPORT-PERCHOIR;Support de perchoir galvanisé;Support de perchoir : platine murale, 4 trous Ø5, berceau en U pour 40 × 40 mm, tôle 2 mm, acier galvanisé;4;4;pièces;1;4,00;16,00;Aménagement
 EQUERRE-40x60x60;Équerre de fixation galvanisée 40×60×60, trous jusqu’à Ø11 (Wovar WV003589);Équerre de fixation 40 × 60 × 60 mm : trous Ø4, 6, 9 et 11 et une fente de 11 × 30 mm (places figurées), acier galvanisé;15;15;pièces;1;0,69;10,35;Tapis et bacs de rétention, Bacs à fientes et filtre, Lavage
 TIGE-FILETEE-M10;Tige filetée M10 inox A2, 8 tronçons de 120 mm par barre;Tige filetée M10, tronçon de 120 mm scié dans une barre de 1 m, inox A2;4;1;barre de 1 m;8;3,78;3,78;Tapis et bacs de rétention
-INOX-TH-M4x25;Vis à métaux M4×25 inox A2, tête hexagonale;Vis à métaux M4 × 25 mm, tête hexagonale, clé de 7, inox A2;48;2;lots de 30;30;12,24;24,48;Tapis et bacs de rétention, Lavage
+INOX-TH-M4x25;Vis à métaux M4×25 inox A2, tête hexagonale;Vis à métaux M4 × 25 mm, tête hexagonale, clé de 7, inox A2;68;3;lots de 30;30;12,24;36,72;Tapis et bacs de rétention, Bacs à fientes et filtre, Lavage
 INOX-TH-M6x20;Vis à métaux M6×20 inox A2, tête hexagonale;Vis à métaux M6 × 20 mm, tête hexagonale, clé de 10, inox A2;2;1;lot de 10;10;1,20;1,20;Tapis et bacs de rétention
 INOX-TH-M8x50;Boulon M8×50 inox A2, tête hexagonale, sans écrou;Vis à métaux M8 × 50 mm, tête hexagonale, clé de 13, filetage partiel, inox A2;10;2;lots de 10;10;4,44;8,88;Bacs à fientes et filtre, Lavage
 INOX-TH-M8x80;Boulon M8×80 inox A2, tête hexagonale, sans écrou;Vis à métaux M8 × 80 mm, tête hexagonale, clé de 13, filetage partiel, inox A2;6;1;lot de 10;10;4,44;4,44;Bacs à fientes et filtre
-INOX-ECROU-FREIN-M4;Écrou frein M4 inox A2;Écrou frein M4 à bague nylon, clé de 7, inox A2;48;2;lots de 30;30;1,44;2,88;Tapis et bacs de rétention, Lavage
+INOX-ECROU-FREIN-M4;Écrou frein M4 inox A2;Écrou frein M4 à bague nylon, clé de 7, inox A2;68;3;lots de 30;30;1,44;4,32;Tapis et bacs de rétention, Bacs à fientes et filtre, Lavage
 INOX-ECROU-FREIN-M6;Écrou frein M6 inox A2;Écrou frein M6 à bague nylon, clé de 10, inox A2;2;1;lot de 10;10;1,20;1,20;Tapis et bacs de rétention
 INOX-ECROU-FREIN-M8;Écrou frein M8 inox A2;Écrou frein M8 à bague nylon, clé de 13, inox A2;16;2;lots de 30;30;1,44;2,88;Bacs à fientes et filtre, Lavage
 INOX-ECROU-M10;Écrou M10 inox A2 (DIN 934);Écrou hexagonal M10, clé de 17, inox A2;8;1;lot de 10;10;1,20;1,20;Tapis et bacs de rétention
@@ -50,9 +51,9 @@ RUBAN-PTFE;Ruban PTFE 12 mm × 12 m;Rouleau de ruban PTFE 12 mm × 12 m;3;3;roul
 JOINT-EPDM-15x5;Bande de mousse EPDM adhésive 15×5 mm;Rouleau de mousse EPDM adhésive 15 × 5 mm, 10 m;1;1;rouleau de 10 m;1;12,28;12,28;Lavage
 GRENOUILLERE-INOX-90;Grenouillère inox 304, 90 mm;Grenouillère de 90 × 13,5 mm, levier, étrier et gâche, inox 304;2;2;pièces;1;4,86;9,72;Lavage
 PRESSE-ETOUPE-M40;Presse-étoupe M40 polyamide IP68, contre-écrou compris, pour 24 à 32 mm;Presse-étoupe M40 et son contre-écrou, pour un tube de 24 à 32 mm, polyamide;3;1;lot de 5;5;9,19;9,19;Lavage
-RACCORD-PE-25-M34;Raccord à compression PE 25 × ¾″ mâle, PN16;Raccord à compression pour tube PE Ø25, ¾″ mâle, Ø56, 81 mm de long, polypropylène;2;2;pièces;1;2,35;4,70;Lavage
+RACCORD-PE-25-M34;Raccord à compression PE 25 × ¾″ mâle, PN16;Raccord à compression pour tube PE Ø25, ¾″ mâle, Ø56, 81 mm de long, polypropylène;1;1;pièce;1;2,35;2,35;Lavage
+BOUCHON-PE-25;Bouchon à compression PE 25, PN16;Bouchon à compression pour tube PE Ø25, Ø56, 65 mm de long, polypropylène;1;1;pièce;1;2,35;2,35;Lavage
 COLLIER-PE-25;Collier clip à visser pour tube Ø25 (VDL);Collier clip pour tube Ø25, une vis dans son pied, polypropylène;21;21;pièces;1;1,55;32,55;Lavage
-ATTACHE-UV-9x185;Collier de serrage noir 9×185 mm résistant aux UV;Collier de fixation de 9 mm résistant aux UV, montré fermé sur un tube Ø25;4;1;lot de 100;100;13,90;13,90;Lavage
 TE-LAITON-34-12;Té laiton réduit 3/4″ × 1/2″ × 3/4″ femelle;Té réduit ¾″ × ½″ × ¾″ femelle, 48 mm entre bouts, laiton;2;2;pièces;1;4,55;9,10;Lavage
 COUDE-LAITON-34;Coude laiton 3/4″ femelle;Coude ¾″ femelle, 31,5 mm de l’axe au bout, laiton;1;1;pièce;1;3,59;3,59;Lavage
 MAMELON-LAITON-34x60;Tube fileté laiton 3/4″ mâle, 60 mm;Tube fileté ¾″ mâle de 60 mm, laiton;1;1;pièce;1;7,76;7,76;Lavage
@@ -64,6 +65,7 @@ CABLE-M12-5;Câble M12 5 pôles, 5 m (FSA K-M12G-5-SC-5.0);Câble M12 5 pôles :
 AGRAFE-CAILLEBOTIS;Agrafe de fixation de caillebotis acier;Agrafe de caillebotis : selle, crochet et vis M8 à tête hexagonale, acier galvanisé;12;12;pièces;1;2,50;30,00;Console du pignon technique
 AGRAFES-GRILLAGE;Cavaliers galvanisés pour grillage sur bois;"Cavalier de clôture 3,1 × 30 mm, fil en U appointé, acier galvanisé ; vendu en boîte";669;1;boîte de 1000;1000;15,00;15,00;Grillage et filet
 AGRAFES-INOX;Agrafes inox 10 mm pour agrafeuse;"Barrette de 20 agrafes de 10 mm, dos de 11,4 mm, fil plat inox ; vendues en boîte";1;1;boîte de 1000;1;8,00;8,00;Ouvertures
+AGRAFES-INOX-140;Agrafes inox n° 140 à fil plat, pattes de 10 mm (Rapid);"Barrette de 20 agrafes n° 140 de 10 mm, dos de 10,6 mm, fil plat inox ; vendues en boîte";184;1;boîte de 650;650;18,49;18,49;Tapis et bacs de rétention
 AGRAFES-SOL;Agrafes de sol en U galvanisées;"Agrafe de sol en U 150 × 25 mm, fil Ø3,5 appointé, acier galvanisé ; vendue en lot";45;1;lot de 50;50;20,00;20,00;Grillage et filet
 ANNEAUX-AGRAFAGE;Anneaux d’agrafage galvanisés;"Anneau d’agrafage ouvert, fil Ø2, Ø intérieur 12 mm, acier galvanisé ; vendu en boîte";112;1;boîte de 500;500;15,00;15,00;Grillage et filet
 ATTACHES-FILET;Attaches de filet (colliers UV);"Collier de serrage résistant aux UV, bande de 3,6 mm, montré fermé ; vendu en sachet";52;1;sachet de 100;100;6,00;6,00;Grillage et filet

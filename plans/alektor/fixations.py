@@ -37,6 +37,9 @@ VIS_60 = "VIS-INOX-5x60"
 VIS_100 = "VIS-INOX-6x100"
 VIS_30 = "VIS-INOX-4x30"
 EQUERRE = "EQUERRE-40x60x60"
+VIS_ACIER = "VIS-BOIS-ACIER-5.5x60"
+AGRAFE = "AGRAFES-INOX-140"
+M4, ECROU_M4 = "INOX-TH-M4x25", "INOX-ECROU-FREIN-M4"
 # Livrées avec le capot, le collecteur et les grilles, faits sur devis.
 PATTE_CAPOT, VIS_CAPOT = "patte du capot", "vis du capot"
 VIS_COLLECTEUR = "vis du collecteur"
@@ -94,11 +97,23 @@ def tapis(modele: Modele) -> dict[str, tuple[Emplacement, ...]]:
     r = n.RIVE[0]
     lots, poser = _collecte({p.nom for p in modele.groupe(n.GROUPE_TAPIS)})
 
+    ep, haut = n.APPUI
+    retrait, pas, decale = n.APPUI_VIS
+    x_appui = n.x_des_appuis(modele.parametres)
+    for k, (y0, y1) in enumerate(n.travees_du_chassis(modele.parametres), 1):
+        for rang, reference, noyee, dy in ((1, VIS_ACIER, ep - n.VIS_CHASSIS[1], 0), (2, VIS_60, 0, decale)):
+            for s in n.rangee(y1 - y0 - 2 * decale, retrait - decale, pas):
+                poser(f"appuis {rang}", reference,
+                      (x_appui - rang * ep + noyee, y0 + decale + s + dy, pl.z_chassis - haut / 2), VERS_FOND,
+                      f"Appui des tasseaux travée {k} {rang}")
     for k, (y0, y1) in enumerate(pl.bandes, 1):
         b = f"bande {k}"
         longueur = pl.x_haut - pl.x_bas
-        # Le fond : une rangée sur l’axe de chaque tasseau.
-        for y in n._positions_tasseaux(y0, y1):
+        # Les tasseaux sur le châssis, puis le fond : une rangée sur l’axe de chacun.
+        for i, y in enumerate(n._positions_tasseaux(y0, y1), 1):
+            for x, noyee in n.vis_du_chassis(pl, modele.parametres.abri_largeur * 1000):
+                poser("tasseaux", VIS_ACIER, (x, y + n.TASSEAU / 2, pl.dessous_fond(x) - noyee), BAS,
+                      f"Tasseau de bac {b} {i}")
             for s, reference in n.vis_du_fond(longueur):
                 x = pl.x_bas + s
                 poser("fond", reference, (x, y + n.TASSEAU / 2, pl.dessous_fond(x) + n.FOND), BAS,
@@ -107,10 +122,20 @@ def tapis(modele: Modele) -> dict[str, tuple[Emplacement, ...]]:
         for i, y in ((1, y0 + r / 2), (2, y1 - r / 2)):
             for s in n.rangee(longueur, n.VIS_RIVE_RETRAIT, n.VIS_PAS):
                 x = pl.x_bas + s
-                poser("rives", VIS_60, (x, y, pl.dessus_rive(x)), BAS, f"Rive de bac {b} {i}")
+                poser("rives", VIS_60, (x, y, pl.dessus_bois_rive(x)), BAS, f"Rive de bac {b} {i}")
         for i, x in ((3, pl.x_bas + r / 2), (4, pl.x_haut - r / 2)):
             for s in n.rangee(y1 - y0 - 2 * r, n.VIS_RIVE_RETRAIT, n.VIS_PAS):
-                poser("rives", VIS_60, (x, y0 + r + s, pl.dessus_rive(x)), BAS, f"Rive de bac {b} {i}")
+                poser("rives", VIS_60, (x, y0 + r + s, pl.dessus_bois_rive(x)), BAS, f"Rive de bac {b} {i}")
+        # La membrane, agrafée sur le dessus des rives, près de leur bord extérieur.
+        bord, retrait, pas = n.AGRAFE
+        membrane = f"Membrane de bac {b} 1"
+        for y in (y0 + bord, y1 - bord):
+            for s in n.rangee(longueur, retrait, pas):
+                x = pl.x_bas + s
+                poser("agrafes", AGRAFE, (x, y, pl.dessus_rive(x)), BAS, membrane)
+        for x in (pl.x_bas + bord, pl.x_haut - bord):
+            for s in n.rangee(y1 - y0 - 2 * r, retrait, pas):
+                poser("agrafes", AGRAFE, (x, y0 + r + s, pl.dessus_rive(x)), BAS, membrane)
         # Le rouleau du fond et ses axes, ses cales, ses paliers.
         _axes(poser, "axes du fond", pl, pl.x_fond, y0 + r + n.ROULEAU_JEU, y1 - r - n.ROULEAU_JEU,
               f"Rouleau du fond {b} 1")
@@ -126,7 +151,7 @@ def tapis(modele: Modele) -> dict[str, tuple[Emplacement, ...]]:
     _axes(poser, "axes du rouleau extérieur", pl, pl.x_exterieur, y_a + r, y_b - r,
           "Rouleau extérieur 1")
     for i, y in ((1, y_a + r / 2), (2, y_b - r / 2)):
-        _cale(poser, pl, "extérieur", pl.x_bas, y, f"Cale de palier extérieur {i}")
+        _cale(poser, pl, "extérieur", pl.x_bas - n.CALE_DEPASSE, y, f"Cale de palier extérieur {i}")
         _palier(poser, "paliers extérieurs", pl, pl.x_exterieur, y, f"Palier extérieur {i}")
     _moteur(poser, pl, y_b)
     _capteur(poser, pl, y_a)
@@ -174,34 +199,36 @@ def _racleur(poser, pl, y0, y1, b) -> None:
     r = n.RIVE[0]
     epaisseur, hauteur = n.LAME
     sur, rive = f"Racleur {b} 1", f"Rive de bac {b} 3"
-    dos = pl.x_exterieur - n.ROULEAU / 2 - n.BANDE  # la face de la lame côté bande
-    face = dos - epaisseur - n.CORNIERE[1]  # celle de la cornière, dehors
+    dos = pl.x_lame  # la face de la lame côté bande
+    devant = dos - epaisseur
     bas = pl.axe - hauteur
     largeur = y1 - y0 - 2 * r
     retrait, pas, h = n.LAME_VIS
 
-    def boulon(lot, y, z):
-        poser(lot, "INOX-TH-M4x25", (dos, y, z), VERS_PIGNON, sur)
-        poser(lot, "INOX-ECROU-FREIN-M4", (face, y, z), VERS_FOND, sur)
+    def boulon(lot, y, z, derriere):
+        """La tête devant, où tombent les fientes ; l’écrou au dos."""
+        poser(lot, M4, (devant, y, z), VERS_FOND, sur)
+        poser(lot, ECROU_M4, (dos + derriere, y, z), VERS_PIGNON, sur)
 
     for s in n.rangee(largeur, retrait, pas):
-        boulon("lames", y0 + r + s, bas + h)
+        boulon("lames", y0 + r + s, bas + h, n.CORNIERE[1])
     # Les charnières : la broche juste sous le dessus de la rive de bout, une
     # aile sur la rive, l’autre au dos de la lame.
     ouverte, ep = n.CHARNIERE
     le_long, travers = n.CHARNIERE_TROUS
     broche = pl.dessus_rive(pl.x_bas) - n.CHARNIERE_SOUS
+    face = pl.x_bas - n.MEMBRANE  # la membrane couvre la rive de bout
     for s in (n.CHARNIERE_BOUT, largeur - n.CHARNIERE_BOUT):
         y = y0 + r + s
-        coin = V(pl.x_bas - ep, y - ouverte / 2, broche - ouverte / 2)
+        coin = V(face - ep, y - ouverte / 2, broche - ouverte / 2)
         forme = Part.makeBox(ep, ouverte, ouverte, coin).fuse(
-            Part.makeCylinder(1.5, ouverte, V(pl.x_bas - ep, y - ouverte / 2, broche), V(0, 1, 0)))
-        poser("charnières", "CHARNIERE-INOX-40", (pl.x_bas - ep, y, broche), VERS_PIGNON, sur, forme)
+            Part.makeCylinder(1.4, ouverte, V(face - ep / 2, y - ouverte / 2, broche), V(0, 1, 0)))
+        poser("charnières", "CHARNIERE-INOX-40", (face - ep, y, broche), VERS_PIGNON, sur, forme)
         for dy in (-le_long / 2, le_long / 2):
-            boulon("charnières", y + dy, broche + travers / 2)
-            poser("articulation", VIS_30, (pl.x_bas - ep, y + dy, broche - travers / 2), VERS_FOND, rive)
-    # Les ressorts : du premier boulon de la cornière au flanc de la rive
-    # longue, sous le rouleau.
+            boulon("charnières", y + dy, broche + travers / 2, ep)
+            poser("articulation", VIS_30, (face - ep, y + dy, broche - travers / 2), VERS_FOND, rive)
+    # Les ressorts : d’un trou au bord de l’aile couchée de la cornière au flanc de
+    # la rive longue, sous le rouleau.
     du_bout, dessous = n.RESSORT_VIS
     x = pl.x_bas + du_bout
     z = pl.dessus_rive(x) - dessous
@@ -209,7 +236,7 @@ def _racleur(poser, pl, y0, y1, b) -> None:
         vis = (x, flanc - vers * (10 + n.MEMBRANE), z)  # sa tête dépasse de 10 mm
         longue = f"Rive de bac {b} {i}"
         poser("ressorts", VIS_30, vis, (0.0, vers, 0.0), longue)
-        depart = (dos + 4, y0 + r + s, bas + h)
+        depart = (dos + n.CORNIERE[0] - n.RESSORT_TROU, y0 + r + s, bas + n.CORNIERE_BAS)
         corps = V(*vis) - V(*depart)
         poser("ressorts", "RESSORT-TRACTION-10", depart, VERS_FOND, sur,
               Part.makeCylinder(n.RESSORT / 2, corps.Length, V(*depart), corps))
@@ -229,7 +256,7 @@ def _moteur(poser, pl, y_b) -> None:
         x0 = x - bord
         poser("pattes du moteur", EQUERRE, (x0 + largeur / 2, y_b, z), HAUT, moteur,
               equerre_moteur(x0, y_b, z))
-        poser("pattes du moteur", "INOX-TH-M6x20", (x, y, z - ep), HAUT, moteur)
+        poser("pattes du moteur", "INOX-TH-M6x20", (x, y, z - ep - n.CAPOT), HAUT, moteur)
         poser("pattes du moteur", "INOX-ECROU-FREIN-M6", (x, y, z + 8), BAS, moteur)
         for sous in n.MOTEUR_EQUERRE_VIS:
             poser("équerres du moteur", VIS_30, (x0 + largeur - bord, y_b + ep, z - sous),
@@ -281,6 +308,7 @@ def bacs(modele: Modele) -> dict[str, tuple[Emplacement, ...]]:
                           f"Glissière de bac à fientes {b} {i}")
         _capot(poser, co, bande, xt, f"Capot des bacs à fientes {b} 1")
         _grille(poser, co, k - 1, b)
+        _deflecteurs(poser, co, k - 1, b)
     xc = sum(co.x_collecteur) / 2
     for y in co.bras_du_collecteur:
         poser("vis du collecteur", VIS_COLLECTEUR, (xc, y, co.dessus_bras + n.COLLECTEUR_PAROI), BAS,
@@ -422,9 +450,22 @@ def _grille(poser, co, k, b) -> None:
 
 # --- Le Lavage --------------------------------------------------------------------------
 
-M4, ECROU_M4 = "INOX-TH-M4x25", "INOX-ECROU-FREIN-M4"
 RACCORD_PE = "RACCORD-PE-25-M34"
 COFFRET = "Coffret de la nourrice 1"
+
+
+def _deflecteurs(poser, co, k, b) -> None:
+    """Deux boulons par pied couché sur la grille, l’écrou dessous, dans l’auge."""
+    e = n.DEFLECTEUR
+    for i, (y0, y1, sens) in enumerate(co.deflecteurs(k), 1):
+        pieds = [y1 + n.DEFLECTEUR_PIED / 2] * (sens >= 0) + [y0 - n.DEFLECTEUR_PIED / 2] * (sens <= 0)
+        for y in pieds:
+            for s in n.DEFLECTEUR_BOULONS:
+                x = co.x_bacs[1] + s
+                z = co.dessous_grille(x)
+                sur = f"Déflecteur de grille {b} {i}"
+                poser("boulons des déflecteurs", M4, (x, y, z + n.GRILLE_EPAISSEUR + e), BAS, sur)
+                poser("boulons des déflecteurs", ECROU_M4, (x, y, z), HAUT, sur)
 
 
 def _cylindre(centre, rayon, longueur, axe, creux=0.0) -> Part.Shape:
@@ -444,7 +485,7 @@ def lavage(modele: Modele) -> dict[str, tuple[Emplacement, ...]]:
     bloc = modele.groupe(n.GROUPE_LAVAGE)
     lots, poser = _collecte({x.nom for x in modele.pieces})
     _coffret(poser, nr)
-    _arrivee(poser, nr, bloc)
+    _arrivee(poser, nr)
     _organes(poser, nr)
     _supports(poser, bloc)
     for lot, places in colliers_des_lignes(bloc).items():
@@ -557,25 +598,13 @@ def _equerre_du_coffret(poser, nr, z, dehors) -> None:
               (0.0, 0.0, float(dehors)), COFFRET)
 
 
-def _arrivee(poser, nr, bloc) -> None:
+def _arrivee(poser, nr) -> None:
     diametre, longueur = n.RACCORD
-    xt, yt, za = nr.technique
-    poser("raccord du coffret technique", RACCORD_PE, (xt, yt, za), VERS_FACADE, "Arrivée de la nourrice 1",
-          _cylindre((xt, yt, za), diametre / 2, longueur, VERS_ARRIERE))
-    bas = nr.dessous + n.REDUCTEUR_Z[0]
-    poser("raccord du réducteur", RACCORD_PE, (nr.x_colonne, nr.y, bas), HAUT, "Réducteur de pression 1",
-          _cylindre((nr.x_colonne, nr.y, bas), diametre / 2, longueur, BAS))
-    # Une attache fait le tour du tube et d’une barre de liaison du caillebotis.
-    plateau = nr.dessous - n.COFFRET_DESSOUS + pignon.MARGE + pignon.BRAS[1] + pignon.REHAUSSE[1] + pignon.PLATEAU
-    for (x, y, z), sur in n.attaches(bloc):
-        r, bas_z = n.LIGNE / 2, plateau - 10
-        if y > yt and abs(y - nr.y) > 1:  # le tube va vers l’arrière
-            forme = _boite(x - r - 1.5, x + r + 1.5, y - 4.5, y + 4.5, bas_z, z + r + 1.5).cut(
-                _boite(x - r, x + r, y - 4.5, y + 4.5, bas_z + 1.5, z + r))
-        else:
-            forme = _boite(x - 4.5, x + 4.5, y - r - 1.5, y + r + 1.5, bas_z, z + r + 1.5).cut(
-                _boite(x - 4.5, x + 4.5, y - r, y + r, bas_z + 1.5, z + r))
-        poser("attaches", "ATTACHE-UV-9x185", (x, y, z + r), BAS, sur, forme)
+    (x, y, bas), (_, _, haut) = nr.arrivee()
+    poser("raccord du réducteur", RACCORD_PE, (x, y, haut), HAUT, "Réducteur de pression 1",
+          _cylindre((x, y, haut), diametre / 2, longueur, BAS))
+    poser("bouchon de l’arrivée", "BOUCHON-PE-25", (x, y, bas), HAUT, "Arrivée de la nourrice 1",
+          _cylindre((x, y, bas + n.EMBOITEMENT - n.BOUCHON[1]), n.BOUCHON[0] / 2, n.BOUCHON[1], HAUT))
 
 
 def _organes(poser, nr) -> None:

@@ -29,7 +29,6 @@ TOL = 1e-6
 
 # Par bande, et communs, ce que le ticket demande sur la console.
 PAR_BANDE = {
-    "Bac à fientes": 2,
     "Capot des bacs à fientes": 1,
     "Grille filtrante": 1,
     "Chaussette filtrante": 1,
@@ -76,6 +75,8 @@ def _console(modele):
 def test_le_groupe_nettoyage_montre_le_materiel_de_la_console(jeu):
     p, modele = jeu
     comptes = Counter(x.designation for x in nettoyage.pieces(modele))
+    # Autant de bacs que la largeur de la grille en accepte.
+    assert comptes["Bac à fientes"] == (2 if p.nombre_poules == 20 else 3) * p.bandes_tapis
     for designation, n in PAR_BANDE.items():
         assert comptes[designation] == n * p.bandes_tapis, designation
     for designation, n in COMMUNS.items():
@@ -161,20 +162,45 @@ def test_chaque_bac_a_fientes_est_sous_le_bout_bas_de_la_grille_de_sa_bande(jeu)
         grille = _grille_de(modele, bac)
         g = grille.forme.BoundBox
         assert b.XMin < g.XMin < b.XMax, bac.nom
-        assert g.YMin <= b.YMin and b.YMax <= g.YMax, bac.nom
+        # Il déborde au plus de la place que laisse la jupe du capot.
+        deborde = nettoyage.CAPOT_JEU[1] + nettoyage.CAPOT
+        assert g.YMin - deborde <= b.YMin and b.YMax <= g.YMax + deborde, bac.nom
         assert b.ZMax < g.ZMin, bac.nom
         par_grille[grille.nom] += 1
-    assert sorted(par_grille.values()) == [2] * p.bandes_tapis
+    assert len(par_grille) == p.bandes_tapis
+
+
+def test_tout_ce_qui_glisse_sur_la_grille_finit_dans_un_bac(jeu):
+    """Relecture du 13 décembre 2026 : deux bacs laissaient le tiers de la grille
+    verser au sol. Sur toute sa largeur, il y a un bac dessous, ou un déflecteur
+    devant, dont les deux pans finissent au-dessus d’un bac."""
+    _, modele = jeu
+    bacs = [x.forme.BoundBox for x in _de(modele, "Bac à fientes")]
+
+    def dans_un_bac(y, paroi=0):
+        return any(b.YMin + paroi <= y <= b.YMax - paroi for b in bacs)
+
+    for grille in _de(modele, "Grille filtrante"):
+        g = grille.forme.BoundBox
+        deflecteurs = [x.forme.BoundBox for x in _de(modele, "Déflecteur de grille")
+                       if x.forme.BoundBox.YMin < g.YMax and x.forme.BoundBox.YMax > g.YMin]
+        for k in range(int(g.YLength)):
+            y = g.YMin + 0.5 + k
+            assert dans_un_bac(y) or any(d.YMin <= y <= d.YMax for d in deflecteurs), (grille.nom, y)
+        for d in deflecteurs:
+            assert abs(d.XMin - g.XMin) < 1, grille.nom  # jusqu’au bout bas
+            for y in (d.YMin, d.YMax):
+                assert dans_un_bac(y, 15) or min(abs(y - g.YMin), abs(y - g.YMax)) < 1, (grille.nom, y)
 
 
 def test_le_capot_couvre_les_bacs_et_s_ouvre_sous_le_bout_bas_de_la_grille(jeu):
-    _, modele = jeu
+    p, modele = jeu
     bacs = _de(modele, "Bac à fientes")
     for capot in _de(modele, "Capot des bacs à fientes"):
         c = capot.forme.BoundBox
         sous = [b.forme.BoundBox for b in bacs
                 if c.YMin <= b.forme.BoundBox.YMin and b.forme.BoundBox.YMax <= c.YMax]
-        assert len(sous) == 2, capot.nom
+        assert len(sous) == (2 if p.nombre_poules == 20 else 3), capot.nom
         for b in sous:
             assert c.XMin <= b.XMin and c.ZMax > b.ZMax, capot.nom
         # La fente : là où les solides quittent la grille, une verticale passe
@@ -359,7 +385,7 @@ def test_chaque_piece_de_la_console_a_un_prix_et_les_drains_sont_chiffres(prix, 
     p = JEUX[nom]
     c = chiffrer(construire(p), prix)
     lignes = [l for l in c.lignes if l.groupe in nettoyage.GROUPES]
-    assert {l.designation for l in lignes} >= set(PAR_BANDE) | set(COMMUNS)
+    assert {l.designation for l in lignes} >= {"Bac à fientes", "Déflecteur de grille"} | set(PAR_BANDE) | set(COMMUNS)
     assert [(l.designation, l.section) for l in lignes if l.montant is None] == []
     drains = [l for l in lignes if l.designation == "Drain d’épandage"]
     assert sum(l.besoin for l in drains) == pytest.approx(2 * p.longueur_drain)

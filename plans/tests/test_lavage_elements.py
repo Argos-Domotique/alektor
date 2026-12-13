@@ -8,12 +8,13 @@ le coffret (paroi transparente) en le cherchant par son nom : celui du site
 est celui du modèle."""
 
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
 
 from alektor import nettoyage
-from alektor.export import glb
+from alektor.export import glb, quincaillerie_lavage
 from alektor.modele import construire
 from lecture_glb import lire
 from parametres import Parametres
@@ -62,10 +63,19 @@ def test_dans_le_glb_le_lavage_a_un_noeud_par_element_et_ses_pieces_dessous(mode
     for noeud in noeuds:
         assert "mesh" not in noeud and "extras" not in noeud, noeud["name"]
     attendu = {e: [p.nom for p in modele.groupe(nettoyage.GROUPE_LAVAGE)
-                   if _element(p) == e] for e in ELEMENTS}
+                   if _element(p) == e] + [p.nom for element, p in quincaillerie_lavage(modele) if element == e]
+               for e in ELEMENTS}
     assert {e: [n["name"] for n in enfants] for e, enfants in par_element.items()} == attendu
     for enfants in par_element.values():
         assert enfants and all("mesh" in n for n in enfants)
+
+
+def test_le_coffret_ferme_n_est_pas_un_cube(modele):
+    """Vu de dehors, on lit sa porte : joint, charnières, grenouillères, et ce qui
+    le traverse ou le tient."""
+    dessinee = Counter(p.designation for e, p in quincaillerie_lavage(modele) if e == "Coffret de la nourrice")
+    assert dessinee == {"Joint de la porte du coffret": 1, "Charnière du coffret": 2, "Grenouillère du coffret": 2,
+                        "Presse-étoupe du coffret": 3, "Équerre du coffret": 2}
 
 
 def test_le_glb_commite_a_les_elements_du_lavage():

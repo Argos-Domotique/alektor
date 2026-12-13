@@ -159,6 +159,7 @@ REGLES_DEBIT: list[RegleDebit] = [
     # Bois des Bacs de rétention (ticket #49) : avant les règles générales, pour
     # que leur produit et son prix ne changent pas ceux de l’Abri.
     RegleDebit("BOIS-C4-45x95", "m", designation="Tasseau de bac"),
+    RegleDebit("BOIS-C4-45x95", "m", designation="Appui des tasseaux"),
     RegleDebit("BOIS-C4-45x95", "m", designation="Cale de palier"),
     RegleDebit("BOIS-C4-45x95", "m", designation="Cale du capteur"),
     RegleDebit("BOIS-BAC-27x40", "m", designation="Rive de bac"),
@@ -203,19 +204,20 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("EQUERRE-40x60x60", "u", designation="Tendeur à vis"),
     RegleDebit("LAME-PU-100x10", "m", designation="Racleur"),
     RegleDebit("MOTOREDUCTEUR-CMRV040-24V", "u", designation="Motoréducteur du tapis"),
+    RegleDebit("CAPOT-MOTEUR", "u", designation="Capot du motoréducteur"),
     RegleDebit("CAPTEUR-HALL", "u", designation="Capteur de rotation"),
     RegleDebit("ACIER-TC-30x30x2", "m", materiau=ACIER, section="Tube carré 30×30×2"),
     RegleDebit("ALU-CORNIERE-30x30x3", "m", designation="Glissière de bac à fientes"),
     RegleDebit("BAC-EUROPE-600x400x120", "u", designation="Bac à fientes"),
     RegleDebit("CAPOT-BACS-FIENTES", "u", designation="Capot des bacs à fientes"),
     RegleDebit("GRILLE-INOX-PERFOREE", "u", designation="Grille filtrante"),
+    RegleDebit("DEFLECTEUR-TOLE", "u", designation="Déflecteur de grille"),
     RegleDebit("CHAUSSETTE-NYLON-200", "u", designation="Chaussette filtrante"),
     RegleDebit("COLLECTEUR-PEHD", "u", designation="Collecteur d’eau filtrée"),
     RegleDebit("VANNE-3V-MOTORISEE-DN32", "u", designation="Vanne 3 voies motorisée"),
     RegleDebit("DRAIN-ANNELE-80", "m", designation="Drain d’épandage"),
     RegleDebit("PVC-EXPANSE-10", "u", designation="Coffret de la nourrice"),
     RegleDebit("TUBE-PE-25", "m", designation="Arrivée de la nourrice"),
-    RegleDebit("COUDE-PE-25", "u", designation="Coude de l’arrivée"),
     RegleDebit("CTBX-15", "m²", designation="Support des lignes"),
     RegleDebit("REDUCTEUR-PRESSION-20", "u", designation="Réducteur de pression"),
     RegleDebit("MANOMETRE-63", "u", designation="Manomètre"),
@@ -356,6 +358,12 @@ def boulons_des_bras(pieces: list[Piece]) -> int:
     return len(places)
 
 
+def boulons_des_deflecteurs(pieces: list[Piece]) -> int:
+    """Deux par pied couché : un pied par pan."""
+    return sum(len(nettoyage.DEFLECTEUR_BOULONS) * (2 if "deux pans" in p.section else 1)
+               for p in pieces if p.designation == "Déflecteur de grille")
+
+
 def _places(reference: str) -> Compte:
     """Le nombre d’objets de cette référence dessinés pour le sous-ensemble."""
     return lambda pieces: sum(1 for p in pieces if p.fixation is not None
@@ -400,6 +408,15 @@ Q = RegleQuincaillerie
 # Les vis du Tapis et des bacs de rétention, que le guide de montage répartit
 # entre ses sous-étapes et qu’alektor/fixations.py place une à une.
 VIS_RIVES = _rangees("Rive de bac", nettoyage.VIS_RIVE_RETRAIT, nettoyage.VIS_PAS)
+def vis_des_appuis(rang: int) -> Compte:
+    """Les vis du premier appui (dans l’acier) ou du second (dans le premier)."""
+    retrait, pas, decale = nettoyage.APPUI_VIS
+    return lambda pieces: sum(len(nettoyage.rangee(p.longueur_mm - 2 * decale, retrait - decale, pas))
+                              for p in pieces if p.designation == "Appui des tasseaux"
+                              and p.nom.endswith(f" {rang}"))
+
+
+AGRAFES = _rangees("Rive de bac", *nettoyage.AGRAFE[1:])
 BOULONS_LAMES = _rangees("Racleur", *nettoyage.LAME_VIS[:2])
 BOULONS_CHARNIERES = _fois(4, _n("Racleur"))
 BOULONS_RACLEUR = _somme(BOULONS_LAMES, BOULONS_CHARNIERES)
@@ -436,6 +453,14 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "des équerres des tendeurs et de la cale du capteur (2 chacune)",
       "VIS-INOX-5x60", _somme(vis_du_fond("VIS-INOX-5x60"), VIS_RIVES,
                               _fois(2, _n("Tendeur à vis", "Cale du capteur")))),
+    Q(nettoyage.GROUPE_TAPIS, "Vis des appuis des tasseaux dans le châssis",
+      "VIS-BOIS-ACIER-5.5x60", vis_des_appuis(1)),
+    Q(nettoyage.GROUPE_TAPIS, "Vis du second appui dans le premier",
+      "VIS-INOX-5x60", vis_des_appuis(2)),
+    Q(nettoyage.GROUPE_TAPIS, "Vis des tasseaux dans le châssis (2 chacun)",
+      "VIS-BOIS-ACIER-5.5x60", _fois(2, _n("Tasseau de bac"))),
+    Q(nettoyage.GROUPE_TAPIS, "Agrafes de la membrane sur les rives (tous les 10 cm)",
+      "AGRAFES-INOX-140", AGRAFES),
     Q(nettoyage.GROUPE_TAPIS, "Vis des paliers (2 chacun) et de leurs cales (2 dehors, 1 au fond)",
       "VIS-INOX-6x100", _somme(_fois(2, _n("Palier")), vis_des_cales)),
     Q(nettoyage.GROUPE_TAPIS, "Axes des rouleaux (2 par rouleau)",
@@ -488,6 +513,10 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     Q(nettoyage.GROUPE_BACS, "Manchons des drains", "MANCHON-PVC-80", _n("Drain d’épandage")),
     Q(nettoyage.GROUPE_BACS, "Colle des raccords PVC",
       "COLLE-PVC-RIGIDE", _n("Vanne 3 voies motorisée")),
+    Q(nettoyage.GROUPE_BACS, "Vis des déflecteurs sur les grilles (2 par pied)",
+      "INOX-TH-M4x25", boulons_des_deflecteurs),
+    Q(nettoyage.GROUPE_BACS, "Écrous des déflecteurs",
+      "INOX-ECROU-FREIN-M4", boulons_des_deflecteurs),
     Q(nettoyage.GROUPE_BACS, "Colliers des chaussettes",
       "COLLIER-INOX-90-110", _n("Chaussette filtrante")),
     Q(nettoyage.GROUPE_LAVAGE, "Colle du coffret", "COLLE-PVC-RIGIDE", _n("Coffret de la nourrice")),
@@ -507,10 +536,10 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
       "EQUERRE-40x60x60", _somme(_fois(2, _n("Coffret de la nourrice")), _n("Support des lignes"))),
     Q(nettoyage.GROUPE_LAVAGE, "Vis des équerres dans l’ossature (2 chacune)",
       "VIS-INOX-6x100", _fois(2, _somme(_fois(2, _n("Coffret de la nourrice")), _n("Support des lignes")))),
-    Q(nettoyage.GROUPE_LAVAGE, "Raccords des bouts de l’arrivée",
-      "RACCORD-PE-25-M34", _fois(2, _n("Coffret de la nourrice"))),
-    Q(nettoyage.GROUPE_LAVAGE, "Attaches de l’arrivée sur le plateau (tous les 50 cm au plus)",
-      "ATTACHE-UV-9x185", lambda pieces: len(nettoyage.attaches(pieces))),
+    Q(nettoyage.GROUPE_LAVAGE, "Raccord de l’arrivée sur le réducteur",
+      "RACCORD-PE-25-M34", _n("Arrivée de la nourrice")),
+    Q(nettoyage.GROUPE_LAVAGE, "Bouchon de l’arrivée, en attente du coffret technique",
+      "BOUCHON-PE-25", _n("Arrivée de la nourrice")),
     Q(nettoyage.GROUPE_LAVAGE, "Ruban des filetages", "RUBAN-PTFE", _fois(2, _n("Nourrice"))),
     Q(nettoyage.GROUPE_LAVAGE, "Tés du manomètre et de la purge",
       "TE-LAITON-34-12", _fois(2, _n("Nourrice"))),

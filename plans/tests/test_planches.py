@@ -112,7 +112,7 @@ def test_le_detail_nomme_chaque_piece_du_nettoyage_du_plenum_et_de_la_console(mo
     t = textes(pdf[DETAIL])
     attendues = ({x.designation for x in nettoyage.pieces(modele)}
                  - nettoyage.LAVAGE - nettoyage.NOURRICE)
-    assert len(attendues) == 24  # glissières (ticket #37) et cales (ticket #49) comprises
+    assert len(attendues) == 27  # appui des tasseaux, capot du moteur et déflecteurs compris
     for designation in attendues:
         assert designation in t, designation
     # Ni le Lavage dans l’Abri, ni la nourrice : elle n’est plus sur la console.

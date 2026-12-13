@@ -177,16 +177,30 @@ class _Pieces:
 
 def _par_le_racleur(pc: _Pieces, bande: str, y: float) -> list[tuple[float, float, float]]:
     """Du dessus de la bande sur le rouleau extérieur, autour de lui, sur la
-    lame du racleur, puis la chute (passé sa cornière) jusque sur la grille."""
+    lame du racleur, puis la chute jusque sur la grille."""
     pl = pc.plenum
     xe, axe = pl.x_exterieur, pl.axe
     dessus = pc.une("Bande du tapis", bande).forme.BoundBox.ZMax + DESSUS
     racleur = pc.une("Racleur", bande).forme.BoundBox
-    lame = racleur.XMax - nettoyage.LAME[0] / 2
+    lame = pl.x_lame - nettoyage.LAME[0] / 2
     tour = [(xe - AUTOUR * math.cos(math.radians(a)), y, axe + AUTOUR * math.sin(math.radians(a)))
             for a in (60, 30)]
     return [(xe, y, dessus), *tour, (lame, y, racleur.ZMax + DESSUS),
-            (pl.x_chute, y, racleur.ZMax + DESSUS), pc.sur_la_grille(bande, pl.x_chute, y)]
+            (pl.x_chute, y, racleur.ZMax + DESSUS), *_sur_la_grille_ou_son_deflecteur(pc, bande, y)]
+
+
+def _sur_la_grille_ou_son_deflecteur(pc: _Pieces, bande: str, y: float) -> list[tuple[float, float, float]]:
+    """Où arrive la chute : sur la grille, ou sur le pan d’un déflecteur, d’où
+    elle glisse de côté jusqu’à la grille."""
+    x = pc.plenum.x_chute
+    grille = pc.une("Grille filtrante", bande).forme.BoundBox
+    for deflecteur in pc.de("Déflecteur de grille", bande):
+        b = deflecteur.forme.BoundBox
+        if b.YMin <= y <= b.YMax:
+            cotes = [c for c in (b.YMin - DESSUS, b.YMax + DESSUS) if grille.YMin < c < grille.YMax]
+            return [(x, y, _dessus(deflecteur, x, y) + DESSUS),
+                    pc.sur_la_grille(bande, x, min(cotes, key=lambda c: abs(c - y)))]
+    return [pc.sur_la_grille(bande, x, y)]
 
 
 def _de_la_grille_au_bac(pc: _Pieces, bande: str, y: float, bac: Piece):
@@ -214,7 +228,7 @@ def _avance_du_tapis(pc: _Pieces) -> tuple[list[str], list[dict]]:
             trajets.append(_trajet("fientes", tapis, bac, [
                 (x0, y, pc.caillebotis), (x0, y, dessus), *_par_le_racleur(pc, bande, y),
                 *_de_la_grille_au_bac(pc, bande, y, bac)]))
-    pieces = pc.noms(_TAPIS | {"Grille filtrante", "Capot des bacs à fientes",
+    pieces = pc.noms(_TAPIS | {"Grille filtrante", "Déflecteur de grille", "Capot des bacs à fientes",
                                "Bac à fientes"})
     return pieces, trajets
 
@@ -237,7 +251,7 @@ def _lavage(pc: _Pieces, mur: str) -> tuple[list[str], list[dict]]:
         trajets.append(_trajet("eau", buse, pc.une("Grille filtrante", bande), [
             (x, y, buse.forme.BoundBox.ZMin), (x_sol, y_sol, pc.caillebotis),
             (x_sol, y_sol, tapis.ZMax + DESSUS), *_par_le_racleur(pc, bande, y_sol)]))
-    pieces = (pc.noms({"Coffret de la nourrice", "Arrivée de la nourrice", "Coude de l’arrivée",
+    pieces = (pc.noms({"Coffret de la nourrice", "Arrivée de la nourrice",
                        "Réducteur de pression", "Manomètre", "Nourrice"})
               + pc.noms({"Vanne à bille motorisée"} | nettoyage.LAVAGE, zone)
               + pc.noms(_TAPIS | {"Grille filtrante"}))
@@ -279,7 +293,7 @@ def _solides(pc: _Pieces) -> tuple[list[str], list[dict]]:
             trajets.append(_trajet("fientes", grille, bac, [
                 pc.sur_la_grille(bande, pc.plenum.x_chute, y),
                 *_de_la_grille_au_bac(pc, bande, y, bac)]))
-    return pc.noms({"Grille filtrante", "Capot des bacs à fientes", "Bac à fientes"}), trajets
+    return pc.noms({"Grille filtrante", "Déflecteur de grille", "Capot des bacs à fientes", "Bac à fientes"}), trajets
 
 
 def _eau_filtree(pc: _Pieces) -> tuple[list[str], dict]:

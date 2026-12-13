@@ -531,7 +531,7 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     gardees = _garder(ne + structure + c.groupes(*MURS),
                       _boite(ymax=y1 + 50, zmin=c.phe - 100, zmax=c.sol + 60))
     a = _VueDetail(*_coupe_y(gardees, yc), FACE, (
-        ("Tasseau de bac", 0.15), ("Fond de bac", 0.3), ("Membrane de bac", 0.45),
+        ("Tasseau de bac", 0.15), ("Appui des tasseaux", 0.5), ("Fond de bac", 0.3), ("Membrane de bac", 0.45),
         ("Bande du tapis", 0.6), ("Rouleau du fond", 0.5), ("Rive de bac", 0.5)))
     r = planche.placer(a.vue(), case_a, marges=(8, 24, 44, 14))
     reperes += _poser_reperes(planche, r, a, len(reperes) + 1)
@@ -550,7 +550,7 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     b = _VueDetail(*_coupe_y(gardees, yc), FACE, tuple((d, 0.5) for d in (
         "Rouleau extérieur", "Palier", "Racleur", "Évacuation de bac", "Grille filtrante",
         "Chaussette filtrante", "Collecteur d’eau filtrée", "Bac à fientes",
-        "Capot des bacs à fientes", "Traverse de berceau")))
+        "Capot des bacs à fientes", "Traverse de berceau", "Déflecteur de grille")))
     r = planche.placer(b.vue(), case_b, marges=(24, 24, 44, 14))
     reperes += _poser_reperes(planche, r, b, len(reperes) + 1)
     r.horizontale(c.phe)
@@ -578,7 +578,7 @@ def _detail_nettoyage(c: Contexte) -> Planche:
     gardees = _garder(ne + c.groupes(pignon.GROUPE), _boite(xmax=0, zmin=zmin, zmax=zmax))
     cc = _VueDetail(gardees, [], GAUCHE, tuple(
         (d, 0.5) for d in (
-            "Motoréducteur du tapis", "Glissière de bac à fientes", "Vanne 3 voies motorisée",
+            "Motoréducteur du tapis", "Capot du motoréducteur", "Glissière de bac à fientes", "Vanne 3 voies motorisée",
             "Drain d’épandage")))
     r = planche.placer(cc.vue(), case_c, marges=(16, 24, 44, 14))
     reperes += _poser_reperes(planche, r, cc, len(reperes) + 1)

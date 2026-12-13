@@ -45,15 +45,15 @@ ETAPES = _etapes(
     ("Nettoyage sur la console",
      "Boulonner les traverses du berceau entre les bras, y fixer les glissières, y "
      "poser les bacs à fientes et leur capot fendu ; poser le collecteur sur les bras, la vanne 3 voies dessous "
-     "et le départ des deux drains, les chaussettes et les grilles.",
+     "et le départ des deux drains, les chaussettes et les grilles avec leurs déflecteurs.",
      (nettoyage.GROUPE_BACS,)),
     ("Lisses d’appui",
      "Boulonner les lisses d’appui sur le châssis : elles bordent les travées du "
      "plénum où courent les bandes du tapis.",
      ("Lisses d’appui",)),
     ("Nettoyage du plénum",
-     "Poser dans chaque travée les tasseaux, le fond et la membrane du bac de "
-     "rétention, puis les rouleaux, les bandes, les racleurs, le moteur et le "
+     "Visser l’appui des tasseaux contre la dernière traverse ; poser dans chaque "
+     "travée les tasseaux, le fond, les rives et la membrane du bac de rétention, puis les rouleaux, les bandes, les racleurs, le moteur et le "
      "capteur : le plénum est encore ouvert par-dessus.",
      (nettoyage.GROUPE_TAPIS,)),
     ("Lambourdes et caillebotis",
@@ -102,8 +102,8 @@ ETAPES = _etapes(
      ("Grillage et filet",)),
     ("Lavage",
      "Fixer le coffret de la nourrice debout sur le pignon technique, dans son "
-     "angle arrière, porte vers l’arrière, y monter la nourrice et amener "
-     "l’arrivée depuis le coffret technique ; monter les deux lignes de lavage "
+     "angle arrière, porte vers l’arrière, y monter la nourrice et laisser "
+     "son arrivée d’eau en attente dessous, bouchée ; monter les deux lignes de lavage "
      "depuis leur vanne, droit contre le pignon, par leur passage près de "
      "l’angle arrière, puis contre le doublage au-dessus de la hauteur de "
      "circulation ; y visser les tés, les "

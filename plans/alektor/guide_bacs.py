@@ -13,9 +13,10 @@ from __future__ import annotations
 import math
 
 import FreeCAD
+import Part
 
 from alektor import fixations, nettoyage as n, pignon
-from alektor.chiffrage import _n, boulons_des_bras
+from alektor.chiffrage import _n, boulons_des_bras, boulons_des_deflecteurs
 from alektor.illustrations import _n as _nombre
 from alektor.modele import Modele
 from alektor.notice import (AVANT, COTE_PIGNON, DERRIERE, DESSOUS, DESSUS, DROITE, FACADE, FOND, GAUCHE,
@@ -34,6 +35,7 @@ _BACS_B1 = ("Bac à fientes " + _B1,)
 _CAPOT_B1 = ("Capot des bacs à fientes " + _B1,)
 _GRILLE_B1 = ("Grille filtrante " + _B1,)
 _CHAUSSETTE_B1 = ("Chaussette filtrante " + _B1,)
+_DEFLECTEURS_B1 = ("Déflecteur de grille " + _B1,)
 _COLLECTEUR = ("Collecteur d’eau filtrée ",)
 _VANNE = ("Vanne 3 voies motorisée ",)
 _DRAINS = ("Drain d’épandage ",)
@@ -42,6 +44,9 @@ _TOUS_BRAS = ("Bras de console ",)
 
 # Sous le collecteur, vu d’en bas : depuis la façade et le bout des bras.
 PAR_DESSOUS = (-1.0, -1.4, -0.7)
+
+# L’équerre d’un bout de traverse, vue d’en bas : le bras derrière elle.
+SOUS_LA_TRAVERSE = (-1.0, 1.1, -0.75)
 
 BOUT_BRAS = "depuis le bout des bras"
 FLANC_BRAS = "depuis le flanc du bras côté façade"
@@ -121,6 +126,12 @@ def _cotes_bacs(modele: Modele) -> dict[str, object]:
         "retrait": n.TRAVERSE_RETRAIT,
         # Les bacs et leur capot
         "bacs": len(bacs),
+        "bacs_par_bande": _en_lettres([len(bande) for bande in co.bacs]),
+        "deflecteurs": sum(len(co.deflecteurs(k)) for k in range(len(co.bacs))),
+        "deflecteur_long": pieces(modele, _DEFLECTEURS_B1)[0].longueur_mm,
+        "deflecteur_pied": n.DEFLECTEUR_PIED,
+        "deflecteur_types": _types_de_deflecteurs(co),
+        "deflecteur_places": _places_des_deflecteurs(co),
         "bac_long": longueur,
         "bac_largeur": largeur,
         "bac_haut": hauteur,
@@ -180,6 +191,41 @@ def _cotes_bacs(modele: Modele) -> dict[str, object]:
     }
 
 
+def _en_lettres(comptes) -> str:
+    """Le nombre de bacs, en tête de phrase : « Trois bacs par bande »."""
+    mots = {1: "Un bac", 2: "Deux bacs", 3: "Trois bacs", 4: "Quatre bacs"}
+    if len(set(comptes)) == 1:
+        return f"{mots.get(comptes[0], f'{comptes[0]} bacs')} par bande"
+    return ", ".join(f"{c} bac{'s' if c > 1 else ''} pour la bande {k}" for k, c in enumerate(comptes, 1))
+
+
+def _types_de_deflecteurs(co) -> str:
+    """Ce que le plieur doit faire, une phrase par modèle de déflecteur."""
+    comptes: dict[tuple, int] = {}
+    for k in range(len(co.bacs)):
+        for place in co.deflecteurs(k):
+            haut = n.forme_deflecteur(co, place).BoundBox.ZLength - (co.x_racleur - co.x_grille[0]) * math.tan(
+                math.radians(n.PENTE_GRILLE)) - n.DEFLECTEUR
+            cle = (place[2], round(n._pan(place)), round(haut))
+            comptes[cle] = comptes.get(cle, 0) + 1
+    dits = []
+    for (sens, largeur, haut), combien in sorted(comptes.items(), key=lambda c: (c[0][0] != 0, c[0])):
+        if sens:
+            dits.append(f"{combien} à un seul pan de {largeur} mm de large qui monte de {haut} mm, un pied en bas, "
+                        + ("le pied à droite" if sens > 0 else "le pied à gauche") + " vu du bout des bras")
+        else:
+            dits.append(f"{combien} en toit, deux pans de {largeur} mm de large qui montent de {haut} mm, un pied en "
+                        "bas de chacun")
+    return " ; ".join(dits)
+
+
+def _places_des_deflecteurs(co) -> str:
+    return " ; ".join(
+        f"bande {k + 1}, à " + ", ".join(mm(n.forme_deflecteur(co, p).BoundBox.YMin - co.racleurs[k][0])
+                                        for p in co.deflecteurs(k)) + " mm"
+        for k in range(1, len(co.bacs)))
+
+
 def _virgule(valeur: float) -> str:
     return _nombre(valeur).replace(".", ",")
 
@@ -205,6 +251,33 @@ def _d_percer_traverses(modele):
         (entraxe(objet, "d’un trou à l’autre", trous[0], trous[1], 1, DROITE, 40),),
         "de part en part, les deux parois du tube"),),
         loupe=Loupe((t.Center.x, t.YMin + 18, t.ZMax), 150))
+
+
+def _autour_de_l_equerre(b, long=190):
+    """Le bout façade de la traverse 1, son équerre et le bras où elle se fixe, coupés
+    court : (équerre, bras, traverse)."""
+    equerres = [e for e in b.lots["équerres des traverses"]
+                if e.reference == fixations.EQUERRE and e.sur == _TRAVERSE]
+    equerre = min(equerres, key=lambda e: e.point[1]).forme
+    c, x = equerre.BoundBox, b.xt[0]
+    boite = Part.makeBox(long, long + 80, 400, V(x - long / 2, c.YMin - 62, c.Center.z - 200))
+    bras, traverse = (pieces(b.modele, (nom,))[0].forme.common(boite) for nom in (_BRAS[0], _TRAVERSE))
+    return equerre, bras, traverse
+
+
+def _d_place_equerres(modele):
+    b = _Bloc(modele)
+    equerre, bras, traverse = _autour_de_l_equerre(b)
+    e, w, tr = equerre.BoundBox, bras.BoundBox, traverse.BoundBox
+    ep = n.BERCEAU_EQUERRE[2]
+    x = e.XMin
+    return Detail(formes=(equerre,), decor=(bras, traverse), cotes=(
+        Cote("Aile à plat", "ce qui touche le dessous de la traverse", (x, e.YMin + ep, e.ZMin), (x, e.YMax, e.ZMin),
+             SOUS, 50),
+        Cote("Aile debout", "ce qui touche le flanc du bras", (x, e.YMin, e.ZMin), (x, e.YMin, e.ZMax), GAUCHE, 60),
+        Cote("Traverse", "largeur du tube", (tr.XMin, tr.YMax, tr.ZMin), (tr.XMax, tr.YMax, tr.ZMin),
+             SOUS, 40),
+        Cote("Bras", "largeur du tube", (w.XMin, w.YMin, w.ZMin), (w.XMin, w.YMax, w.ZMin), SOUS, 40)))
 
 
 def _equerre_seule(b):
@@ -274,11 +347,10 @@ def _d_equerres(modele):
     return Detail(cotes=(
         Cote("Traverse et ses équerres", "d’un dos d’équerre à l’autre", (t.XMin, t.YMin - ep, t.ZMin - ep),
              (t.XMin, t.YMax + ep, t.ZMin - ep), SOUS, 70),
-        Cote("Boulon", "son axe, depuis le bout de la traverse", (t.XMin, t.YMin, z), (t.XMin, y, z), SUR, 44, True),
-        Cote("Équerre", "du bout de la traverse au dos de l’aile debout", (t.XMin, t.YMin - ep, t.ZMin - ep),
-             (t.XMin, t.YMin, t.ZMin - ep), SOUS, 30, True)),
+        Cote("Boulon", "son axe, depuis le bout de la traverse", (t.XMin, t.YMin, z), (t.XMin, y, z), SUR, 44, True)),
         lots=("équerres des traverses",),
-        loupe=Loupe((t.XMin, t.YMin + 30, t.ZMin + 16), 200, titre="Gros plan du bout côté façade"))
+        loupe=Loupe((t.XMin + 15, t.YMin + 20, t.ZMin + 12), 300, SOUS_LA_TRAVERSE,
+                    "Le bout côté façade, vu d’en bas"))
 
 
 def _d_traverses(modele):
@@ -296,7 +368,8 @@ def _d_traverses(modele):
         Cote("Boulon", "du dessous du bras à son axe", (t1.XMin, b.bras0[0], dessous), (t1.XMin, b.bras0[0], zb),
              AVANT, 70, True)),
         lots=("boulons des bras",), lots_poses=("équerres des traverses",),
-        loupe=Loupe((t1.XMin, flanc + 5, b.co.phe + 38), 200, PIGNON, "Gros plan, vu du bout des bras"))
+        loupe=Loupe((t1.XMin + 15, flanc + 12, b.co.phe + 34), 330, SOUS_LA_TRAVERSE,
+                    "Le bout façade, vu d’en bas : bras, équerre, traverse"))
 
 
 # --- Les glissières ------------------------------------------------------------------
@@ -577,6 +650,51 @@ def _d_collier(modele):
         loupe=Loupe((xs, ys, c.ZMax - 12), 260, FACADE, "Gros plan, la grille à l’endroit, vu de la façade"))
 
 
+def _deflecteurs_b1(modele):
+    return [p.forme.BoundBox for p in pieces(modele, _DEFLECTEURS_B1)]
+
+
+def _d_percer_deflecteurs(modele):
+    b = _Bloc(modele)
+    co = b.co
+    y0 = co.grille(0)[2]
+    nom = "Déflecteur de grille " + _B1 + "1"
+    trous = tuple(b.points("boulons des déflecteurs", fixations.M4, nom))
+    trous = tuple(sorted(trous, key=lambda p: (p[1], p[0])))
+    x0 = co.x_grille[0]
+    z = trous[0][2]
+    premier = _deflecteurs_b1(modele)[0]
+    bord = min((premier.YMin, premier.YMax), key=lambda y: abs(y - trous[0][1]))
+    # Les deux trous se mesurent au réglet, le long de la tôle en pente.
+    pente = (trous[1][2] - z) / (trous[1][0] - trous[0][0])
+    bout = (x0, trous[0][1], z - pente * (trous[0][0] - x0))
+    objet = "Trous des pieds"
+    cotes = [Cote(f"Déflecteur {i}", "son bord, depuis le bord de la grille côté façade", (x0, y0, z),
+                  (x0, d.YMin, z), GAUCHE, 30 + 44 * (i - 1)) for i, d in enumerate(_deflecteurs_b1(modele), 1)
+             if d.YMin - y0 > 1]
+    return Detail(cotes=tuple(cotes), trous=(Trou(objet, nom, 4.5, trous, SOUS, (
+        Cote(objet, "le premier, le long de la pente, depuis le bout bas de la grille", bout, trous[0], AVANT, 24, True),
+        depuis(objet, "leur ligne, depuis le bord du pied", trous[0], 1, bord, DROITE, 110,
+               True)),
+        (Cote(objet, "du premier au second, le long de la pente", trous[0], trous[1], AVANT, 24, True),),
+        "à travers la grille, par les trous du pied", loupe=True),),
+        loupe=Loupe((x0 + 60, trous[0][1] + (18 if bord < trous[0][1] else -8), z), 250))
+
+
+def _d_boulonner_deflecteurs(modele):
+    b = _Bloc(modele)
+    co = b.co
+    d = _deflecteurs_b1(modele)[0]
+    bac = co.bacs[0][0]
+    x, z = co.x_grille[0], d.ZMin
+    return Detail(cotes=(
+        Cote("Déflecteur", "du bord du bac au pied du pan", (x, bac[1], z),
+             (x, bac[1] - n.DEFLECTEUR_DANS_LE_BAC, z), SOUS, 40, True),
+        Cote("Déflecteur", "longueur, à l’horizontale", (d.XMin, d.YMin, d.ZMin), (d.XMax, d.YMin, d.ZMin), AVANT, 40)),
+        lots=("boulons des déflecteurs",),
+        loupe=Loupe((x, bac[1] + 8, z + 12), 300, PIGNON, "Vu du bout des bras : le toit au-dessus du jour"))
+
+
 def _d_poser_grille(modele):
     b = _Bloc(modele)
     co = b.co
@@ -693,11 +811,31 @@ BACS = Guide(
             detail=_d_percer_traverses,
         ),
         SousEtape(
+            partie=_BERCEAU, operation="présenter", pose=False,
+            titre="Repérer la place des équerres",
+            consignes=(
+                "Chaque équerre joint deux pièces : le bout d’une traverse et le flanc d’un bras de la console. "
+                "Il y en a une à chaque bout de chaque traverse, {equerres} en tout. L’image montre la première, "
+                "côté façade, vue d’en bas ; les autres se placent pareil, en miroir à l’autre bout.",
+                "L’aile à plat va sous la traverse : un boulon M8×50 l’y tient, de haut en bas. L’aile debout monte "
+                "entre le bout de la traverse et le bras : un boulon M8×80 la tient, à travers le bras.",
+                "On peut aussi souder les traverses aux bras, sans équerres ni boulons : c’est acier sur acier. Il "
+                "faut alors meuler le zinc sur 3 cm autour de chaque joint, souder dehors avec un masque à fumées "
+                "(le zinc brûlé est toxique), puis repeindre le joint à la galvanisation à froid. C’est plus "
+                "raide, mais le berceau ne se démonte plus. Les équerres restent la solution prévue ici.",
+            ),
+            pieces=("Traverse de berceau ",),
+            outils=("Aucun",),
+            reglage="L’équerre tenue en place touche la traverse par une aile et le bras par l’autre, sans jour.",
+            vue=Vue(montrees=(), direction=SOUS_LA_TRAVERSE),
+            detail=_d_place_equerres,
+        ),
+        SousEtape(
             partie=_BERCEAU, operation="percer", pose=False,
             titre="Percer les équerres",
             consignes=(
-                "Une équerre par bout de traverse, {equerres} en tout, toutes pareilles. Dans l’aile à plat, "
-                "marquer un trou à {equerre_vis} mm du dos de l’aile debout ; dans l’aile debout, un trou à "
+                "Les {equerres} équerres sont toutes pareilles. Dans l’aile à plat, celle qui ira sous la traverse, "
+                "marquer un trou à {equerre_vis} mm du dos de l’aile debout ; dans l’aile debout, celle qui ira contre le bras, un trou à "
                 "{equerre_haut} mm du dessous de l’aile à plat ; tous deux au milieu de la largeur.",
                 "Percer à Ø 9. Si un trou Ø 9 de l’équerre tombe déjà à cette place, s’en servir.",
             ),
@@ -869,8 +1007,9 @@ BACS = Guide(
             partie=_BACS, operation="poser",
             titre="Glisser les bacs à fientes",
             consignes=(
-                "Deux bacs {bac_long} × {bac_largeur} × {bac_haut} mm par bande, {bacs} en tout, le grand côté "
-                "le long des bras.",
+                "{bacs_par_bande}, {bacs} en tout, de {bac_long} × {bac_largeur} × {bac_haut} mm, le grand côté le "
+                "long des bras. Ils couvrent toute la largeur de la grille qu’ils peuvent ; des déflecteurs, posés "
+                "plus loin, font le reste.",
                 "Engager chaque bac sur ses glissières depuis le bout des bras et le pousser jusqu’au bout des "
                 "glissières, côté pignon technique.",
             ),
@@ -900,7 +1039,7 @@ BACS = Guide(
             partie=_BACS, operation="présenter", pose=False,
             titre="Présenter le capot",
             consignes=(
-                "Le capot couvre les deux bacs d’une bande. Le descendre par-dessus, sa fente du côté du pignon "
+                "Le capot couvre tous les bacs d’une bande. Le descendre par-dessus, sa fente du côté du pignon "
                 "technique : le bout bas de la grille viendra au-dessus.",
                 "Poser le pied de ses quatre pattes sur les traverses, une jupe de chaque côté des bacs.",
             ),
@@ -1158,6 +1297,39 @@ BACS = Guide(
             detail=_d_collier,
         ),
         SousEtape(
+            partie=_FILTRE, operation="percer", pose=False,
+            titre="Percer la grille pour les déflecteurs",
+            consignes=(
+                "Entre deux bacs, et sur un bord, il reste un jour où les fientes tomberaient par terre. Un "
+                "déflecteur, petit toit de tôle posé sur la grille, les renvoie au-dessus d’un bac.",
+                "À l’établi, poser les déflecteurs sur la grille, au ras de son bout bas, aux cotes de l’image. "
+                "Pour l’autre bande, mesurés de même depuis le bord de sa grille côté façade : {deflecteur_places}.",
+                "Percer la grille à Ø 4,5 par les trous de leurs pieds.",
+            ),
+            pieces=("Déflecteur de grille ",),
+            outils=("Perceuse et foret à métaux Ø 4,5, au cobalt", "Serre-joints", _METRE),
+            reglage="Chaque pied est à plat sur la grille, et les bouts bas sont au ras du sien.",
+            vue=Vue(montrees=_DEFLECTEURS_B1, contexte=_GRILLE_B1, cadre=_GRILLE_B1, marge=20, direction=DESSUS),
+            detail=_d_percer_deflecteurs,
+        ),
+        SousEtape(
+            partie=_FILTRE, operation="fixer",
+            titre="Boulonner les déflecteurs",
+            consignes=(
+                "Passer une vis M4 dans chaque trou par le dessus, l’écrou frein sous la grille, et serrer.",
+            ),
+            pieces=("Déflecteur de grille ",),
+            quincaillerie=(
+                Quincaillerie("Vis M4×25, deux par pied", fixations.M4, boulons_des_deflecteurs),
+                Quincaillerie("Écrou frein M4, un par vis", fixations.ECROU_M4, boulons_des_deflecteurs),
+            ),
+            outils=("Deux clés plates de 7",),
+            reglage="Aucun jour sous les pieds : rien ne peut glisser dessous. Une fois la grille en place, le pied de "
+                    "chaque pan tombe au-dessus d’un bac, jamais au-dessus d’un jour.",
+            vue=Vue(montrees=_DEFLECTEURS_B1, contexte=_GRILLE_B1 + _BACS_B1, cadre=_GRILLE_B1, marge=130),
+            detail=_d_boulonner_deflecteurs,
+        ),
+        SousEtape(
             partie=_FILTRE, operation="poser",
             titre="Accrocher les grilles au collecteur",
             consignes=(
@@ -1236,7 +1408,8 @@ BACS = Guide(
             partie=_FILTRE, operation="vérifier", pose=False,
             titre="Essayer le filtre",
             consignes=(
-                "Verser un seau d’eau mêlée d’une poignée de sciure humide sur le haut de chaque grille.",
+                "Verser un seau d’eau mêlée d’une poignée de sciure humide sur le haut de chaque grille, d’un bord à "
+                "l’autre.",
                 "Regarder où tout va : la sciure dans les bacs, l’eau dans le drain.",
             ),
             pieces=("Grille filtrante ", "Chaussette filtrante ") + _COLLECTEUR + _VANNE,
@@ -1247,7 +1420,7 @@ BACS = Guide(
                 "déborde, rien ne coule à côté des bacs."
             ),
             # La chaussette, cachée sous la grille, n’y est pas repérée.
-            vue=Vue(montrees=_GRILLE_B1 + _COLLECTEUR + _VANNE, contexte=_CAPOT_B1 + _BACS_B1,
+            vue=Vue(montrees=_GRILLE_B1 + _COLLECTEUR + _VANNE, contexte=_CAPOT_B1 + _BACS_B1 + _DEFLECTEURS_B1,
                     cadre=_GRILLE_B1 + _VANNE, marge=150),
             detail=_d_essai,
         ),

@@ -260,7 +260,7 @@ def test_les_fientes_vont_du_caillebotis_au_bac_par_la_bande_le_racleur_et_la_gr
     caillebotis = max(x.forme.BoundBox.ZMax for x in modele.groupe(abri.PLANCHER)
                       if x.designation == "Panneau de caillebotis") / 1000
     trajets = _phase(sc, AVANCE)["trajets"]
-    assert len(trajets) == 2 * p.bandes_tapis
+    assert len(trajets) == len([x for x in modele.pieces if x.designation == "Bac à fientes"])
     for trajet in trajets:
         points = trajet["points"]
         bac = noms[trajet["vers"]]

@@ -160,24 +160,19 @@ def test_les_organes_de_la_nourrice_sont_dans_son_coffret_dans_l_ordre(jeu):
     assert list(centre) == sorted(centre, key=centre.get)
 
 
-def test_l_arrivee_va_du_coffret_technique_au_coffret_de_la_nourrice(jeu):
+def test_l_arrivee_attend_bouchee_sous_le_coffret_de_la_nourrice(jeu):
+    """Elle n’est pas encore raccordée (choix-coffret) : un tube droit, du réducteur
+    à 20 cm sous le coffret, qui ne touche ni la console ni le coffret technique."""
     _, _, modele = jeu
-    (technique,) = [x for x in modele.pieces if x.designation == "Coffret technique"]
-    tubes = _de(modele, "Arrivée de la nourrice")
-    coudes = _de(modele, "Coude de l’arrivée")
+    (tube,) = _de(modele, "Arrivée de la nourrice")
     (coffret,) = _de(modele, "Coffret de la nourrice")
     (reducteur,) = _de(modele, "Réducteur de pression")
-    # Un tube PE 25 ne fait pas d’angle droit (ticket #52) : trois tubes droits, un
-    # coude entre deux, chaque bout à sa butée dans son raccord.
-    assert len(tubes) == 3 and len(coudes) == 2
-    for coude, a, b in zip(coudes, tubes, tubes[1:]):
-        for tube in (a, b):
-            assert 0 < coude.forme.common(tube.forme).Volume, (coude.nom, tube.nom)
+    t, c = tube.forme.BoundBox, coffret.forme.BoundBox
+    assert t.XLength == pytest.approx(t.YLength) and t.ZLength > t.XLength
+    assert c.ZMin - t.ZMin == pytest.approx(nettoyage.ARRIVEE_ATTENTE)
     butee = nettoyage.RACCORD[1] - nettoyage.EMBOITEMENT
-    assert tubes[0].forme.distToShape(technique.forme)[0] == pytest.approx(butee, abs=0.01)
-    assert tubes[2].forme.distToShape(reducteur.forme)[0] == pytest.approx(butee, abs=0.01)
-    for piece in tubes + coudes:
-        assert piece.forme.common(coffret.forme).Volume < 1.0, piece.nom  # il entre par un trou
+    assert tube.forme.distToShape(reducteur.forme)[0] == pytest.approx(butee, abs=0.01)
+    assert tube.forme.common(coffret.forme).Volume < 1.0  # il entre par un trou
 
 
 def test_les_lignes_partent_du_coffret_de_la_nourrice(jeu):
@@ -227,14 +222,12 @@ def _chevauche(a, b) -> bool:
 
 
 def test_la_nourrice_ne_chevauche_rien(jeu):
-    """Un tube et le raccord où il s’emboîte se recouvrent, rien d’autre."""
     _, _, modele = jeu
     nourrice = [x for x in nettoyage.pieces(modele)
                 if x.designation in nettoyage.NOURRICE]
     for piece in nourrice:
         for autre in modele.pieces:
-            if autre is not piece and not {piece.designation, autre.designation} <= {
-                    "Arrivée de la nourrice", "Coude de l’arrivée"}:
+            if autre is not piece:
                 assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
 
 

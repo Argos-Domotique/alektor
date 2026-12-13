@@ -21,7 +21,8 @@ JEUX = {
     "20 poules": Parametres(nombre_poules=20),
     "40 poules, plancher 1,80 m": Parametres(nombre_poules=40, hauteur_plancher=1.80),
 }
-LONGUEURS = {"VIS-INOX-5x60": (5, 60), "VIS-INOX-6x100": (6, 100), "VIS-INOX-4x30": (4, 30)}
+LONGUEURS = {"VIS-INOX-5x60": (5, 60), "VIS-INOX-6x100": (6, 100), "VIS-INOX-4x30": (4, 30),
+             fixations.VIS_ACIER: (5.5, 60)}
 
 
 @pytest.fixture(scope="module", params=JEUX.values(), ids=JEUX.keys())
@@ -105,6 +106,8 @@ def test_aucune_vis_ne_touche_l_acier_ni_une_autre_vis(modele, lots):
            if e.reference in LONGUEURS and "bande 2" not in e.sur]
     assert len(vis) > 80
     for e, corps in vis:
+        if e.reference == fixations.VIS_ACIER:
+            continue  # faite pour percer l’acier : voir le test suivant
         for forme in acier:
             if corps.BoundBox.intersect(forme.BoundBox):
                 assert corps.common(forme).Volume < 1e-3, (e.reference, e.sur, e.point)
@@ -112,6 +115,24 @@ def test_aucune_vis_ne_touche_l_acier_ni_une_autre_vis(modele, lots):
         for f, b in vis[i + 1:]:
             if a.BoundBox.intersect(b.BoundBox):
                 assert a.distToShape(b)[0] > 1.5, (e, f)
+
+
+def test_les_tasseaux_et_leur_appui_sont_visses_dans_le_chassis(modele, lots):
+    """Rien ne tient par son seul poids : chaque tasseau et chaque appui a au
+    moins deux vis, et chacune prend dans l’acier du châssis."""
+    chassis = [p.forme for p in modele.groupe("Châssis")]
+    vis = [e for lot in lots.values() for e in lot if e.reference == fixations.VIS_ACIER]
+    par_piece = Counter(e.sur for e in vis)
+    for p in modele.groupe(nettoyage.GROUPE_TAPIS):
+        # Le second bois de l’appui se visse dans le premier.
+        if p.designation == "Tasseau de bac" or (p.designation == "Appui des tasseaux" and p.nom.endswith(" 1")):
+            assert par_piece[p.nom] >= 2, p.nom
+        elif p.designation == "Appui des tasseaux":
+            assert sum(e.sur == p.nom for e in lots["appuis 2"]) >= 2, p.nom
+    for e in vis:
+        corps = _corps(e)
+        assert any(corps.common(f).Volume > 10 for f in chassis
+                   if corps.BoundBox.intersect(f.BoundBox)), (e.sur, e.point)
 
 
 def test_les_vis_ne_percent_ni_l_evacuation_ni_le_passage_des_tiges(modele, lots):
@@ -223,9 +244,8 @@ EMBOITE_LAVAGE = {
     "charnières": (), "grenouillères": (), "équerres du coffret": (), "équerres des supports": (),
     "joint": ("Coffret de la nourrice",),  # le coffret fermé est dessiné d’un bloc
     "presse-étoupes": (),
-    "raccord du coffret technique": ("Arrivée de la nourrice",),
     "raccord du réducteur": ("Arrivée de la nourrice",),
-    "attaches": ("Plateau de console",),  # elles passent entre ses barreaux
+    "bouchon de l’arrivée": ("Arrivée de la nourrice",),
     "tés réduits": ("Nourrice",), "second départ": ("Nourrice",),
     "réduction": ("Manomètre", "Nourrice"),
     "servomoteurs": ("Vanne à bille motorisée",),

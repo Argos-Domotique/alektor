@@ -11,11 +11,92 @@
   "etapes": [
     {
       "numero": 1,
-      "titre": "Les tasseaux",
+      "titre": "L’appui des tasseaux",
       "sous_etapes": [
         {
           "numero": 1,
           "image": "guide-tapis-01-1.svg",
+          "titre": "Couper et creuser les appuis",
+          "consignes": [
+            "Outils : scie à onglet ou scie circulaire, perceuse et mèche plate à bois Ø 30, mètre ruban et crayon.",
+            "Côté fond de l’abri, la lisse basse couvre la dernière traverse du châssis : les tasseaux s’arrêtent juste avant elle. Deux bois vissés contre cette traverse porteront leur bout.",
+            "Par travée du châssis, couper dans le 45×95 deux longueurs de 1396 mm.",
+            "Dans la première seulement, creuser à chaque bout deux logements Ø 30 : les têtes des boulons de la traverse s’y noient.",
+            "C’est bon quand : présentée contre la traverse, la première longueur la touche partout."
+          ],
+          "cotes": [
+            "Appui : longueur 1396 mm",
+            "Creux des têtes de boulon : 4 × Ø 30 mm, 12 mm de profondeur",
+            "Creux des têtes de boulon : leur centre à 38 mm du bout",
+            "Creux des têtes de boulon : le premier à 5 mm du dessous",
+            "Creux des têtes de boulon : 60 mm de l’un à l’autre, en hauteur"
+          ],
+          "pieces": [
+            {
+              "designation": "Appui des tasseaux",
+              "section": "45×95",
+              "quantite": 4,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-tapis-01-2.svg",
+          "titre": "Visser les appuis contre la traverse",
+          "consignes": [
+            "Outils : visseuse à petite vitesse et embout Pozidriv n° 3, puis embout TX25, serre-joints, perceuse, foret à bois Ø 6 et mèche à bois Ø 12.",
+            "Serrer la première longueur contre la face intérieure de la dernière traverse, son dessus au ras de celui de l’acier. La percer à Ø 6, agrandir l’entrée au Ø 12 sur 10 mm, et la visser dans l’acier.",
+            "Visser la seconde longueur contre la première, dessus au ras aussi, ses vis décalées de celles du premier rang.",
+            "C’est bon quand : une règle posée à cheval sur l’acier et sur les deux bois les touche tous les trois."
+          ],
+          "cotes": [
+            "Appui : ce qui dépasse de la traverse, pour porter les tasseaux : 90 mm",
+            "Vis du premier : la première à 150 mm du bout",
+            "Vis du premier : 400 mm de l’une à la suivante",
+            "Vis du second : la première à 210 mm du bout"
+          ],
+          "pieces": [
+            {
+              "designation": "Appui des tasseaux",
+              "section": "45×95",
+              "quantite": 4,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis autoperceuse bois sur acier 5,5×60, du premier bois dans la traverse",
+              "article": "Vis autoperceuse bois sur acier 5,5×60 zinguée, tête fraisée (Faynot P5)",
+              "reference": "VIS-BOIS-ACIER-5.5x60",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            },
+            {
+              "designation": "Vis inox A2 5×60, du second bois dans le premier",
+              "article": "Vis inox A2 5×60, tête fraisée TX25",
+              "reference": "VIS-INOX-5x60",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Les tasseaux",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-tapis-02-1.svg",
           "titre": "Tracer la pente des tasseaux",
           "consignes": [
             "Outils : mètre ruban et crayon, règle de 2 m, équerre.",
@@ -42,7 +123,7 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-01-2.svg",
+          "image": "guide-tapis-02-2.svg",
           "titre": "Scier les tasseaux le long du trait",
           "consignes": [
             "Outils : scie circulaire, lame à bois, serre-joints.",
@@ -69,12 +150,40 @@
         },
         {
           "numero": 3,
-          "image": "guide-tapis-01-3.svg",
+          "image": "guide-tapis-02-3.svg",
+          "titre": "Percer les tasseaux",
+          "consignes": [
+            "Outils : perceuse, foret à bois Ø 6 et mèche à bois Ø 12, ruban adhésif sur la mèche, mètre ruban et crayon.",
+            "Chaque tasseau se visse au châssis par deux vis : une sur la première traverse, côté pignon technique, une sur la dernière qui passe sous lui. Marquer les deux trous, au milieu de sa largeur.",
+            "Percer à Ø 6 de part en part, puis agrandir le haut du trou au Ø 12 à la profondeur dite sur l’image : il doit rester 35 mm de bois au plus sous la tête, pour que la pointe traverse l’acier.",
+            "C’est bon quand : la tête de la vis disparaît dans son logement : rien ne dépasse du dessus du tasseau."
+          ],
+          "cotes": [
+            "Trous des vis : 2 × Ø 6 mm, de part en part, puis une fraisure pour la tête du premier, puis un logement Ø 12 de 13 mm pour la tête du second",
+            "Trous des vis : le premier à 440 mm du bout côté pignon technique",
+            "Trous des vis : leur ligne à 22,5 mm d’un flanc du tasseau",
+            "Trous des vis : 1460 mm du premier au second"
+          ],
+          "pieces": [
+            {
+              "designation": "Tasseau de bac",
+              "section": "45×95, taillé à 2 %",
+              "quantite": 12,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-02-4.svg",
           "titre": "Poser les tasseaux sur le châssis",
           "consignes": [
             "Outils : mètre ruban et crayon.",
             "Poser à plat les 6 tasseaux de la bande, dans le sens de la bande, le bout mince côté pignon technique.",
-            "Les espacer de 258,5 mm d’axe en axe ; le dernier touche la lisse d’appui.",
+            "Les espacer de 258,5 mm d’axe en axe ; le dernier touche la lisse d’appui. Leur bout haut repose sur l’appui, côté fond de l’abri.",
             "Ils sortent de l’abri par le passage du pignon et dépassent le châssis de 400 mm : c’est là que le bac se vide, au-dessus de la console.",
             "C’est bon quand : les bouts minces sont alignés : une règle posée contre eux les touche tous."
           ],
@@ -96,8 +205,8 @@
           "quincaillerie": []
         },
         {
-          "numero": 4,
-          "image": "guide-tapis-01-4.svg",
+          "numero": 5,
+          "image": "guide-tapis-02-5.svg",
           "titre": "Vérifier la pente",
           "consignes": [
             "Outils : niveau à bulle, règle de 1 m, mètre ruban.",
@@ -121,16 +230,52 @@
             }
           ],
           "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-02-6.svg",
+          "titre": "Visser les tasseaux au châssis",
+          "consignes": [
+            "Outils : visseuse à petite vitesse et embout Pozidriv n° 3.",
+            "La pente vérifiée, visser chaque tasseau par ses deux trous dans les traverses d’acier du châssis. Ces vis percent elles-mêmes l’acier : appuyer fort, à petite vitesse, jusqu’à ce que la pointe passe.",
+            "Reculer d’un tour si la vis force, et ne pas la serrer au-delà du contact : le filet s’arracherait dans la tôle.",
+            "C’est bon quand : aucun tasseau ne bouge quand on le pousse du pied, et la pente n’a pas changé."
+          ],
+          "cotes": [
+            "Vis côté pignon technique : 40 mm du bord du châssis à son axe",
+            "Vis côté pignon technique : à 440 mm du bout du tasseau",
+            "Vis côté fond de l’abri : à 1389 mm du bout du tasseau"
+          ],
+          "pieces": [
+            {
+              "designation": "Tasseau de bac",
+              "section": "45×95, taillé à 2 %",
+              "quantite": 12,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis autoperceuse bois sur acier 5,5×60, deux par tasseau",
+              "article": "Vis autoperceuse bois sur acier 5,5×60 zinguée, tête fraisée (Faynot P5)",
+              "reference": "VIS-BOIS-ACIER-5.5x60",
+              "fournie_avec": "",
+              "quantite": 24,
+              "mesure": "u"
+            }
+          ]
         }
       ]
     },
     {
-      "numero": 2,
+      "numero": 3,
       "titre": "Le fond",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-02-1.svg",
+          "image": "guide-tapis-03-1.svg",
           "titre": "Débiter le fond",
           "consignes": [
             "Outils : scie circulaire, lame fine pour contreplaqué, règle de guidage, mètre ruban et crayon.",
@@ -157,11 +302,11 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-02-2.svg",
+          "image": "guide-tapis-03-2.svg",
           "titre": "Percer le trou de l’évacuation",
           "consignes": [
             "Outils : perceuse et scie cloche Ø 54, serre-joints, mètre ruban et crayon.",
-            "Tracer le centre du trou à 68,5 mm du bout côté pignon technique et à 879 mm du bord côté façade.",
+            "Tracer le centre du trou à 68,5 mm du bout côté pignon technique et à 1121 mm du bord côté façade.",
             "Percer à la scie cloche Ø 54, une cale de bois serrée dessous pour ne pas éclater le contreplaqué.",
             "C’est bon quand : le passe-paroi entre dans le trou à la main, sans forcer."
           ],
@@ -170,7 +315,7 @@
             "Fond : largeur 1338 mm",
             "Trou de l’évacuation : Ø 54 mm, de part en part",
             "Trou de l’évacuation : centre à 68,5 mm du bout côté pignon technique",
-            "Trou de l’évacuation : centre à 879 mm du bord côté façade"
+            "Trou de l’évacuation : centre à 1121 mm du bord côté façade"
           ],
           "pieces": [
             {
@@ -186,7 +331,7 @@
         },
         {
           "numero": 3,
-          "image": "guide-tapis-02-3.svg",
+          "image": "guide-tapis-03-3.svg",
           "titre": "Creuser le logement de la collerette",
           "consignes": [
             "Outils : défonceuse, fraise droite Ø 12 et guide à compas, pied à coulisse.",
@@ -197,7 +342,7 @@
           "cotes": [
             "Logement de la collerette : Ø 80 mm, 5 mm de profondeur (l’épaisseur mesurée de la collerette)",
             "Logement de la collerette : centre à 68,5 mm du bout côté pignon technique",
-            "Logement de la collerette : centre à 879 mm du bord côté façade"
+            "Logement de la collerette : centre à 1121 mm du bord côté façade"
           ],
           "pieces": [
             {
@@ -213,7 +358,7 @@
         },
         {
           "numero": 4,
-          "image": "guide-tapis-02-4.svg",
+          "image": "guide-tapis-03-4.svg",
           "titre": "Poser le fond sur les tasseaux",
           "consignes": [
             "Outils : mètre ruban et crayon.",
@@ -241,7 +386,7 @@
         },
         {
           "numero": 5,
-          "image": "guide-tapis-02-5.svg",
+          "image": "guide-tapis-03-5.svg",
           "titre": "Visser le fond",
           "consignes": [
             "Outils : visseuse, embouts TX25 (5×60) et TX20 (4×30), cordeau ou règle de 2 m, mètre ruban et crayon.",
@@ -259,7 +404,7 @@
             "Vis : 300 mm de l’une à la suivante, sur chaque ligne",
             "Trou de l’évacuation : Ø 54 mm, déjà percé",
             "Trou de l’évacuation : centre à 68,5 mm du bout côté pignon technique",
-            "Trou de l’évacuation : centre à 879 mm du bord côté façade"
+            "Trou de l’évacuation : centre à 1121 mm du bord côté façade"
           ],
           "pieces": [
             {
@@ -289,16 +434,10 @@
               "mesure": "u"
             }
           ]
-        }
-      ]
-    },
-    {
-      "numero": 3,
-      "titre": "La membrane et l’évacuation",
-      "sous_etapes": [
+        },
         {
-          "numero": 1,
-          "image": "guide-tapis-03-1.svg",
+          "numero": 6,
+          "image": "guide-tapis-03-6.svg",
           "titre": "Présenter l’évacuation",
           "consignes": [
             "Outils : règle.",
@@ -321,123 +460,6 @@
             }
           ],
           "quincaillerie": []
-        },
-        {
-          "numero": 2,
-          "image": "guide-tapis-03-2.svg",
-          "titre": "Couper la membrane",
-          "consignes": [
-            "Outils : ciseaux ou cutter, règle de 2 m, mètre ruban et crayon.",
-            "Dérouler l’EPDM au sol, sur une surface propre, et y couper une pièce de 1472 × 3423 mm par bande : le fond, plus 67 mm de chaque côté.",
-            "C’est bon quand : la pièce est d’un seul morceau, sans trou ni pli marqué."
-          ],
-          "cotes": [
-            "Membrane : longueur 3423 mm",
-            "Membrane : largeur 1472 mm"
-          ],
-          "pieces": [
-            {
-              "designation": "Membrane de bac",
-              "section": "EPDM 1,14 mm, largeur 1472",
-              "quantite": 2,
-              "references": [
-                "MEMBRANE-EPDM-114"
-              ]
-            }
-          ],
-          "quincaillerie": []
-        },
-        {
-          "numero": 3,
-          "image": "guide-tapis-03-3.svg",
-          "titre": "Dérouler la membrane sur le fond",
-          "consignes": [
-            "Outils : balai, mètre ruban.",
-            "Balayer le fond, puis y poser la membrane sans la tendre. Le trait en tirets est le bord du fond, dessous.",
-            "La centrer : elle dépasse de 67 mm des quatre côtés, de quoi passer sous les rives et remonter contre elles.",
-            "C’est bon quand : le même débord des quatre côtés, à 5 mm près, et aucun pli au point bas."
-          ],
-          "cotes": [
-            "Membrane : débord côté façade 67 mm",
-            "Membrane : débord côté arrière 67 mm",
-            "Membrane : débord au bout côté pignon technique 67 mm",
-            "Membrane : débord au bout côté fond de l’abri 67 mm"
-          ],
-          "pieces": [
-            {
-              "designation": "Membrane de bac",
-              "section": "EPDM 1,14 mm, largeur 1472",
-              "quantite": 2,
-              "references": [
-                "MEMBRANE-EPDM-114"
-              ]
-            }
-          ],
-          "quincaillerie": []
-        },
-        {
-          "numero": 4,
-          "image": "guide-tapis-03-4.svg",
-          "titre": "Inciser la membrane au-dessus du trou",
-          "consignes": [
-            "Outils : cutter, lame neuve.",
-            "Pousser la membrane du doigt dans le logement de l’évacuation, pour sentir le bord du trou.",
-            "L’inciser en croix au milieu du trou, chaque entaille d’un bord à l’autre du trou et pas plus loin : la collerette doit pincer une membrane entière.",
-            "C’est bon quand : aucune entaille ne sort du trou : le fond du logement reste couvert tout autour."
-          ],
-          "cotes": [
-            "Croix : son centre à 68,5 mm du bout côté pignon technique du fond",
-            "Croix : son centre à 879 mm du bord côté façade du fond",
-            "Croix : longueur de chaque entaille 54 mm"
-          ],
-          "pieces": [
-            {
-              "designation": "Membrane de bac",
-              "section": "EPDM 1,14 mm, largeur 1472",
-              "quantite": 2,
-              "references": [
-                "MEMBRANE-EPDM-114"
-              ]
-            }
-          ],
-          "quincaillerie": []
-        },
-        {
-          "numero": 5,
-          "image": "guide-tapis-03-5.svg",
-          "titre": "Serrer l’évacuation sur la membrane",
-          "consignes": [
-            "Outils : pince multiprise, ouverture 80 mm.",
-            "Passer le passe-paroi par-dessus la membrane, à travers la croix, sa collerette dans son logement.",
-            "Dessous, enfiler le joint et visser l’écrou à la main, puis d’un demi-tour à la pince : la collerette pince la membrane.",
-            "Si le passe-paroi reçu descend moins bas que sur le gros plan, coller dessous un bout de tube Ø 40.",
-            "C’est bon quand : l’entrée de l’évacuation est au ras de la membrane, sans rebord : un doigt passé dessus n’accroche rien. L’eau ne pourra rester nulle part."
-          ],
-          "cotes": [
-            "Évacuation : sortie sous le fond 20 mm",
-            "Évacuation : son axe à 68,5 mm du bout côté pignon technique du fond",
-            "Évacuation : son axe à 879 mm du bord côté façade du fond"
-          ],
-          "pieces": [
-            {
-              "designation": "Évacuation de bac",
-              "section": "Passe-paroi PVC Ø40, collerette Ø80 noyée, au point bas, sans seuil",
-              "quantite": 2,
-              "references": [
-                "PASSE-PAROI-PVC-40"
-              ]
-            }
-          ],
-          "quincaillerie": [
-            {
-              "designation": "Écrou et joint du passe-paroi",
-              "article": "Écrou et joint du passe-paroi",
-              "reference": "",
-              "fournie_avec": "Évacuation de bac",
-              "quantite": 2,
-              "mesure": "u"
-            }
-          ]
         }
       ]
     },
@@ -508,9 +530,9 @@
           "titre": "Visser les rives",
           "consignes": [
             "Outils : visseuse et embout TX25.",
-            "Poser les rives sur la membrane, au ras des bords du fond : les deux longues le long de la bande, les deux de bout entre elles.",
-            "Les visser par leurs avant-trous, à travers la membrane, dans le fond et les tasseaux.",
-            "C’est bon quand : chaque rive serre la membrane sur toute sa longueur : une feuille de papier ne passe pas dessous."
+            "Poser les rives sur le fond, au ras de ses bords : les deux longues le long de la bande, les deux de bout entre elles.",
+            "Les visser par leurs avant-trous dans le fond et les tasseaux, les têtes au ras du bois : la membrane passera par-dessus.",
+            "C’est bon quand : chaque rive touche le fond sur toute sa longueur : une feuille de papier ne passe pas dessous."
           ],
           "cotes": [
             "Rives longues : la première vis à 100 mm du bout côté pignon technique",
@@ -538,24 +560,30 @@
               "mesure": "u"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "La membrane et l’évacuation",
+      "sous_etapes": [
         {
-          "numero": 4,
-          "image": "guide-tapis-04-4.svg",
-          "titre": "Relever la membrane contre les rives",
+          "numero": 1,
+          "image": "guide-tapis-05-1.svg",
+          "titre": "Couper la membrane",
           "consignes": [
-            "Outils : roulette ou chiffon sec.",
-            "Rabattre vers l’intérieur la membrane qui dépasse sous les rives et la plaquer contre leur face intérieure, sur les 40 mm de leur hauteur.",
-            "Plier les angles en portefeuille, sans les couper.",
-            "C’est bon quand : la membrane monte jusqu’au dessus des rives tout autour du bac, sans coupure dans les angles."
+            "Outils : ciseaux ou cutter, règle de 2 m, mètre ruban et crayon.",
+            "Dérouler l’EPDM au sol, sur une surface propre, et y couper une pièce de 1418 × 3424 mm par bande : le bac, plus 40 mm de chaque côté, et 95 mm au bout côté pignon technique.",
+            "C’est bon quand : la pièce est d’un seul morceau, sans trou ni pli marqué."
           ],
           "cotes": [
-            "Membrane : hauteur du relevé, jusqu’au dessus des rives : 40 mm"
+            "Membrane : longueur 3424 mm",
+            "Membrane : largeur 1418 mm"
           ],
           "pieces": [
             {
               "designation": "Membrane de bac",
-              "section": "EPDM 1,14 mm, largeur 1472",
+              "section": "EPDM 1,14 mm, largeur 1418",
               "quantite": 2,
               "references": [
                 "MEMBRANE-EPDM-114"
@@ -565,17 +593,173 @@
           "quincaillerie": []
         },
         {
+          "numero": 2,
+          "image": "guide-tapis-05-2.svg",
+          "titre": "Dérouler la membrane par-dessus les rives",
+          "consignes": [
+            "Outils : balai, papier de verre, mètre ruban.",
+            "Balayer le bac, abattre d’un coup de papier de verre l’arête du dessus des rives, puis poser la membrane à plat par-dessus. Les tirets sont le bord du bac, dessous.",
+            "La centrer : elle dépasse de 40 mm de trois côtés, et de 95 mm au bout côté pignon technique.",
+            "C’est bon quand : les débords sont ceux de l’image, à 5 mm près."
+          ],
+          "cotes": [
+            "Membrane : débord côté façade, le même côté arrière : 40 mm",
+            "Membrane : débord au bout côté pignon technique 95 mm",
+            "Membrane : débord au bout côté fond de l’abri 40 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-05-3.svg",
+          "titre": "Plaquer la membrane dans le bac",
+          "consignes": [
+            "Outils : roulette ou chiffon sec.",
+            "Pousser la membrane au fond du bac, bien à plat, puis la plaquer contre la face intérieure des rives et la rabattre sur leur dessus : le bois est couvert, il ne verra jamais l’eau.",
+            "Dans les angles, plier l’excédent en portefeuille, sans jamais couper : une coupe fuirait.",
+            "Au bout côté pignon technique, la laisser retomber de 55 mm devant la rive et le bord du fond. L’image montre le bac coupé en travers.",
+            "C’est bon quand : la membrane touche le fond et les rives partout : aucun vide derrière elle, aucun pli au point bas."
+          ],
+          "cotes": [
+            "Membrane : ce qui monte contre la rive : 40 mm",
+            "Membrane : ce qui couvre son dessus : 27 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 4,
+          "image": "guide-tapis-05-4.svg",
+          "titre": "Agrafer la membrane sur les rives",
+          "consignes": [
+            "Outils : agrafeuse pour agrafes n° 140, cutter, mètre ruban et crayon.",
+            "Agrafer la membrane sur le dessus des rives, tous les 100 mm, à 7 mm de leur bord extérieur. Commencer au milieu de chaque côté et finir par les angles.",
+            "Jamais d’agrafe dans le bac, sur le fond ou contre la face intérieure d’une rive : chaque trou y fuirait. Sur le dessus des rives, l’eau ne monte pas.",
+            "Araser au cutter ce qui dépasse du bord extérieur, sauf au bout côté pignon technique.",
+            "C’est bon quand : les agrafes sont à plat, sans couper la membrane, et elle ne se décolle pas quand on la tire à la main."
+          ],
+          "cotes": [
+            "Agrafes : la première à 50 mm du bout côté pignon technique",
+            "Agrafes : 100 mm de l’une à la suivante",
+            "Agrafes : leur ligne à 7 mm du bord extérieur de la rive",
+            "Agrafes : 100 mm de l’une à la suivante, sur les rives de bout"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Agrafe inox à fil plat, pattes de 10 mm",
+              "article": "Agrafes inox n° 140 à fil plat, pattes de 10 mm (Rapid)",
+              "reference": "AGRAFES-INOX-140",
+              "fournie_avec": "",
+              "quantite": 184,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
           "numero": 5,
-          "image": "guide-tapis-04-5.svg",
+          "image": "guide-tapis-05-5.svg",
+          "titre": "Inciser la membrane au-dessus du trou",
+          "consignes": [
+            "Outils : cutter, lame neuve.",
+            "Pousser la membrane du doigt dans le logement de l’évacuation, pour sentir le bord du trou.",
+            "L’inciser en croix au milieu du trou, chaque entaille d’un bord à l’autre du trou et pas plus loin : la collerette doit pincer une membrane entière.",
+            "C’est bon quand : aucune entaille ne sort du trou : le fond du logement reste couvert tout autour."
+          ],
+          "cotes": [
+            "Croix : son centre à 68,5 mm du bout côté pignon technique du fond",
+            "Croix : son centre à 1121 mm du bord côté façade du fond",
+            "Croix : longueur de chaque entaille 54 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Membrane de bac",
+              "section": "EPDM 1,14 mm, largeur 1418",
+              "quantite": 2,
+              "references": [
+                "MEMBRANE-EPDM-114"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-05-6.svg",
+          "titre": "Serrer l’évacuation sur la membrane",
+          "consignes": [
+            "Outils : pince multiprise, ouverture 80 mm.",
+            "Passer le passe-paroi par-dessus la membrane, à travers la croix, sa collerette dans son logement.",
+            "Dessous, enfiler le joint et visser l’écrou à la main, puis d’un demi-tour à la pince : la collerette pince la membrane.",
+            "Si le passe-paroi reçu descend moins bas que sur le gros plan, coller dessous un bout de tube Ø 40.",
+            "C’est bon quand : l’entrée de l’évacuation est au ras de la membrane, sans rebord : un doigt passé dessus n’accroche rien. L’eau ne pourra rester nulle part."
+          ],
+          "cotes": [
+            "Évacuation : sortie sous le fond 20 mm",
+            "Évacuation : son axe à 68,5 mm du bout côté pignon technique du fond",
+            "Évacuation : son axe à 1121 mm du bord côté façade du fond"
+          ],
+          "pieces": [
+            {
+              "designation": "Évacuation de bac",
+              "section": "Passe-paroi PVC Ø40, collerette Ø80 noyée, au point bas, sans seuil",
+              "quantite": 2,
+              "references": [
+                "PASSE-PAROI-PVC-40"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Écrou et joint du passe-paroi",
+              "article": "Écrou et joint du passe-paroi",
+              "reference": "",
+              "fournie_avec": "Évacuation de bac",
+              "quantite": 2,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "image": "guide-tapis-05-7.svg",
           "titre": "Essayer le bac à l’eau",
           "consignes": [
             "Outils : seau d’eau, lampe.",
             "Poser un récipient sous l’évacuation, puis verser un seau d’eau au bout haut du bac, côté fond de l’abri.",
             "Suivre l’eau jusqu’au point bas, et regarder sous le bac.",
-            "C’est bon quand : l’eau descend jusqu’au point bas et part toute par l’évacuation : aucune flaque ne reste, aucune goutte ne passe sous une rive."
+            "C’est bon quand : l’eau descend jusqu’au point bas et part toute par l’évacuation : aucune flaque ne reste, aucune goutte ne tombe sous le bac, et le bois des rives est sec."
           ],
           "cotes": [
-            "Évacuation : son centre à 879 mm du bord côté façade du bac"
+            "Évacuation : son centre à 1121 mm du bord côté façade du bac"
           ],
           "pieces": [
             {
@@ -592,22 +776,22 @@
       ]
     },
     {
-      "numero": 5,
+      "numero": 6,
       "titre": "Les cales des paliers",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-05-1.svg",
+          "image": "guide-tapis-06-1.svg",
           "titre": "Scier les cales extérieures",
           "consignes": [
             "Outils : scie à onglet ou scie circulaire, pied à coulisse, équerre.",
-            "Une cale met le palier à la hauteur du rouleau. Dans un 45×95, en scier deux : 27 mm de large, 110 de long, 73,5 mm de haut à un bout et 71,5 à l’autre. Cette différence rattrape la pente du bac.",
+            "Une cale met le palier à la hauteur du rouleau. Dans un 45×95, en scier deux : 27 mm de large, 120 de long, 74 mm de haut à un bout et 71,5 à l’autre. Cette différence rattrape la pente du bac.",
             "Écrire « pignon » sur le bout haut.",
             "C’est bon quand : posée sur sa rive, le bout haut côté pignon technique, la cale a son dessus de niveau."
           ],
           "cotes": [
-            "Cale : longueur 110 mm",
-            "Cale : hauteur du bout côté pignon technique 73,5 mm",
+            "Cale : longueur 120 mm",
+            "Cale : hauteur du bout côté pignon technique 74 mm",
             "Cale : hauteur du bout côté fond de l’abri 71,5 mm",
             "Cale : largeur, celle de la rive : 27 mm"
           ],
@@ -625,7 +809,7 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-05-2.svg",
+          "image": "guide-tapis-06-2.svg",
           "titre": "Percer les cales extérieures",
           "consignes": [
             "Outils : perceuse, mèche à bois Ø 14 et foret à bois Ø 4, ruban adhésif sur la mèche, à 30 mm.",
@@ -636,11 +820,11 @@
           ],
           "cotes": [
             "Logements des têtes : 2 × Ø 14 mm, 30 mm de profondeur, puis Ø 4 de part en part",
-            "Logements des têtes : le premier à 30 mm du bout côté pignon technique",
+            "Logements des têtes : le premier à 40 mm du bout côté pignon technique",
             "Logements des têtes : leur ligne à 13,5 mm du bord extérieur",
             "Logements des têtes : 45 mm du premier au second",
             "Avant-trous du palier : 2 × Ø 4 mm, de part en part",
-            "Avant-trous du palier : le premier à 7 mm du bout côté pignon technique",
+            "Avant-trous du palier : le premier à 14 mm du bout côté pignon technique",
             "Avant-trous du palier : leur ligne à 13,5 mm du bord extérieur",
             "Avant-trous du palier : 46 mm du premier au second"
           ],
@@ -658,17 +842,17 @@
         },
         {
           "numero": 3,
-          "image": "guide-tapis-05-3.svg",
+          "image": "guide-tapis-06-3.svg",
           "titre": "Visser les cales extérieures",
           "consignes": [
             "Outils : visseuse et embout TX25, longueur 100 mm, niveau à bulle.",
-            "Les poser au bout des deux rives longues extérieures (côté façade de la bande 1, côté arrière de la dernière bande), le bout haut côté pignon technique, au ras du bout de la rive.",
+            "Les poser au bout des deux rives longues extérieures (côté façade de la bande 1, côté arrière de la dernière bande), le bout haut côté pignon technique, dépassant de 10 mm le bout de la rive. Elles se posent sur la membrane, qu’elles serrent.",
             "Visser les deux vis de chaque cale au fond de leur logement.",
             "C’est bon quand : le dessus de chaque cale est de niveau dans les deux sens, et les deux cales sont à la même hauteur : une règle posée de l’une à l’autre est de niveau."
           ],
           "cotes": [
-            "Cale : longueur, son bout au ras de celui de la rive : 110 mm",
-            "Vis : la première à 30 mm du bout côté pignon technique",
+            "Cale : ce qu’elle dépasse du bout de la rive : 10 mm",
+            "Vis : la première à 40 mm du bout côté pignon technique",
             "Vis : 45 mm de la première à la seconde"
           ],
           "pieces": [
@@ -694,7 +878,7 @@
         },
         {
           "numero": 4,
-          "image": "guide-tapis-05-4.svg",
+          "image": "guide-tapis-06-4.svg",
           "titre": "Scier les cales du fond",
           "consignes": [
             "Outils : scie à onglet ou scie égoïne, pied à coulisse.",
@@ -720,7 +904,7 @@
         },
         {
           "numero": 5,
-          "image": "guide-tapis-05-5.svg",
+          "image": "guide-tapis-06-5.svg",
           "titre": "Percer les cales du fond",
           "consignes": [
             "Outils : perceuse et foret à bois Ø 4.",
@@ -746,7 +930,7 @@
         },
         {
           "numero": 6,
-          "image": "guide-tapis-05-6.svg",
+          "image": "guide-tapis-06-6.svg",
           "titre": "Visser les cales du fond",
           "consignes": [
             "Outils : visseuse et embout TX25, niveau à bulle.",
@@ -781,12 +965,12 @@
       ]
     },
     {
-      "numero": 6,
+      "numero": 7,
       "titre": "La bande et le rouleau du fond",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-06-1.svg",
+          "image": "guide-tapis-07-1.svg",
           "titre": "Étaler la bande dans le bac",
           "consignes": [
             "Outils : une deuxième personne, mètre ruban.",
@@ -812,7 +996,7 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-06-2.svg",
+          "image": "guide-tapis-07-2.svg",
           "titre": "Glisser le rouleau du fond dans la boucle",
           "consignes": [
             "Outils : une deuxième personne, mètre ruban.",
@@ -849,12 +1033,12 @@
       ]
     },
     {
-      "numero": 7,
+      "numero": 8,
       "titre": "Les paliers et les tendeurs du fond",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-07-1.svg",
+          "image": "guide-tapis-08-1.svg",
           "titre": "Enfiler les paliers du rouleau du fond",
           "consignes": [
             "Outils : mètre ruban.",
@@ -880,7 +1064,7 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-07-2.svg",
+          "image": "guide-tapis-08-2.svg",
           "titre": "Scier la cale du capteur",
           "consignes": [
             "Outils : scie à onglet ou scie égoïne, mètre ruban et crayon.",
@@ -906,7 +1090,7 @@
         },
         {
           "numero": 3,
-          "image": "guide-tapis-07-3.svg",
+          "image": "guide-tapis-08-3.svg",
           "titre": "Percer la cale du capteur",
           "consignes": [
             "Outils : perceuse, mèche à bois Ø 12 et foret à bois Ø 3, équerre à 45°.",
@@ -938,7 +1122,7 @@
         },
         {
           "numero": 4,
-          "image": "guide-tapis-07-4.svg",
+          "image": "guide-tapis-08-4.svg",
           "titre": "Visser la cale du capteur sur la rive",
           "consignes": [
             "Outils : visseuse et embout TX25, mètre ruban.",
@@ -973,7 +1157,7 @@
         },
         {
           "numero": 5,
-          "image": "guide-tapis-07-5.svg",
+          "image": "guide-tapis-08-5.svg",
           "titre": "Recouper l’aile des équerres",
           "consignes": [
             "Outils : scie à métaux, lime, étau.",
@@ -999,7 +1183,7 @@
         },
         {
           "numero": 6,
-          "image": "guide-tapis-07-6.svg",
+          "image": "guide-tapis-08-6.svg",
           "titre": "Percer les équerres des tendeurs",
           "consignes": [
             "Outils : perceuse, forets à métaux Ø 5,5 et Ø 11, pointeau, huile de coupe, étau.",
@@ -1031,7 +1215,7 @@
         },
         {
           "numero": 7,
-          "image": "guide-tapis-07-7.svg",
+          "image": "guide-tapis-08-7.svg",
           "titre": "Visser les équerres des tendeurs",
           "consignes": [
             "Outils : visseuse et embout TX25, mètre ruban.",
@@ -1065,7 +1249,7 @@
         },
         {
           "numero": 8,
-          "image": "guide-tapis-07-8.svg",
+          "image": "guide-tapis-08-8.svg",
           "titre": "Couper les tiges filetées",
           "consignes": [
             "Outils : scie à métaux, lime, étau.",
@@ -1091,7 +1275,7 @@
         },
         {
           "numero": 9,
-          "image": "guide-tapis-07-9.svg",
+          "image": "guide-tapis-08-9.svg",
           "titre": "Monter les tiges des tendeurs",
           "consignes": [
             "Outils : à la main, sans clé.",
@@ -1144,12 +1328,12 @@
       ]
     },
     {
-      "numero": 8,
+      "numero": 9,
       "titre": "Le rouleau extérieur",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-08-1.svg",
+          "image": "guide-tapis-09-1.svg",
           "titre": "Glisser le rouleau extérieur dans les boucles",
           "consignes": [
             "Outils : une deuxième personne, mètre ruban.",
@@ -1160,7 +1344,7 @@
           "cotes": [
             "Rouleau extérieur : longueur du tube 2666 mm",
             "Rouleau extérieur : long bout d’axe, côté arrière, pour le moteur : 110 mm",
-            "Rouleau extérieur : son axe à 30 mm du bout des rives"
+            "Rouleau extérieur : son axe à 27 mm du bout des rives"
           ],
           "pieces": [
             {
@@ -1185,16 +1369,16 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-08-2.svg",
+          "image": "guide-tapis-09-2.svg",
           "titre": "Visser les paliers extérieurs",
           "consignes": [
             "Outils : visseuse réglée à 4 N·m et embout TX25, niveau à bulle.",
-            "Enfiler un palier sur chaque axe et le poser sur sa cale, au milieu de la largeur, son axe à 30 mm du bout de la rive.",
+            "Enfiler un palier sur chaque axe et le poser sur sa cale, au milieu de la largeur, son axe à 27 mm du bout de la rive.",
             "Le visser par ses deux trous dans les avant-trous de la cale, sans l’écraser : 4,5 N·m au plus.",
             "C’est bon quand : le rouleau extérieur est de niveau (la bulle au milieu, le niveau posé dessus) et tourne à la main sans point dur."
           ],
           "cotes": [
-            "Palier : son axe à 30 mm du bout de la rive",
+            "Palier : son axe à 27 mm du bout de la rive",
             "Vis : 46 mm d’un trou du palier à l’autre",
             "Palier : 5,5 mm de son bord à celui de la rive, des deux côtés"
           ],
@@ -1222,12 +1406,12 @@
       ]
     },
     {
-      "numero": 9,
+      "numero": 10,
       "titre": "La tension de la bande",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-09-1.svg",
+          "image": "guide-tapis-10-1.svg",
           "titre": "Tendre et centrer les bandes",
           "consignes": [
             "Outils : deux clés plates de 17, mètre ruban.",
@@ -1269,7 +1453,7 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-09-2.svg",
+          "image": "guide-tapis-10-2.svg",
           "titre": "Percer sous les paliers du fond",
           "consignes": [
             "Outils : perceuse et foret à bois Ø 4, longueur 100 mm.",
@@ -1296,7 +1480,7 @@
         },
         {
           "numero": 3,
-          "image": "guide-tapis-09-3.svg",
+          "image": "guide-tapis-10-3.svg",
           "titre": "Visser les paliers du fond",
           "consignes": [
             "Outils : visseuse réglée à 4 N·m et embout TX25.",
@@ -1331,12 +1515,12 @@
       ]
     },
     {
-      "numero": 10,
+      "numero": 11,
       "titre": "Le motoréducteur",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-10-1.svg",
+          "image": "guide-tapis-11-1.svg",
           "titre": "Percer les équerres du moteur",
           "consignes": [
             "Outils : perceuse, forets à métaux Ø 4,5 et Ø 6,5, pointeau, huile de coupe, étau.",
@@ -1367,7 +1551,7 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-10-2.svg",
+          "image": "guide-tapis-11-2.svg",
           "titre": "Boulonner les équerres sous le réducteur",
           "consignes": [
             "Outils : deux clés plates de 10.",
@@ -1417,7 +1601,7 @@
         },
         {
           "numero": 3,
-          "image": "guide-tapis-10-3.svg",
+          "image": "guide-tapis-11-3.svg",
           "titre": "Enfiler le motoréducteur sur l’axe",
           "consignes": [
             "Outils : graisse, maillet en caoutchouc.",
@@ -1452,7 +1636,7 @@
         },
         {
           "numero": 4,
-          "image": "guide-tapis-10-4.svg",
+          "image": "guide-tapis-11-4.svg",
           "titre": "Visser les équerres du moteur sur la cale",
           "consignes": [
             "Outils : visseuse et embout TX20 court.",
@@ -1461,7 +1645,7 @@
             "C’est bon quand : le réducteur ne bouge plus quand on le pousse, et le rouleau tourne toujours sans point dur."
           ],
           "cotes": [
-            "Vis : la première ligne à 15 mm du bout côté pignon technique de la cale",
+            "Vis : la première ligne à 12 mm du bout côté pignon technique de la cale",
             "Vis : 70 mm d’une équerre à l’autre",
             "Vis : la première à 45 mm sous le dessus de la cale",
             "Vis : 17 mm de la première à la seconde"
@@ -1489,7 +1673,7 @@
         },
         {
           "numero": 5,
-          "image": "guide-tapis-10-5.svg",
+          "image": "guide-tapis-11-5.svg",
           "titre": "Vérifier le sens de marche",
           "consignes": [
             "Outils : tournevis isolé, multimètre.",
@@ -1519,16 +1703,44 @@
             }
           ],
           "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-tapis-11-6.svg",
+          "titre": "Poser le capot du moteur",
+          "consignes": [
+            "Outils : deux clés plates de 10.",
+            "Le moteur est donné IP40 : il ne craint pas la poussière grossière, mais rien ne le protège de la pluie. Le capot est donc obligatoire, il n’est pas un confort.",
+            "Retirer les deux vis M6 des pattes. Glisser le capot depuis l’arrière, toit dessus, son petit fond sous les équerres, et remettre les deux vis par-dessous, à travers lui.",
+            "Faire sortir le câble par le dessous, resté ouvert côté moteur, avec une boucle plus basse que l’entrée : l’eau qui coule le long du câble goutte avant le moteur.",
+            "C’est bon quand : le capot ne touche pas le moteur et ne vibre pas quand il tourne. Vu de dessus, on ne voit plus ni le moteur ni le bout d’axe."
+          ],
+          "cotes": [
+            "Capot : longueur 280 mm",
+            "Capot : hauteur 137,5 mm",
+            "Boulons : 70 mm d’une patte à l’autre"
+          ],
+          "pieces": [
+            {
+              "designation": "Capot du motoréducteur",
+              "section": "Tôle galvanisée pliée",
+              "quantite": 1,
+              "references": [
+                "CAPOT-MOTEUR"
+              ]
+            }
+          ],
+          "quincaillerie": []
         }
       ]
     },
     {
-      "numero": 11,
+      "numero": 12,
       "titre": "Les racleurs",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-11-1.svg",
+          "image": "guide-tapis-12-1.svg",
           "titre": "Couper les cornières des racleurs",
           "consignes": [
             "Outils : scie à métaux ou meuleuse, disque inox, lime, mètre ruban et crayon.",
@@ -1562,20 +1774,47 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-11-2.svg",
+          "image": "guide-tapis-12-2.svg",
+          "titre": "Percer les trous des ressorts",
+          "consignes": [
+            "Outils : perceuse et foret à métaux Ø 5, au cobalt, pointeau, huile de coupe.",
+            "À chaque bout d’une aile de la cornière, près de son bord, percer un trou Ø 5 : le crochet du ressort y passera.",
+            "C’est bon quand : les deux trous sont dans la même aile, à la même distance de chaque bout."
+          ],
+          "cotes": [
+            "Trous des ressorts : 2 × Ø 5 mm, de part en part, dans une seule aile",
+            "Trous des ressorts : leur centre à 50 mm du bout",
+            "Trous des ressorts : leur centre à 8 mm du bord de l’aile",
+            "Trous des ressorts : 1184 mm d’un trou à l’autre"
+          ],
+          "pieces": [
+            {
+              "designation": "Racleur",
+              "section": "Lame PU 100×10",
+              "quantite": 2,
+              "references": [
+                "LAME-PU-100x10"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-tapis-12-3.svg",
           "titre": "Percer la lame et la cornière",
           "consignes": [
             "Outils : perceuse et foret à métaux Ø 4,5, au cobalt, serre-joints, pointeau, huile de coupe.",
-            "Serrer la lame contre une aile de la cornière, leurs bas et leurs bouts au ras, et percer les deux ensemble, à Ø 4,5.",
-            "Percer d’abord la ligne du haut, puis la ligne du bas : deux trous à chaque bout, pour les charnières. Présenter la charnière reçue avant de percer : ses entraxes sont à mesurer.",
-            "C’est bon quand : une vis M4 passe à la main dans chaque trou, à travers la lame et la cornière."
+            "Serrer la cornière au dos de la lame, leurs bouts au ras : une aile contre la lame, l’autre en bas, son dessous à 27 mm du bas de la lame. Percer la ligne du haut à travers les deux, à Ø 4,5.",
+            "Percer la ligne du bas dans la lame seule : deux trous à chaque bout, pour les charnières, qui se logent sous la cornière. Présenter la charnière reçue avant de percer : ses entraxes sont à mesurer.",
+            "C’est bon quand : une vis M4 passe à la main dans chaque trou."
           ],
           "cotes": [
-            "Trous de la lame et de la cornière : 7 × Ø 4,5 mm, de part en part, lame et cornière ensemble",
+            "Trous de la lame et de la cornière : 7 × Ø 4,5 mm, de part en part",
             "Trous de la lame et de la cornière : le premier à 50 mm du bout",
-            "Trous de la lame et de la cornière : leur ligne à 25 mm du bas",
+            "Trous de la lame et de la cornière : leur ligne à 49 mm du bas",
             "Trous de la lame et de la cornière : 200 mm d’un trou au suivant",
-            "Trous des charnières : 4 × Ø 4,5 mm, de part en part, lame et cornière ensemble",
+            "Trous des charnières : 4 × Ø 4,5 mm, de part en part",
             "Trous des charnières : le premier à 88 mm du bout",
             "Trous des charnières : leur ligne à 15,5 mm du bas",
             "Trous des charnières : 24 mm entre les deux trous d’une charnière"
@@ -1593,19 +1832,20 @@
           "quincaillerie": []
         },
         {
-          "numero": 3,
-          "image": "guide-tapis-11-3.svg",
+          "numero": 4,
+          "image": "guide-tapis-12-4.svg",
           "titre": "Boulonner la lame sur la cornière",
           "consignes": [
             "Outils : deux clés plates de 7.",
-            "Passer les vis de la ligne du haut, la tête côté lame, l’écrou frein côté cornière.",
-            "Serrer jusqu’à ce que la lame commence à s’écraser, pas plus.",
+            "Passer les vis de la ligne du haut, la tête devant, côté lame, l’écrou frein derrière, côté cornière. Serrer jusqu’à ce que la lame commence à s’écraser, pas plus.",
+            "La cornière est derrière, sous le rouleau : devant, la lame est lisse et rien ne retient les fientes.",
             "C’est bon quand : la lame est droite : une règle posée sur son bord du haut la touche partout."
           ],
           "cotes": [
             "Racleur : longueur 1284 mm",
             "Boulons : le premier à 50 mm du bout",
-            "Boulons : 200 mm d’un boulon au suivant"
+            "Boulons : 200 mm d’un boulon au suivant",
+            "Cornière : 27 mm du bas de la lame à son dessous"
           ],
           "pieces": [
             {
@@ -1637,12 +1877,12 @@
           ]
         },
         {
-          "numero": 4,
-          "image": "guide-tapis-11-4.svg",
+          "numero": 5,
+          "image": "guide-tapis-12-5.svg",
           "titre": "Boulonner les charnières au dos des lames",
           "consignes": [
             "Outils : deux clés plates de 7.",
-            "Au dos de la lame, du côté de la bande, présenter une charnière à chaque bout : l’aile du haut sur la lame, l’aile du bas pendante, la broche à l’horizontale.",
+            "Au dos de la lame, sous la cornière, présenter une charnière à chaque bout : l’aile du haut sur la lame, l’aile du bas pendante, la broche à l’horizontale.",
             "La boulonner par ses deux trous du haut.",
             "C’est bon quand : les deux ailes du bas pivotent librement, et les deux broches sont sur la même ligne."
           ],
@@ -1688,8 +1928,8 @@
           ]
         },
         {
-          "numero": 5,
-          "image": "guide-tapis-11-5.svg",
+          "numero": 6,
+          "image": "guide-tapis-12-6.svg",
           "titre": "Visser les racleurs sur la rive de bout",
           "consignes": [
             "Outils : visseuse et embout TX20, mètre ruban.",
@@ -1723,18 +1963,18 @@
           ]
         },
         {
-          "numero": 6,
-          "image": "guide-tapis-11-6.svg",
+          "numero": 7,
+          "image": "guide-tapis-12-7.svg",
           "titre": "Accrocher les ressorts",
           "consignes": [
             "Outils : visseuse et embout TX20, pince à bec.",
-            "À chaque bout du racleur, planter une vis dans la face intérieure de la rive longue, vers l’abri, à 90 mm du bout : la laisser dépasser de 10 mm.",
-            "Accrocher le ressort à cette vis et au premier boulon de la cornière : il passe sous la bande et tire la lame contre elle. La bande et le rouleau ne sont pas dessinés.",
+            "À chaque bout du racleur, planter une vis dans la face intérieure de la rive longue, vers l’abri, à 125 mm du bout : la laisser dépasser de 10 mm.",
+            "Accrocher le ressort à cette vis et au trou de la cornière : il passe sous la bande et tire la lame contre elle. La bande et le rouleau ne sont pas dessinés.",
             "C’est bon quand : les deux ressorts sont tendus de la même longueur et ne touchent ni la bande ni le rouleau."
           ],
           "cotes": [
-            "Vis du ressort : à 90 mm du bout de la rive longue",
-            "Ressort : longueur tendue, d’un crochet à l’autre : 99 mm",
+            "Vis du ressort : à 125 mm du bout de la rive longue",
+            "Ressort : longueur tendue, du trou de la cornière à la vis : 108 mm",
             "Vis du ressort : à 10 mm sous le dessus de la rive longue"
           ],
           "pieces": [
@@ -1767,14 +2007,14 @@
           ]
         },
         {
-          "numero": 7,
-          "image": "guide-tapis-11-7.svg",
+          "numero": 8,
+          "image": "guide-tapis-12-8.svg",
           "titre": "Régler le plaquage des racleurs",
           "consignes": [
             "Outils : tournevis TX20, une poignée de sciure humide.",
             "Faire avancer la bande et regarder la lame : elle doit la toucher partout.",
             "Si elle décolle d’un côté, avancer la vis du ressort de ce côté de 10 mm vers l’abri.",
-            "C’est bon quand : la lame touche la bande sur toute sa largeur, sans la plisser ni la soulever du rouleau. Essai : une poignée de sciure humide posée sur la bande qui avance tombe toute au racleur, rien ne passe sous la lame."
+            "C’est bon quand : la lame touche la bande sur toute sa largeur, sans la plisser ni la soulever du rouleau. Essai : une poignée de sciure humide posée sur la bande qui avance tombe toute devant la lame, rien ne passe dessous et rien ne reste accroché au racleur."
           ],
           "cotes": [
             "Lame : ce qu’elle dépasse de la bande, des deux côtés : 20 mm"
@@ -1794,12 +2034,12 @@
       ]
     },
     {
-      "numero": 12,
+      "numero": 13,
       "titre": "Le capteur de rotation",
       "sous_etapes": [
         {
           "numero": 1,
-          "image": "guide-tapis-12-1.svg",
+          "image": "guide-tapis-13-1.svg",
           "titre": "Coller l’aimant sur le rouleau du fond",
           "consignes": [
             "Outils : colle époxy bi-composant, chiffon et alcool.",
@@ -1834,7 +2074,7 @@
         },
         {
           "numero": 2,
-          "image": "guide-tapis-12-2.svg",
+          "image": "guide-tapis-13-2.svg",
           "titre": "Serrer le capteur dans sa cale",
           "consignes": [
             "Outils : deux clés plates de 17, cale d’épaisseur de 4 mm.",
@@ -1870,7 +2110,7 @@
         },
         {
           "numero": 3,
-          "image": "guide-tapis-12-3.svg",
+          "image": "guide-tapis-13-3.svg",
           "titre": "Vérifier que le capteur voit l’aimant",
           "consignes": [
             "Outils : multimètre.",

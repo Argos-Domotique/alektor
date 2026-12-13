@@ -153,10 +153,11 @@ def test_la_notice_s_imprime_en_a4_une_page_par_sous_etape(guide, donnees):
 
 
 def test_le_tapis_se_monte_dans_l_ordre(modele):
-    """Rien ne se pose sur ce qui n’est pas encore là : le bac avant le tapis,
+    """Rien ne se pose sur ce qui n’est pas encore là : les rives avant la membrane
+    qui passe par-dessus, le bac avant le tapis,
     le tapis avant le racleur et le moteur."""
     premiere = _premieres(guides.donnees(modele, guides.TAPIS))
-    ordre = ["Tasseau de bac", "Fond de bac", "Membrane de bac", "Rive de bac",
+    ordre = ["Tasseau de bac", "Fond de bac", "Rive de bac", "Membrane de bac",
              "Bande du tapis", "Tendeur à vis", "Rouleau extérieur", "Racleur"]
     assert [premiere[d] for d in ordre] == sorted(premiere[d] for d in ordre)
     assert premiere["Évacuation de bac"] <= premiere["Membrane de bac"]

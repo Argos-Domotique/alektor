@@ -185,6 +185,7 @@ VISSERIE: dict[str, Vis | Boulon] = {
     "VIS-INOX-5x60": Vis(5, 60, FRAISEE, INOX, filetage_mm=36),
     "VIS-INOX-6x100": Vis(6, 100, FRAISEE, INOX, filetage_mm=60),
     "VIS-BARDAGE-4x50": Vis(4, 50, FRAISEE_REDUITE, INOX, filetage_mm=30),
+    "VIS-BOIS-ACIER-5.5x60": Vis(5.5, 60, FRAISEE, ZINGUE, autoforeuse=True, empreinte="Pozidriv n° 3"),
     "VIS-AUTOFOREUSE-4.8x19": Vis(4.8, 19, FRAISEE, INOX_410, autoforeuse=True),
     "VIS-SANDWICH-6x120": Vis(6.3, 120, HEXAGONALE_CAVALIER, ZINGUE, filetage_mm=60,
                               autoforeuse=True, empreinte="aucune (clé de 8)"),
@@ -539,15 +540,14 @@ def _cavalier() -> Part.Shape:
     return _fusion([*pattes, _arc_de_fil(5, r, V(0, 0, 25), 0, 180)])
 
 
-def _barrette_d_agrafes() -> Part.Shape:
-    """Une barrette de 20 agrafes inox de 10 mm : fil plat de 0,5 × 0,7,
-    dos de 11,4 mm."""
-    agrafes = []
+def _barrette_d_agrafes(dos: float = 11.4) -> Part.Shape:
+    """Une barrette de 20 agrafes inox de 10 mm : fil plat de 0,5 × 0,7."""
+    agrafes, c = [], dos / 2
     for i in range(20):
         y = i * 0.8
-        agrafes.append(_fusion([_boite(-5.7, 5.7, y, y + 0.7, 9.5, 10),
-                                _boite(-5.7, -5.2, y, y + 0.7, 0, 9.5),
-                                _boite(5.2, 5.7, y, y + 0.7, 0, 9.5)]))
+        agrafes.append(_fusion([_boite(-c, c, y, y + 0.7, 9.5, 10),
+                                _boite(-c, 0.5 - c, y, y + 0.7, 0, 9.5),
+                                _boite(c - 0.5, c, y, y + 0.7, 0, 9.5)]))
     return Part.makeCompound(agrafes)
 
 
@@ -893,17 +893,18 @@ def _raccord_pe() -> Part.Shape:
         [_cylindre(25, 50, (0, 0, -1)), _cylindre(19, 90, (0, 0, -1))])
 
 
+def _bouchon_pe() -> Part.Shape:
+    """L’écrou nervuré d’un raccord à compression Ø25, fermé d’un côté, 65 mm."""
+    ecrou = _cylindre(54, 40)
+    nervures = [_boite(-28, 28, -2, 2, 4, 36).rotate(V(0, 0, 0), V(0, 0, 1), 30 * k) for k in range(6)]
+    return _fusion([ecrou, *nervures, _cylindre(40, 25, (0, 0, 40))]).cut(_cylindre(25, 51, (0, 0, -1)))
+
+
 def _collier_clip() -> Part.Shape:
     """Un clip ouvert vers le haut pour un tube Ø25, une vis dans son pied."""
     anneau = _fusion([_cylindre(31, 16, (0, 0, 21.5), (0, 1, 0)), _boite(-10, 10, 0, 16, 0, 12)])
     anneau = anneau.cut([_cylindre(25, 18, (0, -1, 21.5), (0, 1, 0)), _boite(-9, 9, -1, 17, 28, 40)])
     return _percer(_percer(anneau, 5.5, V(0, 8, -1), V(0, 0, 1), 15), 10.5, V(0, 8, 6), V(0, 0, 1), 7)
-
-
-def _attache() -> Part.Shape:
-    """Un collier de fixation de 9 mm fermé autour d’un tube de 25."""
-    bande = _revolution([(12.5, 0), (14, 0), (14, 9), (12.5, 9)])
-    return Part.makeCompound([bande, _boite(13, 21, -6, 6, -1.5, 10.5), _boite(16, 17.5, 6, 50, 0, 9)])
 
 
 def _raccord_laiton(bouts, diametre_corps: float = 27) -> Part.Shape:
@@ -1096,14 +1097,14 @@ AUTRES: dict[str, Sabot | Equerre | PiedDePoteau | Modele] = {
         "Raccord à compression pour tube PE Ø25, ¾″ mâle, Ø56, 81 mm de long, polypropylène",
         POLYAMIDE, _raccord_pe,
         (56, 56, 81)),
+    "BOUCHON-PE-25": Modele(
+        "Bouchon à compression pour tube PE Ø25, Ø56, 65 mm de long, polypropylène",
+        POLYAMIDE, _bouchon_pe,
+        (56, 56, 65)),
     "COLLIER-PE-25": Modele(
         "Collier clip pour tube Ø25, une vis dans son pied, polypropylène",
         POLYAMIDE, _collier_clip,
         (31, 16, 34.12)),
-    "ATTACHE-UV-9x185": Modele(
-        "Collier de fixation de 9 mm résistant aux UV, montré fermé sur un tube Ø25",
-        POLYAMIDE, _attache,
-        (35, 64, 12)),
     "TE-LAITON-34-12": Modele(
         "Té réduit ¾″ × ½″ × ¾″ femelle, 48 mm entre bouts, laiton",
         LAITON, _te_reduit,
@@ -1145,6 +1146,9 @@ AUTRES: dict[str, Sabot | Equerre | PiedDePoteau | Modele] = {
     "AGRAFES-INOX": Modele(
         "Barrette de 20 agrafes de 10 mm, dos de 11,4 mm, fil plat inox ; vendues en boîte",
         INOX, _barrette_d_agrafes, (11.4, 15.9, 10)),
+    "AGRAFES-INOX-140": Modele(
+        "Barrette de 20 agrafes n° 140 de 10 mm, dos de 10,6 mm, fil plat inox ; vendues en boîte",
+        INOX, lambda: _barrette_d_agrafes(10.6), (10.6, 15.9, 10)),
     "AGRAFES-SOL": Modele(
         "Agrafe de sol en U 150 × 25 mm, fil Ø3,5 appointé, acier galvanisé ; vendue en lot",
         GALVANISE, _agrafe_de_sol, (28.5, 3.5, 151.75)),

@@ -113,3 +113,22 @@ export function cadrer(
   controles.update();
   return {centre, taille};
 }
+
+/** Une pièce posée comme dans le modèle, avec la quincaillerie dessinée pour elle
+ *  (les nœuds voisins dont les extras « fixe » la nomment : charnières,
+ *  grenouillères et joint du coffret de la nourrice, qui seul n’est qu’un cube).
+ *  Des copies, géométrie et matériaux partagés : le fichier chargé reste intact. */
+export function copieDeLaPiece(THREE: typeof import('three'), noeud: Object3D): Object3D {
+  const groupe = new THREE.Group();
+  const nom = noeud.userData?.nom;
+  const voisins = (noeud.parent?.children ?? []).filter((n) => {
+    const fixe: unknown = n.userData?.fixe;
+    return n !== noeud && Array.isArray(fixe) && fixe.includes(nom);
+  });
+  for (const n of [noeud, ...voisins]) {
+    const copie = n.clone();
+    n.matrixWorld.decompose(copie.position, copie.quaternion, copie.scale);
+    groupe.add(copie);
+  }
+  return groupe;
+}

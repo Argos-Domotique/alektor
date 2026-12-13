@@ -15,7 +15,7 @@ import math
 import FreeCAD
 import Part
 
-from alektor import abri, fixations, nettoyage as n, pignon
+from alektor import abri, fixations, nettoyage as n
 from alektor.chiffrage import _n
 from alektor.modele import Modele
 from alektor.notice import (ARRIERE, AVANT, COTE_PIGNON, DERRIERE, DESSUS, DROITE, FACADE, FOND, GAUCHE, PIGNON, SOUS, SUR,
@@ -33,7 +33,6 @@ BOUTS_DEDANS = ("pignon technique", "fond de l’abri")
 
 _COFFRET = ("Coffret de la nourrice ",)
 _ARRIVEE = ("Arrivée de la nourrice ",)
-_COUDES_ARRIVEE = ("Coude de l’arrivée ",)
 _REDUCTEUR = ("Réducteur de pression ",)
 _NOURRICE = ("Nourrice ",)
 _MANOMETRE = ("Manomètre ",)
@@ -43,8 +42,6 @@ _RACCORDS = ("Raccord de la vanne ",)
 _SUPPORTS = ("Support des lignes ",)
 _SUPPORT = "Support des lignes 1"
 _BARDAGE = ("Lame de bardage gauche ",)
-_PLATEAU = ("Plateau de console",)
-_TECHNIQUE = ("Coffret technique 1",)
 _ORGANES = _REDUCTEUR + _NOURRICE + _MANOMETRE + _PURGE + _VANNES
 
 PLAQUE_PIGNON = "depuis le bord de la plaque côté pignon technique"
@@ -81,8 +78,6 @@ class _Bloc:
         self.corps = self.y1 - n.COFFRET_PORTE - n.COFFRET_JOINT  # la tranche du corps
         self.mur = -abri.EXT  # la face du bardage du pignon technique
         self.coin = self.imp.P + abri.EXT  # celle du bardage du mur arrière
-        self.plateau = self.z0 - n.COFFRET_DESSOUS + pignon.MARGE + pignon.BRAS[1] + pignon.REHAUSSE[1] \
-            + pignon.PLATEAU
 
     @property
     def coffret(self):
@@ -191,9 +186,8 @@ def _cotes_lavage(modele: Modele) -> dict[str, object]:
         "emboitement": n.EMBOITEMENT,
         "coude_bras": n.COUDE[1],
         "coude_moins": 2 * (n.COUDE[1] - n.EMBOITEMENT),
-        "arrivee_long": _m(sum(x.longueur_mm for x in pieces(modele, _ARRIVEE))),
-        "arrivee_plateau": round(nr.technique[2] - b.plateau),
-        "attaches": len(n.attaches(bloc)),
+        "arrivee_long": pieces(modele, _ARRIVEE)[0].longueur_mm,
+        "arrivee_attente": n.ARRIVEE_ATTENTE,
         # La nourrice
         "nourrice_axe": n.NOURRICE_AXE,
         "nourrice_bord": mm(b.px1 - b.xc),
@@ -577,58 +571,18 @@ def _longueur(b, nom, vers, recul=24.0, objet=None, **options) -> Cote:
 
 def _d_couper_arrivee(modele):
     b = _Bloc(modele)
-    a = "Arrivée de la nourrice "
-    return Detail(vignette=PAR_LA_PORTE, cotes=(
-        _longueur(b, a + "1", GAUCHE, 40), _longueur(b, a + "2", DERRIERE, 40), _longueur(b, a + "3", DROITE, 40)))
-
-
-def _d_premier_tube(modele):
-    b = _Bloc(modele)
-    xt, yt, za = b.nr.technique
-    t = b.boite("Arrivée de la nourrice 1")
-    plateau = b.boite("Plateau de console")
-    fin = yt + n.RACCORD[1]
-    return Detail(vignette=PAR_LA_PORTE, lots=("raccord du coffret technique",), cotes=(
-        Cote("Raccord", "son axe, au-dessus du plateau", (xt, yt, b.plateau), (xt, yt, za), AVANT, 60, True),
-        Cote("Raccord", "son axe, depuis le bout des bras de la console", (plateau.XMin, yt, za), (xt, yt, za), SUR, 60),
-        Cote("Tube", "ce qui entre dans le raccord", (xt, t.YMin, za), (xt, fin, za), SUR, 46, True)),
-        loupe=Loupe((xt, yt + 40, za - 12), 210, PIGNON, "Gros plan, vu du bout des bras"))
-
-
-def _d_coudes_arrivee(modele):
-    b = _Bloc(modele)
-    xt, yt, za = b.nr.technique
-    c2 = (b.xc, b.y, za)
-    return Detail(vignette=PAR_LA_PORTE, decor=(), lots_poses=("raccord du coffret technique",), cotes=(
-        Cote("Premier coude", "son axe, depuis le dos du coffret technique", (xt, yt, za), (xt, b.y, za), GAUCHE, 60),
-        Cote("Premier coude", "son axe, depuis le bardage du pignon", (b.mur, b.y, za), (xt, b.y, za), DERRIERE, 52),
-        Cote("Second coude", "son axe, depuis le bardage du pignon", (b.mur, b.y, za), c2, DERRIERE, 24)))
+    return Detail(vignette=PAR_LA_PORTE, cotes=(_longueur(b, "Arrivée de la nourrice 1", DROITE, 40, "Tube"),))
 
 
 def _d_entrer_arrivee(modele):
     b = _Bloc(modele)
-    t = b.boite("Arrivée de la nourrice 3")
+    t = b.boite("Arrivée de la nourrice 1")
     return Detail(retouches=b.ouvert(), decor=b.porte, vignette=PAR_LA_PORTE,
-                  vignette_montre=_COFFRET, lots_poses=("presse-étoupes", "colliers de la nourrice"), cotes=(
+                  vignette_montre=_COFFRET, lots=("bouchon de l’arrivée",),
+                  lots_poses=("presse-étoupes", "colliers de la nourrice"), cotes=(
         b.plaque_z("Tube", "son bout", t.ZMax, 60),
         b.plaque_x("Tube", "son axe", b.xc, b.pz1, 60),
-        Cote("Second coude", "son axe, sous le dessous du coffret", (b.x0, b.y, b.nr.technique[2]),
-             (b.x0, b.y, b.z0), GAUCHE, 60)))
-
-
-def _d_attaches(modele):
-    b = _Bloc(modele)
-    xt, yt, _ = b.nr.technique
-    lot = b.lots["attaches"]
-    le_long = [e.point for e in lot if abs(e.point[1] - b.y) > 1]
-    (dernier,) = [e.point for e in lot if abs(e.point[1] - b.y) <= 1]
-    cotes = [Cote("Attaches", "la première, depuis le dos du coffret technique", (xt, yt, le_long[0][2]), le_long[0],
-                  GAUCHE, 50)]
-    cotes += [Cote("Attaches", "de l’une à la suivante", p, q, GAUCHE, 50) for p, q in zip(le_long, le_long[1:])]
-    cotes.append(Cote("Dernière attache", "après le coude, depuis l’axe du premier tube", (xt, b.y, dernier[2]), dernier,
-                      DERRIERE, 40))
-    return Detail(vignette=PAR_LA_PORTE, cotes=tuple(cotes), lots=("attaches",),
-                  lots_poses=("raccord du coffret technique",))
+        Cote("Tube", "son bout bas, sous le coffret", (b.x0, b.y, t.ZMin), (b.x0, b.y, b.z0), GAUCHE, 60)))
 
 
 # --- La nourrice --------------------------------------------------------------------------------
@@ -746,7 +700,7 @@ def _d_loger(modele):
 
 def _d_raccorder_arrivee(modele):
     b = _Bloc(modele)
-    t = b.boite("Arrivée de la nourrice 3")
+    t = b.boite("Arrivée de la nourrice 1")
     bas = b.z0 + n.REDUCTEUR_Z[0] - n.RACCORD[1]
     return _dans_le_coffret(b, (
         Cote("Tube", "ce qui entre dans le raccord", (b.x0, b.face, bas), (b.x0, b.face, t.ZMax), GAUCHE, 60),
@@ -1533,78 +1487,33 @@ def _sous_etapes_mur() -> tuple[SousEtape, ...]:
 
 
 def _sous_etapes_arrivee() -> tuple[SousEtape, ...]:
-    tubes = tuple(f"Arrivée de la nourrice {k}" for k in (1, 2, 3))
-    console = _PLATEAU + _TECHNIQUE
-    tout = _ARRIVEE + _COUDES_ARRIVEE
     return (
         SousEtape(
             partie=_P_ARRIVEE, operation="couper", pose=False,
-            titre="Couper les tubes de l’arrivée",
-            consignes=("L’arrivée va du coffret technique au coffret de la nourrice, en trois tubes PE 25 et deux "
-                       "coudes : {arrivee_long} m en tout.", _MARQUER),
+            titre="Couper le tube de l’arrivée",
+            consignes=("L’arrivée s’arrête sous le coffret, en attente : un seul tube PE 25 de {arrivee_long} mm. Elle "
+                       "sera reliée au coffret technique quand celui-ci sera choisi ; rien ne court sur la console.",
+                       _MARQUER),
             pieces=_ARRIVEE, outils=_COUPE,
             reglage="Chaque bout est coupé droit, sans bavure, son trait de feutre à {emboitement} mm.",
-            vue=Vue(montrees=_ARRIVEE, direction=PAR_LA_PORTE), detail=_d_couper_arrivee,
+            vue=Vue(montrees=_ARRIVEE, direction=ARRIERE), detail=_d_couper_arrivee,
         ),
         SousEtape(
             partie=_P_ARRIVEE, operation="fixer",
-            titre="Raccorder le premier tube au coffret technique",
+            titre="Entrer l’arrivée dans le coffret et la boucher",
             consignes=(
-                "Fermer la vanne générale : elle le reste jusqu’au réglage du réducteur.",
-                "Visser le raccord au dos du coffret technique, sur la sortie du compteur. " + _FILETAGE,
-                _SERRER,
-            ),
-            pieces=(tubes[0],),
-            quincaillerie=(Quincaillerie("Raccord à compression PE 25 × ¾″ mâle", "RACCORD-PE-25-M34",
-                                         _COFFRET_N),),
-            outils=(_CLES, _PTFE, _METRE),
-            reglage="Le tube court au-dessus du plateau, à {arrivee_plateau} mm de son dessus, et ne glisse pas quand on le tire.",
-            vue=Vue(montrees=(tubes[0],), contexte=console, cadre=(tubes[0],), marge=130, direction=DESSUS),
-            detail=_d_premier_tube,
-        ),
-        SousEtape(
-            partie=_P_ARRIVEE, operation="poser",
-            titre="Monter les coudes de l’arrivée",
-            consignes=(
-                "Serrer le premier coude au bout du premier tube, couché, puis le deuxième tube, puis le second coude, "
-                "sa sortie vers le haut.",
-                _SERRER,
-            ),
-            pieces=(tubes[1],) + _COUDES_ARRIVEE,
-            outils=("Clé à molette", _NIVEAU, _METRE),
-            reglage="Le second coude est à l’aplomb du presse-étoupe du dessous du coffret.",
-            vue=Vue(montrees=(tubes[1],) + _COUDES_ARRIVEE, contexte=console + (tubes[0],) + _COFFRET, cadre=tout, marge=60,
-                    direction=DESSUS),
-            detail=_d_coudes_arrivee,
-        ),
-        SousEtape(
-            partie=_P_ARRIVEE, operation="poser",
-            titre="Entrer l’arrivée dans le coffret",
-            consignes=(
-                "Porte ouverte, descendre le troisième tube par le presse-étoupe et le serrer dans le coude.",
-                "Laisser le presse-étoupe desserré : en appuyant sur le coude, le tube doit pouvoir descendre de 6 cm, "
-                "pour laisser entrer la nourrice au-dessus de lui.",
-            ),
-            pieces=(tubes[2],),
-            outils=("Clé à molette", _METRE),
-            reglage="Le coude relâché, le bout du tube revient à sa hauteur, d’aplomb sous les colliers.",
-            vue=_dans((tubes[2],), ("Coude de l’arrivée 2", tubes[1]), marge=150), detail=_d_entrer_arrivee,
-        ),
-        SousEtape(
-            partie=_P_ARRIVEE, operation="fixer", pose=False,
-            titre="Attacher l’arrivée au plateau",
-            consignes=(
-                "Passer chaque attache autour du tube et d’un barreau du caillebotis, et la serrer sans pincer le tube.",
-                "Entre le plateau et le coffret, le tube reste libre : il doit pouvoir descendre avec son coude.",
+                "Porte ouverte, passer le tube par le presse-étoupe du dessous, sans serrer celui-ci : le tube doit "
+                "pouvoir descendre de 6 cm, pour laisser entrer la nourrice au-dessus de lui.",
+                "Dessous, serrer le bouchon au bout du tube : il garde le tube propre, sans insectes, jusqu’au "
+                "raccordement.",
             ),
             pieces=_ARRIVEE,
-            quincaillerie=(Quincaillerie("Attache résistante aux UV", "ATTACHE-UV-9x185",
-                                         lambda bloc: len(n.attaches(bloc))),),
-            outils=("Pince coupante", _METRE),
-            reglage="Le tube ne bouge plus sur le plateau, sans pli ni point haut.",
-            vue=Vue(montrees=(tubes[0], tubes[1]), contexte=console + _COUDES_ARRIVEE, cadre=(tubes[0],), marge=130,
-                    direction=DESSUS),
-            detail=_d_attaches,
+            quincaillerie=(Quincaillerie("Bouchon à compression PE 25", "BOUCHON-PE-25",
+                                         _n("Arrivée de la nourrice")),),
+            outils=("Clé à molette", _METRE),
+            reglage="Le tube dépasse de {arrivee_attente} mm sous le coffret, d’aplomb sous les colliers, et son bouchon "
+                    "ne glisse pas quand on le tire.",
+            vue=_dans(_ARRIVEE, marge=230), detail=_d_entrer_arrivee,
         ),
     )
 
@@ -1630,7 +1539,7 @@ def _sous_etapes_nourrice() -> tuple[SousEtape, ...]:
             ),
             outils=(_CLES,),
             reglage="Debout, le raccord en bas, la flèche du réducteur monte.",
-            vue=_dans(_REDUCTEUR, ("Arrivée de la nourrice 3",)), detail=_d_reducteur,
+            vue=_dans(_REDUCTEUR, ("Arrivée de la nourrice 1",)), detail=_d_reducteur,
         ),
         SousEtape(
             **commun, operation="fixer",
@@ -1732,7 +1641,7 @@ def _sous_etapes_nourrice() -> tuple[SousEtape, ...]:
             **commun, operation="poser", pose=False,
             titre="Loger la nourrice dans ses colliers",
             consignes=(
-                "Appuyer sur le coude de l’arrivée pour descendre son tube, entrer la nourrice par la porte et la poser "
+                "Descendre le tube de l’arrivée, entrer la nourrice par la porte et la poser "
                 "dans les deux colliers ouverts.",
                 "Les fermer sur les jonctions des tés, sans serrer à fond, et mettre la nourrice d’aplomb.",
                 "Serrer les colliers. Ils prennent de 32 à 36 mm : mesurer la pièce serrée avant.",
@@ -1750,10 +1659,10 @@ def _sous_etapes_nourrice() -> tuple[SousEtape, ...]:
                 "puis d’un quart de tour à la clé.",
                 "Serrer la bague du presse-étoupe sur le tube.",
             ),
-            pieces=("Arrivée de la nourrice 3",),
+            pieces=("Arrivée de la nourrice 1",),
             outils=("Clé à molette",),
             reglage="Le trait de feutre a disparu dans l’écrou, et le tube ne glisse pas quand on le tire.",
-            vue=_dans(("Arrivée de la nourrice 3",), avant_vannes + _MANOMETRE + _PURGE + _VANNES), detail=_d_raccorder_arrivee,
+            vue=_dans(("Arrivée de la nourrice 1",), avant_vannes + _MANOMETRE + _PURGE + _VANNES), detail=_d_raccorder_arrivee,
         ),
         SousEtape(
             **commun, operation="fixer", pose=False,
@@ -1774,20 +1683,22 @@ def _sous_etapes_nourrice() -> tuple[SousEtape, ...]:
             consignes=(
                 "Visser le connecteur d’un câble sur chaque servomoteur, faire sortir le câble par un des deux trous du "
                 "dessous, puis boucher le trou autour de lui avec une chute du joint en mousse.",
-                "Mener les câbles au coffret technique avec l’arrivée. Ils se branchent en 24 V, jamais sur le secteur : "
+                "Laisser les câbles roulés sous le coffret jusqu’à la pose du coffret technique. Ils se branchent en 24 V, jamais sur le secteur : "
                 "demander au vendeur le rôle de chaque fil avant.",
             ),
             pieces=_VANNES,
             quincaillerie=(Quincaillerie("Câble M12 5 pôles de 5 m, un par servomoteur", "CABLE-M12-5", _VANNE_N),),
             outils=("Cutter", "Tournevis d’électricien"),
-            reglage="Commandée depuis le coffret technique, chaque vanne s’ouvre puis se referme.",
+            reglage="Alimentée en 24 V, chaque vanne s’ouvre puis se referme.",
             vue=_dans(_VANNES, avant_vannes + _MANOMETRE + _PURGE), detail=_d_cables,
         ),
         SousEtape(
             partie=_P_REGLAGE, operation="régler", pose=False,
             titre="Régler le réducteur",
             consignes=(
-                "Vannes de zone et purge fermées, ouvrir la vanne générale au coffret technique : la nourrice se remplit.",
+                "Pour mettre en eau avant la pose du coffret technique : retirer le bouchon de l’arrivée et y raccorder un "
+                "tuyau d’arrosage, par un raccord PE 25 et un nez de robinet. Le bouchon se remet après l’essai.",
+                "Vannes de zone et purge fermées, ouvrir l’eau : la nourrice se remplit.",
                 "Desserrer le contre-écrou du réducteur, s’il en a un, et tourner sa vis (vers la droite pour monter, "
                 "vers la gauche pour baisser) jusqu’à lire {reglage} bar au manomètre, puis resserrer.",
                 "Ce réglage donne {pression_buses} bar aux buses : il compense la montée de {denivele} m jusqu’aux buses "
@@ -1796,20 +1707,20 @@ def _sous_etapes_nourrice() -> tuple[SousEtape, ...]:
             pieces=_REDUCTEUR + _MANOMETRE,
             outils=("Clé à molette",),
             reglage="Le manomètre affiche {reglage} bar, et n’en bouge plus.",
-            vue=_dans(_REDUCTEUR + _MANOMETRE, _NOURRICE + _PURGE + _VANNES + ("Arrivée de la nourrice 3",)),
+            vue=_dans(_REDUCTEUR + _MANOMETRE, _NOURRICE + _PURGE + _VANNES + ("Arrivée de la nourrice 1",)),
             detail=_d_regler,
         ),
         SousEtape(
             partie=_P_REGLAGE, operation="vérifier", pose=False,
             titre="Éprouver l’étanchéité de la nourrice",
             consignes=(
-                "Refermer la vanne générale, lire le manomètre et attendre quinze minutes.",
+                "Refermer l’arrivée d’eau, lire le manomètre et attendre quinze minutes.",
                 "Passer un chiffon sec sur chaque raccord.",
             ),
             pieces=_ORGANES,
             outils=("Montre", "Chiffon sec"),
             reglage="L’aiguille du manomètre n’a pas bougé et le chiffon reste sec : la nourrice est étanche.",
-            vue=_dans(_ORGANES, ("Arrivée de la nourrice 3",)), detail=_d_etancheite,
+            vue=_dans(_ORGANES, ("Arrivée de la nourrice 1",)), detail=_d_etancheite,
         ),
     )
 
@@ -2121,7 +2032,7 @@ def _sous_etapes_buses() -> tuple[SousEtape, ...]:
             partie=_P_BUSES, operation="vérifier", pose=False,
             titre="Essayer chaque zone",
             consignes=(
-                "Rouvrir la vanne générale, puis la vanne de la zone façade depuis le coffret technique : ses "
+                "Rouvrir l’arrivée d’eau, puis la vanne de la zone façade, alimentée en 24 V : ses "
                 "{buses_mur} buses arrosent. La refermer, puis faire de même avec l’arrière.",
                 "Pendant l’essai, suivre chaque ligne du coffret au bouchon, un chiffon sec à la main.",
             ),
@@ -2135,14 +2046,14 @@ def _sous_etapes_buses() -> tuple[SousEtape, ...]:
             partie=_P_BUSES, operation="vérifier", pose=False,
             titre="Purger avant le gel",
             consignes=(
-                "Avant le gel, fermer la vanne générale, ouvrir les deux vannes de zone, puis le robinet de purge, un seau dessous. Le "
+                "Avant le gel, fermer l’arrivée d’eau, ouvrir les deux vannes de zone, puis le robinet de purge, un seau dessous. Le "
                 "laisser ouvert jusqu’à la dernière goutte : les lignes se vident vers la nourrice.",
                 "Le réducteur, sous la purge, garde son eau : desserrer le raccord de l’arrivée sous lui pour le vider.",
             ),
             pieces=_PURGE + _VANNES,
             outils=("Seau", "Clé à molette"),
             reglage="Plus rien ne coule, ni de la purge ni des buses.",
-            vue=_dans(_PURGE + _VANNES, _REDUCTEUR + _NOURRICE + _MANOMETRE + _RACCORDS + ("Arrivée de la nourrice 3",)),
+            vue=_dans(_PURGE + _VANNES, _REDUCTEUR + _NOURRICE + _MANOMETRE + _RACCORDS + ("Arrivée de la nourrice 1",)),
             detail=_d_gel,
         ),
     )
@@ -2155,7 +2066,7 @@ LAVAGE = Guide(
     titre="Lavage",
     introduction=(
         "Ce bloc se monte à l’étape « {etape} », une fois le préau clos et l’intérieur doublé. On fabrique d’abord le "
-        "coffret de la nourrice et on le fixe au pignon technique ; on y amène l’eau, on monte la nourrice, on règle son "
+        "coffret de la nourrice et on le fixe au pignon technique ; on y entre le tube d’arrivée, laissé en attente dessous, on monte la nourrice, on règle son "
         "réducteur et on l’éprouve avant de lui raccorder quoi que ce soit. Puis les deux lignes, une par zone (arrière, "
         "façade), et enfin les {buses} buses. Les images de la nourrice la montrent dans son coffret ouvert, sa plaque de "
         "montage derrière elle : leurs cotes partent des bords de cette plaque. La vignette « Déjà monté » situe le "
