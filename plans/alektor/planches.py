@@ -475,7 +475,10 @@ def _poser_reperes(planche: Planche, r: Repere, vue: _VueDetail, premier: int,
     """Les repères d’une vue : une ligne de rappel d’un point de la pièce à son
     numéro ; les numéros, au-dessus de la vue dans l’ordre des pièces, de
     gauche à droite, au plus près de leur pièce sans se toucher."""
-    points = sorted((r.p(*q), d) for d, q in vue.cibles())
+    # Deux pièces au même aplomb se départagent au dixième de mm : plus fin,
+    # l’ordre dépendrait du système où l’on calcule.
+    points = sorted(((r.p(*q), d) for d, q in vue.cibles()),
+                    key=lambda c: (round(c[0][0], 1), round(c[0][1], 1), c[1]))
     pas = 6.0
     xs: list[float] = []
     for (x, _), _ in points:

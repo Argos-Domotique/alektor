@@ -18,10 +18,10 @@
 <path d="M248.6 98.6L176.2 124.6" stroke="#7048e8" stroke-width="1.4" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
 <circle cx="315.3" cy="325.6" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
 <text x="315.3" y="330.6" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">2</text>
-<circle cx="215" cy="98" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
-<text x="215" y="103" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">6</text>
 <circle cx="279.5" cy="468.9" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
 <text x="279.5" y="473.9" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">3</text>
+<circle cx="215" cy="98" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="215" y="103" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">6</text>
 <circle cx="53.8" cy="320.9" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
 <text x="53.8" y="325.9" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">5</text>
 <circle class="trou" cx="217.6" cy="386.9" r="20" fill="none" stroke="#d9480f" stroke-width="1.6"/>

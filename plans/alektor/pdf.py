@@ -4,7 +4,7 @@
 Les plans se dessinent en millimètres sur le papier, origine en bas à gauche.
 La sortie est déterministe octet par octet (nombres arrondis au centième de
 point, aucune date, aucune métadonnée, aucune compression) : la CI régénère et
-compare avec les PDF commités. Le texte utilise les polices standard Helvetica
+compare avec les PDF commités (plans/comparer_dessins.py). Le texte utilise les polices standard Helvetica
 (aucune police embarquée) en WinAnsiEncoding : les caractères hors de ce jeu
 sont remplacés par un équivalent lisible.
 

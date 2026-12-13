@@ -26,10 +26,10 @@
 <text x="146.5" y="145.4" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">5</text>
 <circle cx="586.6" cy="158.4" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
 <text x="586.6" y="163.4" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">1</text>
-<circle cx="360" cy="158.4" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
-<text x="360" y="163.4" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">3</text>
 <circle cx="491.1" cy="226.4" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
 <text x="491.1" y="231.4" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">2</text>
+<circle cx="360" cy="158.4" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="360" y="163.4" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">3</text>
 <circle cx="228.9" cy="226.4" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
 <text x="228.9" y="231.4" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">4</text>
 <g class="vignette"><rect x="478" y="422" width="234" height="190" rx="8" fill="#f8f9fa" stroke="#9aa5af" stroke-width="1.2"/>

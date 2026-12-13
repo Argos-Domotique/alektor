@@ -17,7 +17,7 @@ libre, à l’écart des traits ; si aucune ne l’est, l’image est refusée p
 que dessinée illisible. Les corps des textes sont choisis pour rester lisibles
 quand l’image tient dans la largeur d’un téléphone.
 
-La sortie est un SVG déterministe, comparé octet pour octet par la CI.
+La sortie est un SVG déterministe, que la CI compare par ce qu’il montre.
 """
 
 from __future__ import annotations
@@ -346,7 +346,7 @@ def _tracer_cotes(feuille: Feuille, cadrage: Cadrage, cotes, numeros) -> None:
         feuille.svg.append(_ligne(p, q, COULEUR_COTE, 1.4))
         for x, y in (p, q):
             feuille.svg.append(_ligne((x - 4, y + 4), (x + 4, y - 4), COULEUR_COTE, 1.8))
-    for cote, a, b, p, q in sorted(traces, key=lambda t: math.dist(t[3], t[4])):
+    for cote, a, b, p, q in sorted(traces, key=lambda t: (round(math.dist(t[3], t[4]), 1), numeros[id(t[0])])):
         n = numeros[id(cote)]
         largeur = hauteur = 2 * RAYON + 2
         longueur = math.dist(p, q) or 1.0

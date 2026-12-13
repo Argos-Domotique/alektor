@@ -22,10 +22,10 @@
 <line x1="192.5" y1="420" x2="305.5" y2="460.5" stroke="#7048e8" stroke-width="0.7"/>
 <line x1="192.5" y1="296.9" x2="305.5" y2="337.4" stroke="#7048e8" stroke-width="0.7"/>
 <path d="M305.5 460.5L305.5 337.4" stroke="#7048e8" stroke-width="1.4" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
-<circle cx="305.5" cy="481.1" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
-<text x="305.5" y="486.1" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">7</text>
 <circle cx="278" cy="293.2" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
 <text x="278" y="298.2" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">3</text>
+<circle cx="305.5" cy="481.1" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
+<text x="305.5" y="486.1" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">7</text>
 <circle cx="132.9" cy="484.8" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
 <text x="132.9" y="489.8" class="cote" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#7048e8">2</text>
 <circle cx="143" cy="260" r="12" fill="#ffffff" stroke="#7048e8" stroke-width="1.6"/>
