@@ -73,11 +73,6 @@
   font-size: 0.9em;
 }
 
-.nombre {
-  text-align: right;
-  white-space: nowrap;
-}
-
 /* Sous l’image, une carte par pièce et par article cités : sa vue 3D, son
    nom (lien d’achat), sa quantité et son repère. */
 .titreListe {

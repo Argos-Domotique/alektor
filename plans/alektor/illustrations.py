@@ -4,15 +4,16 @@ retenue, tiré du modèle, pour la page « Matériel du nettoyage » et son lexi
 Un dessin est la vue axonométrique des pièces nommées, lignes cachées retirées
 par TechDraw (alektor.dessin.projeter), comme les planches A3 : pas une photo de
 vendeur, la pièce telle que le modèle la dessine. La sortie est déterministe
-(coordonnées au dixième de pixel, aucune date) : la CI la compare octet pour
-octet avec les fichiers commités.
+(coordonnées au dixième de pixel, aucune date) : la CI compare ce qu’elle
+montre avec les fichiers commités (plans/comparer_dessins.py).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from alektor.dessin import projeter
+from alektor.dessin import nombre_svg, projeter
+from alektor.notice import pieces
 
 # L’observateur : devant, à gauche et au-dessus (axonométrie).
 AXONOMETRIE = (-1.0, -1.4, 1.0)
@@ -73,27 +74,8 @@ ILLUSTRATIONS = (
 )
 
 
-def pieces(modele, illustration: Illustration) -> list:
-    """Les pièces du modèle qu’un dessin montre ; KeyError si un nom n’y est pas."""
-    choisies = []
-    for nom in illustration.noms:
-        if nom.endswith(" "):
-            trouvees = [p for p in modele.pieces if p.nom.startswith(nom)]
-        else:
-            trouvees = [p for p in modele.pieces if p.nom == nom]
-        if not trouvees:
-            raise KeyError(f"{illustration.fichier} : aucune pièce « {nom.strip()} » dans le modèle")
-        choisies += trouvees
-    return choisies
-
-
-def _n(valeur: float) -> str:
-    texte = f"{round(valeur, 1) + 0.0:.1f}"
-    return texte[:-2] if texte.endswith(".0") else texte
-
-
 def svg(modele, illustration: Illustration) -> str:
-    formes = [p.forme for p in pieces(modele, illustration)]
+    formes = [p.forme for p in pieces(modele, illustration.noms)]
     boite = formes[0].BoundBox
     for forme in formes[1:]:
         boite.add(forme.BoundBox)
@@ -111,7 +93,7 @@ def svg(modele, illustration: Illustration) -> str:
     h = round(hauteur * echelle + 2 * MARGE)
 
     def point(p):
-        return f"{_n(MARGE + (p[0] - u0) * echelle)} {_n(MARGE + (v1 - p[1]) * echelle)}"
+        return f"{nombre_svg(MARGE + (p[0] - u0) * echelle)} {nombre_svg(MARGE + (v1 - p[1]) * echelle)}"
 
     chemin = "".join("M" + "L".join(point(p) for p in trait) for trait in vue.traits)
     return (

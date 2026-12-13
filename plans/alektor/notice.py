@@ -27,9 +27,8 @@ from alektor.modele import Modele
 from alektor.piece import Piece
 
 # L’observateur, comme pour les dessins des pièces : devant (côté façade), à
-# gauche (côté pignon technique) et au-dessus ; ou à droite, côté fond.
+# gauche (côté pignon technique) et au-dessus.
 COTE_PIGNON = (-1.0, -1.4, 1.0)
-COTE_FOND = (1.0, -1.4, 1.0)
 # À plat : de dessus, depuis la façade, depuis le pignon technique, depuis le
 # fond de l’abri et depuis l’arrière.
 DESSUS = (0.0, 0.0, 1.0)
@@ -53,7 +52,7 @@ SOUS, SUR = (0.0, 0.0, -1.0), (0.0, 0.0, 1.0)
 class Vue:
     """La vue d’une sous-étape. Un nom qui finit par une espace est un préfixe
     (toutes les pièces dont le nom commence ainsi), sinon le nom exact d’une
-    pièce. `montrees` sont dessinées en orange et repérées, `contexte` en
+    pièce. `montrees` sont dessinées en orange, `contexte` en
     gris ; tout est découpé dans la boîte des pièces du `cadre`,
     agrandie de `marge` mm (le zoom)."""
 
@@ -206,7 +205,8 @@ def cotes_de_pose(detail: Detail) -> list[LigneCote]:
 
     def ajouter(cotes):
         for c in cotes:
-            texte = f"{c.objet} : {position(c.quoi, f'{mm(c.valeur)}\u00a0mm')}"
+            longueur = f"{mm(c.valeur)}\u00a0mm"
+            texte = f"{c.objet} : {position(c.quoi, longueur)}"
             meme = next((i for i, l in enumerate(lignes) if l.texte == texte), None)
             if meme is None:
                 lignes.append(LigneCote(texte, (c,)))
@@ -229,11 +229,11 @@ class SousEtape:
     outils: tuple[str, ...]
     reglage: str
     vue: Vue
+    detail: Callable[[Modele], Detail]  # ses cotes, trous et fixations, lus sur le modèle
     quincaillerie: tuple[Quincaillerie, ...] = ()
     pose: bool = True  # False : un réglage, qui ne pose rien de nouveau
     partie: str = ""  # le chapitre du guide : « Le fond »
     operation: str = ""  # l’unique opération, une de OPERATIONS
-    detail: Callable[[Modele], Detail] | None = None
 
 
 OPERATIONS = ("tracer", "couper", "percer", "présenter", "poser", "fixer", "régler", "vérifier")
@@ -243,7 +243,7 @@ OPERATIONS = ("tracer", "couper", "percer", "présenter", "poser", "fixer", "ré
 class Guide:
     bloc: str  # le groupe de la vue 3D
     fichier: str  # le JSON, sous docs-site/static/plans/
-    prefixe: str  # des vues : <prefixe>-<nn>.svg
+    prefixe: str  # des vues : <prefixe>-<étape>-<sous-étape>.svg
     titre: str
     introduction: str  # gabarit, comme les consignes ; {etape} est le nom de l’étape
     sous_etapes: tuple[SousEtape, ...]
@@ -272,6 +272,21 @@ def pieces(modele: Modele, noms: tuple[str, ...]) -> list[Piece]:
             raise KeyError(f"aucune pièce « {nom.strip()} » dans le modèle")
         choisies += trouvees
     return choisies
+
+
+class Reperes:
+    """Les repères d’un bloc, lus sur le modèle (mm), que chaque guide complète."""
+
+    def __init__(self, modele: Modele, lots: dict[str, tuple]):
+        self.modele = modele
+        self.lots = lots  # ses fixations (alektor/fixations.py)
+
+    def boite(self, nom: str):
+        return pieces(self.modele, (nom,))[0].forme.BoundBox
+
+    def points(self, lot: str, reference: str, sur: str | None = None) -> tuple:
+        return tuple(e.point for e in self.lots[lot]
+                     if e.reference == reference and (sur is None or e.sur == sur))
 
 
 def prefixe(debut: str) -> Compte:

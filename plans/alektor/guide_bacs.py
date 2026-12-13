@@ -17,10 +17,10 @@ import Part
 
 from alektor import fixations, nettoyage as n, pignon
 from alektor.chiffrage import _n, boulons_des_bras, boulons_des_deflecteurs
-from alektor.illustrations import _n as _nombre
+from alektor.dessin import nombre_svg
 from alektor.modele import Modele
 from alektor.notice import (AVANT, COTE_PIGNON, DERRIERE, DESSOUS, DESSUS, DROITE, FACADE, FOND, GAUCHE,
-                            PIGNON, SOUS, SUR, Cote, Detail, Guide, Loupe, Quincaillerie, SousEtape, Trou,
+                            PIGNON, SOUS, SUR, Cote, Detail, Guide, Loupe, Quincaillerie, Reperes, SousEtape, Trou,
                             Vue, avec, depuis, entraxe, fois, mm, pieces, section_largeur)
 
 V = FreeCAD.Vector
@@ -52,25 +52,17 @@ BOUT_BRAS = "depuis le bout des bras"
 FLANC_BRAS = "depuis le flanc du bras côté façade"
 
 
-class _Bloc:
+class _Bloc(Reperes):
     """Les repères du bloc (mm du modèle)."""
 
     def __init__(self, modele: Modele):
-        self.modele = modele
+        super().__init__(modele, fixations.bacs(modele))
         p = modele.parametres
         self.co = co = n.Console.depuis(p, n.Plenum.depuis(p))
-        self.lots = fixations.bacs(modele)
         self.bout = -pignon.PORTEE  # le bout des bras
         self.xt = fixations.axes_des_traverses(co)
         self.dessus_traverse = co.phe + n.BAC_DESSOUS
         self.bras0 = co.bras[0]
-
-    def boite(self, nom: str):
-        return pieces(self.modele, (nom,))[0].forme.BoundBox
-
-    def points(self, lot: str, reference: str, sur: str | None = None) -> tuple:
-        return tuple(e.point for e in self.lots[lot]
-                     if e.reference == reference and (sur is None or e.sur == sur))
 
     def formes(self, lot: str) -> tuple:
         return tuple(e.forme for e in self.lots[lot] if e.forme is not None)
@@ -227,7 +219,7 @@ def _places_des_deflecteurs(co) -> str:
 
 
 def _virgule(valeur: float) -> str:
-    return _nombre(valeur).replace(".", ",")
+    return nombre_svg(valeur).replace(".", ",")
 
 
 # --- Le berceau ---------------------------------------------------------------------
@@ -536,7 +528,7 @@ def _d_visser_collecteur(modele):
 def _d_vanne(modele):
     b = _Bloc(modele)
     xv, yv = b.co.vanne
-    (x0, _), (y0, _) = b.co.x_collecteur, b.co.y_collecteur
+    x0, _ = b.co.x_collecteur
     z = b.boite("Vanne 3 voies motorisée 1").ZMin
     return Detail(vignette=PAR_DESSOUS, cotes=(
         Cote("Vanne", f"son axe, {FLANC_BRAS}", (x0, b.flanc_avant(yv), z), (x0, yv, z), GAUCHE, 60),
@@ -1134,11 +1126,13 @@ BACS = Guide(
             partie=_EAU, operation="vérifier", pose=False,
             titre="Vérifier le sens de la vanne",
             consignes=(
-                "Brancher la vanne en 24 V au coffret technique, jamais sur le secteur.",
+                "Le coffret technique n’est pas encore posé : brancher la vanne sur une alimentation 24 V continu "
+                "provisoire, tenue au sec, par un fusible, jamais directement sur le secteur.",
+                "Sans cette alimentation, laisser le câble roulé au sec et faire cet essai à la pose du coffret.",
                 "Un seau dessous, verser de l’eau dans le collecteur ; commander la vanne et recommencer.",
             ),
             pieces=_VANNE,
-            outils=("Deux seaux d’eau",),
+            outils=("Alimentation 24 V continu à fusible", "Deux seaux d’eau"),
             reglage=(
                 "Aucune goutte au raccord : l’eau sort toute par la vanne. En semaine paire, le Parc A est ouvert "
                 "et l’eau sort du côté du Parc B ; en semaine impaire, du côté du Parc A."

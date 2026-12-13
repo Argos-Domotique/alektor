@@ -114,6 +114,19 @@ export function cadrer(
   return {centre, taille};
 }
 
+/** La première pièce dont les extras glTF conviennent, sa place calculée. */
+export function trouverLaPiece(
+  scene: Object3D,
+  garder: (donnees: Record<string, unknown>) => boolean,
+): Object3D | undefined {
+  scene.updateMatrixWorld(true);
+  const trouvees: Object3D[] = [];
+  scene.traverse((n) => {
+    if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) trouvees.push(n);
+  });
+  return trouvees[0];
+}
+
 /** Une pièce posée comme dans le modèle, avec la quincaillerie dessinée pour elle
  *  (les nœuds voisins dont les extras « fixe » la nomment : charnières,
  *  grenouillères et joint du coffret de la nourrice, qui seul n’est qu’un cube).

@@ -1676,8 +1676,9 @@
           "image": "guide-tapis-11-5.svg",
           "titre": "Vérifier le sens de marche",
           "consignes": [
-            "Outils : tournevis isolé, multimètre.",
-            "Brancher le moteur en 24 V au coffret technique, jamais sur le secteur, par un fusible : il demande 8,4 A.",
+            "Outils : alimentation 24 V continu de 10 A à fusible, tournevis isolé, multimètre.",
+            "Le coffret technique n’est pas encore posé : brancher le moteur sur une alimentation 24 V continu provisoire, tenue au sec, par un fusible, jamais directement sur le secteur. Il demande 8,4 A.",
+            "Sans cette alimentation, laisser le câble roulé au sec et faire cet essai à la pose du coffret.",
             "Le mettre sous tension quelques secondes, les mains loin de la bande.",
             "C’est bon quand : le dessus de la bande avance vers le pignon technique, vers le futur racleur. S’il part dans l’autre sens, inverser les deux fils du moteur."
           ],

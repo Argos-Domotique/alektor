@@ -2,7 +2,7 @@ import csv
 import dataclasses
 import io
 import math
-from collections import Counter
+from collections import Counter, defaultdict
 
 import pytest
 
@@ -67,12 +67,24 @@ def test_le_besoin_du_debit_suit_sa_mesure(chiffrage):
 
 
 def test_l_achat_couvre_le_besoin_avec_les_chutes(chiffrage):
+    lots = defaultdict(list)
     for l in chiffrage.lignes:
         a = l.article
         marge = 1 + CHUTES if l.categorie == DEBIT and a.mesure != "u" else 1
-        assert l.quantite_achat * a.conditionnement >= l.besoin * marge - 0.01, l
+        if l.categorie == DEBIT and a.conditionnement > 1:
+            lots[l.groupe, l.reference].append(l)
+        else:
+            assert l.quantite_achat * a.conditionnement >= l.besoin * marge - 0.01, l
         if a.conditionnement > 1 or a.mesure == "u":
             assert l.quantite_achat == math.ceil(l.quantite_achat)
+    # Un lot s’achète une fois pour toutes ses lignes, sur la première : les rives
+    # longues et les courtes tiennent dans le même lot de 36 m.
+    assert len(lots["Tapis et bacs de rétention", "BOIS-BAC-27x40"]) == 2
+    for lignes in lots.values():
+        a = lignes[0].article
+        marge = 1 + CHUTES if a.mesure != "u" else 1
+        besoin = sum(l.besoin for l in lignes) * marge
+        assert [l.quantite_achat for l in lignes] == [math.ceil(besoin / a.conditionnement)] + [0] * (len(lignes) - 1)
 
 
 def test_quincaillerie_et_outils_par_sous_ensemble(modele, chiffrage):
@@ -238,12 +250,16 @@ DEVIS = {"BANDE-PP-1", "TUBE-GALVA-60", "CAPOT-BACS-FIENTES", "GRILLE-INOX-PERFO
 def test_chaque_piece_du_nettoyage_est_dans_sa_section_avec_un_prix(modele, chiffrage):
     """Toutes les pièces des sous-ensembles du nettoyage, débit et
     quincaillerie, sont dans la section Nettoyage, chacune avec un prix non
-    nul ; aucune autre section n’en compte."""
+    nul (celui de son lot, s’il est déjà acheté sur une autre ligne) ; aucune
+    autre section n’en compte."""
     du_nettoyage = [l for l in chiffrage.lignes
                     if l.groupe in nettoyage.GROUPES and l.categorie != OUTILS]
     assert {l.categorie for l in du_nettoyage} == {DEBIT, QUINCAILLERIE}
     assert all(l.rubrique == NETTOYAGE for l in du_nettoyage)
-    assert all(l.montant is not None and l.montant > 0 for l in du_nettoyage)
+    achetes = {(l.groupe, l.reference) for l in du_nettoyage if l.montant}
+    for l in du_nettoyage:
+        assert l.article is not None and l.article.prix_unitaire > 0, l
+        assert l.montant > 0 or (l.article.conditionnement > 1 and (l.groupe, l.reference) in achetes), l
     assert [l for l in chiffrage.lignes if l.rubrique == NETTOYAGE] == du_nettoyage
     pieces = {p.designation for p in modele.pieces if p.groupe in nettoyage.GROUPES
               and p.fixation is None}

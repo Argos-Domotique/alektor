@@ -476,7 +476,7 @@ def _cylindre(centre, rayon, longueur, axe, creux=0.0) -> Part.Shape:
 
 def nourrice(modele: Modele) -> n.Nourrice:
     p = modele.parametres
-    return n.Nourrice.depuis(p, n.Console.depuis(p, n.Plenum.depuis(p)))
+    return n.Nourrice.depuis(n.Console.depuis(p, n.Plenum.depuis(p)))
 
 
 def lavage(modele: Modele) -> dict[str, tuple[Emplacement, ...]]:

@@ -1,7 +1,7 @@
 import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Apercu3D, {type Donnees} from './Apercu3D';
-import {useCsv, type Ligne} from './csv';
+import {achat, useCsv, type Ligne} from './csv';
 import {ancreFiche} from './ficheCatalogue';
 import styles from './tableauPieces.module.css';
 import stylesApercu from './apercu3D.module.css';
@@ -24,7 +24,6 @@ const TOTAL = 'Total';
 
 type Colonne = {cle: string; titre: string; nombre?: boolean; rendu?: (l: Ligne) => ReactNode};
 
-const achat = (l: Ligne) => (l.quantite_achat ? `${l.quantite_achat} ${l.unite_achat}` : '');
 const euros = (valeur: string) => (valeur && valeur !== SANS_PRIX ? `${valeur} €` : valeur);
 
 function vendeur(l: Ligne): ReactNode {
@@ -141,7 +140,7 @@ const estLaPiece = (l: Ligne) => (d: Donnees) =>
   d.materiau === l.materiau &&
   String(d.longueur_mm) === l.longueur_mm;
 
-function FichePiece({l}: {l: Ligne}): ReactNode {
+function FicheAchat({l}: {l: Ligne}): ReactNode {
   return (
     <dl className={stylesApercu.fiche}>
       <dt>Groupe</dt>
@@ -218,7 +217,7 @@ export default function ListeAchat({src, modele}: Props): ReactNode {
       })}
       {piece && (
         <Apercu3D src={modele} titre={piece.designation} garder={estLaPiece(piece)} onFermer={() => setPiece(null)}>
-          <FichePiece l={piece} />
+          <FicheAchat l={piece} />
         </Apercu3D>
       )}
     </>

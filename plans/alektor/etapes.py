@@ -3,8 +3,9 @@
 Chaque étape pose un ou plusieurs groupes de pièces, après ce qui les porte ;
 un groupe se pose en une seule étape. Ainsi le Nettoyage, en trois blocs
 (ticket #37) : les bacs à fientes et le filtre sur la console, le tapis et les
-bacs de rétention dans le plénum, puis le Lavage une fois le préau clos. Les Réservations n’ont pas d’étape : on ne les pose pas, on les prévoit (la vue
-3D les montre ou les masque avec leur seule case).
+bacs de rétention dans le plénum, puis le Lavage une fois le préau clos. Les
+Réservations n’ont pas d’étape : on ne les pose pas, on les prévoit (la vue 3D
+les montre ou les masque avec leur seule case).
 """
 
 from __future__ import annotations

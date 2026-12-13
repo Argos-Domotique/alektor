@@ -23,8 +23,8 @@ Repère : celui de l’Abri (voir abri.py), le Pignon technique est le mur gauch
   portent sur toute sa surface un **fond** en contreplaqué extérieur : il
   descend vers le Pignon technique et sort de l’Abri, en porte-à-faux, jusqu’au
   bout du tapis au-dessus de la console ;
-- une **membrane** EPDM 1,14 mm sur le fond, relevée sur des **rives** en
-  tasseau tout autour : c’est le Bac de rétention, une **sécurité** (gouttes
+- une **membrane** EPDM 1,14 mm sur le fond, passée par-dessus des **rives** en
+  tasseau tout autour et agrafée dessus : c’est le Bac de rétention, une **sécurité** (gouttes
   des bords et du brin du retour de la bande, fuite) ; il se vide à son point
   bas, contre la rive de bout, par l’**évacuation**, un passe-paroi PVC dont
   la collerette est noyée dans le fond, sans seuil, toujours ouvert, qui
@@ -51,7 +51,7 @@ Sur la console (ticket #28), tout au-dessus de la PHE :
   solides glissent jusqu’à son bout bas et tombent dans les bacs ; sous elle,
   le **collecteur d’eau filtrée**, commun aux bandes, posé sur les bras, où
   pend une **chaussette filtrante** sous la chute du racleur ;
-- par bande, deux **bacs à fientes** norme Europe 600 × 400 × 120 au-delà du
+- par bande, trois **bacs à fientes** (autant qu’il en tient sous sa grille) norme Europe 600 × 400 × 120 au-delà du
   collecteur, sous le bout bas de la grille, couverts d’un **capot** fixe en
   tôle fendu sous ce bout bas ; chaque bac glisse sur deux **glissières** en
   cornière d’aluminium posées sur les traverses du berceau (ticket #37) et se
@@ -99,7 +99,7 @@ son bout bas est à 16 cm au-dessus de la PHE. Les bacs pendent donc bas,
 entre les bras, sur des **traverses de berceau** 30 mm au-dessus de la PHE, et
 ne font que 120 mm de haut (ticket #36 ; ceux de 220 mm du ticket #28
 dépasseraient le bout de la grille). Ils sont tournés 600 mm le long des
-bras, pour que deux tiennent sous chaque bande (même dans un Abri de 2,5 m),
+bras, pour qu’il en tienne trois sous chaque bande (deux dans un Abri de 2,5 m),
 et placés entre les bras ; le plateau s’arrête avant eux (pignon.py).
 """
 
@@ -440,10 +440,10 @@ TE_BUSE = (56, 160, 32, 84)  # corps : Ø, longueur ; dérivation ½″ mâle : 
 BUSES_PAR_MUR = 4  # la zone façade, puis la zone arrière
 BUSES_DESSOUS = {"façade": 2050, "arrière": 1815}  # dessous des buses, au-dessus du Sol
 LIGNE = abri.LIGNE_LAVAGE  # diamètre du tube
-LIGNE_RECUL = 40  # de la face intérieure du mur longé à l’axe de la ligne
-# De la face du Pignon technique à la montée : la distance des colliers au mur, pour
-# les deux lignes (ticket #52 ; ~~100~~ pour la façade, où aucun collier n’atteignait le mur).
-LIGNE_PIGNON = {"arrière": LIGNE_RECUL, "façade": LIGNE_RECUL}
+# De la face intérieure du mur longé, Pignon technique compris, à l’axe de la ligne : la
+# distance des colliers au mur (ticket #52 ; ~~100~~ sur le pignon pour la façade, où aucun
+# collier n’atteignait le mur).
+LIGNE_RECUL = 40
 COLLIER_PAS = 600  # au plus, entre deux colliers d’un même tube
 COLLIER_MINIMUM = 60  # entre deux raccords plus proches, pas la place d’un collier
 COLLIER = (20, 31)  # largeur, diamètre (à mesurer)
@@ -617,7 +617,7 @@ def vis_du_fond(longueur: float) -> tuple[tuple[float, str], ...]:
                  for s in places)
 
 
-def _rampe(pl: Plenum, x0, x1, y0, y1, dessous, epaisseur) -> Part.Shape:
+def _rampe(x0, x1, y0, y1, dessous, epaisseur) -> Part.Shape:
     """Une plaque en pente de x0 à x1 : son dessous suit `dessous(x)`."""
     a, b = dessous(x0), dessous(x1)
     contour = Part.makePolygon([V(x0, y0, a), V(x1, y0, b), V(x1, y0, b + epaisseur),
@@ -672,10 +672,10 @@ def _membrane(pl: Plenum, y0: float, y1: float) -> Part.Shape:
     def dessus_fond(x):
         return pl.dessous_fond(x) + FOND
 
-    cuvette = _rampe(pl, xa, xb, y0, y1, dessus_fond, h + m).cut(
-        _rampe(pl, xa + r + m, xb - r - m, y0 + r + m, y1 - r - m, pl.dessus_membrane, 2 * h))
-    bois = [_rampe(pl, xa, xb, ya, yb, dessus_fond, h) for ya, yb in ((y0, y0 + r), (y1 - r, y1))]
-    bois += [_rampe(pl, x0, x1, y0, y1, dessus_fond, h) for x0, x1 in ((xa, xa + r), (xb - r, xb))]
+    cuvette = _rampe(xa, xb, y0, y1, dessus_fond, h + m).cut(
+        _rampe(xa + r + m, xb - r - m, y0 + r + m, y1 - r - m, pl.dessus_membrane, 2 * h))
+    bois = [_rampe(xa, xb, ya, yb, dessus_fond, h) for ya, yb in ((y0, y0 + r), (y1 - r, y1))]
+    bois += [_rampe(x0, x1, y0, y1, dessus_fond, h) for x0, x1 in ((xa, xa + r), (xb - r, xb))]
     retombee = _boite(xa - m, xa, y0, y1, pl.dessous_fond(xa), pl.dessus_rive(xa))
     return cuvette.cut(bois).fuse(retombee)
 
@@ -699,7 +699,7 @@ def _bac(pl: Plenum, y0: float, y1: float, y_ev: float, lieu: str,
     def dessus_fond(x):
         return pl.dessous_fond(x) + FOND
 
-    fond = _rampe(pl, pl.x_bas, pl.x_haut, y0, y1, pl.dessous_fond, FOND).cut([trou, lamage])
+    fond = _rampe(pl.x_bas, pl.x_haut, y0, y1, pl.dessous_fond, FOND).cut([trou, lamage])
     pieces.ajouter(GROUPE_TAPIS, "Fond de bac", CONTREPLAQUE,
                    f"CTBX 15 mm, largeur {round(y1 - y0)}", longueur, fond, lieu)
 
@@ -718,13 +718,13 @@ def _bac(pl: Plenum, y0: float, y1: float, y_ev: float, lieu: str,
     # Les rives, vissées sur le fond, sous la membrane : deux le long, deux en
     # bout. Là où la place manque sous un palier du fond, la rive est entaillée.
     for ya, yb in ((y0, y0 + r), (y1 - r, y1)):
-        rive = _rampe(pl, pl.x_bas, pl.x_haut, ya, yb, dessus_fond, h)
+        rive = _rampe(pl.x_bas, pl.x_haut, ya, yb, dessus_fond, h)
         if not pl.cale_au_fond:
             rive = rive.cut(entaille)
         pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", longueur, rive, lieu)
     for xa, xb in ((pl.x_bas, pl.x_bas + r), (pl.x_haut - r, pl.x_haut)):
         pieces.ajouter(GROUPE_TAPIS, "Rive de bac", BOIS, "27×40", y1 - y0 - 2 * r,
-                       _rampe(pl, xa, xb, y0 + r, y1 - r, dessus_fond, h), lieu)
+                       _rampe(xa, xb, y0 + r, y1 - r, dessus_fond, h), lieu)
 
     # Le passe-paroi : collerette, corps fileté, écrou sous le fond, sortie Ø40.
     z_fond = pl.dessous_fond(x_ev - collerette / 2)
@@ -903,7 +903,7 @@ def _commun(pl: Plenum, pieces: Collecte) -> None:
 
 # --- Sur la console ------------------------------------------------------------
 
-# Les désignations posées à l’étape « Nettoyage sur la console » (etapes.py).
+# Les désignations du groupe GROUPE_BACS ; les tests vérifient que rien n’y manque.
 SUR_LA_CONSOLE = frozenset({
     "Traverse de berceau", "Glissière de bac à fientes", "Bac à fientes",
     "Capot des bacs à fientes", "Grille filtrante", "Déflecteur de grille", "Chaussette filtrante",
@@ -1283,7 +1283,7 @@ class Nourrice:
     z: float  # axe du té égal et du coude des départs : l’axe de la nourrice
 
     @staticmethod
-    def depuis(p: Parametres, co: Console) -> Nourrice:
+    def depuis(co: Console) -> Nourrice:
         larg, prof, haut = COFFRET_NOURRICE
         x1 = -abri.EXT - COFFRET_MUR
         # Au-delà du dernier Bac de rétention (sa rive arrière), au-dessus du
@@ -1537,7 +1537,7 @@ class Ligne:
         l’arrière monte d’abord."""
         x_v, y_v, z_v = vanne
         ((_, y_p, z_p),) = [l for l in imp.lignes_lavage() if l[0] == mur]
-        x_m = imp.xi0 + LIGNE_PIGNON[mur]
+        x_m = imp.xi0 + LIGNE_RECUL
         _, _, _, sous_axe = TE_BUSE
         z_mur = imp.sol + BUSES_DESSOUS[mur] + BUSE_8VAN[1] + PA_8S[1] + sous_axe
         y_mur = imp.yi0 + LIGNE_RECUL if mur == "façade" else imp.yi1 - LIGNE_RECUL
@@ -1625,7 +1625,7 @@ def nettoyage(p: Parametres) -> list[Piece]:
     _commun(pl, pieces)
     _bacs_a_fientes(co, pieces)
     _filtre(co, pieces)
-    nr = Nourrice.depuis(p, co)
+    nr = Nourrice.depuis(co)
     _nourrice(nr, hydraulique(p).reglage, pieces)
     _supports(nr, pieces)
     imp = abri.Implantation(p)
@@ -1666,7 +1666,7 @@ def hydraulique(p: Parametres) -> Hydraulique:
     """Le réglage du réducteur depuis la place de la nourrice : 2,1 bar aux
     buses, plus la montée, plus les pertes du tube (majorées : le débit de
     toute la zone sur toute la ligne) et de ses coudes."""
-    nr = Nourrice.depuis(p, Console.depuis(p, Plenum.depuis(p)))
+    nr = Nourrice.depuis(Console.depuis(p, Plenum.depuis(p)))
     imp = abri.Implantation(p)
     dynamique, frottement = _hauteur_dynamique()
     zones = []

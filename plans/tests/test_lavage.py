@@ -15,6 +15,7 @@ from alektor.etapes import ETAPES, etape
 from alektor.modele import construire
 from alektor.prix import table_versionnee
 from parametres import Parametres
+from chevauchement import chevauche
 
 JEUX = {
     "plancher 0,80 m": Parametres(hauteur_plancher=0.80),
@@ -193,15 +194,6 @@ def test_les_lignes_entrent_par_leur_passage_pres_de_l_angle_arriere(jeu):
         assert passage.z0 <= b.ZMin and b.ZMax <= passage.z1, zone
 
 
-def _chevauche(a, b) -> bool:
-    ba, bb = a.forme.BoundBox, b.forme.BoundBox
-    if (ba.XMax - 0.5 < bb.XMin or bb.XMax - 0.5 < ba.XMin
-            or ba.YMax - 0.5 < bb.YMin or bb.YMax - 0.5 < ba.YMin
-            or ba.ZMax - 0.5 < bb.ZMin or bb.ZMax - 0.5 < ba.ZMin):
-        return False
-    return a.forme.common(b.forme).Volume >= 1.0
-
-
 def test_le_lavage_ne_chevauche_ni_la_structure_ni_une_reservation_ni_le_nettoyage(jeu):
     _, modele = jeu
     lavage = _lavage(modele)
@@ -209,7 +201,7 @@ def test_le_lavage_ne_chevauche_ni_la_structure_ni_une_reservation_ni_le_nettoya
               or x.groupe not in nettoyage.GROUPES]
     for piece in lavage:
         for autre in autres:
-            assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
+            assert not chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
 
 
 # --- Le prix ----------------------------------------------------------------

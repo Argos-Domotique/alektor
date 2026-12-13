@@ -5,7 +5,6 @@ table de prix, et ce que les guides en disent."""
 import csv
 import io
 import json
-from pathlib import Path
 from urllib.parse import urlparse
 
 import pytest

@@ -696,8 +696,9 @@
           "image": "guide-bacs-05-2.svg",
           "titre": "Vérifier le sens de la vanne",
           "consignes": [
-            "Outils : deux seaux d’eau.",
-            "Brancher la vanne en 24 V au coffret technique, jamais sur le secteur.",
+            "Outils : alimentation 24 V continu à fusible, deux seaux d’eau.",
+            "Le coffret technique n’est pas encore posé : brancher la vanne sur une alimentation 24 V continu provisoire, tenue au sec, par un fusible, jamais directement sur le secteur.",
+            "Sans cette alimentation, laisser le câble roulé au sec et faire cet essai à la pose du coffret.",
             "Un seau dessous, verser de l’eau dans le collecteur ; commander la vanne et recommencer.",
             "C’est bon quand : aucune goutte au raccord : l’eau sort toute par la vanne. En semaine paire, le Parc A est ouvert et l’eau sort du côté du Parc B ; en semaine impaire, du côté du Parc A."
           ],

@@ -35,7 +35,7 @@ import io
 import math
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable, Iterable
 
 from alektor import nettoyage, pignon, reservations
@@ -48,7 +48,6 @@ DEBIT = "Débit"
 QUINCAILLERIE = "Quincaillerie"
 OUTILS = "Outils"
 NETTOYAGE = "Nettoyage"
-CATEGORIES = (DEBIT, QUINCAILLERIE, OUTILS)  # la nature d’une ligne
 RUBRIQUES = (DEBIT, QUINCAILLERIE, NETTOYAGE, OUTILS)  # les sections de la liste
 SUR_DEVIS = "sur devis"  # type de fournisseur d’un prix venu d’un devis
 
@@ -305,7 +304,25 @@ def _debit(modele: Modele, prix: dict[str, Article],
         lignes.append(Ligne(DEBIT, groupe, designation, section, materiau,
                             longueur, quantite, mesure, besoin, reference,
                             article, _achat(article, besoin, CHUTES)))
-    return lignes
+    return _lots_entiers(lignes)
+
+
+def _lots_entiers(lignes: list[Ligne]) -> list[Ligne]:
+    """Un article vendu par lot s’achète une fois pour toutes ses lignes dans le
+    sous-ensemble : leur besoin s’additionne avant d’arrondir au lot entier. La
+    première ligne porte l’achat, les autres 0 (elles sont dans le même lot)."""
+    besoins: dict[tuple[str, str], float] = {}
+    for l in lignes:
+        if l.article is not None and l.article.conditionnement > 1:
+            cle = (l.groupe, l.reference)
+            besoins[cle] = besoins.get(cle, 0) + l.besoin
+    sortie = []
+    for l in lignes:
+        cle = (l.groupe, l.reference)
+        if l.article is not None and l.article.conditionnement > 1:
+            l = replace(l, quantite_achat=_achat(l.article, besoins.pop(cle), CHUTES) if cle in besoins else 0)
+        sortie.append(l)
+    return sortie
 
 
 # --- Quincaillerie ---------------------------------------------------------
@@ -339,6 +356,14 @@ def vis_du_fond(reference: str) -> Compte:
     """Les vis du fond des Bacs de rétention de cette référence."""
     return lambda pieces: sum(1 for p in pieces if p.designation == "Tasseau de bac"
                               for _, r in nettoyage.vis_du_fond(p.longueur_mm) if r == reference)
+
+
+def vis_des_appuis(rang: int) -> Compte:
+    """Les vis du premier appui (dans l’acier) ou du second (dans le premier)."""
+    retrait, pas, decale = nettoyage.APPUI_VIS
+    return lambda pieces: sum(len(nettoyage.rangee(p.longueur_mm - 2 * decale, retrait - decale, pas))
+                              for p in pieces if p.designation == "Appui des tasseaux"
+                              and p.nom.endswith(f" {rang}"))
 
 
 def vis_des_cales(pieces: list[Piece]) -> int:
@@ -408,14 +433,6 @@ Q = RegleQuincaillerie
 # Les vis du Tapis et des bacs de rétention, que le guide de montage répartit
 # entre ses sous-étapes et qu’alektor/fixations.py place une à une.
 VIS_RIVES = _rangees("Rive de bac", nettoyage.VIS_RIVE_RETRAIT, nettoyage.VIS_PAS)
-def vis_des_appuis(rang: int) -> Compte:
-    """Les vis du premier appui (dans l’acier) ou du second (dans le premier)."""
-    retrait, pas, decale = nettoyage.APPUI_VIS
-    return lambda pieces: sum(len(nettoyage.rangee(p.longueur_mm - 2 * decale, retrait - decale, pas))
-                              for p in pieces if p.designation == "Appui des tasseaux"
-                              and p.nom.endswith(f" {rang}"))
-
-
 AGRAFES = _rangees("Rive de bac", *nettoyage.AGRAFE[1:])
 BOULONS_LAMES = _rangees("Racleur", *nettoyage.LAME_VIS[:2])
 BOULONS_CHARNIERES = _fois(4, _n("Racleur"))

@@ -130,6 +130,9 @@ def donnees(modele: Modele, guide: Guide) -> dict:
     }
 
 
+# Ce qu’une sous-étape demande sous « Outils » et qui ne s’achète pas.
+SANS_ACHAT = frozenset({"À la main, sans clé", "Une deuxième personne"})
+
 # --- Liste d’achat ---------------------------------------------------------------
 
 PIECES, QUINCAILLERIE, OUTILLAGE = "Pièces", "Quincaillerie", "Outillage"
@@ -181,7 +184,8 @@ def liste_achat(modele: Modele, guide: Guide, chiffrage: Chiffrage) -> str:
     for n, (_, rangs) in enumerate(par_etape(guide), start=1):
         for k, rang in enumerate(rangs, start=1):
             for outil in guide.sous_etapes[rang - 1].outils:
-                outils.setdefault(outil, []).append(f"{n}.{k}")
+                if outil not in SANS_ACHAT:
+                    outils.setdefault(outil, []).append(f"{n}.{k}")
     for outil, ou in outils.items():
         ecrire(categorie=OUTILLAGE, groupe=guide.bloc, article=outil,
                designation=("Sous-étape " if len(ou) == 1 else "Sous-étapes ") + ", ".join(ou))

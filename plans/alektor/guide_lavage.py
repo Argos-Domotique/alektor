@@ -10,8 +10,6 @@ cotes partent des bords de cette plaque. Les lignes se cotent depuis un mur ou l
 
 from __future__ import annotations
 
-import math
-
 import FreeCAD
 import Part
 
@@ -19,7 +17,7 @@ from alektor import abri, fixations, nettoyage as n
 from alektor.chiffrage import _n
 from alektor.modele import Modele
 from alektor.notice import (ARRIERE, AVANT, COTE_PIGNON, DERRIERE, DESSUS, DROITE, FACADE, FOND, GAUCHE, PIGNON, SOUS, SUR,
-                            Cote, Detail, Guide, Loupe, Quincaillerie, SousEtape, Trou, Vue, avec, depuis,
+                            Cote, Detail, Guide, Loupe, Quincaillerie, Reperes, SousEtape, Trou, Vue, avec, depuis,
                             entraxe, fois, mm, pieces)
 
 V = FreeCAD.Vector
@@ -59,14 +57,13 @@ def _coude(mur: str, k: int) -> str:
     return f"Coude de la ligne zone {mur} {k}"
 
 
-class _Bloc:
+class _Bloc(Reperes):
     """Les repères du bloc (mm du modèle)."""
 
     def __init__(self, modele: Modele):
-        self.modele = modele
+        super().__init__(modele, fixations.lavage(modele))
         self.imp = abri.Implantation(modele.parametres)
         self.nr = nr = fixations.nourrice(modele)
-        self.lots = fixations.lavage(modele)
         self.x0, self.x1, self.y0, self.y1, self.z0, self.z1 = nr.coffret
         self.xc, self.y = nr.x_colonne, nr.y  # l’axe de la colonne
         self.x2 = nr.x + n.VANNES_X["arrière"]  # celui du second départ
@@ -90,13 +87,6 @@ class _Bloc:
     @property
     def porte(self) -> tuple:
         return (n.porte_du_coffret(self.nr, self.coffret, ouverte=True),)
-
-    def boite(self, nom: str):
-        return pieces(self.modele, (nom,))[0].forme.BoundBox
-
-    def points(self, lot: str, reference: str, sur: str | None = None) -> tuple:
-        return tuple(e.point for e in self.lots[lot]
-                     if e.reference == reference and (sur is None or e.sur == sur))
 
     def plaque_x(self, objet, quoi, x, z, recul=26.0, vers=SUR, **options) -> Cote:
         """Une cote de côté, depuis le bord de la plaque côté pignon technique."""
@@ -148,7 +138,7 @@ def _cotes_lavage(modele: Modele) -> dict[str, object]:
     """Les cotes que les consignes et les fiches des produits citent, lues sur les pièces
     du modèle et sur le calcul du réglage du réducteur."""
     b = _Bloc(modele)
-    p, imp, nr = modele.parametres, b.imp, b.nr
+    p, imp = modele.parametres, b.imp
     h = n.hydraulique(p)
     larg, prof, haut = n.COFFRET_NOURRICE
     plaques = _plaques()
@@ -158,7 +148,6 @@ def _cotes_lavage(modele: Modele) -> dict[str, object]:
     ligne = {mur: b.ligne(mur) for mur in n.VANNES_X}
     support = b.boite(_SUPPORT)
     d_cable, flanc, pas, _ = n.COFFRET_CABLES
-    bloc = modele.groupe(n.GROUPE_LAVAGE)
     largeur_s, epaisseur_s, hauteur_s = n.SUPPORT
     return {
         # Le coffret
@@ -361,7 +350,7 @@ def _d_coller_porte(modele):
         Cote("Porte", "profondeur, retours compris", (b.x0, yj, b.z1), (b.x0, b.y1, b.z1), SUR, 34)))
 
 
-def _trous_symetriques(b, lot, garder, sens, face):
+def _trous_symetriques(b, lot, garder):
     """Les trous de ce lot que garde `garder`, ceux du corps puis ceux de la porte."""
     points = [p for p in b.points(lot, fixations.M4) if garder(p)]
     milieu = b.corps + n.COFFRET_JOINT / 2
@@ -371,10 +360,9 @@ def _trous_symetriques(b, lot, garder, sens, face):
 def _d_percer_charnieres(modele):
     b = _Bloc(modele)
     corps, porte = (tuple((b.x1, y, z) for _, y, z in ps)
-                    for ps in _trous_symetriques(b, "charnières", lambda p: True, None, None))
+                    for ps in _trous_symetriques(b, "charnières", lambda p: True))
     yj = b.corps + n.COFFRET_JOINT
     o1, o2 = "Trous du corps", "Trous de la porte"
-    le_long = n.CHARNIERE_TROUS[0]
     return Detail(formes=(n.corps_du_coffret(b.nr, b.coffret), n.porte_du_coffret(b.nr, b.coffret)),
                   vignette=PAR_LA_PORTE, trous=(
         Trou(o1, "Flanc du corps", n.CHARNIERE_PERCAGE, corps, GAUCHE, (
@@ -394,7 +382,7 @@ def _d_percer_charnieres(modele):
 def _d_percer_grenouilleres(modele):
     b = _Bloc(modele)
     corps, porte = (tuple((x, y, b.z1) for x, y, _ in ps)
-                    for ps in _trous_symetriques(b, "grenouillères", lambda p: p[2] > b.z1, None, None))
+                    for ps in _trous_symetriques(b, "grenouillères", lambda p: p[2] > b.z1))
     yj = b.corps + n.COFFRET_JOINT
     o1, o2 = "Trous du corps", "Trous de la porte"
     return Detail(formes=(n.corps_du_coffret(b.nr, b.coffret), n.porte_du_coffret(b.nr, b.coffret)),
@@ -1689,7 +1677,7 @@ def _sous_etapes_nourrice() -> tuple[SousEtape, ...]:
             pieces=_VANNES,
             quincaillerie=(Quincaillerie("Câble M12 5 pôles de 5 m, un par servomoteur", "CABLE-M12-5", _VANNE_N),),
             outils=("Cutter", "Tournevis d’électricien"),
-            reglage="Alimentée en 24 V, chaque vanne s’ouvre puis se referme.",
+            reglage="Les câbles sont roulés au sec sous le coffret, et les deux trous du dessous sont bouchés.",
             vue=_dans(_VANNES, avant_vannes + _MANOMETRE + _PURGE), detail=_d_cables,
         ),
         SousEtape(
@@ -2032,12 +2020,13 @@ def _sous_etapes_buses() -> tuple[SousEtape, ...]:
             partie=_P_BUSES, operation="vérifier", pose=False,
             titre="Essayer chaque zone",
             consignes=(
-                "Rouvrir l’arrivée d’eau, puis la vanne de la zone façade, alimentée en 24 V : ses "
-                "{buses_mur} buses arrosent. La refermer, puis faire de même avec l’arrière.",
+                "Rouvrir l’arrivée d’eau, puis la vanne de la zone façade, alimentée en 24 V continu par une alimentation "
+                "provisoire à fusible si le coffret technique n’est pas posé : ses {buses_mur} buses arrosent. La "
+                "refermer, puis faire de même avec l’arrière.",
                 "Pendant l’essai, suivre chaque ligne du coffret au bouchon, un chiffon sec à la main.",
             ),
             pieces=buse + _MANOMETRE,
-            outils=("Chiffon sec", "Escabeau"),
+            outils=("Alimentation 24 V continu à fusible", "Chiffon sec", "Escabeau"),
             reglage=("Zone ouverte, l’aiguille du manomètre reste près de {reglage} bar, chaque buse arrose son "
                      "demi-cercle et aucun raccord ne goutte."),
             vue=Vue(montrees=buse + lignes, contexte=_COFFRET, direction=PAR_LA_PORTE), detail=_d_essai,

@@ -16,6 +16,7 @@ from alektor.modele import construire
 from alektor.prix import table_versionnee
 from lecture_glb import lire
 from parametres import Parametres
+from chevauchement import chevauche
 
 JEUX = {
     "plancher 0,80 m": Parametres(hauteur_plancher=0.80),
@@ -217,21 +218,12 @@ def test_chaque_palier_porte_sur_une_cale_ou_sur_sa_rive_entaillee(jeu):
             assert palier.forme.common(s.forme).Volume < 1.0, (palier.nom, s.nom)
 
 
-def _chevauche(a, b) -> bool:
-    ba, bb = a.forme.BoundBox, b.forme.BoundBox
-    if (ba.XMax - 0.5 < bb.XMin or bb.XMax - 0.5 < ba.XMin
-            or ba.YMax - 0.5 < bb.YMin or bb.YMax - 0.5 < ba.YMin
-            or ba.ZMax - 0.5 < bb.ZMin or bb.ZMax - 0.5 < ba.ZMin):
-        return False
-    return a.forme.common(b.forme).Volume >= 1.0
-
-
 def test_aucune_piece_du_nettoyage_ne_chevauche_la_structure_ni_une_reservation(jeu):
     _, modele = jeu
     autres = [x for x in modele.pieces if x.groupe not in nettoyage.GROUPES]
     for piece in nettoyage.pieces(modele):
         for autre in autres:
-            assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
+            assert not chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
 
 
 @pytest.fixture(scope="module")

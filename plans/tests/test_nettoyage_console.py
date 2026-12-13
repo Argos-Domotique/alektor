@@ -18,6 +18,7 @@ from alektor.etapes import ETAPES, etape
 from alektor.modele import construire
 from alektor.prix import table_versionnee
 from parametres import ParametreHorsLimites, Parametres
+from chevauchement import chevauche
 
 JEUX = {
     "plancher 0,80 m": Parametres(hauteur_plancher=0.80),
@@ -327,15 +328,6 @@ def test_ce_qui_craint_l_eau_est_au_dessus_de_la_phe(jeu):
             assert piece.forme.BoundBox.ZMin >= phe - TOL, piece.nom
 
 
-def _chevauche(a, b) -> bool:
-    ba, bb = a.forme.BoundBox, b.forme.BoundBox
-    if (ba.XMax - 0.5 < bb.XMin or bb.XMax - 0.5 < ba.XMin
-            or ba.YMax - 0.5 < bb.YMin or bb.YMax - 0.5 < ba.YMin
-            or ba.ZMax - 0.5 < bb.ZMin or bb.ZMax - 0.5 < ba.ZMin):
-        return False
-    return a.forme.common(b.forme).Volume >= 1.0
-
-
 def test_aucune_piece_de_la_console_ne_chevauche_la_structure_le_coffret_ni_une_autre(jeu):
     _, modele = jeu
     console = _console(modele)
@@ -343,11 +335,11 @@ def test_aucune_piece_de_la_console_ne_chevauche_la_structure_le_coffret_ni_une_
     assert any(x.designation == "Coffret technique" for x in autres)
     for piece in console:
         for autre in autres:
-            assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
+            assert not chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
     for i, piece in enumerate(console):
         for autre in nettoyage.pieces(modele):
             if autre is not piece and (autre not in console or console.index(autre) > i):
-                assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
+                assert not chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
 
 
 def test_le_plateau_s_arrete_avant_les_bacs(jeu):

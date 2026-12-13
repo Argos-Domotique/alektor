@@ -17,6 +17,7 @@ from alektor.etapes import ETAPES, etape
 from alektor.modele import construire
 from alektor.prix import table_versionnee
 from parametres import Parametres
+from chevauchement import chevauche
 
 JEUX = {
     "plancher 0,80 m": Parametres(hauteur_plancher=0.80),
@@ -207,18 +208,9 @@ def test_les_lignes_montent_du_coffret_et_entrent_au_plus_court(jeu):
             assert b.XMin >= c.XMin - TOL, zone
         # Plus court que depuis le Préau.
         vanne = {m: v for m, v in nettoyage.Nourrice.depuis(
-            p, nettoyage.Console.depuis(p, nettoyage.Plenum.depuis(p))).vannes().items()}[mur]
+            nettoyage.Console.depuis(p, nettoyage.Plenum.depuis(p))).vannes().items()}[mur]
         ligne = nettoyage.Ligne.depuis(imp, mur, vanne)
         assert nettoyage._longueur(ligne.chemin) < AVANT[nom][mur], zone
-
-
-def _chevauche(a, b) -> bool:
-    ba, bb = a.forme.BoundBox, b.forme.BoundBox
-    if (ba.XMax - 0.5 < bb.XMin or bb.XMax - 0.5 < ba.XMin
-            or ba.YMax - 0.5 < bb.YMin or bb.YMax - 0.5 < ba.YMin
-            or ba.ZMax - 0.5 < bb.ZMin or bb.ZMax - 0.5 < ba.ZMin):
-        return False
-    return a.forme.common(b.forme).Volume >= 1.0
 
 
 def test_la_nourrice_ne_chevauche_rien(jeu):
@@ -228,7 +220,7 @@ def test_la_nourrice_ne_chevauche_rien(jeu):
     for piece in nourrice:
         for autre in modele.pieces:
             if autre is not piece:
-                assert not _chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
+                assert not chevauche(piece, autre), f"{piece.nom} × {autre.nom}"
 
 
 # --- La pression ----------------------------------------------------------------

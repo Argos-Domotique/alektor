@@ -1,10 +1,9 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import type {Object3D} from 'three';
 
 import {rendreSur, renduPartage, vuesMontees} from './renduPartage';
-import {chargerGlbUneFois, copieDeLaPiece} from './scene3D';
+import {chargerGlbUneFois, copieDeLaPiece, trouverLaPiece} from './scene3D';
 import styles from './vuePiece.module.css';
 
 type Props = {
@@ -32,12 +31,7 @@ function Vue({url, garder, titre}: Omit<Props, 'src'> & {url: string}): ReactNod
         const {OrbitControls} = await import('three/examples/jsm/controls/OrbitControls.js');
         if (abandon) return;
         const {THREE} = partage;
-        gltf.scene.updateMatrixWorld(true);
-        const trouves: Object3D[] = [];
-        gltf.scene.traverse((n) => {
-          if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) trouves.push(n);
-        });
-        const noeud = trouves[0];
+        const noeud = trouverLaPiece(gltf.scene, garder);
         if (!noeud) {
           setEtat('Pas de vue 3D pour cette pièce.');
           return;

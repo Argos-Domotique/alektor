@@ -1,9 +1,8 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import type {Object3D} from 'three';
 
-import {cadrer, chargerGlbUneFois as charger, copieDeLaPiece, ouvrirScene} from './scene3D';
+import {cadrer, chargerGlbUneFois as charger, copieDeLaPiece, ouvrirScene, trouverLaPiece} from './scene3D';
 import styles from './apercu3D.module.css';
 
 /** Les extras glTF d’un nœud (userData de three.js). */
@@ -51,12 +50,7 @@ function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
       try {
         const gltf = await charger(url);
         if (abandon) return;
-        gltf.scene.updateMatrixWorld(true);
-        const trouves: Object3D[] = [];
-        gltf.scene.traverse((n) => {
-          if ((n as {isMesh?: boolean}).isMesh && garder(n.userData ?? {})) trouves.push(n);
-        });
-        const noeud = trouves[0];
+        const noeud = trouverLaPiece(gltf.scene, garder);
         if (!noeud) {
           setEtat('Rien à montrer dans la vue 3D.');
           return;

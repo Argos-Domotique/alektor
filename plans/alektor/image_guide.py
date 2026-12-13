@@ -29,9 +29,9 @@ from dataclasses import dataclass, field
 import FreeCAD
 import Part
 
-from alektor.dessin import axes, projeter
+from alektor.dessin import axes, nombre_svg, projeter
 from alektor.modele import Modele
-from alektor.notice import (ARRIERE, COTE_PIGNON, DESSOUS, DESSUS, FACADE, FOND, PIGNON, Cote, Detail,
+from alektor.notice import (ARRIERE, DESSOUS, DESSUS, FACADE, FOND, PIGNON, Cote, Detail,
                             Guide, Loupe, cotes_de_pose, pieces)
 from alektor.pdf import largeur_texte
 
@@ -63,11 +63,6 @@ COULEUR_LEGENDE = "#495057"
 
 
 # --- Traits --------------------------------------------------------------------
-
-
-def nombre(valeur: float) -> str:
-    texte = f"{round(valeur, 1) + 0.0:.1f}"
-    return texte[:-2] if texte.endswith(".0") else texte
 
 
 def distance(p, a, b) -> float:
@@ -205,7 +200,7 @@ class Cadrage:
         return self.plan(uv(point, self.direction))
 
     def chemin(self, traits) -> str:
-        return "".join("M" + "L".join(f"{nombre(x)} {nombre(y)}" for x, y in map(self.plan, t))
+        return "".join("M" + "L".join(f"{nombre_svg(x)} {nombre_svg(y)}" for x, y in map(self.plan, t))
                        for t in traits)
 
 
@@ -281,16 +276,16 @@ def _texte(x, y, texte, classe, corps, couleur, gras=True, ancre="middle") -> st
     largeur = largeur_texte(texte, corps, gras) + 4
     x0 = {"start": x - 2, "middle": x - largeur / 2, "end": x - largeur + 2}[ancre]
     # Un fond blanc sous le texte : les traits du dessin ne le barrent pas.
-    return (f'<rect x="{nombre(x0)}" y="{nombre(y - corps * 0.48)}" width="{nombre(largeur)}" '
-            f'height="{nombre(corps * 0.96)}" fill="#ffffff" fill-opacity="0.9"/>'
-            f'<text x="{nombre(x)}" y="{nombre(y + corps * 0.35)}" class="{classe}" '
+    return (f'<rect x="{nombre_svg(x0)}" y="{nombre_svg(y - corps * 0.48)}" width="{nombre_svg(largeur)}" '
+            f'height="{nombre_svg(corps * 0.96)}" fill="#ffffff" fill-opacity="0.9"/>'
+            f'<text x="{nombre_svg(x)}" y="{nombre_svg(y + corps * 0.35)}" class="{classe}" '
             f'text-anchor="{ancre}" font-family="Helvetica, Arial, sans-serif" font-size="{corps}"{poids} '
             f'fill="{couleur}">{texte}</text>')
 
 
 def _ligne(a, b, couleur, epaisseur=1.2, tirets="") -> str:
     style = f' stroke-dasharray="{tirets}"' if tirets else ""
-    return (f'<line x1="{nombre(a[0])}" y1="{nombre(a[1])}" x2="{nombre(b[0])}" y2="{nombre(b[1])}" '
+    return (f'<line x1="{nombre_svg(a[0])}" y1="{nombre_svg(a[1])}" x2="{nombre_svg(b[0])}" y2="{nombre_svg(b[1])}" '
             f'stroke="{couleur}" stroke-width="{epaisseur}"{style}/>')
 
 
@@ -317,9 +312,9 @@ def _geometrie(cote: Cote, cadrage: Cadrage):
 
 
 def _numero(x, y, n, classe) -> list[str]:
-    return [f'<circle cx="{nombre(x)}" cy="{nombre(y)}" r="{RAYON}" fill="#ffffff" '
+    return [f'<circle cx="{nombre_svg(x)}" cy="{nombre_svg(y)}" r="{RAYON}" fill="#ffffff" '
             f'stroke="{COULEUR_COTE}" stroke-width="1.6"/>',
-            f'<text x="{nombre(x)}" y="{nombre(y + 5)}" class="{classe}" text-anchor="middle" '
+            f'<text x="{nombre_svg(x)}" y="{nombre_svg(y + 5)}" class="{classe}" text-anchor="middle" '
             f'font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" '
             f'fill="{COULEUR_COTE}">{n}</text>']
 
@@ -338,7 +333,7 @@ def _tracer_cotes(feuille: Feuille, cadrage: Cadrage, cotes, numeros) -> None:
                 feuille.lignes.append((bout, pied))
                 feuille.svg.append(_ligne(bout, pied, COULEUR_COTE, 0.7))
         if math.dist(p, q) >= FLECHE_MIN:
-            feuille.svg.append(f'<path d="M{nombre(p[0])} {nombre(p[1])}L{nombre(q[0])} {nombre(q[1])}" '
+            feuille.svg.append(f'<path d="M{nombre_svg(p[0])} {nombre_svg(p[1])}L{nombre_svg(q[0])} {nombre_svg(q[1])}" '
                                f'stroke="{COULEUR_COTE}" stroke-width="1.4" fill="none" '
                                'marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>')
             continue
@@ -418,7 +413,7 @@ def _tracer_trous(feuille: Feuille, cadrage: Cadrage, trous, numeros, nommes=Non
         for x, y in centres:
             if de_face:
                 feuille.svg.append(
-                    f'<circle class="trou" cx="{nombre(x)}" cy="{nombre(y)}" r="{nombre(rayon)}" fill="none" '
+                    f'<circle class="trou" cx="{nombre_svg(x)}" cy="{nombre_svg(y)}" r="{nombre_svg(rayon)}" fill="none" '
                     f'stroke="{TRAIT_POSE}" stroke-width="1.6"/>')
             bras = rayon + 3
             feuille.svg.append(_ligne((x - bras, y), (x + bras, y), COULEUR_COTE, 0.8))
@@ -446,25 +441,25 @@ def _symbole(cadrage: Cadrage, e, pleine=False) -> str:
     u, v, w = axes(cadrage.direction)
     sens = V(*e.sens)
     if e.reference.startswith(("AXE", "TIGE", "MAMELON")):  # dessinés avec leur pièce : un point le désigne
-        return f'<circle class="visserie" cx="{nombre(x)}" cy="{nombre(y)}" r="3" fill="{COULEUR_VISSERIE}"/>'
+        return f'<circle class="visserie" cx="{nombre_svg(x)}" cy="{nombre_svg(y)}" r="3" fill="{COULEUR_VISSERIE}"/>'
     if "ECROU" in e.reference:
-        coins = " ".join(f"{nombre(x + 5 * math.cos(math.radians(60 * k)))},"
-                         f"{nombre(y + 5 * math.sin(math.radians(60 * k)))}" for k in range(6))
+        coins = " ".join(f"{nombre_svg(x + 5 * math.cos(math.radians(60 * k)))},"
+                         f"{nombre_svg(y + 5 * math.sin(math.radians(60 * k)))}" for k in range(6))
         return (f'<polygon class="visserie" points="{coins}" fill="#ffffff" stroke="{COULEUR_VISSERIE}" '
                 f'stroke-width="1.8"/>')
     dx, dy = sens.dot(u), -sens.dot(v)
     norme = math.hypot(dx, dy)
     if norme < 0.35:  # de face
         return (f'<g class="visserie" stroke="{COULEUR_VISSERIE}" stroke-width="1.5">'
-                f'<circle cx="{nombre(x)}" cy="{nombre(y)}" r="4" fill="{COULEUR_VISSERIE if pleine else "#ffffff"}"/>'
-                f'<path d="M{nombre(x - 2.4)} {nombre(y)}h4.8M{nombre(x)} {nombre(y - 2.4)}v4.8"/></g>')
+                f'<circle cx="{nombre_svg(x)}" cy="{nombre_svg(y)}" r="4" fill="{COULEUR_VISSERIE if pleine else "#ffffff"}"/>'
+                f'<path d="M{nombre_svg(x - 2.4)} {nombre_svg(y)}h4.8M{nombre_svg(x)} {nombre_svg(y - 2.4)}v4.8"/></g>')
     dx, dy = dx / norme, dy / norme
     # Dessinée prête à entrer : sa pointe au trou.
     tx, ty = x - 15 * dx, y - 15 * dy
     return (f'<g class="visserie" stroke="{COULEUR_VISSERIE}" stroke-linecap="round">'
-            f'<path stroke-width="2" d="M{nombre(tx)} {nombre(ty)}L{nombre(x)} {nombre(y)}"/>'
-            f'<path stroke-width="3.2" d="M{nombre(tx - 4 * dy)} {nombre(ty + 4 * dx)}'
-            f'L{nombre(tx + 4 * dy)} {nombre(ty - 4 * dx)}"/></g>')
+            f'<path stroke-width="2" d="M{nombre_svg(tx)} {nombre_svg(ty)}L{nombre_svg(x)} {nombre_svg(y)}"/>'
+            f'<path stroke-width="3.2" d="M{nombre_svg(tx - 4 * dy)} {nombre_svg(ty + 4 * dx)}'
+            f'L{nombre_svg(tx + 4 * dy)} {nombre_svg(ty - 4 * dx)}"/></g>')
 
 
 def _grille_de_places(zone, pas=9):
@@ -564,7 +559,7 @@ def _cotes_de_pose(lignes) -> tuple[list[str], list[Etiquette], int]:
             entier = (f"{objet} : " if k == 0 else "") + morceau
             etiquettes.append(Etiquette("ligne", entier, (
                 retrait, y + 3, retrait + largeur_texte(entier, CORPS_LEGENDE), y + LIGNE_LEGENDE - 3)))
-            svg.append(f'<text x="{retrait}" y="{nombre(y + LIGNE_LEGENDE / 2 + 5)}">{debut}{morceau}</text>')
+            svg.append(f'<text x="{retrait}" y="{nombre_svg(y + LIGNE_LEGENDE / 2 + 5)}">{debut}{morceau}</text>')
             y += LIGNE_LEGENDE
     return svg + ["</g>"], etiquettes, math.ceil(y + 10)
 
@@ -763,15 +758,15 @@ def _tracer_loupe(modele, guide, numero, detail, vue, posees, avant, cadrage, fe
                 for a in range(0, 361, 30)]
         feuille.lignes += zip(tour, tour[1:])
         feuille.svg += [
-            f'<circle cx="{nombre(cx)}" cy="{nombre(cy)}" r="{nombre(rayon)}" fill="none" '
+            f'<circle cx="{nombre_svg(cx)}" cy="{nombre_svg(cy)}" r="{nombre_svg(rayon)}" fill="none" '
             f'stroke="{COULEUR_VISSERIE}" stroke-width="1.4"/>',
             _ligne(depart, pied, COULEUR_VISSERIE, 1.2)]
     cle = f"gros-plan-{guide.prefixe}-{numero}"
     svg = [
-        f'<clipPath id="{cle}"><rect x="{nombre(x0)}" y="{nombre(y0)}" width="{nombre(x1 - x0)}" '
-        f'height="{nombre(y1 - y0)}" rx="8"/></clipPath>',
-        f'<g class="gros-plan"><rect x="{nombre(x0)}" y="{nombre(y0)}" width="{nombre(x1 - x0)}" '
-        f'height="{nombre(y1 - y0)}" rx="8" fill="#ffffff" stroke="{COULEUR_VISSERIE}" stroke-width="1.6"/>',
+        f'<clipPath id="{cle}"><rect x="{nombre_svg(x0)}" y="{nombre_svg(y0)}" width="{nombre_svg(x1 - x0)}" '
+        f'height="{nombre_svg(y1 - y0)}" rx="8"/></clipPath>',
+        f'<g class="gros-plan"><rect x="{nombre_svg(x0)}" y="{nombre_svg(y0)}" width="{nombre_svg(x1 - x0)}" '
+        f'height="{nombre_svg(y1 - y0)}" rx="8" fill="#ffffff" stroke="{COULEUR_VISSERIE}" stroke-width="1.6"/>',
         f'<g clip-path="url(#{cle})">', *_dessin(plan, petit), *sienne.svg, "</g></g>"]
     return sienne, nommees, svg
 
@@ -798,8 +793,8 @@ def _vignette(modele, guide, numero, detail):
     texte = "Déjà monté"
     etiquette = Etiquette("legende", texte, (x0 + 8, y0 + 6, x0 + 12 + largeur_texte(texte, 14), y0 + 24))
     return [
-        f'<g class="vignette"><rect x="{nombre(x0)}" y="{nombre(y0)}" width="{nombre(x1 - x0)}" '
-        f'height="{nombre(y1 - y0)}" rx="8" fill="#f8f9fa" stroke="{TRAIT_DEJA}" stroke-width="1.2"/>',
+        f'<g class="vignette"><rect x="{nombre_svg(x0)}" y="{nombre_svg(y0)}" width="{nombre_svg(x1 - x0)}" '
+        f'height="{nombre_svg(y1 - y0)}" rx="8" fill="#f8f9fa" stroke="{TRAIT_DEJA}" stroke-width="1.2"/>',
         f'<path d="{cadrage.chemin(plan.deja)}" fill="none" stroke="{TRAIT_DEJA}" stroke-width="0.7" '
         f'stroke-linejoin="round"/>',
         f'<path d="{cadrage.chemin(plan.poses)}" fill="none" stroke="{TRAIT_POSE}" stroke-width="1.3" '

@@ -15,10 +15,10 @@ import Part
 from alektor import chassis, fixations, nettoyage as n
 from alektor.chiffrage import (AGRAFES, BOULONS_CHARNIERES, BOULONS_LAMES, VIS_RIVES, _metres, _n, vis_des_appuis,
                                vis_du_fond)
-from alektor.illustrations import _n as _nombre
+from alektor.dessin import nombre_svg
 from alektor.modele import Modele
 from alektor.notice import (ARRIERE, AVANT, COTE_PIGNON, DERRIERE, DESSUS, DROITE, FACADE, FOND, GAUCHE,
-                            PIGNON, SOUS, SUR, Cote, Detail, Guide, Loupe, Quincaillerie, SousEtape, Trou,
+                            PIGNON, SOUS, SUR, Cote, Detail, Guide, Loupe, Quincaillerie, Reperes, SousEtape, Trou,
                             Vue, avec, depuis, entraxe, fois, mm, pieces, prefixe, section_largeur)
 
 V = FreeCAD.Vector
@@ -34,11 +34,11 @@ BORD_FACADE = "depuis le bord côté façade"
 BOUT_PIGNON = "depuis le bout côté pignon technique"
 
 
-class _Bande1:
+class _Bande1(Reperes):
     """Les repères de la bande 1 (mm du modèle)."""
 
     def __init__(self, modele: Modele):
-        self.modele = modele
+        super().__init__(modele, fixations.tapis(modele))
         self.pl = pl = n.Plenum.depuis(modele.parametres)
         self.y0, self.y1 = pl.bandes[0]
         self.x0, self.x1 = pl.x_bas, pl.x_haut
@@ -47,16 +47,9 @@ class _Bande1:
         self.r = n.RIVE[0]
         self.tasseaux = n._positions_tasseaux(self.y0, self.y1)
         self.ev = pieces(modele, ("Évacuation de bac " + _B1,))[0].forme.BoundBox.Center
-        self.lots = fixations.tapis(modele)
-
-    def boite(self, nom: str):
-        return pieces(self.modele, (nom,))[0].forme.BoundBox
 
     def dessus_fond(self, x: float) -> float:
         return self.pl.dessous_fond(x) + n.FOND
-
-    def points(self, lot: str, reference: str, sur: str) -> tuple:
-        return tuple(e.point for e in self.lots[lot] if e.reference == reference and e.sur == sur)
 
 
 # --- Les états d’une pièce pendant le montage -------------------------------------
@@ -77,7 +70,7 @@ def _fond(modele, trou=True, logement=True):
         if logement:
             d, ep = n.EVACUATION_COLLERETTE
             outils.append(Part.makeCylinder(d / 2, 100, V(ev.x, ev.y, z - ep)))
-        panneaux = [n._rampe(b.pl, b.x0 + u, b.x0 + w, boite.YMin, boite.YMax, b.pl.dessous_fond, n.FOND)
+        panneaux = [n._rampe(b.x0 + u, b.x0 + w, boite.YMin, boite.YMax, b.pl.dessous_fond, n.FOND)
                     for u, w in n.panneaux_du_fond(b.longueur)]
         return Part.makeCompound([p.cut(outils) if outils else p for p in panneaux])
     return {"Fond de bac": forme}
@@ -93,7 +86,7 @@ def _membrane_a_plat(modele, sur_les_rives=False):
 
     def forme(piece):
         boite = piece.forme.BoundBox
-        return n._rampe(b.pl, b.x0 - DEBORD_PIGNON, b.x1 + DEBORD, boite.YMin - DEBORD, boite.YMax + DEBORD,
+        return n._rampe(b.x0 - DEBORD_PIGNON, b.x1 + DEBORD, boite.YMin - DEBORD, boite.YMax + DEBORD,
                         dessus, n.MEMBRANE)
     return {"Membrane de bac": forme}
 
@@ -111,7 +104,6 @@ def _membrane_entiere(modele):
 def _coupe(modele, x):
     """Le bac coupé en travers à x, son bout pignon retiré : on voit la membrane
     passer par-dessus la rive."""
-    b = _Bande1(modele)
     garde = Part.makeBox(5000, 5000, 5000, V(x, -1000, -1000))
     entiere = _membrane_entiere(modele)["Membrane de bac"]
     return {"Membrane de bac": lambda p: entiere(p).common(garde),
@@ -166,7 +158,6 @@ def _d_visser_appuis(modele):
     z = b.pl.z_chassis
     un = b.points("appuis 1", fixations.VIS_ACIER, _APPUI_1)
     deux = b.points("appuis 2", _VIS_60, _APPUI_2)
-    t = b.boite("Tasseau de bac " + _B1 + "1")
     return Detail(cotes=(
         Cote("Appui", "ce qui dépasse de la traverse, pour porter les tasseaux", (a.XMin, a.YMin, z),
              (n.x_des_appuis(modele.parametres), a.YMin, z), AVANT, 40),
@@ -554,7 +545,6 @@ def _d_percer_cales_ext(modele):
 def _d_visser_cales_ext(modele):
     b = _Bande1(modele)
     xa = b.x0 - n.CALE_DEPASSE
-    xb = xa + n.CALE_PALIER["extérieur"]
     z = b.pl.assise_palier
     vis = [avec(p, 2, z) for p in b.points("cales extérieur", _VIS_100, _CALE_EXT)]
     return Detail(cotes=(
@@ -730,7 +720,6 @@ def _d_visser_equerres(modele):
 
 
 def _d_couper_tiges(modele):
-    b = _Bande1(modele)
     t = pieces(modele, (_TENDEUR,))[0].forme.Solids[1].BoundBox
     y, z = t.Center.y, t.ZMin
     return Detail(cotes=(
@@ -1148,7 +1137,7 @@ def _cotes_tapis(modele: Modele) -> dict[str, object]:
         "cale_depasse": n.CALE_DEPASSE,
         "cale_ext_bas": mm(pl.assise_palier - pl.dessus_rive(b.x0 - n.CALE_DEPASSE + n.CALE_PALIER["extérieur"])),
         "cale_noyee": n.CALE_VIS_NOYEE["extérieur"],
-        "bande_long": _nombre(bande.longueur_mm / 1000).replace(".", ","),
+        "bande_long": nombre_svg(bande.longueur_mm / 1000).replace(".", ","),
         "bande_largeur": section_largeur(bande.section),
         "bande_retrait": mm((rouleau.longueur_mm - section_largeur(bande.section)) / 2),
         "bande_rive": n.BANDE_RETRAIT,
@@ -2060,12 +2049,13 @@ TAPIS = Guide(
             partie="Le motoréducteur", operation="vérifier", pose=False,
             titre="Vérifier le sens de marche",
             consignes=(
-                "Brancher le moteur en 24 V au coffret technique, jamais sur le secteur, par un fusible : il "
-                "demande 8,4 A.",
+                "Le coffret technique n’est pas encore posé : brancher le moteur sur une alimentation 24 V "
+                "continu provisoire, tenue au sec, par un fusible, jamais directement sur le secteur. Il demande 8,4 A.",
+                "Sans cette alimentation, laisser le câble roulé au sec et faire cet essai à la pose du coffret.",
                 "Le mettre sous tension quelques secondes, les mains loin de la bande.",
             ),
             pieces=("Motoréducteur du tapis ", "Bande du tapis "),
-            outils=("Tournevis isolé", "Multimètre"),
+            outils=("Alimentation 24 V continu de 10 A à fusible", "Tournevis isolé", "Multimètre"),
             reglage=(
                 "Le dessus de la bande avance vers le pignon technique, vers le futur racleur. S’il part dans "
                 "l’autre sens, inverser les deux fils du moteur."

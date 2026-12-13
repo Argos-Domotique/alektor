@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {useCsv, type Ligne} from './csv';
+import {achat, useCsv, type Ligne} from './csv';
 import {ancreFiche} from './ficheCatalogue';
 import styles from './tableauPieces.module.css';
 
@@ -15,7 +15,6 @@ const SUR_DEVIS = 'sur devis';
 
 type Colonne = {cle: string; titre: string; nombre?: boolean; rendu?: (l: Ligne) => ReactNode};
 
-const achat = (l: Ligne) => (l.quantite_achat ? `${l.quantite_achat} ${l.unite_achat}` : '');
 const euros = (valeur: string) => (valeur && valeur !== SANS_PRIX ? `${valeur} €` : valeur);
 // Ouvre la vue du catalogue (CatalogueQuincaillerie, montée sur la page).
 const voirEn3D = (l: Ligne) =>

@@ -8,7 +8,7 @@ gauche (x = 0), sa console est décrite dans pignon.py.
 Le Tapis, ses racleurs et son moteur, les Bacs de rétention sous lui, sur
 la console les bacs à fientes, le filtre et le départ d’épandage, et dans
 l’Abri les buses de lavage ne sont plus réservés : ils sont dessinés
-(nettoyage.py, groupe « Nettoyage »).
+(nettoyage.py, en trois groupes : nettoyage.GROUPES).
 
 La console porte aussi le coffret technique, d’où montent les gaines (eau,
 230 V, signaux) : elles entrent dans l’Abri par le Pignon technique, au-dessus

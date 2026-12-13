@@ -9,7 +9,7 @@ import FreeCAD
 import Part
 import pytest
 
-from alektor import abri, pignon, preau, reservations
+from alektor import pignon, preau, reservations
 from alektor.export import csv_pieces, csv_reservations, glb
 from alektor.modele import construire
 from lecture_glb import lire

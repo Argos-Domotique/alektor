@@ -36,7 +36,7 @@ def test_une_illustration_refuse_une_piece_absente_du_modele():
     modele = construire(Parametres())
     faute = illustrations.Illustration("nettoyage-x.svg", "X", ("Pièce qui n’existe pas",))
     with pytest.raises(KeyError):
-        illustrations.pieces(modele, faute)
+        illustrations.svg(modele, faute)
 
 
 def test_les_illustrations_sont_deterministes(dessins):

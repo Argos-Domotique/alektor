@@ -6692,7 +6692,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 112 0 R >>
 endobj
 112 0 obj
-<< /Length 22090 >>
+<< /Length 22499 >>
 stream
 0 g 0 G 1 J 1 j
 q 0.85 0.28 0.06 rg BT /F2 18.43 Tf 1 0 0 1 34.02 789.45 Tm (11) Tj ET Q
@@ -6719,43 +6719,50 @@ Q
 0.57 w 0.75 G [] 0 d 34.02 763.94 m 561.26 763.94 l 561.26 310.65 l 34.02 310.65 l s
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 295.91 Tm (1.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 295.91 Tm /F1 9.07 Tf (Outils : tournevis isolé, multimètre.) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 295.91 Tm /F1 9.07 Tf (Outils : alimentation 24 V continu de 10 A à fusible, tournevis isolé, multimètre.) Tj ET
 Q
 q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 283.72 Tm (2.) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 283.72 Tm /F1 9.07 Tf (Brancher le moteur en 24 V au coffret technique, jamais sur le secteur, par un fusible : il demande 8,4 A.) Tj ET
-Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 271.54 Tm (3.) Tj ET Q
-q
-0 0 0 rg BT 1 0 0 1 51.02 271.54 Tm /F1 9.07 Tf (Le mettre sous tension quelques secondes, les mains loin de la bande.) Tj ET
-Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 259.35 Tm (4.) Tj ET Q
-q
-0 0 0 rg BT 1 0 0 1 51.02 259.35 Tm /F1 9.07 Tf (C’est bon quand : le dessus de la bande avance vers le pignon technique, vers le futur racleur. S’il part dans l’autre sens,) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 283.72 Tm /F1 9.07 Tf (Le coffret technique n’est pas encore posé : brancher le moteur sur une alimentation 24 V continu provisoire, tenue au sec, par) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 51.02 247.16 Tm /F1 9.07 Tf (inverser les deux fils du moteur.) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 271.54 Tm /F1 9.07 Tf (un fusible, jamais directement sur le secteur. Il demande 8,4 A.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 259.35 Tm (3.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 259.35 Tm /F1 9.07 Tf (Sans cette alimentation, laisser le câble roulé au sec et faire cet essai à la pose du coffret.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 247.16 Tm (4.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 247.16 Tm /F1 9.07 Tf (Le mettre sous tension quelques secondes, les mains loin de la bande.) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 38.75 234.97 Tm (5.) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 51.02 234.97 Tm /F1 9.07 Tf (C’est bon quand : le dessus de la bande avance vers le pignon technique, vers le futur racleur. S’il part dans l’autre sens,) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 34.02 229.3 Tm /F2 9.07 Tf (Cotes de pose, en mm ) Tj /F1 9.07 Tf (\(chaque cote part d’un bord ou d’un repère visible\)) Tj ET
+0 0 0 rg BT 1 0 0 1 51.02 222.78 Tm /F1 9.07 Tf (inverser les deux fils du moteur.) Tj ET
 Q
 q
-0.44 0.28 0.91 RG 0.6 w 46.63 220.1 m 46.63 223.16 44.16 225.63 41.1 225.63 c 38.05 225.63 35.57 223.16 35.57 220.1 c 35.57 217.05 38.05 214.58 41.1 214.58 c 44.16 214.58 46.63 217.05 46.63 220.1 c h S
-Q
-q 0.44 0.28 0.91 rg BT /F2 7.37 Tf 1 0 0 1 38.93 217.41 Tm (1) Tj ET Q
-q
-0 0 0 rg BT 1 0 0 1 53.86 217.11 Tm /F2 9.07 Tf (Bande : ) Tj /F1 9.07 Tf (20 mm de son bord à la face intérieure de la rive) Tj ET
+0 0 0 rg BT 1 0 0 1 34.02 204.92 Tm /F2 9.07 Tf (Cotes de pose, en mm ) Tj /F1 9.07 Tf (\(chaque cote part d’un bord ou d’un repère visible\)) Tj ET
 Q
 q
-0 0 0 rg BT 1 0 0 1 34.02 199.25 Tm /F2 9.07 Tf (Pièces) Tj ET
+0.44 0.28 0.91 RG 0.6 w 46.63 195.73 m 46.63 198.78 44.16 201.25 41.1 201.25 c 38.05 201.25 35.57 198.78 35.57 195.73 c 35.57 192.67 38.05 190.2 41.1 190.2 c 44.16 190.2 46.63 192.67 46.63 195.73 c h S
 Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 187.06 Tm (1 ×) Tj ET Q
+q 0.44 0.28 0.91 rg BT /F2 7.37 Tf 1 0 0 1 38.93 193.03 Tm (1) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 82.2 187.06 Tm /F1 9.07 Tf (Motoréducteur du tapis \(24 V, 25 N·m, 30 tr/min\) · MOTOREDUCTEUR-CMRV040-24V) Tj ET
+0 0 0 rg BT 1 0 0 1 53.86 192.73 Tm /F2 9.07 Tf (Bande : ) Tj /F1 9.07 Tf (20 mm de son bord à la face intérieure de la rive) Tj ET
 Q
-q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 174.87 Tm (2 ×) Tj ET Q
 q
-0 0 0 rg BT 1 0 0 1 82.2 174.87 Tm /F1 9.07 Tf (Bande du tapis \(PP 1 mm, largeur 1244\) · BANDE-PP-1) Tj ET
+0 0 0 rg BT 1 0 0 1 34.02 174.87 Tm /F2 9.07 Tf (Pièces) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 162.69 Tm (1 ×) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 82.2 162.69 Tm /F1 9.07 Tf (Motoréducteur du tapis \(24 V, 25 N·m, 30 tr/min\) · MOTOREDUCTEUR-CMRV040-24V) Tj ET
+Q
+q 0 0 0 rg BT /F2 9.07 Tf 1 0 0 1 64.59 150.5 Tm (2 ×) Tj ET Q
+q
+0 0 0 rg BT 1 0 0 1 82.2 150.5 Tm /F1 9.07 Tf (Bande du tapis \(PP 1 mm, largeur 1244\) · BANDE-PP-1) Tj ET
 Q
 0.57 w 0.75 G [] 0 d 34.02 45.35 m 561.26 45.35 l S
 q 0.29 0.31 0.34 rg BT /F1 7.37 Tf 1 0 0 1 34.02 34.02 Tm (Alektor · notice de montage · Tapis et bacs de rétention) Tj ET Q
@@ -8370,32 +8377,32 @@ xref
 0000984445 00000 n 
 0001010389 00000 n 
 0001010535 00000 n 
-0001032679 00000 n 
-0001032825 00000 n 
-0001058920 00000 n 
-0001059066 00000 n 
-0001076351 00000 n 
-0001076497 00000 n 
-0001097012 00000 n 
-0001097158 00000 n 
-0001129068 00000 n 
-0001129214 00000 n 
-0001154341 00000 n 
-0001154487 00000 n 
-0001179602 00000 n 
-0001179748 00000 n 
-0001201972 00000 n 
-0001202118 00000 n 
-0001224513 00000 n 
-0001224659 00000 n 
-0001243973 00000 n 
-0001244119 00000 n 
-0001268768 00000 n 
-0001268914 00000 n 
-0001294143 00000 n 
-0001294289 00000 n 
+0001033088 00000 n 
+0001033234 00000 n 
+0001059329 00000 n 
+0001059475 00000 n 
+0001076760 00000 n 
+0001076906 00000 n 
+0001097421 00000 n 
+0001097567 00000 n 
+0001129477 00000 n 
+0001129623 00000 n 
+0001154750 00000 n 
+0001154896 00000 n 
+0001180011 00000 n 
+0001180157 00000 n 
+0001202381 00000 n 
+0001202527 00000 n 
+0001224922 00000 n 
+0001225068 00000 n 
+0001244382 00000 n 
+0001244528 00000 n 
+0001269177 00000 n 
+0001269323 00000 n 
+0001294552 00000 n 
+0001294698 00000 n 
 trailer
 << /Size 137 /Root 1 0 R >>
 startxref
-1315465
+1315874
 %%EOF

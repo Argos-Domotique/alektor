@@ -5,7 +5,7 @@
  * deviennent transparents, la console s’estompe, les Réservations sont
  * masquées et toutes les pièces posées ; à chaque image, les pièces actives
  * s’allument, les autres pièces du nettoyage s’estompent (le chemin de l’eau
- * sous la console se voit à travers la platine et les bacs), et les fientes et
+ * sous la console se voit à travers les bacs), et les fientes et
  * les gouttes prennent leur place. L’arrêt rend la vue d’avant.
  */
 import type {Material, Mesh, Object3D} from 'three';

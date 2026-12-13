@@ -139,7 +139,7 @@ def test_la_liste_d_achat_est_celle_du_bloc_dans_la_liste_chiffree(modele, guide
     total = next(l for l in lignes if l["categorie"] == "Total")
     assert float(total["montant_eur"].replace(",", ".")) == pytest.approx(sum(l.montant for l in chiffrees), abs=0.01)
     outils = {l["article"] for l in lignes if l["categorie"] == "Outillage"}
-    assert outils == {o for s in guide.sous_etapes for o in s.outils}
+    assert outils == {o for s in guide.sous_etapes for o in s.outils} - guides.SANS_ACHAT
 
 
 def test_la_notice_s_imprime_en_a4_une_page_par_sous_etape(guide, donnees):

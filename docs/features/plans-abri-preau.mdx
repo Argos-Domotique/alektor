@@ -189,7 +189,8 @@ Le pignon gauche, côté nids (case : console du pignon technique).
   - entre le plateau et le grillage du dessous de l’Abri (découpé au passage des bras), les bras portent les bacs à fientes et le filtre (case « Bacs à fientes et filtre »).
 - **Passages dans le mur** :
   - un par bande du Tapis au ras du châssis (la lisse basse s’y interrompt, un linteau le couvre) ;
-  - un pour les gaines au-dessus des nids, où entrent aussi les deux lignes du lavage ;
+  - un pour les gaines au-dessus des nids ;
+  - un pour les deux lignes du lavage, près de l’angle arrière (ticket #47) ;
   - un pour la gouttière des œufs au bout des nids.
 
 #### Dimensionnement
@@ -254,7 +255,7 @@ Pour acheter et découper, pour les paramètres par défaut. [Télécharger la l
   - Comptée depuis les pièces du modèle selon les règles de l’art (deux sabots par lambourde, quatre boulons par pieu, une vis de bardage à chaque tasseau…), arrondie à la boîte.
   - Les règles sont écrites dans `plans/alektor/chiffrage.py`.
 - **Nettoyage** : tout le débit et la quincaillerie des trois blocs du nettoyage (tapis et bacs de rétention, bacs à fientes et filtre, lavage), avec son sous-total. Ces pièces ne sont comptées que là.
-  - Une pièce dont le prix est une estimation en attente de devis (bande, paliers, moteur, racleurs, capot, grilles, collecteur, vanne à bille motorisée…) porte la mention **sur devis** à côté de son montant. Son prix estimé est compté, jamais zéro.
+  - Une pièce dont le prix est une estimation en attente de devis (bande, rouleaux, capots, grilles, déflecteurs, collecteur, drain) porte la mention **sur devis** à côté de son montant. Son prix estimé est compté, jamais zéro.
 - **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois. Le sous-total à part permet de retirer ceux qu’on a déjà.
 
 #### D’où viennent les prix
@@ -300,7 +301,9 @@ Le script écrit, à commiter :
 - `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`) ;
 - `docs-site/static/plans/reservations.csv` ;
 - le catalogue de quincaillerie `docs-site/static/plans/catalogue.glb` et son résumé `docs-site/static/plans/catalogue.csv` ;
-- les [plans PDF](plans-a3) et leur aperçu SVG.
+- les [plans PDF](plans-a3) et leur aperçu SVG ;
+- les dessins des pièces du nettoyage (`nettoyage-<pièce>.svg`) ;
+- les guides de montage du nettoyage : leur JSON, leurs images, leur notice PDF et leur liste d’achat.
 
 La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
 

@@ -22,6 +22,7 @@ from alektor.modele import construire
 from alektor.prix import table_versionnee
 from lecture_glb import lire
 from parametres import Parametres
+from chevauchement import formes_se_chevauchent
 
 DEPOT = Path(__file__).resolve().parents[2]
 GLB = DEPOT / "docs-site" / "static" / "plans" / "abri-preau.glb"
@@ -140,15 +141,6 @@ def test_deux_glissieres_par_bac_sous_ses_grands_cotes(jeu):
                        for t in traverses), g.nom
 
 
-def _chevauche(forme, autre) -> bool:
-    a, b = forme.BoundBox, autre.forme.BoundBox
-    if (a.XMax - 0.5 < b.XMin or b.XMax - 0.5 < a.XMin
-            or a.YMax - 0.5 < b.YMin or b.YMax - 0.5 < a.YMin
-            or a.ZMax - 0.5 < b.ZMin or b.ZMax - 0.5 < a.ZMin):
-        return False
-    return forme.common(autre.forme).Volume >= 1.0
-
-
 def test_un_bac_sorti_vers_l_exterieur_ne_touche_rien(jeu):
     """Le volume que balaie un bac tiré sur ses glissières jusqu’à être sorti
     de la console (au-delà du bout des bras) ne touche ni le capot, ni les
@@ -165,7 +157,7 @@ def test_un_bac_sorti_vers_l_exterieur_ne_touche_rien(jeu):
                               FreeCAD.Vector(dehors, b.YMin, b.ZMin))
         for autre in modele.pieces:
             if autre is not bac:
-                assert not _chevauche(balaye, autre), f"{bac.nom} × {autre.nom}"
+                assert not formes_se_chevauchent(balaye, autre.forme), f"{bac.nom} × {autre.nom}"
 
 
 def test_le_capot_reste_ouvert_du_cote_ou_sortent_les_bacs(jeu):
