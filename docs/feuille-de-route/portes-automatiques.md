@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Portes automatiques"
-sidebar_position: 6
+sidebar_position: 7
 ---
 
 # Portes automatiques
@@ -13,7 +13,7 @@ sidebar_position: 6
 
 **Type.** mineure
 
-**N° prévu.** **0.1.0**
+**N° prévu.** **0.2.0**
 
 **Objectif.** Les trois portes (abri → préau, préau → parc A, préau → parc B) s’ouvrent et se ferment seules : l’abri se ferme à la tombée de la nuit et s’ouvre au lever du jour, les parcs s’ouvrent en alternance une semaine sur deux, et un mode confinement garde les poules dans l’abri et le préau. Les règles vivent dans le boîtier du poulailler, qui commande les portes Thyra par leur API, et s’appliquent même sans ArgOS ; une porte bloquée est signalée.
 

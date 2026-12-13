@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Nettoyage automatique"
-sidebar_position: 7
+sidebar_position: 8
 ---
 
 # Nettoyage automatique
@@ -13,7 +13,7 @@ sidebar_position: 7
 
 **Type.** mineure
 
-**N° prévu.** **0.2.0**
+**N° prévu.** **0.3.0**
 
 **Objectif.** L’abri se nettoie sans intervention : chaque matin, le tapis avance et vide les fientes dans le bac extérieur ; chaque semaine, quand les poules sont dehors, un trempage puis un rinçage par zones décolle ce qui reste, et l’eau filtrée part vers le parc au repos. Un nettoyage qui échoue (tapis bloqué, pas d’eau) est signalé.
 

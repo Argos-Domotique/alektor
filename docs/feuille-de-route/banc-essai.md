@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Banc d’essai du nettoyage"
-sidebar_position: 5
+sidebar_position: 6
 ---
 
 # Banc d’essai du nettoyage

@@ -37,12 +37,32 @@
     },
     {
       "version": null,
-      "titre": "Guide de montage de l’abri et du préau",
-      "resume": "Le propriétaire construit l’abri et le préau en suivant un guide pas à pas, à la manière d’une notice de meuble en kit : chaque étape du chantier se découpe en sous-étapes,…",
+      "titre": "Guide de montage par bloc",
+      "resume": "Le propriétaire construit le poulailler bloc par bloc en suivant un guide détaillé, à la manière d’une notice de meuble en kit. Chaque bloc a son guide : pieux et châssis, lisses…",
       "href": "/docs/feuille-de-route/guide-montage",
       "slug": "guide-montage",
-      "etat": "ouvrable",
-      "attend": [],
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
+          "href": "/docs/feuille-de-route/choix-nettoyage"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Suivre l’avancement du chantier",
+      "resume": "Le propriétaire coche dans le guide complet chaque sous-étape montée ; le guide montre ce qui est fait, ce qui reste et ce qui peut démarrer maintenant, en parallèle de ce qui est…",
+      "href": "/docs/feuille-de-route/suivi-chantier",
+      "slug": "suivi-chantier",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Guide de montage par bloc",
+          "href": "/docs/feuille-de-route/guide-montage"
+        }
+      ],
       "prochaine": false
     },
     {
@@ -115,7 +135,7 @@
           "href": "/docs/feuille-de-route/nettoyage-automatique"
         },
         {
-          "titre": "Guide de montage de l’abri et du préau",
+          "titre": "Guide de montage par bloc",
           "href": "/docs/feuille-de-route/guide-montage"
         }
       ],
