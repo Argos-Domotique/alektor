@@ -1,0 +1,48 @@
+---
+sidebar_position: 8
+title: Liste des pièces chiffrée
+---
+
+import ListeAchat from '@site/src/components/ListeAchat';
+
+# Liste des pièces chiffrée
+
+La liste d’achat du nettoyage, bloc par bloc, pour suivre les guides de montage : on commande tout depuis elle.
+
+- **Les pièces** du modèle.
+- **La quincaillerie** : vis, boulons, colliers, colle… comptées depuis le modèle.
+- **L’outillage**, à part : il n’entre pas dans le total.
+
+Chaque ligne porte un lien vers l’article chez son vendeur et son prix TTC daté ; une pièce sur devis n’a pas de lien.
+
+- **Voir en 3D** montre une pièce seule, tirée de la [vue 3D](plans-abri-preau), avec ses cotes, celles à mesurer à réception et, pour une pièce sur devis, ce qu’il faut demander.
+- **Le repère** d’une ligne de quincaillerie mène à sa fiche du [catalogue de quincaillerie](plans-abri-preau).
+
+## Tapis et bacs de rétention
+
+<ListeAchat src="/plans/guide-tapis-pieces.csv" modele="/plans/abri-preau.glb" />
+
+[Télécharger la liste chiffrée : tapis et bacs de rétention (CSV)](pathname:///plans/guide-tapis-pieces.csv)
+
+## Bacs à fientes et filtre
+
+<ListeAchat src="/plans/guide-bacs-pieces.csv" modele="/plans/abri-preau.glb" />
+
+[Télécharger la liste chiffrée : bacs à fientes et filtre (CSV)](pathname:///plans/guide-bacs-pieces.csv)
+
+## Lavage
+
+<ListeAchat src="/plans/guide-lavage-pieces.csv" modele="/plans/abri-preau.glb" />
+
+[Télécharger la liste chiffrée : lavage (CSV)](pathname:///plans/guide-lavage-pieces.csv)
+
+<details>
+<summary>Lire les quantités et les prix</summary>
+
+- **Les quantités** : les profilés au mètre, les plaques à la surface, chutes comprises, le reste à la pièce. La quincaillerie suit le modèle (un trou, une vis), additionnée par bloc puis arrondie à la boîte.
+- **Les prix** sont relevés à la main chez les vendeurs, à la date de chaque ligne : ils peuvent avoir changé depuis.
+- **Une ligne surlignée** est « sur devis » (son prix est une estimation, comptée dans le total) ou « sans lien ».
+- **L’outillage** n’est pas chiffré ici : on l’a souvent déjà. Chaque outil dit les sous-étapes qui s’en servent.
+- **Le total est daté** du relevé le plus ancien.
+
+</details>

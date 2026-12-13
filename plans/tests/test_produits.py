@@ -2,6 +2,8 @@
 guides du nettoyage (ticket #49) : plans/produits.csv, tenue à la main comme la
 table de prix, et ce que les guides en disent."""
 
+import csv
+import io
 import json
 from pathlib import Path
 from urllib.parse import urlparse
@@ -9,9 +11,10 @@ from urllib.parse import urlparse
 import pytest
 
 from alektor import guides
+from alektor.chiffrage import chiffrer
 from alektor.modele import construire
 from alektor.prix import table_versionnee
-from alektor.produits import (A_MESURER, ACHETE, DEBITE, DEVIS, NATURES, TableProduitsInvalide,
+from alektor.produits import (ACHETE, DEBITE, DEVIS, NATURES, TableProduitsInvalide,
                               lire_produits, produits_versionnes)
 from parametres import Parametres
 
@@ -61,58 +64,58 @@ def test_chaque_produit_a_son_prix():
 # --- Ce que disent les guides --------------------------------------------------------
 
 
+@pytest.fixture(scope="module")
+def modele():
+    return construire(Parametres())
+
+
 @pytest.fixture(scope="module", params=guides.GUIDES, ids=lambda g: g.prefixe)
-def donnees(request):
-    return guides.donnees(construire(Parametres()), request.param)
+def guide(request):
+    return request.param
 
 
-def _quincaillerie(donnees):
-    return [q for s in donnees["sous_etapes"] for q in s["quincaillerie"]]
+@pytest.fixture(scope="module")
+def donnees(modele, guide):
+    return guides.donnees(modele, guide)
 
 
-def _verifier(fiche, quoi):
-    assert fiche["nature"] in NATURES, quoi
-    assert fiche["produit"], quoi
-    assert fiche["prix"]["montant_eur"] > 0 and fiche["prix"]["unite"], quoi
-    assert fiche["cotes"] or fiche["a_mesurer"], quoi
-    assert all(a.endswith(A_MESURER) for a in fiche["a_mesurer"]), quoi
-    if fiche["nature"] == DEVIS:
-        assert len(fiche["fabrication"]) > 40, quoi
-        assert "{" not in fiche["fabrication"], quoi
-    else:
-        assert fiche["vendeur"] and urlparse(fiche["url"]).scheme == "https", quoi
+@pytest.fixture(scope="module")
+def liste(modele, guide):
+    """La liste d’achat du bloc : ses pièces et sa quincaillerie."""
+    texte = guides.liste_achat(modele, guide, chiffrer(modele, table_versionnee()))
+    return [l for l in csv.DictReader(io.StringIO(texte), delimiter=";")
+            if l["categorie"] in (guides.PIECES, guides.QUINCAILLERIE)]
 
 
-def test_chaque_piece_dit_le_produit_reel_a_acheter(donnees):
-    for p in donnees["pieces"]:
-        _verifier(p["fiche"], p["designation"])
-        if p["fiche"]["nature"] == DEBITE:  # ses cotes de débit
-            assert all(d["section"] and d["longueur_mm"] for d in p["dimensions"])
+def _sous_etapes(donnees):
+    return [s for e in donnees["etapes"] for s in e["sous_etapes"]]
 
 
-def test_chaque_quincaillerie_a_sa_reference_chiffree_ou_dit_avec_quoi_elle_s_achete(donnees):
-    """Plus rien de « pas encore chiffré » : une référence de prix.csv et sa
-    fiche, ou le nom de la pièce du guide avec laquelle elle est fournie."""
-    prix = table_versionnee()
-    designations = {p["designation"] for p in donnees["pieces"]}
-    for q in _quincaillerie(donnees):
-        assert bool(q["reference"]) != bool(q["fournie_avec"]), q["article"]
-        if q["reference"]:
-            assert q["reference"] in prix
-            _verifier(q["fiche"], q["article"])
+def test_chaque_ligne_de_la_liste_dit_le_produit_reel_a_acheter(liste):
+    produits = produits_versionnes()
+    for l in liste:
+        quoi = l["designation"]
+        produit = produits[l["reference"]]
+        assert produit.nature in NATURES, quoi
+        assert l["article"] and float(l["prix_unitaire_eur"].replace(",", ".")) > 0, quoi
+        assert l["cotes"] or l["a_mesurer"], quoi
+        if produit.nature == DEVIS:
+            assert len(l["fabrication"]) > 40, quoi
         else:
-            assert q["fournie_avec"] in designations, q["article"]
+            assert l["type_fournisseur"] and urlparse(l["lien"]).scheme == "https", quoi
+        if produit.nature == DEBITE:  # ses cotes de débit
+            assert l["longueur_mm"] or l["categorie"] == guides.QUINCAILLERIE, quoi
 
 
-def test_chaque_quincaillerie_chiffree_a_un_repere(donnees):
-    """Son repère est une lettre : les pièces ont les chiffres."""
-    reperes = {}
-    for q in _quincaillerie(donnees):
-        if q["reference"]:
-            assert q["repere"].isalpha() and q["repere"].isupper(), q["article"]
-            assert reperes.setdefault(q["repere"], q["reference"]) == q["reference"]
-    assert len(set(reperes.values())) == len(reperes)
-    assert [(l["repere"], l["reference"]) for l in donnees["quincaillerie"]] == sorted(reperes.items())
+def test_chaque_piece_et_chaque_quincaillerie_est_dans_la_liste_ou_dit_avec_quoi_elle_s_achete(modele, guide, donnees, liste):
+    references = {l["reference"] for l in liste}
+    designations = {p.designation for p in modele.groupe(guide.bloc)}
+    for s in _sous_etapes(donnees):
+        for p in s["pieces"]:
+            assert p["references"][0] in references, p["designation"]
+        for q in s["quincaillerie"]:
+            assert bool(q["reference"]) != bool(q["fournie_avec"]), q["article"]
+            assert q["reference"] in references or q["fournie_avec"] in designations, q["article"]
 
 
 def test_rien_n_est_pas_encore_chiffre():
@@ -120,6 +123,3 @@ def test_rien_n_est_pas_encore_chiffre():
         texte = json.dumps(guides.donnees(construire(Parametres()), guide), ensure_ascii=False)
         assert "pas encore dans la liste" not in texte, guide.titre
         assert "pas encore chiffr" not in texte, guide.titre
-    features = Path(__file__).resolve().parents[2] / "docs" / "features"
-    for page in features.glob("guide-*.mdx"):
-        assert "liste chiffrée" not in page.read_text("utf-8"), page.name

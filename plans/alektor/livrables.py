@@ -2,7 +2,7 @@
 brute, liste chiffrée au prix de plans/prix.csv, Réservations), catalogue de
 quincaillerie (.glb et résumé CSV), plans PDF A3 et leurs aperçus SVG,
 dessins SVG des pièces retenues du nettoyage, et guides de montage du
-nettoyage (JSON et vues SVG)."""
+nettoyage (JSON, images SVG, listes d’achat CSV et notices PDF)."""
 
 from __future__ import annotations
 
@@ -24,17 +24,18 @@ def ecrire_livrables(parametres: Parametres, dossier: Path,
     dossier.mkdir(parents=True, exist_ok=True)
     chiffrage = chiffrer(modele, prix)
     pdf, apercus = planches_et_apercus(modele)
+    textes_guides, notices = guides.livrables(modele, chiffrage)
     sorties = {
         "pieces.csv": csv_pieces(modele),
         "pieces-chiffrees.csv": csv_chiffrage(chiffrage),
         "reservations.csv": csv_reservations(modele),
         "catalogue.csv": catalogue.csv_catalogue(chiffrage),
         **illustrations.svgs(modele),
-        **guides.livrables(modele),
+        **textes_guides,
         **apercus,
     }
     binaires = {"abri-preau.glb": glb(modele), "catalogue.glb": catalogue.glb(chiffrage),
-                **pdf}
+                **pdf, **notices}
     ecrits = []
     for nom, contenu in sorties.items():
         chemin = dossier / nom

@@ -13,6 +13,7 @@ const sidebars: SidebarsConfig = {
     'features/guide-tapis-et-bacs-de-retention',
     'features/guide-bacs-a-fientes-et-filtre',
     'features/guide-lavage',
+    'features/liste-des-pieces',
   ],
 };
 

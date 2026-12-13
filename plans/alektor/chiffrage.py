@@ -714,7 +714,7 @@ COLONNES = [
 SANS_PRIX = "sans prix"
 
 
-def _nombre(x: float | None, decimales: int = 2) -> str:
+def nombre(x: float | None, decimales: int = 2) -> str:
     if x is None:
         return ""
     if decimales == 0 or float(x).is_integer():
@@ -722,7 +722,7 @@ def _nombre(x: float | None, decimales: int = 2) -> str:
     return f"{x:.{decimales}f}".replace(".", ",")
 
 
-def _euros(x: float) -> str:
+def euros(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
 
@@ -755,23 +755,23 @@ def csv_chiffrage(chiffrage: Chiffrage) -> str:
         ecrivain.writerow([
             l.rubrique, l.groupe, l.designation, l.section, l.materiau,
             "" if l.longueur_mm is None else l.longueur_mm, l.quantite, l.mesure,
-            _nombre(l.besoin, 0 if l.mesure == "u" else 2), l.reference,
-            a.article if a else "", _nombre(l.quantite_achat),
-            unite_accordee(a.unite_achat, l.quantite_achat) if a else "", _euros(a.prix_unitaire) if a else "",
-            SANS_PRIX if l.montant is None else _euros(l.montant),
+            nombre(l.besoin, 0 if l.mesure == "u" else 2), l.reference,
+            a.article if a else "", nombre(l.quantite_achat),
+            unite_accordee(a.unite_achat, l.quantite_achat) if a else "", euros(a.prix_unitaire) if a else "",
+            SANS_PRIX if l.montant is None else euros(l.montant),
             a.date_releve.isoformat() if a else "", a.type_fournisseur if a else "",
         ])
     vide = [""] * (len(COLONNES) - 3)
     for rubrique, montant in chiffrage.sous_totaux.items():
         ligne = ["Sous-total", "", rubrique, *vide]
-        ligne[COLONNES.index("montant_eur")] = _euros(montant)
+        ligne[COLONNES.index("montant_eur")] = euros(montant)
         ecrivain.writerow(ligne)
     manquants = len(chiffrage.sans_prix)
     titre = "Total" if not manquants else (
         f"Total partiel : {manquants} ligne{'s' if manquants > 1 else ''} {SANS_PRIX}"
     )
     ligne = ["Total", "", titre, *vide]
-    ligne[COLONNES.index("montant_eur")] = _euros(chiffrage.total)
+    ligne[COLONNES.index("montant_eur")] = euros(chiffrage.total)
     date = chiffrage.date_releve
     ligne[COLONNES.index("date_releve")] = date.isoformat() if date else ""
     ecrivain.writerow(ligne)

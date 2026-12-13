@@ -8,7 +8,12 @@ SITE = DEPOT / "docs-site"
 def test_le_site_montre_le_logo_et_le_favicon_alektor():
     """Ticket #44 : logo dans la barre de navigation, favicon dans l’onglet."""
     config = (SITE / "docusaurus.config.ts").read_text("utf-8")
-    assert "favicon: 'img/alektor.svg'" in config
+    # Un PNG d’abord, au nom du projet : un navigateur qui ignore les favicons SVG
+    # gardait celui d’un autre site servi à la même adresse locale.
+    assert "favicon: 'img/favicon-alektor.png'" in config
+    assert "rel: 'apple-touch-icon'" in config
+    for icone in ("favicon-alektor.png", "apple-touch-icon.png"):
+        assert (SITE / "static" / "img" / icone).read_bytes().startswith(b"\x89PNG")
     assert "src: 'img/alektor.svg'" in config
     logo = (SITE / "static" / "img" / "alektor.svg").read_text("utf-8")
     assert logo.lstrip().startswith("<svg")
@@ -49,8 +54,24 @@ def test_le_menu_n_a_plus_changelog_bugs_ni_adr():
         assert f"label: '{libelle}'" not in config
 
 
-def test_le_guide_montre_une_etape_a_la_fois_comme_la_notice_de_thyra():
-    guide = (SITE / "src" / "components" / "GuideMontage.tsx").read_text("utf-8")
-    assert "‹ Précédent" in guide and "Suivant ›" in guide
-    assert "sous_etapes[indice]" in guide
-    assert "<VuePiece" in guide
+def test_la_page_d_un_guide_a_le_format_de_la_notice_de_thyra():
+    """« Monter la porte » : une sous-étape à la fois, ses cotes dans l’image, ses
+    pièces et sa visserie en cartes ; aucun tableau de cotes, d’outils ou de
+    pièces dessous."""
+    notice = (SITE / "src" / "components" / "NoticeMontage.tsx").read_text("utf-8")
+    assert "‹ Précédent" in notice and "Suivant ›" in notice
+    assert "Étape {etape.numero} sur {notice.etapes.length} · {sous.numero}/{etape.sous_etapes.length}" in notice
+    assert "— sous-étape {sous.numero} sur {total}" in notice
+    assert notice.count("className={styles.titreListe}>") == 2
+    assert "Pièces</h4>" in notice and "Visserie et collage</h4>" in notice
+    assert "<table" not in notice and "cotes" not in notice.split("*/", 1)[1]
+
+
+def test_la_liste_d_achat_a_le_format_de_celle_de_thyra():
+    liste = (SITE / "src" / "components" / "ListeAchat.tsx").read_text("utf-8")
+    for titre in ("Repère", "Groupe", "Pièce", "Article", "Longueur (mm)", "Qté", "P.U.", "Montant",
+                  "Où l’acheter", "3D", "Assemblages", "Usage", "Besoin", "Achat"):
+        assert f"titre: '{titre}'" in liste, titre
+    page = (DEPOT / "docs" / "features" / "liste-des-pieces.mdx").read_text("utf-8")
+    assert page.count("<ListeAchat src=") == page.count("[Télécharger la liste chiffrée") == 3
+    assert "'features/liste-des-pieces'" in (SITE / "sidebars.ts").read_text("utf-8")

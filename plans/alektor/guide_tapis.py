@@ -1035,10 +1035,10 @@ TAPIS = Guide(
         "plénum, entre deux lisses d’appui, on monte d’abord le bac de rétention (une "
         "sécurité qui recueille les gouttes et se vide par son point bas), puis le tapis "
         "par-dessus : la bande en boucle et ses deux rouleaux, le moteur, le racleur et le "
-        "capteur. Une étape ne fait qu’une opération. Les consignes valent pour chacune des "
+        "capteur. Une sous-étape ne fait qu’une opération. Les consignes valent pour chacune des "
         "{bandes} bandes ; les images montrent la bande 1, côté façade. Toutes les cotes sont "
         "en millimètres, chacune depuis un bord qu’on voit sur l’image. La vignette « Déjà "
-        "monté » situe l’étape dans le bloc entier."
+        "monté » situe la sous-étape dans le bloc entier."
     ),
     sous_etapes=(
         # --- Les tasseaux

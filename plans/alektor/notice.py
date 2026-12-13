@@ -19,6 +19,7 @@ alektor/image_guide.py les dessine ; alektor/guides.py les écrit dans le JSON.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -164,6 +165,60 @@ class Detail:
     # Ce que la vignette montre en orange de plus que les pièces de la sous-étape : le
     # coffret fermé qui les cache.
     vignette_montre: tuple[str, ...] = ()
+
+
+# « depuis le bord » → « du bord »
+_CONTRACTIONS = (("le ", "du "), ("les ", "des "), ("la ", "de la "), ("l’", "de l’"), ("un ", "d’un "),
+                 ("leur ", "de leur "), ("celui ", "de celui "))
+
+
+def position(quoi: str, valeur: str) -> str:
+    """Une cote en une phrase : « centre, depuis le bord », « 68,5 mm » →
+    « centre à 68,5 mm du bord » ; « de l’un au suivant » → « 51 mm de l’un au
+    suivant » ; « longueur » → « longueur 3289 mm »."""
+    trouve = re.match(r"^(?:(.*?),? )?depuis (.+)$", quoi)
+    if trouve:
+        avant, bord = trouve[1], trouve[2]
+        origine = next((de + bord[len(le):] for le, de in _CONTRACTIONS if bord.startswith(le)), f"de {bord}")
+        return f"{avant} à {valeur} {origine}" if avant else f"à {valeur} {origine}"
+    trouve = re.match(r"^(?:(.*?), )?((?:sous|au-dessus|au-delà) .+)$", quoi)
+    if trouve:
+        return f"{trouve[1]} à {valeur} {trouve[2]}" if trouve[1] else f"à {valeur} {trouve[2]}"
+    if re.match(r"^(d’|de |du |entre )", quoi):
+        return f"{valeur} {quoi}"
+    return f"{quoi} {valeur}" if "," not in quoi and not quoi.startswith(("ce ", "les deux ")) else f"{quoi} : {valeur}"
+
+
+@dataclass(frozen=True)
+class LigneCote:
+    """Une ligne de « Cotes de pose » sous l’image ; son rang est le numéro que
+    portent, sur le dessin, les cotes et le trou qu’elle dit."""
+
+    texte: str  # « Fond : longueur 3289 mm »
+    cotes: tuple[Cote, ...] = ()
+    trou: Trou | None = None
+
+
+def cotes_de_pose(detail: Detail) -> list[LigneCote]:
+    """Les cotes de l’image, dans l’ordre : les cotes, puis chaque trou et ses
+    positions. Deux cotes qui disent la même chose partagent leur ligne."""
+    lignes: list[LigneCote] = []
+
+    def ajouter(cotes):
+        for c in cotes:
+            texte = f"{c.objet} : {position(c.quoi, f'{mm(c.valeur)}\u00a0mm')}"
+            meme = next((i for i, l in enumerate(lignes) if l.texte == texte), None)
+            if meme is None:
+                lignes.append(LigneCote(texte, (c,)))
+            else:
+                lignes[meme] = LigneCote(texte, lignes[meme].cotes + (c,), lignes[meme].trou)
+
+    ajouter(detail.cotes)
+    for t in detail.trous:
+        combien = f"{len(t.centres)} × " if len(t.centres) > 1 else ""
+        lignes.append(LigneCote(f"{t.objet} : {combien}Ø\u00a0{mm(t.diametre)}\u00a0mm, {t.profondeur}", (), t))
+        ajouter(t.cotes)
+    return lignes
 
 
 @dataclass(frozen=True)

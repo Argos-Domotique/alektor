@@ -3,15 +3,25 @@ sidebar_position: 5
 title: "Guide de montage : tapis et bacs de rétention"
 ---
 
-import GuideMontage from '@site/src/components/GuideMontage';
+import {Etapes, TelechargerNotice} from '@site/src/components/NoticeMontage';
 import guide from '@site/static/plans/guide-tapis-et-bacs-de-retention.json';
 
 # Guide de montage : tapis et bacs de rétention
 
-Monter les bacs de rétention, puis le tapis qui passe au-dessus, une étape et une opération à la fois. Sur chaque image, ce qu’on travaille est en **orange**, ce qui est déjà là en gris, les cotes en **violet** (en millimètres, reprises dans le tableau dessous) et les vis en **bleu**, à leur place, avec leur nombre et leur référence. La vignette « Déjà monté » montre où l’on est. Appuyer sur l’image l’ouvre en grand. Le nom de chaque pièce, sur sa carte et dans les listes, mène au produit à acheter ; une cote que sa fiche ne donne pas est marquée « à mesurer à réception ». Le pourquoi des choix est sur la page [Matériel du nettoyage](materiel-nettoyage).
+## Avant de commencer
 
-<GuideMontage guide={guide} />
+<p>{guide.introduction}</p>
 
-## Pas encore décidé
+Tout ce qu’il faut acheter est sur la page [Liste des pièces chiffrée](liste-des-pieces) ; le pourquoi des choix, sur [Matériel du nettoyage](materiel-nettoyage).
 
-Restent à obtenir : le devis des deux bandes soudées et celui des rouleaux. Le branchement du moteur et du capteur viendra avec le choix du coffret technique.
+**Reste à obtenir** : le devis des deux bandes soudées et celui des rouleaux. Le branchement du moteur et du capteur viendra avec le choix du coffret technique.
+
+## Les étapes
+
+<Etapes notice={guide} />
+
+## Télécharger la notice
+
+La même notice, à imprimer en A4 : toutes les étapes et leurs images, les consignes, les cotes de pose, les pièces et la visserie.
+
+<TelechargerNotice notice={guide} />

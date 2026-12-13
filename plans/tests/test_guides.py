@@ -1,10 +1,10 @@
-"""Les guides de montage des blocs du nettoyage, à la manière d’une notice de
-meuble en kit. Le format est posé par le guide du Tapis et des bacs de
-rétention (ticket #45) et repris par ceux des Bacs à fientes et du filtre
-(ticket #46) et du Lavage (ticket #48) : des sous-étapes numérotées, chacune avec ses pièces, sa
-quincaillerie, ses outils, son réglage et une vue zoomée sur son assemblage,
-dont les repères numérotés renvoient à la liste des pièces du bloc."""
+"""Les guides de montage des blocs du nettoyage, au format de la notice
+« Monter la porte » de Thyra : des étapes découpées en sous-étapes, chacune avec
+une image cotée, ses consignes, ses pièces et sa visserie ; une notice PDF et une
+liste d’achat par bloc."""
 
+import csv
+import io
 import json
 import re
 from collections import Counter
@@ -17,6 +17,7 @@ from alektor.chiffrage import chiffrer
 from alektor.modele import construire
 from alektor.prix import table_versionnee
 from lecture_glb import lire
+from lecture_pdf import formats, textes, verifier_structure
 from parametres import Parametres
 
 DEPOT = Path(__file__).resolve().parents[2]
@@ -55,12 +56,16 @@ def vues(modele, guide):
     return guides.svgs(modele, guide)
 
 
+def _sous_etapes(donnees) -> list[dict]:
+    return [s for e in donnees["etapes"] for s in e["sous_etapes"]]
+
+
 def _premieres(donnees) -> dict[str, int]:
     """La sous-étape où chaque désignation apparaît d’abord."""
     premiere = {}
-    for s in donnees["sous_etapes"]:
+    for rang, s in enumerate(_sous_etapes(donnees), start=1):
         for p in s["pieces"]:
-            premiere.setdefault(p["designation"], s["numero"])
+            premiere.setdefault(p["designation"], rang)
     return premiere
 
 
@@ -84,37 +89,67 @@ def test_chaque_piece_du_bloc_est_posee_par_une_seule_sous_etape(le_guide, param
 
 def test_le_guide_est_celui_de_l_etape_du_bloc(guide, donnees):
     assert donnees["bloc"] == guide.bloc
-    assert donnees["etape"]["nom"] == PAGES[guide][1]
+    assert donnees["etape_du_chantier"]["nom"] == PAGES[guide][1]
 
 
-def test_la_liste_des_pieces_numerote_chaque_designation_du_bloc(modele, guide, donnees):
-    liste = donnees["pieces"]
-    assert [p["repere"] for p in liste] == list(range(1, len(liste) + 1))
-    comptes = Counter(p.designation for p in modele.groupe(guide.bloc))
-    assert {p["designation"]: p["quantite"] for p in liste} == dict(comptes)
-    for p in liste:
-        assert p["dimensions"], p["designation"]
-
-
-def test_chaque_sous_etape_dit_ses_pieces_sa_quincaillerie_ses_outils_et_son_reglage(donnees):
-    sous_etapes = donnees["sous_etapes"]
-    assert [s["numero"] for s in sous_etapes] == list(range(1, len(sous_etapes) + 1))
-    assert len(sous_etapes) >= 8
-    reperes = {p["repere"]: p["designation"] for p in donnees["pieces"]}
-    for s in sous_etapes:
-        assert s["titre"] and s["consignes"], s["numero"]
-        assert s["pieces"], s["numero"]
+def test_chaque_sous_etape_dit_ses_consignes_ses_pieces_et_sa_visserie(guide, donnees):
+    etapes = donnees["etapes"]
+    assert [e["numero"] for e in etapes] == list(range(1, len(etapes) + 1))
+    assert len({e["titre"] for e in etapes}) == len(etapes)
+    for e in etapes:
+        assert [s["numero"] for s in e["sous_etapes"]] == list(range(1, len(e["sous_etapes"]) + 1))
+    sous_etapes = _sous_etapes(donnees)
+    assert len(sous_etapes) == len(guide.sous_etapes)
+    references = {l["reference"] for l in _liste(guide) if l["categorie"] == "Pièces"}
+    for ecrite, s in zip(guide.sous_etapes, sous_etapes):
+        assert s["titre"] == ecrite.titre
+        # Les outils d’abord, puis les gestes, et ce qui dit que c’est bon.
+        assert s["consignes"][0].lower() == f"Outils : {', '.join(ecrite.outils)}.".lower()
+        assert len(s["consignes"]) == len(ecrite.consignes) + 2
+        assert s["consignes"][-1].startswith("C’est bon quand : ") and len(s["consignes"][-1]) > 38
+        for texte in s["consignes"]:
+            assert "{" not in texte and "}" not in texte, texte
+        assert s["pieces"], s["titre"]
         for p in s["pieces"]:
-            assert reperes[p["repere"]] == p["designation"]
-            assert p["quantite"] >= 1
-        assert isinstance(s["quincaillerie"], list)
+            assert p["quantite"] >= 1 and p["section"]
+            assert set(p["references"]) <= references, p["designation"]
         for q in s["quincaillerie"]:
             assert q["article"] and q["quantite"] >= 1
-        assert s["outils"], s["numero"]
-        assert len(s["reglage"]) > 20, s["numero"]
-        # Aucun gabarit de cote oublié dans le texte.
-        for texte in s["consignes"] + [s["reglage"]]:
-            assert "{" not in texte and "}" not in texte, texte
+
+
+def _liste(guide) -> list[dict]:
+    texte = (STATIQUE / "plans" / guides.fichier_liste(guide)).read_text("utf-8")
+    return list(csv.DictReader(io.StringIO(texte), delimiter=";"))
+
+
+def test_la_liste_d_achat_est_celle_du_bloc_dans_la_liste_chiffree(modele, guide):
+    """Les colonnes de la liste de Thyra ; chaque ligne chiffrée du bloc, une fois ;
+    un lien vers son vendeur, ou la ligne dit pourquoi elle n’en a pas."""
+    texte = (STATIQUE / "plans" / guides.fichier_liste(guide)).read_text("utf-8")
+    assert texte == guides.liste_achat(modele, guide, chiffrer(modele, table_versionnee()))
+    assert '"' not in texte  # le site lit un CSV sans guillemets
+    lignes = _liste(guide)
+    chiffrees = [l for l in chiffrer(modele, table_versionnee()).lignes if l.groupe == guide.bloc]
+    achats = [l for l in lignes if l["categorie"] in ("Pièces", "Quincaillerie")]
+    assert Counter((l["designation"], l["reference"], l["longueur_mm"]) for l in achats) == Counter(
+        (l.designation, l.reference, "" if l.longueur_mm is None else str(l.longueur_mm)) for l in chiffrees)
+    for l in achats:
+        assert l["lien"].startswith("https://") or l["signalement"], l["designation"]
+        assert "{" not in "".join(l.values()), l["designation"]
+    total = next(l for l in lignes if l["categorie"] == "Total")
+    assert float(total["montant_eur"].replace(",", ".")) == pytest.approx(sum(l.montant for l in chiffrees), abs=0.01)
+    outils = {l["article"] for l in lignes if l["categorie"] == "Outillage"}
+    assert outils == {o for s in guide.sous_etapes for o in s.outils}
+
+
+def test_la_notice_s_imprime_en_a4_une_page_par_sous_etape(guide, donnees):
+    octets = (STATIQUE / "plans" / guides.fichier_pdf(guide)).read_bytes()
+    verifier_structure(octets)
+    assert set(tuple(round(x) for x in f) for f in formats(octets)) == {(595, 842)}
+    dits = textes(octets)
+    for e in donnees["etapes"]:
+        for s in e["sous_etapes"]:
+            assert f"{e['numero']}.{s['numero']} — sous-étape {s['numero']} sur {len(e['sous_etapes'])}" in dits
 
 
 def test_le_tapis_se_monte_dans_l_ordre(modele):
@@ -159,9 +194,9 @@ def test_le_lavage_se_monte_dans_le_sens_de_l_eau(modele):
     # On coupe les tubes d’une ligne, puis on les monte avec leurs coudes.
     assert premiere["Coude de la ligne"] == premiere["Ligne de lavage"] + 1
     assert premiere["Support des lignes"] < premiere["Ligne de lavage"]
-    reglages = [s["numero"] for s in donnees["sous_etapes"] if not s["pose"]]
+    reglages = [rang for rang, s in enumerate(guides.LAVAGE.sous_etapes, start=1) if not s.pose]
     assert reglages[0] < premiere["Ligne de lavage"]
-    assert reglages[-1] == len(donnees["sous_etapes"])
+    assert reglages[-1] == len(_sous_etapes(donnees))
 
 
 def test_le_guide_du_lavage_regle_le_reducteur_a_la_valeur_du_modele(modele):
@@ -170,7 +205,7 @@ def test_le_guide_du_lavage_regle_le_reducteur_a_la_valeur_du_modele(modele):
     dits."""
     donnees = guides.donnees(modele, guides.LAVAGE)
     reglage = f"{nettoyage.hydraulique(modele.parametres).reglage:.1f}".replace(".", ",")
-    textes = [" ".join(s["consignes"] + [s["reglage"]]) for s in donnees["sous_etapes"]]
+    textes = [" ".join(s["consignes"]) for s in _sous_etapes(donnees)]
     assert any(f"{reglage} bar" in t and "manomètre" in t for t in textes)
     assert any("étanch" in t for t in textes)
     assert any("gel" in t and "purge" in t for t in textes)
@@ -179,7 +214,7 @@ def test_le_guide_du_lavage_regle_le_reducteur_a_la_valeur_du_modele(modele):
 def test_la_quincaillerie_du_guide_est_celle_de_la_liste_chiffree(modele, guide, donnees):
     prix = table_versionnee()
     du_guide = Counter()
-    for s in donnees["sous_etapes"]:
+    for s in _sous_etapes(donnees):
         for q in s["quincaillerie"]:
             if q["reference"]:
                 assert q["reference"] in prix, q["reference"]
@@ -191,27 +226,12 @@ def test_la_quincaillerie_du_guide_est_celle_de_la_liste_chiffree(modele, guide,
     assert du_guide == chiffree
 
 
-def test_chaque_sous_etape_a_sa_vue_et_ses_reperes(donnees, vues):
-    assert set(vues) == {s["vue"].rsplit("/", 1)[1] for s in donnees["sous_etapes"]}
-    liste = {p["repere"] for p in donnees["pieces"]}
-    for s in donnees["sous_etapes"]:
-        svg = vues[s["vue"].rsplit("/", 1)[1]]
-        assert svg.startswith('<svg xmlns="http://www.w3.org/2000/svg"'), s["numero"]
-        montres = sorted(int(n) for n in re.findall(r'<text [^>]*class="repere"[^>]*>(\d+)</text>', svg))
-        # Percer une équerre, tracer un bras ou couper un tube ne montre aucune
-        # pièce numérotée du bloc.
-        assert montres or s.get("operation") in ("tracer", "couper", "percer"), s["numero"]
-        assert montres == sorted(set(montres)), s["numero"]
-        assert set(montres) <= liste
-        assert set(montres) == set(s["reperes"]), s["numero"]
-        # Les pièces de la sous-étape sont en trait fort, ce qui est déjà
-        # posé en trait léger.
-        assert 'class="pose"' in svg, s["numero"]
-
-
-def test_chaque_piece_du_bloc_a_un_repere_dans_au_moins_une_vue(donnees):
-    vus = {r for s in donnees["sous_etapes"] for r in s["reperes"]}
-    assert vus == {p["repere"] for p in donnees["pieces"]}
+def test_chaque_sous_etape_a_son_image(donnees, vues):
+    images = [s["image"] for s in _sous_etapes(donnees)]
+    assert list(vues) == images
+    for nom, svg in vues.items():
+        assert svg.startswith('<svg xmlns="http://www.w3.org/2000/svg"'), nom
+        assert 'class="pose"' in svg, nom
 
 
 def test_chaque_piece_d_une_sous_etape_a_sa_vue_3d(donnees):
@@ -220,10 +240,13 @@ def test_chaque_piece_d_une_sous_etape_a_sa_vue_3d(donnees):
     def extras(nom):
         document = lire((STATIQUE / "plans" / nom).read_bytes())[0]
         return [n.get("extras", {}) for n in document["nodes"] if "mesh" in n]
-    designations = {e.get("designation") for e in extras("abri-preau.glb")}
+    sections = {(e.get("designation"), e.get("section")) for e in extras("abri-preau.glb")}
+    designations = {d for d, _ in sections}
     references = {e.get("reference") for e in extras("catalogue.glb")}
-    for s in donnees["sous_etapes"]:
-        assert {p["designation"] for p in s["pieces"]} <= designations
+    for s in _sous_etapes(donnees):
+        # La carte choisit la pièce par sa désignation et sa section.
+        assert {(p["designation"], p["section"]) for p in s["pieces"]} <= sections
+        assert {q["fournie_avec"] for q in s["quincaillerie"] if not q["reference"]} <= designations
         assert {q["reference"] for q in s["quincaillerie"] if q["reference"]} <= references
 
 
@@ -254,6 +277,10 @@ def test_la_page_du_guide_lit_le_guide_du_modele(guide):
     page = PAGES[guide][0]
     texte = (DEPOT / "docs" / "features" / f"{page}.mdx").read_text("utf-8")
     assert f"import guide from '@site/static/plans/{guide.fichier}';" in texte
-    assert "<GuideMontage guide={guide} />" in texte
+    assert "<Etapes notice={guide} />" in texte
+    assert "<TelechargerNotice notice={guide} />" in texte
+    # Les titres de « Monter la porte » : ce qui précède, les étapes, la notice.
+    assert re.findall(r"^## (.+)$", texte, re.M) == [
+        "Avant de commencer", "Les étapes", "Télécharger la notice"]
     barre = (DEPOT / "docs-site" / "sidebars.ts").read_text("utf-8")
     assert f"'features/{page}'" in barre

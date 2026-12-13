@@ -6,10 +6,13 @@ notice de Thyra :
   chaque article avec son nombre et sa référence ;
 - en bas à gauche, le **gros plan** d’un détail illisible sur la vue ;
 - en bas à droite, la vignette **« Déjà monté »** : tout le bloc à ce moment du
-  montage, la sous-étape en orange.
+  montage, la sous-étape en orange ;
+- dessous, les **« Cotes de pose, en mm »** : chaque cote et chaque trou porte sur
+  le dessin un numéro cerclé, et cette légende dit ce qu’il mesure, comme sur les
+  images de Thyra.
 
-Aucun texte n’en chevauche un autre : chaque étiquette (cote, trou, repère,
-article) essaie des places autour de ce qu’elle désigne et prend la première
+Aucun texte n’en chevauche un autre : chaque étiquette (numéro de cote ou
+de trou, article) essaie des places autour de ce qu’elle désigne et prend la première
 libre, à l’écart des traits ; si aucune ne l’est, l’image est refusée plutôt
 que dessinée illisible. Les corps des textes sont choisis pour rester lisibles
 quand l’image tient dans la largeur d’un téléphone.
@@ -29,7 +32,7 @@ import Part
 from alektor.dessin import axes, projeter
 from alektor.modele import Modele
 from alektor.notice import (ARRIERE, COTE_PIGNON, DESSOUS, DESSUS, FACADE, FOND, PIGNON, Cote, Detail,
-                            Guide, Loupe, mm, pieces)
+                            Guide, Loupe, cotes_de_pose, pieces)
 from alektor.pdf import largeur_texte
 
 V = FreeCAD.Vector
@@ -44,17 +47,17 @@ DESSIN = (96.0, 66.0, 624.0, 330.0)
 # Sans gros plan, une pièce haute prend aussi la place à gauche de la vignette.
 DESSIN_HAUT = (96.0, 66.0, 396.0, 540.0)
 
-CORPS = 19  # px : les cotes
 CORPS_ARTICLE = 16
 CORPS_LEGENDE = 14
-RAYON = 13  # d’un repère
+RAYON = 12  # du numéro cerclé d’une cote ou d’un trou
+LIGNE_LEGENDE = 27  # px, par ligne des « Cotes de pose »
+FLECHE_MIN = 16  # px : une ligne de cote plus courte a des traits obliques
 DIAGONALE = 2000.0  # mm : les formes sont agrandies jusque-là avant d’être projetées
 TOLERANCE = 2.5  # mm : un trait de l’ensemble sur un trait de la pièce seule
 
 TRAIT_POSE = "#d9480f"  # les couleurs de la notice de Thyra : orange, ce qu’on pose
 TRAIT_DEJA = "#9aa5af"
-COULEUR_COTE = "#5f3dc4"
-COULEUR_REPERE = "#7048e8"
+COULEUR_COTE = "#7048e8"
 COULEUR_VISSERIE = "#1864ab"
 COULEUR_LEGENDE = "#495057"
 
@@ -128,8 +131,6 @@ class Plan:
     direction: tuple
     poses: list  # traits orange
     deja: list
-    par_groupe: dict  # désignation → ses traits vus
-    seules: dict  # désignation → la boîte de sa vue seule
 
     def boite(self, traits=None):
         points = [p for t in (traits or self.poses + self.deja) for p in t]
@@ -161,27 +162,20 @@ def planifier(montrees, contexte, direction, diagonale=DIAGONALE) -> Plan:
         par_designation.setdefault(d, []).append(agrandie(f))
     ensemble = projeter([f for fs in par_designation.values() for f in fs]
                         + [agrandie(f) for f in contexte], direction)
-    seules = {d: projeter(fs, direction) for d, fs in par_designation.items()}
-    grilles = {d: Grille(v.traits) for d, v in seules.items()}
+    grilles = [Grille(projeter(fs, direction).traits) for fs in par_designation.values()]
 
     def reduit(trait):
         return tuple((p[0] / k, p[1] / k) for p in trait)
 
     poses, deja = [], []
-    par_groupe: dict[str, list] = {d: [] for d in seules}
     for trait in ensemble.traits:
         # À trois endroits : la longue arête d’une pièce grise contre laquelle la
         # pièce orange s’appuie en son milieu reste grise.
         a, b = trait[0], trait[1]
         points = [(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])) for t in (0.5, 0.2, 0.8)]
-        trouvee = next((d for d in grilles if all(grilles[d].touche(p) for p in points)), None)
-        if trouvee is None:
-            deja.append(reduit(trait))
-        else:
-            poses.append(reduit(trait))
-            par_groupe[trouvee].append(reduit(trait))
-    return Plan(direction, poses, deja, par_groupe,
-                {d: tuple(c / k for c in v.boite()) for d, v in seules.items()})
+        posee = any(all(g.touche(p) for p in points) for g in grilles)
+        (poses if posee else deja).append(reduit(trait))
+    return Plan(direction, poses, deja)
 
 
 @dataclass(frozen=True)
@@ -220,7 +214,7 @@ class Cadrage:
 
 @dataclass(frozen=True)
 class Etiquette:
-    genre: str  # « cote », « trou », « repere », « article », « legende »
+    genre: str  # « cote », « trou », « article », « legende »
     texte: str
     boite: tuple[float, float, float, float]
 
@@ -322,8 +316,16 @@ def _geometrie(cote: Cote, cadrage: Cadrage):
     return a, b, (a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy)
 
 
-def _tracer_cotes(feuille: Feuille, cadrage: Cadrage, cotes) -> None:
-    """Les lignes d’abord, toutes ; puis les nombres, à l’écart des lignes."""
+def _numero(x, y, n, classe) -> list[str]:
+    return [f'<circle cx="{nombre(x)}" cy="{nombre(y)}" r="{RAYON}" fill="#ffffff" '
+            f'stroke="{COULEUR_COTE}" stroke-width="1.6"/>',
+            f'<text x="{nombre(x)}" y="{nombre(y + 5)}" class="{classe}" text-anchor="middle" '
+            f'font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" '
+            f'fill="{COULEUR_COTE}">{n}</text>']
+
+
+def _tracer_cotes(feuille: Feuille, cadrage: Cadrage, cotes, numeros) -> None:
+    """Les lignes d’abord, toutes ; puis leurs numéros, à l’écart des lignes."""
     traces = [(c, *_geometrie(c, cadrage)) for c in cotes]
     x0, y0, x1, y1 = feuille.zone
     for cote, a, b, p, q in traces:
@@ -335,13 +337,18 @@ def _tracer_cotes(feuille: Feuille, cadrage: Cadrage, cotes) -> None:
             if math.dist(bout, pied) > 1:
                 feuille.lignes.append((bout, pied))
                 feuille.svg.append(_ligne(bout, pied, COULEUR_COTE, 0.7))
-        feuille.svg.append(_ligne(p, q, COULEUR_COTE, 1.4))
+        if math.dist(p, q) >= FLECHE_MIN:
+            feuille.svg.append(f'<path d="M{nombre(p[0])} {nombre(p[1])}L{nombre(q[0])} {nombre(q[1])}" '
+                               f'stroke="{COULEUR_COTE}" stroke-width="1.4" fill="none" '
+                               'marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>')
+            continue
         # Des traits obliques, lisibles même sur une cote de quelques pixels.
+        feuille.svg.append(_ligne(p, q, COULEUR_COTE, 1.4))
         for x, y in (p, q):
             feuille.svg.append(_ligne((x - 4, y + 4), (x + 4, y - 4), COULEUR_COTE, 1.8))
     for cote, a, b, p, q in sorted(traces, key=lambda t: math.dist(t[3], t[4])):
-        texte = mm(cote.valeur)
-        largeur, hauteur = largeur_texte(texte, CORPS, True) + 6, CORPS
+        n = numeros[id(cote)]
+        largeur = hauteur = 2 * RAYON + 2
         longueur = math.dist(p, q) or 1.0
         ux, uy = (q[0] - p[0]) / longueur, (q[1] - p[1]) / longueur
         mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
@@ -364,16 +371,16 @@ def _tracer_cotes(feuille: Feuille, cadrage: Cadrage, cotes) -> None:
         siennes = {(p, q), (a, p), (b, q)}
         autres = feuille.lignes
         feuille.lignes = [l for l in autres if l not in siennes]
-        x, y = feuille.placer("cote", texte, largeur, hauteur, centres)
+        x, y = feuille.placer("cote", str(n), largeur, hauteur, centres)
         feuille.lignes = autres
         if math.dist((x, y), (mx, my)) > le_long + travers + 24:
             feuille.svg.append(_ligne((x, y), (mx, my), COULEUR_COTE, 0.7, "3 2"))
-        feuille.svg.append(_texte(x, y, texte, "cote", CORPS, COULEUR_COTE))
+        feuille.svg += _numero(x, y, n, "cote")
 
 
 def _renvoi(feuille, genre, lignes, corps, couleur, centres, cibles) -> None:
     """Une étiquette d’une ou deux lignes, reliée à sa cible la plus proche, ou à la
-    suivante si un repère la couvre déjà."""
+    suivante si un numéro la couvre déjà."""
     largeur = max(largeur_texte(t, corps, True) for t in lignes) + 8
     hauteur = len(lignes) * (corps + 2)
     cibles = sorted(cibles, key=lambda c: (round(min(math.dist(c, p) for p in centres), 1), c))
@@ -400,8 +407,8 @@ def _tracer_axes(feuille: Feuille, cadrage: Cadrage, lignes) -> None:
         feuille.dessin.append((a, b))
 
 
-def _tracer_trous(feuille: Feuille, cadrage: Cadrage, trous, nommes=None) -> None:
-    """Chaque trou à sa place ; un diamètre pour ceux de `nommes` (tous, par
+def _tracer_trous(feuille: Feuille, cadrage: Cadrage, trous, numeros, nommes=None) -> None:
+    """Chaque trou à sa place ; un numéro pour ceux de `nommes` (tous, par
     défaut)."""
     w = axes(cadrage.direction)[2]
     for trou in trous:
@@ -419,11 +426,17 @@ def _tracer_trous(feuille: Feuille, cadrage: Cadrage, trous, nommes=None) -> Non
             feuille.lignes += [((x - bras, y), (x + bras, y)), ((x, y - bras), (x, y + bras))]
     for trou in trous if nommes is None else nommes:
         centres = [cadrage.ecran(c) for c in trou.centres]
-        texte = f"Ø {mm(trou.diametre)}"
-        if len(centres) > 1:
-            texte = f"{len(centres)} × {texte}"
-        autour = [p for c in (centres[0], centres[-1], centres[len(centres) // 2]) for p in _autour(c)]
-        _renvoi(feuille, "trou", [texte], CORPS, TRAIT_POSE, autour, centres)
+        n = numeros[id(trou)]
+        for cible in centres:
+            try:
+                x, y = feuille.placer("trou", str(n), 2 * RAYON + 2, 2 * RAYON + 2, _autour(cible), cible)
+                break
+            except ImageIllisible:
+                if cible is centres[-1]:
+                    raise
+        longueur = math.dist((x, y), cible) or 1.0
+        bord = (x + (cible[0] - x) / longueur * RAYON, y + (cible[1] - y) / longueur * RAYON)
+        feuille.svg += [_ligne(bord, cible, COULEUR_COTE, 1), *_numero(x, y, n, "trou")]
 
 
 def _symbole(cadrage: Cadrage, e, pleine=False) -> str:
@@ -499,39 +512,6 @@ def _centre(e):
     return (c.x, c.y, c.z)
 
 
-def _cibles(feuille, cadrage, plan: Plan, numeros) -> list[tuple[int, tuple]]:
-    """Le point que désigne chaque repère ; aucune étiquette ne le couvrira."""
-    cibles = []
-    for d in sorted(plan.seules, key=lambda d: numeros[d]):
-        traits = plan.par_groupe[d]
-        u0, v0, u1, v1 = plan.seules[d]
-        x0, y0, x1, y1 = feuille.zone
-        points = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-                  for t in (traits or [((u0, v0), (u1, v1))]) for a, b in zip(t, t[1:])]
-        cible_uv = ((u0 + u1) / 2, (v0 + v1) / 2)
-        points = sorted(points, key=lambda p: (round(math.dist(p, cible_uv), 1), p))
-        cible = next((p for p in map(cadrage.plan, points)
-                      if x0 + 4 < p[0] < x1 - 4 and y0 + 4 < p[1] < y1 - 4), cadrage.plan(points[0]))
-        feuille.interdites.append((cible[0] - 3, cible[1] - 3, cible[0] + 3, cible[1] + 3))
-        cibles.append((numeros[d], cible))
-    return cibles
-
-
-def _tracer_reperes(feuille, cibles) -> None:
-    for n, cible in cibles:
-        x, y = feuille.placer("repere", str(n), 2 * RAYON, 2 * RAYON, _autour(cible), cible)
-        longueur = math.dist((x, y), cible) or 1.0
-        bord = (x + (cible[0] - x) / longueur * RAYON, y + (cible[1] - y) / longueur * RAYON)
-        feuille.svg += [
-            _ligne(bord, cible, COULEUR_REPERE, 1),
-            f'<circle cx="{nombre(cible[0])}" cy="{nombre(cible[1])}" r="2.2" fill="{COULEUR_REPERE}"/>',
-            f'<circle cx="{nombre(x)}" cy="{nombre(y)}" r="{RAYON}" fill="#ffffff" '
-            f'stroke="{COULEUR_REPERE}" stroke-width="1.8"/>',
-            f'<text x="{nombre(x)}" y="{nombre(y + 5)}" class="repere" text-anchor="middle" '
-            f'font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" '
-            f'fill="{COULEUR_REPERE}">{n}</text>']
-
-
 # --- L’image ---------------------------------------------------------------------------
 
 
@@ -540,6 +520,53 @@ class Image:
     svg: str
     etiquettes: tuple[Etiquette, ...]
     cotes: tuple[tuple[Cote, float], ...]  # chaque cote et la longueur de sa ligne, en pixels
+
+
+FLECHE = (f'<defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" '
+          f'markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="{COULEUR_COTE}"/>'
+          '</marker></defs>')
+
+
+def _couper(objet: str, reste: str, limite: float) -> list[str]:
+    """La phrase d’une cote en lignes d’au plus `limite` px ; son objet, en gras,
+    ouvre la première."""
+    lignes, courante = [], largeur_texte(f"{objet} : ", CORPS_LEGENDE, True)
+    mots: list[str] = []
+    for mot in reste.split(" "):
+        longueur = largeur_texte(f"{mot} ", CORPS_LEGENDE)
+        if mots and courante + longueur > limite:
+            lignes.append(" ".join(mots))
+            mots, courante = [], 0.0
+        mots.append(mot)
+        courante += longueur
+    return lignes + [" ".join(mots)]
+
+
+def _cotes_de_pose(lignes) -> tuple[list[str], list[Etiquette], int]:
+    """La légende sous le dessin : numéro, objet et position ; et la hauteur de
+    l’image entière."""
+    if not lignes:
+        return [], [], HAUTEUR
+    marge, retrait = 16, 16 + 2 * RAYON + 10
+    svg = [f'<g class="tableau-cotes" font-family="Helvetica, Arial, sans-serif" font-size="{CORPS_LEGENDE}" '
+           f'fill="#212529"><path d="M{marge} {HAUTEUR}L{LARGEUR - marge} {HAUTEUR}" stroke="{TRAIT_DEJA}" '
+           'stroke-width="0.8" fill="none"/>',
+           f'<text x="{marge}" y="{HAUTEUR + 24}" font-weight="bold">Cotes de pose, en mm '
+           f'<tspan font-weight="normal" fill="{COULEUR_LEGENDE}">(chaque cote part d’un bord ou d’un repère '
+           'visible)</tspan></text>']
+    etiquettes = []
+    y = HAUTEUR + 38.0
+    for n, ligne in enumerate(lignes, 1):
+        objet, _, reste = ligne.texte.partition(" : ")
+        svg += _numero(marge + RAYON, y + LIGNE_LEGENDE / 2, n, "numero")
+        for k, morceau in enumerate(_couper(objet, reste, LARGEUR - marge - retrait)):
+            debut = f'<tspan font-weight="bold">{objet} :</tspan> ' if k == 0 else ""
+            entier = (f"{objet} : " if k == 0 else "") + morceau
+            etiquettes.append(Etiquette("ligne", entier, (
+                retrait, y + 3, retrait + largeur_texte(entier, CORPS_LEGENDE), y + LIGNE_LEGENDE - 3)))
+            svg.append(f'<text x="{retrait}" y="{nombre(y + LIGNE_LEGENDE / 2 + 5)}">{debut}{morceau}</text>')
+            y += LIGNE_LEGENDE
+    return svg + ["</g>"], etiquettes, math.ceil(y + 10)
 
 
 def _formes(modele, noms, cadre, retouches):
@@ -600,7 +627,7 @@ def _dessin(plan, cadrage) -> list[str]:
         f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>']
 
 
-def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) -> Image:
+def image(modele: Modele, guide: Guide, numero: int) -> Image:
     sous_etape = guide.sous_etapes[numero - 1]
     detail: Detail = sous_etape.detail(modele)
     vue = sous_etape.vue
@@ -620,14 +647,15 @@ def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) ->
     montrees = _formes(modele, vue.montrees, cadre, detail.retouches)
     contexte = [f for _, f in _formes(modele, vue.contexte, cadre, detail.retouches)]
     contexte += [e.forme for e in avant] + list(detail.decor)
-    # Les fixations qui ont une forme se dessinent en orange, sans repère.
+    # Les fixations qui ont une forme se dessinent en orange.
     quincaillerie = [(f"« {e.reference}", e.forme) for e in posees if e.forme is not None]
     quincaillerie += [("« forme", f) for f in detail.formes]
     if not montrees + quincaillerie + contexte:
         raise ValueError(f"{guide.prefixe}, sous-étape {numero} : rien à montrer dans le cadre")
 
     plan = planifier(montrees + quincaillerie, contexte, vue.direction)
-    plan.seules = {d: b for d, b in plan.seules.items() if not d.startswith("« ")}
+    lignes = cotes_de_pose(detail)
+    numeros = {id(x): n for n, l in enumerate(lignes, 1) for x in (*l.cotes, l.trou) if x is not None}
     cadrage = Cadrage.dans(plan.boite(), vue.direction, DESSIN)
     feuille = Feuille((BORD, BORD, LARGEUR - BORD, BAS + 6))
     if detail.loupe is None:
@@ -650,15 +678,13 @@ def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) ->
     trous = [t for t in detail.trous if not t.loupe]
     dans += [c for t in detail.trous for c in t.cotes if not c.loupe]
 
-    cibles = _cibles(feuille, cadrage, plan, numeros)
     _tracer_axes(feuille, cadrage, detail.axes)
     gros_plan = None
     if detail.loupe is not None:
         gros_plan = _tracer_loupe(modele, guide, numero, detail, vue, posees, avant, cadrage, feuille,
-                                  totaux)
-    _tracer_cotes(feuille, cadrage, dans)
-    _tracer_trous(feuille, cadrage, trous)
-    _tracer_reperes(feuille, cibles)
+                                  totaux, numeros)
+    _tracer_cotes(feuille, cadrage, dans, numeros)
+    _tracer_trous(feuille, cadrage, trous, numeros)
     dans_la_loupe = gros_plan[1] if gros_plan else set()
     _tracer_visserie(feuille, cadrage, [e for e in posees if e.reference not in dans_la_loupe], totaux)
     if gros_plan:
@@ -669,17 +695,19 @@ def image(modele: Modele, guide: Guide, numero: int, numeros: dict[str, int]) ->
     vignette, etiquette_vignette = _vignette(modele, guide, numero, detail)
     etiquettes = feuille.etiquettes + [etiquette_vignette] + (gros_plan[0].etiquettes if gros_plan else [])
     cotes = feuille.cotes + (gros_plan[0].cotes if gros_plan else [])
-    corps = svg + feuille.svg + (gros_plan[2] if gros_plan else []) + vignette
+    tableau, dites, hauteur = _cotes_de_pose(lignes)
+    etiquettes += dites
+    corps = svg + feuille.svg + (gros_plan[2] if gros_plan else []) + vignette + tableau
     return Image(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LARGEUR} {HAUTEUR}" '
-        f'width="{LARGEUR}" height="{HAUTEUR}" role="img">\n'
-        f"<title>{guide.titre}, étape {numero} : {sous_etape.titre}, vue cotée tirée du modèle, en mm"
-        f'</title>\n<rect width="{LARGEUR}" height="{HAUTEUR}" fill="#ffffff"/>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LARGEUR} {hauteur}" '
+        f'width="{LARGEUR}" height="{hauteur}" role="img">\n'
+        f"<title>{guide.titre} : {sous_etape.titre}, vue cotée tirée du modèle, en mm"
+        f'</title>\n{FLECHE}\n<rect width="{LARGEUR}" height="{hauteur}" fill="#ffffff"/>\n'
         + "\n".join(corps) + "\n</svg>\n",
         tuple(etiquettes), tuple(cotes))
 
 
-def _tracer_loupe(modele, guide, numero, detail, vue, posees, avant, cadrage, feuille, totaux):
+def _tracer_loupe(modele, guide, numero, detail, vue, posees, avant, cadrage, feuille, totaux, numeros):
     """Le gros plan : sa feuille, les articles qu’il nomme, son SVG."""
     loupe: Loupe = detail.loupe
     x0, y0, x1, y1 = GROS_PLAN
@@ -705,8 +733,8 @@ def _tracer_loupe(modele, guide, numero, detail, vue, posees, avant, cadrage, fe
 
     trous = [t for t in detail.trous if t.loupe]
     cotes = [k for k in detail.cotes if k.loupe] + [k for t in detail.trous for k in t.cotes if k.loupe]
-    _tracer_cotes(sienne, petit, cotes)
-    _tracer_trous(sienne, petit, detail.trous, trous)
+    _tracer_cotes(sienne, petit, cotes, numeros)
+    _tracer_trous(sienne, petit, detail.trous, numeros, trous)
     # Les fixations nettement dans le gros plan y sont nommées.
     marge = 14
     vues = [e for e in proches

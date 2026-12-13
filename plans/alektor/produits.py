@@ -31,7 +31,6 @@ COLONNES = ["reference", "nature", "produit", "vendeur", "url", "cotes", "a_mesu
             "fabrication"]
 ACHETE, DEBITE, DEVIS = "acheté", "débité", "sur devis"
 NATURES = (ACHETE, DEBITE, DEVIS)
-A_MESURER = "à mesurer à réception"
 _RECHERCHE = re.compile(r"/(search|recherche)\b|[?&](q|query|s|search|recherche)=", re.I)
 
 

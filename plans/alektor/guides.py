@@ -1,49 +1,46 @@
-"""Les guides de montage du nettoyage (ticket #45), à la manière d’une notice de
-meuble en kit, pour quelqu’un qui n’y connaît rien.
+"""Les guides de montage du nettoyage (ticket #45), au format de la notice
+« Monter la porte » de Thyra, pour quelqu’un qui n’y connaît rien.
 
 Un guide monte un bloc du nettoyage (un groupe de la vue 3D, posé à une étape
-du chantier) en **sous-étapes** numérotées, dans l’ordre du montage. Chaque
-sous-étape dit :
+du chantier) en **étapes** (« Le fond »), chacune découpée en **sous-étapes**
+d’une seule opération. Chaque sous-étape dit :
 
-- les **pièces** qu’elle pose (ou, pour un réglage, celles qu’elle règle), avec
-  leur **repère**, le numéro de leur désignation dans la liste des pièces du
-  bloc ;
-- la **quincaillerie** : par référence de plans/prix.csv, comptée par les
-  mêmes règles que la liste chiffrée (la somme des sous-étapes est la ligne
-  du chiffrage), ou fournie avec une pièce ;
-- les **outils**, les **consignes** dans l’ordre, et le **réglage** qui dit
-  quand c’est bon ;
-- une **image** (tickets #50 à #52) : une vue cotée avec sa visserie, son gros
-  plan et sa vignette « Déjà monté » (alektor/image_guide.py), dont un tableau
-  reprend les cotes ; ce que la sous-étape travaille en orange, ce qui est déjà
-  posé en gris, et un repère numéroté relié à chaque pièce posée.
+- une **image** cotée (alektor/image_guide.py), ses « Cotes de pose » numérotées
+  écrites dessous, dans l’image ;
+- les **consignes**, dans l’ordre : les outils à sortir, les gestes, puis ce qui
+  dit que c’est bon ;
+- les **pièces**, avec leur référence ;
+- la **visserie** : par référence de plans/prix.csv, comptée par les mêmes
+  règles que la liste chiffrée (la somme des sous-étapes est la ligne du
+  chiffrage), ou fournie avec une pièce.
 
-Ce format (alektor/notice.py) est celui des trois blocs du nettoyage : le Tapis
-et les bacs de rétention (TAPIS, écrit dans alektor/guide_tapis.py), les Bacs à
-fientes et le filtre de la console (BACS, écrit dans alektor/guide_bacs.py) et
-le Lavage (LAVAGE, écrit dans alektor/guide_lavage.py : la nourrice dans son
-coffret, les lignes et les buses). Les guides s’écrivent en JSON (lu par la page
-du site) et en SVG, déterministes, régénérés avec les autres livrables et
-comparés par la CI : ils se fusionneront dans le guide complet de la
-construction (`guide-montage`).
+Les trois guides sont écrits dans alektor/guide_tapis.py (TAPIS),
+alektor/guide_bacs.py (BACS) et alektor/guide_lavage.py (LAVAGE). Chacun sort
+en JSON (lu par la page du site), en images SVG, en **notice PDF** à imprimer
+(alektor/notice_pdf.py), et avec sa **liste d’achat** (CSV, aux colonnes de celle
+de Thyra) : déterministes, régénérés avec les autres livrables et comparés par
+la CI.
 """
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import math
 from collections import Counter
 
-from alektor import etapes
-from alektor.chiffrage import reference_debit
+from alektor import etapes, notice_pdf
+from alektor.chiffrage import (OUTILS, SANS_PRIX, SUR_DEVIS, Chiffrage, euros, nombre, reference_debit,
+                               unite_accordee)
 from alektor.guide_bacs import BACS
 from alektor.guide_lavage import LAVAGE
 from alektor.guide_tapis import TAPIS
 from alektor.image_guide import image
 from alektor.modele import Modele
-from alektor.notice import Detail, Guide, SousEtape, mm, pieces
+from alektor.notice import Guide, SousEtape, cotes_de_pose, pieces
 from alektor.prix import table_versionnee
-from alektor.produits import A_MESURER, Produit, produits_versionnes
+from alektor.produits import produits_versionnes
 
 GUIDES = (TAPIS, BACS, LAVAGE)
 
@@ -55,138 +52,153 @@ def etape(guide: Guide) -> etapes.Etape:
     return next(e for e in etapes.ETAPES if guide.bloc in e.groupes)
 
 
-def reperes(modele: Modele, guide: Guide) -> dict[str, int]:
-    """Le repère de chaque désignation : son rang de première apparition dans les
-    sous-étapes."""
-    ordre: dict[str, int] = {}
-    for s in guide.sous_etapes:
-        for p in pieces(modele, s.pieces):
-            ordre.setdefault(p.designation, len(ordre) + 1)
-    return ordre
+def par_etape(guide: Guide) -> list[tuple[str, list[int]]]:
+    """Les étapes du guide, dans l’ordre : leur titre et le rang (depuis 1) de
+    leurs sous-étapes dans `guide.sous_etapes`."""
+    sortie: list[tuple[str, list[int]]] = []
+    for rang, s in enumerate(guide.sous_etapes, start=1):
+        if not sortie or sortie[-1][0] != s.partie:
+            sortie.append((s.partie, []))
+        sortie[-1][1].append(rang)
+    return sortie
 
 
-def reperes_quincaillerie(guide: Guide) -> dict[str, str]:
-    """Le repère de chaque référence de quincaillerie : une lettre, dans
-    l’ordre de première apparition (les pièces ont les chiffres)."""
-    ordre: dict[str, str] = {}
-    for s in guide.sous_etapes:
-        for q in s.quincaillerie:
-            if q.reference:
-                ordre.setdefault(q.reference, chr(ord("A") + len(ordre)))
-    return ordre
+def vue_svg(guide: Guide, rang: int) -> str:
+    """« guide-tapis-02-3.svg » : l’image de la troisième sous-étape de l’étape 2."""
+    for numero, (_, rangs) in enumerate(par_etape(guide), start=1):
+        if rang in rangs:
+            return f"{guide.prefixe}-{numero:02d}-{rangs.index(rang) + 1}.svg"
+    raise ValueError(f"{guide.prefixe} n’a pas de sous-étape {rang}")
 
 
-def fiche(produit: Produit, article, cotes_piece: dict[str, object]) -> dict:
-    """Ce que la page dit du produit réel : son nom, sa fiche, ses cotes de
-    montage, son prix, ou ce qu’il faut demander au devis."""
-    return {
-        "nature": produit.nature,
-        "produit": produit.produit,
-        "vendeur": produit.vendeur,
-        "url": produit.url,
-        "cotes": [c.format(**cotes_piece) for c in produit.cotes],
-        "a_mesurer": [f"{c.format(**cotes_piece)} : {A_MESURER}" for c in produit.a_mesurer],
-        "fabrication": produit.fabrication.format(**cotes_piece),
-        "prix": {"montant_eur": article.prix_unitaire, "unite": article.unite_achat,
-                 "date": article.date_releve.isoformat(), "sur_devis": article.type_fournisseur == "sur devis"},
-    }
+def fichier_pdf(guide: Guide) -> str:
+    return f"{guide.prefixe}.pdf"
 
 
-def vue_svg(guide: Guide, numero: int) -> str:
-    return f"{guide.prefixe}-{numero:02d}.svg"
+def fichier_liste(guide: Guide) -> str:
+    return f"{guide.prefixe}-pieces.csv"
 
 
-def tableau(detail: Detail) -> list[dict]:
-    """Les cotes de l’image, une ligne chacune : ce qu’on mesure, d’où, combien."""
-    lignes = [{"objet": c.objet, "quoi": c.quoi, "valeur": f"{mm(c.valeur)}\u00a0mm"} for c in detail.cotes]
-    for t in detail.trous:
-        combien = f"{len(t.centres)} trous, " if len(t.centres) > 1 else ""
-        lignes.append({"objet": t.objet, "quoi": "diamètre et profondeur",
-                       "valeur": f"{combien}Ø\u00a0{mm(t.diametre)}\u00a0mm, {t.profondeur}"})
-        lignes += [{"objet": t.objet, "quoi": c.quoi, "valeur": f"{mm(c.valeur)}\u00a0mm"} for c in t.cotes]
-    return lignes
+def _minuscule(texte: str) -> str:
+    """La première lettre en minuscule, sauf d’un sigle (« PE »)."""
+    return texte if texte[1:2].isupper() else texte[:1].lower() + texte[1:]
 
 
-def trous(detail: Detail) -> list[dict]:
-    return [{"objet": t.objet, "piece": t.piece, "diametre_mm": t.diametre, "nombre": len(t.centres),
-             "profondeur": t.profondeur,
-             "positions": [{"depuis": c.quoi, "valeur": f"{mm(c.valeur)}\u00a0mm"} for c in t.positions],
-             "entraxes": [f"{mm(c.valeur)}\u00a0mm" for c in t.pas]} for t in detail.trous]
-
-
-def detaille(s: SousEtape, modele: Modele) -> dict:
-    """Son chapitre, son opération, ses cotes et ses trous (ticket #50)."""
-    detail = s.detail(modele)
-    return {"partie": s.partie, "operation": s.operation, "cotes": tableau(detail), "trous": trous(detail)}
+def consignes(s: SousEtape, valeurs: dict[str, object]) -> list[str]:
+    """Les outils à sortir, les gestes, puis ce qui dit que c’est bon."""
+    bon = _minuscule(s.reglage.format(**valeurs))
+    return [f"Outils : {', '.join(_minuscule(o) for o in s.outils)}.", *(c.format(**valeurs) for c in s.consignes),
+            f"C’est bon quand : {bon}"]
 
 
 def donnees(modele: Modele, guide: Guide) -> dict:
-    """Le guide tel que la page du site le lit."""
-    numeros = reperes(modele, guide)
+    """Le guide tel que la page du site et la notice PDF le lisent."""
     valeurs = {"etape": etape(guide).nom, **guide.cotes(modele)}
     bloc = modele.groupe(guide.bloc)
-    prix, produits = table_versionnee(), produits_versionnes()
-    lettres = reperes_quincaillerie(guide)
-    liste = []
-    for designation, numero in numeros.items():
-        siennes = [p for p in bloc if p.designation == designation]
-        variantes = Counter((p.section, p.longueur_mm) for p in siennes)
-        reference = reference_debit(siennes[0])
-        liste.append({
-            "repere": numero,
-            "designation": designation,
-            "quantite": sum(variantes.values()),
-            "dimensions": [{"section": s, "longueur_mm": l, "quantite": q}
-                           for (s, l), q in sorted(variantes.items(), key=lambda v: (v[0][0], -v[0][1]))],
-            "reference": reference,
-            "fiche": fiche(produits[reference], prix[reference], valeurs),
-        })
-    sous_etapes = []
-    for i, s in enumerate(guide.sous_etapes, start=1):
-        comptes = Counter(p.designation for p in pieces(modele, s.pieces))
-        montrees = {p.designation for p in pieces(modele, s.vue.montrees)}
-        sous_etapes.append({
-            "numero": i,
+    prix = table_versionnee()
+
+    def sous_etape(numero: int, rang: int) -> dict:
+        s = guide.sous_etapes[rang - 1]
+        siennes = Counter((p.designation, p.section, reference_debit(p)) for p in pieces(modele, s.pieces))
+        return {
+            "numero": numero,
+            "image": vue_svg(guide, rang),
             "titre": s.titre,
-            "pose": s.pose,
-            "pieces": [{"repere": numeros[d], "designation": d, "quantite": q}
-                       for d, q in sorted(comptes.items(), key=lambda c: numeros[c[0]])],
-            "quincaillerie": [{"article": q.article, "reference": q.reference or "",
-                               "repere": lettres.get(q.reference, ""),
-                               "fournie_avec": q.fournie_avec,
+            "consignes": consignes(s, valeurs),
+            "cotes": [l.texte for l in cotes_de_pose(s.detail(modele))],
+            "pieces": [{"designation": d, "section": section, "quantite": q, "references": [r]}
+                       for (d, section, r), q in siennes.items()],
+            "quincaillerie": [{"designation": q.article,
+                               "article": prix[q.reference].article if q.reference else q.article,
+                               "reference": q.reference or "", "fournie_avec": q.fournie_avec,
                                "quantite": math.ceil(round(q.compte(bloc), 6)),
-                               "fiche": fiche(produits[q.reference], prix[q.reference], valeurs)
-                               if q.reference else None}
+                               "mesure": prix[q.reference].mesure if q.reference else "u"}
                               for q in s.quincaillerie if q.compte(bloc) > 0],
-            "outils": list(s.outils),
-            "consignes": [c.format(**valeurs) for c in s.consignes],
-            "reglage": s.reglage.format(**valeurs),
-            "vue": f"/plans/{vue_svg(guide, i)}",
-            "reperes": sorted(numeros[d] for d in montrees),
-            **detaille(s, modele),
-        })
+        }
+
     e = etape(guide)
     return {
         "bloc": guide.bloc,
         "titre": guide.titre,
-        "etape": {"numero": e.numero, "nom": e.nom},
+        "etape_du_chantier": {"numero": e.numero, "nom": e.nom},
         "introduction": guide.introduction.format(**valeurs),
-        "pieces": liste,
-        "quincaillerie": [
-            {"repere": lettre, "reference": reference, "article": prix[reference].article,
-             "quantite": sum(q["quantite"] for s in sous_etapes for q in s["quincaillerie"]
-                             if q["reference"] == reference),
-             "fiche": fiche(produits[reference], prix[reference], valeurs)}
-            for reference, lettre in lettres.items()],
-        "sous_etapes": sous_etapes,
+        "pdf": fichier_pdf(guide),
+        "liste": fichier_liste(guide),
+        "etapes": [{"numero": n, "titre": titre,
+                    "sous_etapes": [sous_etape(k, rang) for k, rang in enumerate(rangs, start=1)]}
+                   for n, (titre, rangs) in enumerate(par_etape(guide), start=1)],
     }
+
+
+# --- Liste d’achat ---------------------------------------------------------------
+
+PIECES, QUINCAILLERIE, OUTILLAGE = "Pièces", "Quincaillerie", "Outillage"
+# Les colonnes de la liste d’achat de Thyra, puis ce que dit la fiche d’une pièce.
+COLONNES_LISTE = [
+    "categorie", "groupe", "designation", "section", "materiau", "longueur_mm", "quantite", "mesure",
+    "besoin", "reference", "article", "quantite_achat", "unite_achat", "prix_unitaire_eur", "montant_eur",
+    "date_releve", "type_fournisseur", "lien", "signalement", "cotes", "a_mesurer", "fabrication"]
+
+
+def liste_achat(modele: Modele, guide: Guide, chiffrage: Chiffrage) -> str:
+    """Tout ce qu’il faut acheter pour le bloc, séparateur « ; » : ses pièces et
+    sa quincaillerie, au prix et au lien de leur produit, l’outillage que nomment
+    ses sous-étapes (sans prix : on l’a souvent déjà), les sous-totaux et le total."""
+    valeurs = guide.cotes(modele)
+    produits = produits_versionnes()
+    sortie = io.StringIO()
+    ecrivain = csv.DictWriter(sortie, COLONNES_LISTE, delimiter=";", lineterminator="\n", restval="")
+    ecrivain.writeheader()
+
+    def sans_separateur(texte: str) -> str:  # le site lit un CSV sans guillemets
+        return texte.replace(" ; ", ", ").replace(";", ",").replace('"', "″")
+
+    def ecrire(**champs):
+        ecrivain.writerow({c: sans_separateur(str(v)) for c, v in champs.items()})
+
+    lignes = [l for l in chiffrage.lignes if l.groupe == guide.bloc and l.categorie != OUTILS]
+    sous_totaux = {}
+    for categorie, siennes in ((PIECES, [l for l in lignes if l.longueur_mm is not None]),
+                               (QUINCAILLERIE, [l for l in lignes if l.longueur_mm is None])):
+        for l in siennes:
+            a, produit = l.article, produits.get(l.reference)
+            lien = produit.url if produit else ""
+            ecrire(categorie=categorie, groupe=l.groupe, designation=l.designation, section=l.section,
+                   materiau=l.materiau, longueur_mm="" if l.longueur_mm is None else l.longueur_mm,
+                   quantite=l.quantite, mesure=l.mesure, besoin=nombre(l.besoin, 0 if l.mesure == "u" else 2),
+                   reference=l.reference, article=a.article if a else "", quantite_achat=nombre(l.quantite_achat),
+                   unite_achat=unite_accordee(a.unite_achat, l.quantite_achat) if a else "",
+                   prix_unitaire_eur=euros(a.prix_unitaire) if a else "",
+                   montant_eur=SANS_PRIX if l.montant is None else euros(l.montant),
+                   date_releve=a.date_releve.isoformat() if a else "",
+                   type_fournisseur=produit.vendeur if produit else "", lien=lien,
+                   signalement=SUR_DEVIS if l.sur_devis else ("" if lien else "sans lien"),
+                   cotes=", ".join(c.format(**valeurs) for c in produit.cotes) if produit else "",
+                   a_mesurer=", ".join(c.format(**valeurs) for c in produit.a_mesurer) if produit else "",
+                   fabrication=produit.fabrication.format(**valeurs) if produit else "")
+        sous_totaux[categorie] = round(sum(l.montant or 0 for l in siennes), 2)
+    outils: dict[str, list[str]] = {}
+    for n, (_, rangs) in enumerate(par_etape(guide), start=1):
+        for k, rang in enumerate(rangs, start=1):
+            for outil in guide.sous_etapes[rang - 1].outils:
+                outils.setdefault(outil, []).append(f"{n}.{k}")
+    for outil, ou in outils.items():
+        ecrire(categorie=OUTILLAGE, groupe=guide.bloc, article=outil,
+               designation=("Sous-étape " if len(ou) == 1 else "Sous-étapes ") + ", ".join(ou))
+    for categorie, montant in sous_totaux.items():
+        ecrire(categorie="Sous-total", designation=categorie, montant_eur=euros(montant))
+    manquants = sum(l.montant is None for l in lignes)
+    ecrire(categorie="Total", designation=f"Total partiel ({manquants} {SANS_PRIX})" if manquants else "Total",
+           montant_eur=euros(sum(sous_totaux.values())),
+           date_releve=min(l.article.date_releve for l in lignes if l.article).isoformat())
+    return sortie.getvalue()
 
 
 # --- Vues --------------------------------------------------------------------
 
 
-def svg(modele: Modele, guide: Guide, numero: int) -> str:
-    return image(modele, guide, numero, reperes(modele, guide)).svg
+def svg(modele: Modele, guide: Guide, rang: int) -> str:
+    return image(modele, guide, rang).svg
 
 
 def svgs(modele: Modele, guide: Guide) -> dict[str, str]:
@@ -194,11 +206,15 @@ def svgs(modele: Modele, guide: Guide) -> dict[str, str]:
             for i in range(1, len(guide.sous_etapes) + 1)}
 
 
-def livrables(modele: Modele) -> dict[str, str]:
-    """Le JSON et les vues de chaque guide, à écrire avec les livrables."""
-    sorties: dict[str, str] = {}
+def livrables(modele: Modele, chiffrage: Chiffrage) -> tuple[dict[str, str], dict[str, bytes]]:
+    """De chaque guide : le JSON, les images et la liste d’achat ; puis la notice
+    PDF, à écrire avec les livrables."""
+    textes: dict[str, str] = {}
+    binaires: dict[str, bytes] = {}
     for guide in GUIDES:
-        sorties[guide.fichier] = json.dumps(donnees(modele, guide), ensure_ascii=False,
-                                            indent=2) + "\n"
-        sorties.update(svgs(modele, guide))
-    return sorties
+        contenu, images = donnees(modele, guide), svgs(modele, guide)
+        textes[guide.fichier] = json.dumps(contenu, ensure_ascii=False, indent=2) + "\n"
+        textes[fichier_liste(guide)] = liste_achat(modele, guide, chiffrage)
+        textes.update(images)
+        binaires[fichier_pdf(guide)] = notice_pdf.notice_pdf(contenu, images).octets()
+    return textes, binaires

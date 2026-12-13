@@ -13,7 +13,7 @@ from alektor import abri, fixations, guides, nettoyage
 from alektor.chiffrage import chiffrer
 from alektor.image_guide import HAUTEUR, LARGEUR, image
 from alektor.modele import construire
-from alektor.notice import OPERATIONS, mm, pieces
+from alektor.notice import OPERATIONS, cotes_de_pose, mm, pieces, position
 from alektor.prix import table_versionnee
 from parametres import Parametres
 
@@ -47,13 +47,16 @@ def details(modele, guide):
 
 @pytest.fixture(scope="module")
 def images(modele, guide):
-    numeros = guides.reperes(modele, guide)
-    return [image(modele, guide, i, numeros) for i in range(1, len(guide.sous_etapes) + 1)]
+    return [image(modele, guide, i) for i in range(1, len(guide.sous_etapes) + 1)]
 
 
 @pytest.fixture(scope="module")
 def donnees(modele, guide):
-    return guides.donnees(modele, guide)["sous_etapes"]
+    return [s for e in guides.donnees(modele, guide)["etapes"] for s in e["sous_etapes"]]
+
+
+def _numero_de(detail, trou):
+    return next(n for n, l in enumerate(cotes_de_pose(detail), 1) if l.trou is trou)
 
 
 def _cotes(detail):
@@ -149,16 +152,33 @@ def test_les_cotes_mesurent_le_modele(modele, details, guide, titre):
                 assert pres < 0.6 or nom == "Z", (titre(i), c.objet, c.quoi, bout, pres)
 
 
-def test_le_tableau_repete_chaque_cote_de_l_image(details, images, donnees, titre):
+def test_chaque_cote_a_son_numero_sur_l_image_et_sa_ligne_dessous(details, images, donnees, titre):
+    """Comme chez Thyra : le dessin ne porte que des numéros cerclés, et les « Cotes
+    de pose », dans l’image, disent ce que chacun mesure."""
     for i, (d, im, s) in enumerate(zip(details, images, donnees)):
-        sur_l_image = Counter(e.texte for e in im.etiquettes if e.genre == "cote")
-        assert sur_l_image == Counter(mm(c.valeur) for c in _cotes(d)), titre(i)
-        for texte in sur_l_image:
-            assert f">{texte}</text>" in im.svg, titre(i)
-        au_tableau = Counter(l["valeur"] for l in s["cotes"] if "Ø" not in l["valeur"])
-        assert au_tableau == Counter({f"{t}\u00a0mm": n for t, n in sur_l_image.items()}), titre(i)
-        for ligne in s["cotes"]:
-            assert ligne["objet"] and ligne["quoi"], titre(i)
+        lignes = cotes_de_pose(d)
+        assert s["cotes"] == [l.texte for l in lignes], titre(i)
+        assert len(set(s["cotes"])) == len(lignes), titre(i)
+        attendus = Counter({str(n): len(l.cotes) for n, l in enumerate(lignes, 1) if l.cotes})
+        assert Counter(e.texte for e in im.etiquettes if e.genre == "cote") == attendus, titre(i)
+        assert im.svg.count('class="numero"') == len(lignes), titre(i)
+        assert (">Cotes de pose, en mm " in im.svg) == bool(lignes), titre(i)
+        for l in lignes:
+            for c in l.cotes:
+                assert l.texte.startswith(f"{c.objet} : ") and f"{mm(c.valeur)}\u00a0mm" in l.texte, titre(i)
+        assert " ".join(e.texte for e in im.etiquettes if e.genre == "ligne") == " ".join(s["cotes"]), titre(i)
+
+
+@pytest.mark.parametrize("quoi, phrase", [
+    ("longueur", "longueur 12 mm"),
+    ("centre, depuis le bord côté façade", "centre à 12 mm du bord côté façade"),
+    ("depuis l’axe du té", "à 12 mm de l’axe du té"),
+    ("de l’un au suivant", "12 mm de l’un au suivant"),
+    ("la première, sous le dessus de la cale", "la première à 12 mm sous le dessus de la cale"),
+    ("ce qui entre dans le té", "ce qui entre dans le té : 12 mm"),
+])
+def test_une_cote_se_lit_comme_une_phrase(quoi, phrase):
+    assert position(quoi, "12 mm") == phrase
 
 
 # --- Les trous -----------------------------------------------------------------------
@@ -183,12 +203,12 @@ def test_chaque_trou_dit_son_diametre_sa_place_et_son_entraxe(details, images, d
                 for c in t.pas:
                     paires = [math.dist(p, q) for p in t.centres for q in t.centres if p != q]
                     assert min(abs(c.valeur - x) for x in paires) < 0.5, (titre(i), t.objet)
-            texte = f"Ø {mm(t.diametre)}"
-            if len(t.centres) > 1:
-                texte = f"{len(t.centres)} × {texte}"
-            assert texte in [e.texte for e in im.etiquettes if e.genre == "trou"], (titre(i), texte)
-        assert [(t["diametre_mm"], t["nombre"], len(t["positions"])) for t in s["trous"]] \
-            == [(t.diametre, len(t.centres), 2) for t in d.trous]
+            # Le numéro cerclé du trou, et sa ligne sous l’image.
+            n = _numero_de(d, t)
+            assert [e.texte for e in im.etiquettes if e.genre == "trou"].count(str(n)) == 1, (titre(i), n)
+            combien = f"{len(t.centres)} × " if len(t.centres) > 1 else ""
+            assert s["cotes"][n - 1] == (
+                f"{t.objet} : {combien}Ø\u00a0{mm(t.diametre)}\u00a0mm, {t.profondeur}"), titre(i)
     assert vus >= {guides.TAPIS: 12, guides.BACS: 7, guides.LAVAGE: 12}[guide]
 
 
@@ -233,15 +253,15 @@ def test_chaque_avant_trou_est_a_la_place_de_sa_vis(modele, details, guide, titr
 def test_l_image_du_fond_montre_tout_ce_qu_il_faut_pour_le_monter(modele, details, images, guide):
     i = next(i for i, s in enumerate(guide.sous_etapes) if s.titre == "Visser le fond")
     d, im = details[i], images[i]
+    legende = "\n".join(l.texte for l in cotes_de_pose(d))
     fond = pieces(modele, ("Fond de bac bande 1 ",))[0].forme.BoundBox
     evacuation = pieces(modele, ("Évacuation de bac bande 1 ",))[0].forme.BoundBox.Center
     tasseaux = pieces(modele, ("Tasseau de bac bande 1 ",))
-    textes = Counter(e.texte for e in im.etiquettes)
     for valeur in (fond.XLength, fond.YLength, evacuation.x - fond.XMin, evacuation.y - fond.YMin,
                    nettoyage.VIS_PAS, nettoyage.VIS_FOND_RETRAIT,
                    tasseaux[1].forme.BoundBox.YMin - tasseaux[0].forme.BoundBox.YMin):
-        assert textes[mm(valeur)] >= 1, mm(valeur)
-    assert textes[f"Ø {nettoyage.EVACUATION_PERCAGE}"] == 1
+        assert f"{mm(valeur)}\u00a0mm" in legende, mm(valeur)
+    assert legende.count(f"Ø\u00a0{nettoyage.EVACUATION_PERCAGE}\u00a0mm") == 1
     # Une ligne de vissage en tirets par tasseau, sur son axe.
     assert sorted(a[1] for a, _ in d.axes) == pytest.approx(
         sorted(t.forme.BoundBox.Center.y for t in tasseaux))
@@ -304,6 +324,10 @@ def test_chaque_article_est_nomme_et_compte_sur_son_image(modele, details, image
             assert 1 <= montres <= n
 
 
+def _hauteur(im):
+    return int(re.search(r'viewBox="0 0 \d+ (\d+)"', im.svg)[1])
+
+
 # --- Les images --------------------------------------------------------------------------------
 
 
@@ -311,7 +335,8 @@ def test_aucun_texte_n_en_couvre_un_autre(images, titre):
     for i, im in enumerate(images):
         for k, e in enumerate(im.etiquettes):
             x0, y0, x1, y1 = e.boite
-            assert 0 <= x0 and 0 <= y0 and x1 <= LARGEUR and y1 <= HAUTEUR, (titre(i), e)
+            assert 0 <= x0 and 0 <= y0 and x1 <= LARGEUR and y1 <= _hauteur(im), (titre(i), e)
+            assert (y0 >= HAUTEUR) == (e.genre == "ligne"), (titre(i), e)
             for o in im.etiquettes[k + 1:]:
                 a0, b0, a1, b1 = o.boite
                 assert x1 <= a0 or a1 <= x0 or y1 <= b0 or b1 <= y0, (titre(i), e, o)
@@ -319,10 +344,10 @@ def test_aucun_texte_n_en_couvre_un_autre(images, titre):
 
 def test_les_textes_restent_lisibles_sur_un_telephone(images, titre):
     """L’image tient dans 340 px de large au moins : un texte de 14 y fait
-    encore 6,6 px, une cote de 19, 9 px ; on l’ouvre en grand d’un appui."""
+    encore 6,6 px."""
     for i, im in enumerate(images):
         for classe, corps in re.findall(r'class="(\w+)" [^>]*font-size="(\d+)"', im.svg):
-            assert int(corps) >= {"cote": 19, "trou": 19, "article": 16}.get(classe, 14), (titre(i), classe)
+            assert int(corps) >= {"article": 16}.get(classe, 14), (titre(i), classe)
 
 
 def test_chaque_image_situe_la_sous_etape(images, titre):
@@ -470,7 +495,7 @@ def test_le_coffret_ses_trous_et_ses_passages_sont_cotes(modele, guide, details)
 @LAVAGE
 def test_chaque_tube_a_sa_longueur_de_coupe(modele, guide, details, donnees):
     """Une cote « longueur à couper » par tube, celle de la pièce du modèle, sur l’image
-    et dans le tableau."""
+    et dans sa légende."""
     attendues = Counter(round(p.longueur_mm, 1) for p in modele.groupe(guide.bloc)
                         if p.designation in ("Ligne de lavage", "Arrivée de la nourrice"))
     cotees, au_tableau = Counter(), 0
@@ -478,7 +503,7 @@ def test_chaque_tube_a_sa_longueur_de_coupe(modele, guide, details, donnees):
         a_couper = [c for c in d.cotes if c.quoi == "longueur à couper"]
         assert not a_couper or s.operation == "couper"
         cotees.update(round(c.valeur, 1) for c in a_couper)
-        au_tableau += sum(l["quoi"] == "longueur à couper" for l in j["cotes"])
+        au_tableau += sum(" : longueur à couper " in l for l in j["cotes"])
     assert sum(cotees.values()) == sum(attendues.values()) == au_tableau
     assert sorted(cotees.elements()) == pytest.approx(sorted(attendues.elements()), abs=0.6)
 

@@ -3,15 +3,25 @@ sidebar_position: 6
 title: "Guide de montage : bacs à fientes et filtre"
 ---
 
-import GuideMontage from '@site/src/components/GuideMontage';
+import {Etapes, TelechargerNotice} from '@site/src/components/NoticeMontage';
 import guide from '@site/static/plans/guide-bacs-a-fientes-et-filtre.json';
 
 # Guide de montage : bacs à fientes et filtre
 
-Monter, sur la console du pignon technique, les bacs à fientes et le filtre de l’eau de lavage, une étape et une opération à la fois. Sur chaque image, ce qu’on travaille est en **orange**, ce qui est déjà là en gris, les cotes en **violet** (en millimètres, reprises dans le tableau dessous) et les vis en **bleu**, à leur place, avec leur nombre et leur référence. La vignette « Déjà monté » montre où l’on est. Appuyer sur l’image l’ouvre en grand. Le nom de chaque pièce, sur sa carte et dans les listes, mène au produit à acheter ; une cote que sa fiche ne donne pas est marquée « à mesurer à réception ». Le pourquoi des choix est sur la page [Matériel du nettoyage](materiel-nettoyage).
+## Avant de commencer
 
-<GuideMontage guide={guide} />
+<p>{guide.introduction}</p>
 
-## Pas encore décidé
+Tout ce qu’il faut acheter est sur la page [Liste des pièces chiffrée](liste-des-pieces) ; le pourquoi des choix, sur [Matériel du nettoyage](materiel-nettoyage).
 
-Restent à obtenir : les devis du capot, des grilles, du collecteur et du drain ; le collecteur se commande après avoir mesuré la vanne 3 voies. Les longueurs de l’embout, de la réduction et du manchon des drains, et l’épaisseur des équerres, sont à mesurer à réception. Le branchement de la vanne viendra avec le choix du coffret technique.
+**Reste à obtenir** : les devis du capot, des grilles, du collecteur et du drain ; le collecteur se commande après avoir mesuré la vanne 3 voies. Les longueurs de l’embout, de la réduction et du manchon des drains, et l’épaisseur des équerres, sont à mesurer à réception. Le branchement de la vanne viendra avec le choix du coffret technique.
+
+## Les étapes
+
+<Etapes notice={guide} />
+
+## Télécharger la notice
+
+La même notice, à imprimer en A4 : toutes les étapes et leurs images, les consignes, les cotes de pose, les pièces et la visserie.
+
+<TelechargerNotice notice={guide} />
