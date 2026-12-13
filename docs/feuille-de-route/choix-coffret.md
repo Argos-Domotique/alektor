@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Choisir le coffret technique et le câblage et les dessiner"
-sidebar_position: 3
+sidebar_position: 2
 ---
 
 # Choisir le coffret technique et le câblage et les dessiner
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Choisir le tapis et le lavage et les dessiner dans les plans](./choix-nettoyage.md).
+**État.** Ouvrable.
 
 **Nom.** `choix-coffret`
 
@@ -19,7 +19,7 @@ sidebar_position: 3
 
 **Bloquée par.**
 
-- [Choisir le tapis et le lavage et les dessiner dans les plans](./choix-nettoyage.md) — ce que le coffret alimente et commande dépend du tapis et du lavage choisis.
+- **choix-nettoyage** — ce que le coffret alimente et commande dépend du tapis et du lavage choisis.
 
 **À trancher au grilling.** Les besoins des portes Thyra (consommation, liaison filaire ou sans fil) s’ils ne sont pas encore publiés par son dépôt.
 

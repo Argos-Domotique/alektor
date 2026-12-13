@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Suivre l’avancement du chantier"
-sidebar_position: 5
+sidebar_position: 4
 ---
 
 # Suivre l’avancement du chantier

@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Guide de montage par bloc"
-sidebar_position: 4
+sidebar_position: 3
 ---
 
 # Guide de montage par bloc
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Choisir le tapis et le lavage et les dessiner dans les plans](./choix-nettoyage.md) (1 sur 2).
+**État.** Ouvrable.
 
 **Nom.** `guide-montage`
 
@@ -20,7 +20,7 @@ sidebar_position: 4
 **Bloquée par.**
 
 - **plans-abri-preau** — le guide se construit sur le modèle détaillé, ses pièces et ses étapes de montage.
-- [Choisir le tapis et le lavage et les dessiner dans les plans](./choix-nettoyage.md) — les guides des blocs du nettoyage montent son matériel réel (tapis, bacs de rétention, console, bacs à fientes sur glissières, lavage).
+- **choix-nettoyage** — les guides des blocs du nettoyage montent son matériel réel (tapis, bacs de rétention, console, bacs à fientes sur glissières, lavage).
 
 **Hors périmètre.**
 

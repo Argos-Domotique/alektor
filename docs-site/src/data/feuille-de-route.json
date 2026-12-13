@@ -12,28 +12,13 @@
     },
     {
       "version": null,
-      "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
-      "resume": "Le propriétaire choisit le matériel du nettoyage en connaissance de cause : un comparatif de ce qui existe déjà pour le tapis à fientes, le racleur, le moteur du tapis, le bac à…",
-      "href": "/docs/feuille-de-route/choix-nettoyage",
-      "slug": "choix-nettoyage",
-      "etat": "ouvrable",
-      "attend": [],
-      "prochaine": true
-    },
-    {
-      "version": null,
       "titre": "Choisir le coffret technique et le câblage et les dessiner",
       "resume": "Le propriétaire sait quel coffret technique, quelle alimentation et quels câbles commander : à partir du matériel de nettoyage choisi et des besoins publiés par les portes Thyra…",
       "href": "/docs/feuille-de-route/choix-coffret",
       "slug": "choix-coffret",
-      "etat": "bloquee",
-      "attend": [
-        {
-          "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
-          "href": "/docs/feuille-de-route/choix-nettoyage"
-        }
-      ],
-      "prochaine": false
+      "etat": "ouvrable",
+      "attend": [],
+      "prochaine": true
     },
     {
       "version": null,
@@ -41,13 +26,8 @@
       "resume": "Le propriétaire construit le poulailler bloc par bloc en suivant un guide détaillé, à la manière d’une notice de meuble en kit. Chaque bloc a son guide : pieux et châssis, lisses…",
       "href": "/docs/feuille-de-route/guide-montage",
       "slug": "guide-montage",
-      "etat": "bloquee",
-      "attend": [
-        {
-          "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
-          "href": "/docs/feuille-de-route/choix-nettoyage"
-        }
-      ],
+      "etat": "ouvrable",
+      "attend": [],
       "prochaine": false
     },
     {
@@ -73,10 +53,6 @@
       "slug": "banc-essai",
       "etat": "bloquee",
       "attend": [
-        {
-          "titre": "Choisir le tapis et le lavage et les dessiner dans les plans",
-          "href": "/docs/feuille-de-route/choix-nettoyage"
-        },
         {
           "titre": "Choisir le coffret technique et le câblage et les dessiner",
           "href": "/docs/feuille-de-route/choix-coffret"

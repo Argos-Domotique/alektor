@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Banc d’essai du nettoyage"
-sidebar_position: 6
+sidebar_position: 5
 ---
 
 # Banc d’essai du nettoyage
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Choisir le tapis et le lavage et les dessiner dans les plans](./choix-nettoyage.md) et [Choisir le coffret technique et le câblage et les dessiner](./choix-coffret.md).
+**État.** Bloquée : il reste [Choisir le coffret technique et le câblage et les dessiner](./choix-coffret.md) (1 sur 2).
 
 **Nom.** `banc-essai`
 
@@ -19,7 +19,7 @@ sidebar_position: 6
 
 **Bloquée par.**
 
-- [Choisir le tapis et le lavage et les dessiner dans les plans](./choix-nettoyage.md) — le tapis, le racleur, l’électrovanne et la buse à essayer sont choisis et dessinés dans les plans.
+- **choix-nettoyage** — le tapis, le racleur, l’électrovanne et la buse à essayer sont choisis et dessinés dans les plans.
 - [Choisir le coffret technique et le câblage et les dessiner](./choix-coffret.md) — la maquette se branche sur le coffret et l’alimentation choisis.
 
 **Hors périmètre.**

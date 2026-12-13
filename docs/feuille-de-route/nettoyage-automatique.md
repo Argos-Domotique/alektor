@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Nettoyage automatique"
-sidebar_position: 8
+sidebar_position: 7
 ---
 
 # Nettoyage automatique

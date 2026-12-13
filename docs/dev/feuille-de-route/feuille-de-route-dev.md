@@ -5,6 +5,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 ## Déjà livré
 
 - **plans-abri-preau** — Plans de l’abri et du préau ([#1](https://github.com/Argos-Domotique/alektor/issues/1), [spec](../../specs/plans-abri-preau.md)) : un modèle FreeCAD piloté par un seul fichier de paramètres régénère la vue 3D (`.glb` téléchargeable, sélection d’une pièce, matériaux réels, quincaillerie dessinée, étapes de montage, légende des couleurs, Réservations masquables), les plans A3 cotés (dont DP2, DP3 et DP4 de la déclaration préalable) et la liste des pièces chiffrée avec son catalogue de quincaillerie ; tous les automatismes futurs y sont réservés, et la CI vérifie les livrables publiés sur la documentation. Premier relevé : ≈ 12 400 € TTC, au-dessus de la cible. Sans Release.
+- **choix-nettoyage** — Choisir le tapis et le lavage et les dessiner dans les plans ([#25](https://github.com/Argos-Domotique/alektor/issues/25), [spec](../../specs/choix-nettoyage.md)) : une étude de marché compare ce qui se vend et mène au choix de chaque élément du nettoyage (tapis en boucle sans fin assemblé et son moteur 24 V, racleurs, bacs de rétention, bacs à fientes sur glissières, filtre, épandage vers le parc au repos, buses et nourrice) ; chacun est dessiné dans la vue 3D à la place de sa Réservation, affichable par bloc, et chiffré dans sa propre section avec ses pièces sur devis signalées. S’y ajoutent une planche A3 du plénum et de la console, l’animation du cycle complet, et trois guides de montage cotés, pas à pas, sur le site et en PDF (tapis et bacs de rétention, bacs à fientes et filtre, lavage). Sans Release.
 
 ## Ensuite : Intégrer la porte Thyra dans les plans
 
@@ -30,31 +31,9 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 - L’alimentation et le câblage des portes depuis le coffret → `choix-coffret`.
 - Le lecteur RFID et la logique d’entrée et de sortie des poules → *Suivi individuel par bague RFID* (Plus tard).
 
-## Prochaine : Choisir le tapis et le lavage et les dessiner dans les plans
+## Prochaine : Choisir le coffret technique et le câblage et les dessiner
 
 **État.** Ouvrable.
-
-**Nom.** `choix-nettoyage`
-
-**Type.** documentation
-
-**N° prévu.** Aucun (pas de Release).
-
-**Objectif.** Le propriétaire choisit le matériel du nettoyage en connaissance de cause : un comparatif de ce qui existe déjà pour le tapis à fientes, le racleur, le moteur du tapis, le bac à fientes, les bacs de rétention, le filtre, le départ d’épandage, les buses de lavage et les électrovannes (dimensions, matériaux, alimentation, entretien, prix, où les acheter) mène à un choix. Chaque élément choisi est dessiné pour de vrai dans la vue 3D et les plans, à la place de sa Réservation, et entre dans la liste des pièces chiffrée.
-
-**Bloquée par.**
-
-- **plans-abri-preau** — les Réservations à remplacer sont dans les plans de l’abri et du préau.
-
-**Hors périmètre.**
-
-- Le programme de nettoyage → `nettoyage-automatique`.
-- L’essai physique du tapis et du lavage → `banc-essai`.
-- Le coffret et le câblage → `choix-coffret`.
-
-## Ensuite : Choisir le coffret technique et le câblage et les dessiner
-
-**État.** Bloquée : il reste **choix-nettoyage**.
 
 **Nom.** `choix-coffret`
 
@@ -76,7 +55,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Guide de montage par bloc
 
-**État.** Bloquée : il reste **choix-nettoyage** (1 sur 2).
+**État.** Ouvrable.
 
 **Nom.** `guide-montage`
 
@@ -120,7 +99,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Banc d’essai du nettoyage
 
-**État.** Bloquée : il reste **choix-nettoyage** et **choix-coffret**.
+**État.** Bloquée : il reste **choix-coffret** (1 sur 2).
 
 **Nom.** `banc-essai`
 
