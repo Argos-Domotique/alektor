@@ -4,18 +4,20 @@
 - **Préau** — l’enclos couvert et sous filet, de plain-pied, entre l’Abri et les Parcs. Sas, lieu de confinement, nourriture et eau.
 - **Parc** — un enclos extérieur grillagé (Parc A, Parc B). Un seul est ouvert à la fois ; l’autre se repose.
 - **Maternité** — les modules où une poule couve, puis élève ses poussins à l’écart du groupe.
-- **Porte** — une ouverture motorisée entre deux espaces : Abri → Préau, Préau → Parc A, Préau → Parc B.
+- **Porte** — une ouverture motorisée entre deux espaces : Abri → Préau (la **porte des poules**), Préau → Parc A et Préau → Parc B (les **trappes de parc**). Les trois sont des portes coulissantes Thyra.
+- **Côté protégé** — le côté d’une Porte où se trouvent son moteur et son boîtier, hors d’atteinte des prédateurs : l’intérieur de l’Abri pour la porte des poules, le Préau pour les trappes de parc.
+- **Situation** — l’état voulu des trois Portes ensemble : Nuit, Confinement, Jour parc A, Jour parc B.
 - **Tapis** — la bande sous le caillebotis de l’Abri qui évacue les fientes chaque jour vers le bac extérieur.
 - **Lavage** — le cycle hebdomadaire de trempage puis rinçage par zones de l’Abri.
 - **Coffret technique** — le boîtier hors d’eau qui regroupe l’arrivée d’eau, ses compteurs et vannes, le 230 V et le boîtier de règles.
 - **Règles** — ce que le poulailler applique seul (horaires, programmes, seuils). ArgOS les modifie ; il ne les remplace pas.
 - **PHE** — cote des plus hautes eaux de la crue de référence ; le plancher de l’Abri est au-dessus de PHE + 30 cm.
-- **Réservation** — l’emplacement d’un automatisme futur (porte, coffret, gaine, lecteur…) gardé libre et coté dans le modèle, sans mécanisme choisi.
+- **Réservation** — l’emplacement d’un automatisme futur (coffret, gaine, lecteur…) gardé libre et coté dans le modèle, sans mécanisme choisi.
 - **Bac de rétention** — le bac étanche sous le Tapis, une sécurité : il recueille les gouttes de la bande et une fuite, et son évacuation au point bas, sans seuil (~~trop-plein~~, ticket #40), le vide sur la grille du filtre : il ne garde pas d’eau (l’eau du Lavage, elle, reste sur la bande).
 - **Pignon technique** — le pignon gauche de l’Abri, côté nids : une console du châssis, hors de l’enclos et au-dessus de la PHE, y porte le Coffret technique, le bac à fientes, le filtre et le départ d’épandage.
 - **Plénum** — le vide entre le châssis et le caillebotis de l’Abri : le Bac de rétention et le Tapis y courent, l’air des entrées basses y débouche.
 - **Hauteur de circulation** — 1,80 m au-dessus du sol de l’Abri : on circule dessous ; les buses et les lignes du Lavage restent au-dessus (et au-dessus du Couloir, qui garde 2,00 m libres).
-- **Couloir** — la bande libre de 80 cm le long de la façade intérieure de l’Abri, entre la porte de service et les nids : on y circule sans toucher aux perchoirs.
+- **Couloir** — la bande libre de 80 cm le long de la façade intérieure de l’Abri, entre la porte de service et les nids : on y circule sans toucher aux perchoirs. Devant la porte des poules, il se réduit à ≈ 59 cm jusqu’à ≈ 71 cm de haut.
 - **Enclos** — le Préau et le dessous de l’Abri, fermés par le même grillage : ce que les poules ont en confinement.
 - **Portillon** — la porte d’homme du Préau, au milieu de son côté avant.
 - **Jupe anti-renard** — le grillage posé à plat sur le terrain tout autour de l’Enclos, vers l’extérieur : un renard qui creuse contre la clôture bute dessus. Aucun affouillement.
@@ -30,3 +32,4 @@
 - **Nourrice** — la rampe de distribution de l’eau de Lavage, dans un coffret étanche étroit et debout sur le mur du Pignon technique, dans son angle arrière, porte vers l’arrière (ni sur la console ni sur le Préau) : arrivée en attente sous le coffret (à raccorder au Coffret technique), réducteur de pression, manomètre, robinet de purge au point bas, une vanne motorisée par zone de lavage.
 - **Ligne de lavage** — le tube en polyéthylène 25 mm d’une zone de Lavage, de sa vanne sur la Nourrice à ses 4 buses : droit en haut contre le Pignon technique, par son passage près de l’angle arrière, puis le long de son mur.
 - **Scénario du nettoyage** — le déroulé du cycle écrit par le modèle dans la vue 3D (phases, pièces actives, trajets des fientes et de l’eau) et joué par l’animation du site.
+- **Scénario du poulailler** — deux semaines de vie écrites par le modèle dans la vue 3D (jour et nuit, Portes, Tapis, Lavage) et jouées par « Animer le poulailler ». Une illustration, pas les Règles.

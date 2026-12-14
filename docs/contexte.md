@@ -79,6 +79,15 @@ Choix du 10 décembre 2026 (grilling de `choix-portes`), qui remplace « choisir
 - Exigences remises à Thyra : qualité, esthétique, robustesse, sécurité (bord souple, force limitée, arrêt et recul sur obstacle, verrouillage contre renard et fouine), un boîtier électronique propre à la porte, deux capteurs de position par porte (l’état « fermée » ou « bloquée » vient d’eux, jamais du moteur), et une API.
 - Côté alektor : les gonds et le loquet orphelins posés sur les cadres des portes de parc (aucun volet n’y pend) sont à retirer ; la fenêtre de la façade, seule lumière du jour de l’abri (toit opaque, ADR 0001), est remontée si la porte des poules ouverte la masque ; la place de deux antennes RFID, une de chaque côté de chaque passage, reste réservée (le lecteur et la logique d’entrée et de sortie viennent avec le suivi RFID). Le coulissement latéral n’est possible pour la porte des poules que côté intérieur (les garde-corps de la rampe touchent le bardage côté préau), et pour les trappes de parc que vers l’arrière du préau ; Thyra tranche.
 
+Choix du 14 décembre 2026 (grilling de `choix-portes` après la livraison de `thyra/conception-porte`, spec `docs/specs/choix-portes.md`, #53) :
+
+- **Porte des poules côté intérieur de l’Abri**, vantail rangé vers la porte de service ; passage remonté de 5 cm, car le cadre Thyra descend 3 cm sous le passage et le caillebotis doit rester amovible. Le Couloir garde ≈ 59 cm devant elle, jusqu’à ≈ 71 cm de haut. **La fenêtre ne bouge pas** (la porte s’arrête sous elle), la Rampe non plus.
+- **Trappes de parc côté Préau**, vantail rangé vers l’Abri, sur un **cadre en ossature 45×95** dans l’épaisseur des lisses. Un panneau plein en contreplaqué est écarté par le propriétaire : le vantail ouvert est derrière du grillage, une plaque reste possible à l’usage.
+- **Copie figée** des pièces visibles de Thyra, tirée d’un commit précis et commitée ici : ni la génération ni la CI ne lisent l’autre dépôt.
+- **Prix** : une ligne par porte au prix de sa fiche, électronique câblée à la main (≈ 2 365 € les trois), outillage compté une fois.
+- **Deux Réservations RFID par passage**, une de chaque côté : l’ordre de lecture dira le sens.
+- La vue 3D montre les quatre Situations et une animation de deux semaines (portes, tapis, lavage), avec des heures d’exemple. Les poules animées attendent le suivi RFID.
+
 ## Le nettoyage
 
 - Sol de l’abri entièrement en **caillebotis plastique**, posé en panneaux amovibles : les fientes traversent.
