@@ -1,6 +1,6 @@
 reservation;nom;x_mm;y_mm;z_mm;longueur_x_mm;largeur_y_mm;hauteur_mm
-Porte abri → préau;Porte abri → préau 1;275;-109;1610;410;60;600
-Lecteur RFID;Lecteur RFID porte des poules 1;720;-109;1130;100;60;300
+Lecteur RFID;Lecteur RFID porte des poules, côté Préau 1;140;-109;1130;100;60;300
+Lecteur RFID;Lecteur RFID porte des poules, côté Abri 1;128;105;1130;100;60;300
 Trappe préau → Parc A;Trappe préau → Parc A 1;-453;-3514;100;60;490;1150
 Lecteur RFID;Lecteur RFID trappe Parc A 1;-453;-3014;100;60;100;300
 Trappe préau → Parc B;Trappe préau → Parc B 1;3393;-3514;100;60;490;1150

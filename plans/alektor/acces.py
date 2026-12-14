@@ -4,11 +4,11 @@ meunier de la porte de service.
 Repère : celui de l’Abri (voir abri.py). Les deux partent de la façade (y = 0)
 vers l’avant du Préau (y < 0) ; rien ne les relie au toit du Préau.
 
-Rampe : droite, dans l’axe de la porte des poules, elle arrive au seuil contre
-le bardage. 40 cm de large entre deux garde-corps grillagés de 30 cm, pente de
+Rampe : droite, dans l’axe de la porte des poules, elle arrive au niveau du Sol
+contre le bardage, 5 cm sous le seuil de la porte. 40 cm de large entre deux garde-corps grillagés de 30 cm, pente de
 30° (au plus), tasseaux tous les 15 cm. Elle monte par volées égales d’au plus
 1,20 m de hauteur, séparées par des paliers de 60 × 60 cm portés par quatre
-poteaux sur pieux vissés. Son haut s’accroche au cadre de la porte des poules,
+poteaux sur pieux vissés. Son haut s’accroche à la façade sous la porte des poules,
 son pied repose sur le terrain.
 
 Escalier : un palier de 1 × 1 m au niveau du Sol devant la porte de service,
@@ -113,7 +113,7 @@ class Troncon:
 
 
 def troncons(sol: float) -> list[Troncon]:
-    """La Rampe du seuil (y = −bardage, z = sol) au terrain, du haut vers le
+    """La Rampe du Sol de l’Abri (y = −bardage, z = sol) au terrain, du haut vers le
     bas : volées égales d’au plus MONTEE_MAX, un palier entre deux volées."""
     volees = max(1, math.ceil(sol / MONTEE_MAX - 1e-9))
     montee = sol / volees

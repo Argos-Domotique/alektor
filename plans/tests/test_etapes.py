@@ -87,6 +87,7 @@ def test_les_pieux_sont_la_premiere_etape(modele):
     ("Charpente du préau", "Clôture du préau"),
     ("Clôture du préau", "Grillage et filet"),
     ("Pieux", "Accès"),
+    ("Ouvertures", "Portes"),
 ])
 def test_aucune_piece_posee_avant_ce_qui_la_porte(modele, porteur, porte):
     assert _numero(modele, porteur) < _numero(modele, porte)

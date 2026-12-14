@@ -13,7 +13,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 
-from alektor import nettoyage, reservations
+from alektor import nettoyage, portes, reservations
 from alektor.modele import Modele
 from alektor.piece import Piece
 
@@ -78,8 +78,8 @@ ETAPES = _etapes(
      "l’abri est hors d’eau.",
      ("Toit",)),
     ("Ouvertures",
-     "Poser les portes, la fenêtre grillagée et les grilles et volets de ventilation "
-     "dans les baies laissées par l’ossature.",
+     "Poser la porte de service, la fenêtre grillagée et les grilles et volets de "
+     "ventilation dans les baies laissées par l’ossature.",
      ("Ouvertures",)),
     ("Aménagement",
      "Installer les nids roulants et les perchoirs au-dessus du tapis, une fois "
@@ -111,6 +111,11 @@ ETAPES = _etapes(
      "adaptateurs et les buses tournées vers le bas, régler chaque buse en "
      "demi-cercle, puis le réducteur au manomètre.",
      (nettoyage.GROUPE_LAVAGE,)),
+    ("Portes",
+     "Poser le cadre de la porte des poules dans sa baie, seuil à 5 cm du sol, puis "
+     "y fixer la porte Thyra assemblée sur l’établi : côté intérieur de l’abri, vantail "
+     "rangé vers la porte de service, ses tire-fonds dans l’ossature à travers le doublage.",
+     (portes.GROUPE,)),
     ("Accès",
      "Poser la rampe des poules face à leur porte, puis le palier de la porte de "
      "service sur ses poteaux et l’escalier de meunier.",

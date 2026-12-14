@@ -550,6 +550,11 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
                 Voir sa fiche du catalogue
               </a>
             )}
+            {piece.lien && (
+              <a className={styles.lienFiche} href={piece.lien}>
+                Voir la porte sur le site de Thyra
+              </a>
+            )}
           </section>
         )}
         {etat && <div className={styles.etat}>{etat}</div>}

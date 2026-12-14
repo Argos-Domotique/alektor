@@ -10,7 +10,7 @@ import pytest
 from alektor.etapes import etape, par_etape
 from pathlib import Path
 
-from alektor import nettoyage, reservations
+from alektor import nettoyage, portes, reservations
 from alektor.export import PREFIXE_RESERVATION, csv_pieces, glb, quincaillerie_lavage
 from alektor.modele import construire
 from lecture_glb import lire
@@ -127,6 +127,8 @@ def test_chaque_piece_porte_ses_donnees_dans_ses_extras(modele, document):
             attendu["reference"] = piece.fixation.reference
             attendu["sous_ensemble"] = piece.fixation.sous_ensemble
             attendu["fixe"] = list(piece.fixation.fixe)
+        if piece.kit:
+            attendu["lien"] = portes.PAGE_THYRA
         assert par_nom[piece.nom]["extras"] == attendu
     pieu = next(n for n in document["nodes"] if n["name"].startswith("Pieu "))
     assert pieu["extras"]["identiques"] == 19
@@ -155,8 +157,9 @@ def test_csv_liste_des_pieces(modele):
     ]
     # Ni Réservations ni quincaillerie dessinée (comptée dans la liste chiffrée).
     achetees = [p for p in modele.pieces
-                if p.groupe != "Réservations" and p.fixation is None]
-    assert sum(int(l["quantite"]) for l in lignes) == len(achetees)
+                if p.groupe != "Réservations" and p.fixation is None and not p.kit]
+    # Une porte Thyra est achetée entière : une seule pièce de la liste.
+    assert sum(int(l["quantite"]) for l in lignes) == len(achetees) + len(modele.portes)
     pieux = [l for l in lignes if l["designation"] == "Pieu vissé"]
     assert pieux == [{
         "groupe": "Pieux",

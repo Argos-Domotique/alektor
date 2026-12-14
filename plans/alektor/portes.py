@@ -2,7 +2,8 @@
 
 La porte est conçue dans son propre dépôt ; plans/copier_thyra.py en tire, à un
 commit précis, les pièces visibles et la fiche d’intégration. Ce module les lit
-et les pose : il ne connaît ni l’autre dépôt, ni où va chaque porte.
+et les pose : il ne connaît ni l’autre dépôt, ni où va chaque porte (abri.py
+place la porte des poules).
 
 Repère de la fiche (mm), vu du Côté protégé : x le long du passage depuis son
 bord gauche, y vers le mur (le cadre s’y appuie en y = APPUI_MUR), z depuis le
@@ -12,8 +13,9 @@ par le plan médian du passage.
 
 from __future__ import annotations
 
+import datetime
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
 
@@ -21,6 +23,7 @@ import FreeCAD
 import Part
 
 from alektor.piece import Piece, depuis_forme
+from alektor.prix import Article
 
 COPIE = Path(__file__).resolve().parents[1] / "thyra"
 PREREGLAGES = ("350 × 450", "400 × 500")
@@ -28,6 +31,13 @@ FORMAT_FICHE = 1  # le format de la fiche d’intégration que ce module sait li
 APPUI_MUR = 80
 
 GROUPE = "Portes"
+MATERIAU = "Porte automatique Thyra, électronique câblée à la main"
+
+# Le site de Thyra : ce que les plans ne redisent pas.
+PAGE_THYRA = "https://argos-domotique.github.io/thyra/docs/porte/vue-3d"
+LISTE_ACHAT = "https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces"
+OUTILLAGE = "THYRA-OUTILLAGE"
+
 DROITE, GAUCHE = "droite", "gauche"
 
 
@@ -106,6 +116,66 @@ class PorteThyra:
         """Où le câble du bus entre dans le boîtier, par-dessous."""
         c = self.fiche["entree_cable"]
         return self._point(c["x_mm"], c["y_mm"], c["z_mm"], pose)
+
+
+@dataclass(frozen=True)
+class PortePosee:
+    """Une porte à sa place dans le modèle : « Porte des poules »."""
+
+    nom: str
+    porte: PorteThyra
+    pose: Pose
+
+    def pieces(self, ouverture: float = 0) -> list[Piece]:
+        """Ses pièces, le vantail de 0 (fermé) à 1 (ouvert), nommées d’après
+        elle : « Vantail porte des poules 1 »."""
+        lieu = self.nom[0].lower() + self.nom[1:]
+        nommees = []
+        for piece in self.porte.pieces(self.pose, ouverture):
+            base, numero = piece.nom.rsplit(" ", 1)
+            nommees.append(replace(piece, nom=f"{base} {lieu} {numero}", kit=self.nom))
+        return nommees
+
+    def trous_fixation(self) -> list[Trou]:
+        return self.porte.trous_fixation(self.pose)
+
+    def encombrement(self) -> FreeCAD.BoundBox:
+        """La place prise, vantail ouvert ou fermé, lue dans la fiche."""
+        boite = FreeCAD.BoundBox()
+        for e in self.porte.fiche["encombrement"].values():
+            for bout in ("min", "max"):
+                boite.add(self.porte._point(*(e[f"{axe}_{bout}_mm"] for axe in "xyz"), self.pose))
+        return boite
+
+    @property
+    def section(self) -> str:
+        """Ce qu’on achète, dans la liste des pièces : « Thyra 350 × 450 »."""
+        return f"Thyra {self.porte.prereglage}"
+
+
+def reference(prereglage: str) -> str:
+    """« 350 × 450 » → « THYRA-350x450 », sa référence dans la liste chiffrée."""
+    return "THYRA-" + prereglage.replace(" × ", "x")
+
+
+@cache
+def articles() -> dict[str, Article]:
+    """Ce que la liste chiffrée achète à Thyra, au prix et à la date des fiches :
+    une porte entière par taille, et l’outillage, le même pour toutes."""
+    def article(ref, nom, unite, prix, date):
+        return Article(ref, nom, "u", 1, unite, prix, datetime.date.fromisoformat(date),
+                       "liste d’achat de Thyra")
+
+    table, outillages = {}, []
+    for prereglage in PREREGLAGES:
+        prix = porte_thyra(prereglage).fiche["prix"]
+        ref = reference(prereglage)
+        table[ref] = article(ref, f"Porte Thyra {prereglage}, électronique câblée à la main",
+                             "porte", prix["total_eur"], prix["date_releve"])
+        outillages.append((prix["outillage_eur"], prix["date_releve"]))
+    table[OUTILLAGE] = article(OUTILLAGE, "Outillage de la liste d’achat de Thyra", "jeu",
+                               *max(outillages))
+    return table
 
 
 @cache

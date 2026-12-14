@@ -25,7 +25,6 @@ TOL = 1e-6
 
 # Chaque Réservation de la spec, par sa désignation.
 ATTENDUES = (
-    "Porte abri → préau",
     "Trappe préau → Parc A",
     "Trappe préau → Parc B",
     "Coffret technique",

@@ -34,6 +34,8 @@ La pièce sélectionnée est mise en surbrillance. Une pièce d’un groupe masq
 
 Le panneau d’une quincaillerie dessinée (boulon, sabot, étrier, équerre, pied de poteau…) a un lien **Voir sa fiche du catalogue**. Il ouvre son modèle détaillé et sa fiche (voir [Liste des pièces](#liste-des-pièces)). Une ferrure vendue avec sa pièce n’a pas de fiche.
 
+Le panneau d’une pièce de la porte des poules a un lien vers le site de [Thyra](https://argos-domotique.github.io/thyra/docs/porte/vue-3d), où la porte est détaillée.
+
 #### Les étapes de montage
 
 Le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux accès. Il n’affiche que les pièces posées jusqu’à l’étape choisie, avec :
@@ -95,7 +97,7 @@ Chaque référence a sa fiche : référence, article, quantité totale, conditio
 
 #### Abri
 
-Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses d’appui, plancher, isolation et doublage, bardage, toit, ouvertures et aménagement ; le nettoyage en a trois, une par bloc : « Tapis et bacs de rétention », « Bacs à fientes et filtre » et « Lavage ».
+Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses d’appui, plancher, isolation et doublage, bardage, toit, ouvertures et aménagement ; la porte des poules a la sienne (« Portes ») et le nettoyage en a trois, une par bloc : « Tapis et bacs de rétention », « Bacs à fientes et filtre » et « Lavage ».
 
 - **Ossature** bois 45×95 boulonnée sur le châssis :
   - lisses, montants (entraxe au plus 60 cm), potelets ;
@@ -126,7 +128,7 @@ Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses 
   - panneaux sandwich bac acier + 40 mm de PIR sur pannes ;
   - le mur arrière s’arrête à 2,00 m au-dessus du caillebotis : c’est le point bas sous le toit.
 - **Façade** (côté Préau) :
-  - porte des poules ;
+  - porte des poules (voir [Portes](#portes)) ;
   - fenêtres grillagées (au moins 1/10 du plancher) ;
   - porte de service 0,80 × 1,90 m ;
   - sorties d’air hautes avec volet réglable, sous le point haut du toit.
@@ -134,7 +136,7 @@ Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses 
   - Grillage soudé de 13 mm partout.
   - Section ≈ 0,1 m² par 10 poules, réglable dans `parametres.py`.
 - **Intérieur** :
-  - un Couloir libre de 80 cm le long de la façade ;
+  - un Couloir libre de 80 cm le long de la façade, réduit devant la porte des poules (voir [La porte des poules](#portes)) ;
   - 6 nids roulants en 2 rangées contre le pignon gauche (le Pignon technique), juste derrière le Couloir ;
   - 2 perchoirs étagés à 50 et 80 cm sur la moitié arrière, de la largeur intérieure (2,79 m pour un Abri de 3 m).
 
@@ -158,7 +160,7 @@ Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses 
   - filet anti-oiseaux du grillage jusqu’au toit ;
   - jupe anti-renard de 50 cm posée à plat tout autour (aucun affouillement) ;
   - le grillage ferme aussi le dessous de l’Abri, fixé au châssis : l’Enclos fait ≈ 25,8 m² de confinement par défaut.
-- **Ouvertures** (400 × 500 clair, motorisation réservée) :
+- **Ouvertures** (portes des Parcs : 400 × 500 clair, motorisation réservée) :
   - portillon d’homme au milieu de l’avant ;
   - porte vers le Parc A dans le côté gauche ;
   - porte vers le Parc B dans le côté droit.
@@ -201,6 +203,16 @@ Le pignon gauche, côté nids (case : console du pignon technique).
 
 </details>
 
+## Portes
+
+La porte des poules est une porte automatique [Thyra](https://argos-domotique.github.io/thyra/docs/porte/vue-3d) 350 × 450, dessinée et chiffrée à sa place (case **Portes** de la vue 3D, sans son électronique ni sa visserie). Les trappes vers les Parcs sont encore des Réservations.
+
+- **Côté intérieur de l’Abri** : les garde-corps de la Rampe bloquent le côté Préau. Le vantail s’ouvre vers la porte de service.
+- **Seuil à 5 cm au-dessus du Sol** : la porte passe au-dessus du caillebotis, qui reste amovible. La Rampe arrive toujours au niveau du Sol.
+- **Sous la fenêtre**, qui ne bouge pas.
+- **Fixation** : six tire-fonds, fournis avec la porte, à travers le doublage, dans deux montants de l’ossature placés derrière ses trous.
+- **Le Couloir** garde ≈ 59 cm devant la porte des poules, sur ≈ 92 cm de long et jusqu’à ≈ 71 cm de haut. Au-dessus et ailleurs, il garde ses 80 cm.
+
 ## Réservations
 
 <details>
@@ -214,10 +226,11 @@ Tout ce qui sera automatisé plus tard a sa place, sans mécanisme choisi (le ba
 #### Ce qui est réservé
 
 - **Portes** :
-  - la course et le moteur de la porte des poules, au-dessus d’elle sur le bardage côté Préau ;
-  - ceux des trappes vers le Parc A et le Parc B, contre les lisses du Préau, à l’intérieur.
+  - la course et le moteur des trappes vers le Parc A et le Parc B, contre les lisses du Préau, à l’intérieur.
 - **Coffret technique** sur la console, d’où montent les **gaines** eau, 230 V et signaux : elles entrent par le Pignon technique au-dessus des nids et longent le mur arrière.
-- **Lecteurs RFID** à côté de la porte des poules et de chaque trappe, sous chaque nid.
+- **Lecteurs RFID** :
+  - deux pour la porte des poules, un de chaque côté du passage, au ras du sol : l’ordre de lecture dira si la poule entre ou sort ;
+  - un à côté de chaque trappe, un sous chaque nid.
 - **Gouttière des œufs** devant chaque rangée de nids, descente au bout des nids, sortie par le Pignon technique vers le **point de comptage**.
 - **Câble chauffant des pipettes** le long des deux lignes de pipettes du Préau.
 - **Éclairage d’hiver** en haut de la façade intérieure.
@@ -256,7 +269,8 @@ Pour acheter et découper, pour les paramètres par défaut. [Télécharger la l
   - Les règles sont écrites dans `plans/alektor/chiffrage.py`.
 - **Nettoyage** : tout le débit et la quincaillerie des trois blocs du nettoyage (tapis et bacs de rétention, bacs à fientes et filtre, lavage), avec son sous-total. Ces pièces ne sont comptées que là.
   - Une pièce dont le prix est une estimation en attente de devis (bande, rouleaux, capots, grilles, déflecteurs, collecteur, drain) porte la mention **sur devis** à côté de son montant. Son prix estimé est compté, jamais zéro.
-- **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois. Le sous-total à part permet de retirer ceux qu’on a déjà.
+- **Portes** : une ligne par porte Thyra, achetée entière, au prix et à la date de sa fiche, avec un lien vers sa [liste d’achat](https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces). Puis les pièces propres au poulailler : cadre du passage et ses vis. Les montants de l’ossature qui la portent sont dans le Débit.
+- **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois, quel que soit le nombre de portes pour l’outillage de Thyra. Le sous-total à part permet de retirer ceux qu’on a déjà.
 
 #### D’où viennent les prix
 
@@ -271,6 +285,18 @@ Les prix viennent de **`plans/prix.csv`**, une table tenue à la main et version
 Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main, pas des devis : à remplacer par les prix des fournisseurs avant d’acheter. Le nombre et la longueur des pieux sont à confirmer par le fournisseur selon le sol.
 
 :::
+
+#### Le prix des portes
+
+Le prix d’une porte compte son électronique **câblée à la main**. Thyra propose deux autres façons d’avoir les cartes :
+
+| Électronique | Porte des poules (350 × 450) | Une trappe (400 × 500) | Les trois portes |
+| --- | --- | --- | --- |
+| Câblée à la main (comptée ici) | ≈ 784 € | ≈ 791 € | ≈ 2 365 € |
+| Circuits nus à souder | ≈ 829 € | ≈ 836 € | ≈ 2 500 € |
+| Cartes livrées finies | ≈ 987 € | ≈ 994 € | ≈ 2 976 €, sans la douane (ligne sans prix) |
+
+Le total est un peu surestimé : chaque porte est chiffrée comme si on l’achetait seule, avec ses propres lots, barres et boîtes de vis. Achetés ensemble, ils servent aux trois portes : pour trois portes 400 × 500, Thyra compte ≈ 480 € de moins. Seule celle des poules est dans la liste pour l’instant.
 
 #### Voir une quincaillerie en 3D
 
@@ -298,7 +324,7 @@ Le script écrit, à commiter :
 
 - `docs-site/static/plans/abri-preau.glb` ;
 - `docs-site/static/plans/pieces.csv` ;
-- `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`) ;
+- `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`, et des fiches Thyra pour les portes) ;
 - `docs-site/static/plans/reservations.csv` ;
 - le catalogue de quincaillerie `docs-site/static/plans/catalogue.glb` et son résumé `docs-site/static/plans/catalogue.csv` ;
 - les [plans PDF](plans-a3) et leur aperçu SVG ;

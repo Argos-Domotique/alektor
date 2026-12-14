@@ -7,7 +7,7 @@ import pytest
 
 from alektor import catalogue
 from alektor import quincaillerie
-from alektor.chiffrage import (NETTOYAGE, QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer, csv_chiffrage,
+from alektor.chiffrage import (NETTOYAGE, PORTES, QUINCAILLERIE, REGLES_QUINCAILLERIE, chiffrer, csv_chiffrage,
                                unite_accordee)
 from alektor.modele import construire
 from alektor.prix import table_versionnee
@@ -48,12 +48,12 @@ def binaire(octets):
 @pytest.fixture(scope="module")
 def chiffree(chiffrage):
     """Les lignes de quincaillerie de pieces-chiffrees.csv, par référence :
-    celles de la rubrique Quincaillerie et, dans la rubrique Nettoyage, celles
-    qui n’ont pas de longueur de découpe (le débit en a toujours une)."""
+    celles de la rubrique Quincaillerie et, dans les rubriques Nettoyage et
+    Portes, celles qui n’ont pas de longueur de découpe (le débit en a toujours une)."""
     lignes = defaultdict(list)
     for ligne in csv.DictReader(io.StringIO(csv_chiffrage(chiffrage)), delimiter=";"):
         if ligne["categorie"] == QUINCAILLERIE or (
-                ligne["categorie"] == NETTOYAGE and not ligne["longueur_mm"]):
+                ligne["categorie"] in (NETTOYAGE, PORTES) and not ligne["longueur_mm"]):
             lignes[ligne["reference"]].append(ligne)
     return lignes
 
