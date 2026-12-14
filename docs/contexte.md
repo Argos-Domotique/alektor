@@ -83,7 +83,7 @@ Choix du 14 décembre 2026 (grilling de `choix-portes` après la livraison de `t
 
 - **Porte des poules côté intérieur de l’Abri**, vantail rangé vers la porte de service ; passage remonté de 5 cm, car le cadre Thyra descend 3 cm sous le passage et le caillebotis doit rester amovible. Le Couloir garde ≈ 59 cm devant elle, jusqu’à ≈ 71 cm de haut. **La fenêtre ne bouge pas** (la porte s’arrête sous elle), la Rampe non plus.
 - **Trappes de parc côté Préau**, vantail rangé vers l’Abri, sur un **cadre en ossature 45×95** dans l’épaisseur des lisses. Un panneau plein en contreplaqué est écarté par le propriétaire : le vantail ouvert est derrière du grillage, une plaque reste possible à l’usage.
-- **Copie figée** des pièces visibles de Thyra, tirée d’un commit précis et commitée ici : ni la génération ni la CI ne lisent l’autre dépôt.
+- **Copie figée** des pièces visibles de Thyra, tirée d’un commit précis et commitée ici : ni la génération ni la CI ne lisent l’autre dépôt. Elle est dans `plans/thyra/`, avec la fiche d’intégration (ticket #54) ; `plans/copier_thyra.py` la régénère et refuse une pièce de Thyra qu’il ne connaît pas. Sont écartés l’électronique (capteurs, bouton et LED compris) et ce que le boîtier ou le capot cache, sauf le moteur.
 - **Prix** : une ligne par porte au prix de sa fiche, électronique câblée à la main (≈ 2 365 € les trois), outillage compté une fois.
 - **Deux Réservations RFID par passage**, une de chaque côté : l’ordre de lecture dira le sens.
 - La vue 3D montre les quatre Situations et une animation de deux semaines (portes, tapis, lavage), avec des heures d’exemple. Les poules animées attendent le suivi RFID.

@@ -1,0 +1,438 @@
+{
+  "depot": "https://github.com/Argos-Domotique/thyra",
+  "commit": "0ea56a23886605e8f409c65b2244a47c273b8df1",
+  "course_mm": 442,
+  "pieces": [
+    {
+      "nom": "Montant 1",
+      "groupe": "Cadre",
+      "designation": "Montant",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Tube 40×80×2, 3 trous Ø 7",
+      "longueur_mm": 570,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Montant 2",
+      "groupe": "Cadre",
+      "designation": "Montant",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Tube 40×80×2, 3 trous Ø 7",
+      "longueur_mm": 570,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "U du haut 1",
+      "groupe": "Guidage",
+      "designation": "U du haut",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "U 40×40×3",
+      "longueur_mm": 936,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Couvre-joint 1",
+      "groupe": "Guidage",
+      "designation": "Couvre-joint",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Plat 30×3",
+      "longueur_mm": 936,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Patin PEHD 1",
+      "groupe": "Guidage",
+      "designation": "Patin PEHD",
+      "materiau": "PEHD",
+      "section": "Plat 15×15",
+      "longueur_mm": 936,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Patin PEHD 2",
+      "groupe": "Guidage",
+      "designation": "Patin PEHD",
+      "materiau": "PEHD",
+      "section": "Plat 15×15",
+      "longueur_mm": 936,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Cornière de la fente basse 1",
+      "groupe": "Guidage",
+      "designation": "Cornière de la fente basse",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3",
+      "longueur_mm": 936,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Cornière de la fente basse 2",
+      "groupe": "Guidage",
+      "designation": "Cornière de la fente basse",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3",
+      "longueur_mm": 936,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Équerre du U 1",
+      "groupe": "Guidage",
+      "designation": "Équerre",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3, coupée à 30, une aile à 20",
+      "longueur_mm": 30,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Équerre de la cornière avant 1",
+      "groupe": "Guidage",
+      "designation": "Équerre",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3, coupée à 30",
+      "longueur_mm": 30,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Équerre de la cornière arrière 1",
+      "groupe": "Guidage",
+      "designation": "Équerre",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3, coupée à 30",
+      "longueur_mm": 30,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Équerre du U 2",
+      "groupe": "Guidage",
+      "designation": "Équerre",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3, coupée à 30, une aile à 20",
+      "longueur_mm": 30,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Équerre de la cornière avant 2",
+      "groupe": "Guidage",
+      "designation": "Équerre",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3, coupée à 30",
+      "longueur_mm": 30,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Équerre de la cornière arrière 2",
+      "groupe": "Guidage",
+      "designation": "Équerre",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3, coupée à 30",
+      "longueur_mm": 30,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Vantail 1",
+      "groupe": "Vantail",
+      "designation": "Vantail",
+      "materiau": "Aluminium 5754, tôle",
+      "section": "Tôle aluminium 3 mm, angles R 6",
+      "longueur_mm": 472,
+      "suit_le_vantail": true
+    },
+    {
+      "nom": "Crémaillère 1",
+      "groupe": "Vantail",
+      "designation": "Crémaillère",
+      "materiau": "Polyacétal (POM)",
+      "section": "Crémaillère module 1, 10×10, 150 dents",
+      "longueur_mm": 472,
+      "suit_le_vantail": true
+    },
+    {
+      "nom": "Boudin EPDM 1",
+      "groupe": "Vantail",
+      "designation": "Boudin EPDM",
+      "materiau": "EPDM",
+      "section": "Boudin Ø 12",
+      "longueur_mm": 500,
+      "suit_le_vantail": true
+    },
+    {
+      "nom": "Capot 1",
+      "groupe": "Capot",
+      "designation": "Capot",
+      "materiau": "Aluminium 5754, tôle",
+      "section": "Tôle aluminium 1,5 mm pliée",
+      "longueur_mm": 511,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Cloison arrière 1",
+      "groupe": "Capot",
+      "designation": "Cloison arrière",
+      "materiau": "Aluminium 5754, tôle",
+      "section": "Tôle aluminium 1,5 mm découpée",
+      "longueur_mm": 570,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Équerre de la cloison 1",
+      "groupe": "Capot",
+      "designation": "Équerre",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3, coupée à 30, une aile à 20",
+      "longueur_mm": 30,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Équerre de la cloison 2",
+      "groupe": "Capot",
+      "designation": "Équerre",
+      "materiau": "Aluminium 6060, profilé",
+      "section": "Cornière 30×30×3, coupée à 30",
+      "longueur_mm": 30,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Boîte étanche 1",
+      "groupe": "Boîtier",
+      "designation": "Boîte étanche",
+      "materiau": "Technopolymère gris (boîte Gewiss)",
+      "section": "Gewiss GW 44 208, 254×200×98, IP56",
+      "longueur_mm": 254,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Couvercle 1",
+      "groupe": "Boîtier",
+      "designation": "Couvercle",
+      "materiau": "Technopolymère gris (boîte Gewiss)",
+      "section": "Couvercle GW 44 208",
+      "longueur_mm": 254,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Support du boîtier 1",
+      "groupe": "Boîtier",
+      "designation": "Support du boîtier",
+      "materiau": "Aluminium 5754, tôle",
+      "section": "Équerre pliée 60×60, tôle 3 mm",
+      "longueur_mm": 80,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Presse-étoupe du levier 1",
+      "groupe": "Boîtier",
+      "designation": "Presse-étoupe du levier",
+      "materiau": "Polyamide (presse-étoupe)",
+      "section": "Presse-étoupe M16, IP68, serre 5 à 10 mm",
+      "longueur_mm": 33,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Patte du ressort 1",
+      "groupe": "Boîtier",
+      "designation": "Patte du ressort",
+      "materiau": "Aluminium 5754, tôle",
+      "section": "Patte 48×45,5 pliée à 19,8, tôle aluminium 1,5 mm",
+      "longueur_mm": 65,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Axe du levier 1",
+      "groupe": "Boîtier",
+      "designation": "Axe du levier",
+      "materiau": "Acier inoxydable",
+      "section": "Rond Ø 8",
+      "longueur_mm": 92,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Levier de débrayage 1",
+      "groupe": "Boîtier",
+      "designation": "Levier de débrayage",
+      "materiau": "Aluminium 5754, tôle",
+      "section": "Tôle 3 mm, bouts ronds",
+      "longueur_mm": 101,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Moyeu du levier 1",
+      "groupe": "Boîtier",
+      "designation": "Moyeu",
+      "materiau": "Aluminium 5754, tôle",
+      "section": "Moyeu Pololu 2693, alésage 8, Ø 25,4",
+      "longueur_mm": 9,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Ressort du levier 1",
+      "groupe": "Boîtier",
+      "designation": "Ressort du levier",
+      "materiau": "Acier inoxydable",
+      "section": "Ressort de traction Ø 9, fil 0,8, 25,4 à vide",
+      "longueur_mm": 25,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Presse-étoupe câble 1",
+      "groupe": "Boîtier",
+      "designation": "Presse-étoupe",
+      "materiau": "Polyamide (presse-étoupe)",
+      "section": "Presse-étoupe M16, IP68",
+      "longueur_mm": 20,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Presse-étoupe capteurs 1",
+      "groupe": "Boîtier",
+      "designation": "Presse-étoupe",
+      "materiau": "Polyamide (presse-étoupe)",
+      "section": "Presse-étoupe M16, IP68",
+      "longueur_mm": 20,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Moteur 1",
+      "groupe": "Motorisation",
+      "designation": "Moteur",
+      "materiau": "Acier",
+      "section": "Motoréducteur JGY-370 12 V à vis sans fin, 10 tr/min, codeur à effet Hall",
+      "longueur_mm": 87,
+      "suit_le_vantail": false
+    },
+    {
+      "nom": "Aimant 1",
+      "groupe": "Capteurs",
+      "designation": "Aimant",
+      "materiau": "PBT chargé de verre, noir",
+      "section": "Littelfuse 57140-000, aimant du 59140, 23×14×6",
+      "longueur_mm": 23,
+      "suit_le_vantail": true
+    }
+  ],
+  "fiche": {
+    "format": 1,
+    "prereglage": "400 × 500",
+    "passage": {
+      "largeur_mm": 400,
+      "hauteur_mm": 500
+    },
+    "cote_rangement": "droite",
+    "repere": {
+      "unite": "mm",
+      "x": "le long du passage, vu du côté protégé : x = 0 au bord gauche du passage, croissant vers la droite",
+      "y": "du côté protégé vers le mur : le cadre s’appuie au mur par sa face arrière, en y = 80",
+      "z": "vers le haut : z = 0 au seuil du passage"
+    },
+    "encombrement": {
+      "fermee": {
+        "x_min_mm": -72,
+        "x_max_mm": 944,
+        "y_min_mm": -129.2,
+        "y_max_mm": 80,
+        "z_min_mm": -30,
+        "z_max_mm": 710.2
+      },
+      "ouverte": {
+        "x_min_mm": -72,
+        "x_max_mm": 944,
+        "y_min_mm": -129.2,
+        "y_max_mm": 80,
+        "z_min_mm": -30,
+        "z_max_mm": 710.2
+      }
+    },
+    "cadre": {
+      "longueur_mm": 1016,
+      "appui_mur_y_mm": 80
+    },
+    "trous_fixation": [
+      {
+        "x_mm": -52,
+        "z_mm": 10,
+        "diametre_mm": 7
+      },
+      {
+        "x_mm": -52,
+        "z_mm": 255,
+        "diametre_mm": 7
+      },
+      {
+        "x_mm": -52,
+        "z_mm": 500,
+        "diametre_mm": 7
+      },
+      {
+        "x_mm": 924,
+        "z_mm": 10,
+        "diametre_mm": 7
+      },
+      {
+        "x_mm": 924,
+        "z_mm": 255,
+        "diametre_mm": 7
+      },
+      {
+        "x_mm": 924,
+        "z_mm": 500,
+        "diametre_mm": 7
+      }
+    ],
+    "entree_cable": {
+      "x_mm": 514.8,
+      "y_mm": -59.7,
+      "z_mm": 512.2,
+      "sens": "vers le bas",
+      "presse_etoupe": "M16",
+      "conducteurs": [
+        "12 V",
+        "0 V",
+        "A",
+        "B"
+      ]
+    },
+    "electronique": {
+      "volume_necessaire_mm": {
+        "largeur": 215,
+        "hauteur": 98,
+        "profondeur": 57.1
+      },
+      "interieur_necessaire_mm": {
+        "largeur": 225,
+        "hauteur": 163,
+        "profondeur": 85.9
+      }
+    },
+    "masse_kg": 9.77,
+    "masse_note": "majorée : chaque pièce est comptée pleine dans son enveloppe du modèle (le moteur surtout)",
+    "consommation": {
+      "tension_V": 12,
+      "pic": {
+        "puissance_W": 9.217,
+        "courant_A": 0.768
+      },
+      "mouvement": {
+        "puissance_W": 3.415,
+        "courant_A": 0.285
+      },
+      "veille": {
+        "puissance_W": 1.171,
+        "courant_A": 0.098
+      },
+      "recharge": {
+        "puissance_W": 9.217,
+        "courant_A": 0.768
+      },
+      "premiere_charge_s": 500,
+      "note": "Consommations et données du moteur annoncées par les vendeurs (ordres de grandeur), à mesurer à la version essai-porte. Veille : porte immobile, réserve pleine, Wi-Fi allumé (pire cas). Pic : le plus fort des trois, borné par le courant du chargeur."
+    },
+    "prix": {
+      "total_eur": 790.54,
+      "date_releve": "2026-12-11",
+      "lignes_sans_prix": 0,
+      "lignes_sans_lien": 0,
+      "outillage_eur": 274.45,
+      "perimetre": "pièces du modèle et leur quincaillerie (vis, rivets, chevilles, colle) ; l’électronique (cartes câblées à la main), la réserve et son chargeur compris ; ni l’outillage (chiffré à part), ni le câble du bus"
+    }
+  }
+}
