@@ -19,6 +19,7 @@ Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plan
 - **Étapes de montage** : le curseur sous la vue montre le chantier pas à pas, des pieux aux accès.
 - **Cases** : elles affichent ou masquent chaque groupe de pièces.
 - **Situation des portes** : sous la vue, elle ouvre ou ferme les trois portes.
+- **Animer le poulailler** : le bouton joue deux semaines de vie, jour et nuit, portes, tapis et lavage.
 - **Animer le nettoyage** : le bouton joue le cycle du nettoyage, du tapis au drain.
 
 <Vue3D src="/plans/abri-preau.glb" />
@@ -65,6 +66,30 @@ La vue s’ouvre sur la Nuit. Seul le vantail bouge, avec ce qu’il porte. Les 
 - **Réservations** : la case affiche la place des automatismes futurs, chacun de sa couleur, à toutes les étapes de montage. Les Réservations sont masquées par défaut ; elles n’ont pas d’étape et ne suivent que leur case.
 - **Lavage** : sous sa case, une case par élément (coffret de la nourrice, nourrice, lignes, buses) l’affiche ou le masque seul. **Ouvrir**, sous le coffret de la nourrice, le rend transparent : on voit dedans le réducteur, le manomètre, la purge et les vannes.
 - **Capture d’écran** : télécharge l’image de la vue courante en PNG.
+
+#### L’animation du poulailler
+
+Le bouton **Animer le poulailler** joue deux semaines en boucle, ≈ 4 s par jour (≈ 6 s le jour du lavage).
+
+- **Le matin**, le jour se lève, la porte des poules et celle du Parc de la semaine s’ouvrent, puis le tapis avance.
+- **Le mercredi**, le lavage passe, pendant que les poules sont dehors.
+- **Le soir**, la nuit tombe et toutes les portes se ferment.
+- **Semaine paire**, le Parc A est ouvert ; **semaine impaire**, le Parc B.
+
+Sous la vue :
+
+- une phrase dit la semaine, le jour, l’heure et ce qui se passe ;
+- **Lecture / pause**, la **vitesse** et le **curseur des jours**, qui mène au lever du jour choisi ;
+- **Confinement** : les deux Parcs restent fermés, la porte des poules s’ouvre toujours ;
+- **Arrêter** rend la vue d’avant, avec la Situation des portes choisie.
+
+Murs, bardage, toit et caillebotis sont transparents ; les mouvements du nettoyage sont ceux de l’animation ci-dessous, en version courte.
+
+:::note
+
+C’est une illustration avec des heures d’exemple (lever à 8 h, coucher à 20 h), pas le programme du boîtier.
+
+:::
 
 #### L’animation du nettoyage
 

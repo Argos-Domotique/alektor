@@ -7,6 +7,8 @@
  * s’allument, les autres pièces du nettoyage s’estompent (le chemin de l’eau
  * sous la console se voit à travers les bacs), et les fientes et
  * les gouttes prennent leur place. L’arrêt rend la vue d’avant.
+ *
+ * « Animer le poulailler » (animationPoulailler) s’en sert aussi, avec son cadrage.
  */
 import type {Material, Mesh, Object3D} from 'three';
 
@@ -30,9 +32,14 @@ const OPACITE = 0.12;
 const OPACITE_ESTOMPEE = 0.3;
 const RAYON: Record<'fientes' | 'eau', number> = {fientes: 0.035, eau: 0.025};
 
+/** Ce que la caméra cadre au départ, et d’où. */
+export type Cadrage = {objets: Object3D[]; direction: [number, number, number]; recul: number};
+
 export type AnimationNettoyage = {
-  demarrer: () => void;
-  afficher: (instant: Instant) => void;
+  /** Sans cadrage, le pignon technique. */
+  demarrer: (cadrage?: Cadrage) => void;
+  /** Sans pièce active, les pièces du nettoyage gardent leur aspect. */
+  afficher: (instant: Pick<Instant, 'piecesActives' | 'mobiles'>) => void;
   arreter: () => void;
   liberer: () => void;
 };
@@ -129,7 +136,9 @@ export function preparerAnimation(
   };
   const origine = (m: Mesh) => (materiaux.get(m) ?? m.material) as Material;
 
-  const demarrer = () => {
+  const demarrer = (
+    cadrage: Cadrage = {objets: blocs, direction: DEPUIS_LE_PIGNON, recul: RECUL},
+  ) => {
     vueAvant = {
       position: camera.position.toArray(),
       cible: controles.target.toArray(),
@@ -151,10 +160,11 @@ export function preparerAnimation(
     for (const nom of GROUPES_TRANSPARENTS) voiler(nom, transparents, rendreTransparent);
     voiler(GROUPE_CONSOLE, estompes, estomper);
     scene.add(mobiles);
-    if (blocs.length > 0) cadrer(vue, blocs, DEPUIS_LE_PIGNON, RECUL);
+    const {objets, direction, recul} = cadrage;
+    if (objets.length > 0) cadrer(vue, objets, direction, recul);
   };
 
-  const afficher = (instant: Instant) => {
+  const afficher: AnimationNettoyage['afficher'] = (instant) => {
     const actives = new Set(instant.piecesActives);
     // Seulement quand la phase (ou la semaine) change.
     if (!allumees || allumees.size !== actives.size || Array.from(actives).some((n) => !allumees?.has(n))) {
@@ -162,8 +172,10 @@ export function preparerAnimation(
         for (const m of maillages) {
           if (Array.isArray(m.material)) continue;
           const actif = actives.has(nom);
-          changerMateriau(m, actif ? copie(allumes, origine(m), allumer) : copie(estompes, origine(m), estomper));
-          m.castShadow = actif;
+          const propre = origine(m);
+          if (actives.size === 0) changerMateriau(m, propre);
+          else changerMateriau(m, actif ? copie(allumes, propre, allumer) : copie(estompes, propre, estomper));
+          m.castShadow = actif || actives.size === 0;
         }
       }
       allumees = actives;

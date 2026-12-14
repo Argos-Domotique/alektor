@@ -36,15 +36,23 @@ export function portesDeLaScene(userData: Record<string, unknown>): Portes | nul
   return vantaux.length > 0 && situations.length > 0 ? {vantaux, situations} : null;
 }
 
-/** Le déplacement de chaque pièce de vantail dans la Situation, par nom de
- *  pièce : sa course si sa porte est ouverte, nul sinon. */
-export function deplacements(portes: Portes, situation: Situation): Map<string, Vecteur> {
+/** Le déplacement de chaque pièce de vantail, par nom de pièce : la part de sa
+ *  course que dit l’ouverture de sa porte, de 0 (fermée) à 1 (ouverte). */
+export function deplacementsPartiels(
+  portes: Portes,
+  ouverture: (porte: string) => number,
+): Map<string, Vecteur> {
   return new Map(
-    portes.vantaux.flatMap(({porte, course, pieces}) => {
-      const place: Vecteur = situation.ouvertes.includes(porte) ? course : [0, 0, 0];
-      return pieces.map((nom): [string, Vecteur] => [nom, place]);
+    portes.vantaux.flatMap(({porte, course: [x, y, z], pieces}) => {
+      const u = ouverture(porte);
+      return pieces.map((nom): [string, Vecteur] => [nom, [x * u, y * u, z * u]]);
     }),
   );
+}
+
+/** Le déplacement de chaque pièce de vantail dans la Situation. */
+export function deplacements(portes: Portes, {ouvertes}: Situation): Map<string, Vecteur> {
+  return deplacementsPartiels(portes, (porte) => (ouvertes.includes(porte) ? 1 : 0));
 }
 
 /** « Ouvertes : porte des poules, trappe vers le Parc A. Toute autre porte est fermée. » */

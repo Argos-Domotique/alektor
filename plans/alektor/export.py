@@ -27,6 +27,7 @@ from alektor.modele import Modele
 from alektor.piece import Fixation, Piece, depuis_forme
 from alektor.scenario import scenario
 from alektor.situations import situations
+from alektor.vie_poulailler import vie_poulailler
 
 # Écart de corde de la triangulation (mm) : assez fin pour des tubes ronds.
 TOLERANCE_MAILLAGE = 1.0
@@ -355,7 +356,8 @@ def glb(modele: Modele) -> bytes:
     enfant par pièce (ou, pour un groupe en éléments, par élément, ses pièces
     dessous), nommés pour être affichés ou masqués, chaque pièce avec
     ses données dans ses extras, la scène les étapes de montage, le
-    scénario du nettoyage et les Situations des portes dans les siennes. Les pièces identiques partagent un même
+    scénario du nettoyage, les Situations des portes et le scénario du
+    poulailler dans les siennes. Les pièces identiques partagent un même
     maillage, placé par la translation du nœud. Un matériau 3D par matériau
     réel (et par Réservation) ; grillage, filet et grilles portent une texture
     de maille embarquée. Le Lavage y a sa quincaillerie en plus de ses pièces."""
@@ -444,7 +446,8 @@ def glb(modele: Modele) -> bytes:
         "scenes": [{"name": "Alektor", "nodes": racines,
                     "extras": {"etapes": par_etape(modele),
                                "nettoyage": scenario(modele),
-                               "portes": situations(modele)}}],
+                               "portes": situations(modele),
+                               "poulailler": vie_poulailler()}}],
         "nodes": noeuds,
         "meshes": maillages,
         "materials": materiaux,

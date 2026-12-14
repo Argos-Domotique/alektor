@@ -90,6 +90,7 @@ Choix du 14 décembre 2026 (grilling de `choix-portes` après la livraison de `t
 - **Deux Réservations RFID par passage**, une de chaque côté, au ras du sol, du côté où la porte se ferme : l’ordre de lecture dira le sens. Celle d’une trappe côté Parc est posée sur la jupe anti-renard.
 - **Situations dans la vue 3D** (ticket #57) : `plans/alektor/situations.py` écrit dans les extras de la scène du `.glb` (clé `portes`) ce que chaque Situation ouvre, et la course de chaque vantail, lue dans la copie figée ; un test les compare au tableau ci-dessus. Le modèle reste dessiné fermé (la Nuit) : la vue déplace les pièces du vantail, rien d’autre.
 - La vue 3D montre les quatre Situations et une animation de deux semaines (portes, tapis, lavage), avec des heures d’exemple. Les poules animées attendent le suivi RFID.
+- **Scénario du poulailler** (ticket #58) : `plans/alektor/vie_poulailler.py` l’écrit dans les extras de la scène (clé `poulailler`) : 14 jours de minuit à minuit, en moments (heures, durée à l’écran, lumière, Situation, phrase, et leur version en confinement), qui renvoient aux phases du scénario du nettoyage par leur numéro. Lever 8 h, coucher 20 h ; **le soir se joue de 19 h 30 à 20 h**, pour que les vantaux aient fini de glisser au coucher : aucune porte n’est ouverte la nuit, même un instant. Lavage le mercredi (jour d’exemple), ≈ 6 s ce jour-là au lieu de 4, sinon il serait illisible. Côté site, le temps vit dans `viePoulailler.ts`, sans three.js ; le dessin (`animationPoulailler.ts`) reprend celui du nettoyage.
 
 ## Le nettoyage
 
