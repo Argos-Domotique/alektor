@@ -4,9 +4,10 @@ alektor.dessin).
 Pour construire : vue d’ensemble, élévations (ossature de l’Abri, charpente du
 Préau), plan du châssis et des pieux, détails (Rampe, palier et escalier de
 service, console du Pignon technique), détail du plénum et de la console (le
-Nettoyage, avec sa nomenclature repérée sur les vues). Pour la déclaration préalable : plan de
-masse générique (DP2), coupe cotée avec le terrain naturel, la PHE et la marge
-de 30 cm (DP3), façades et toitures (DP4).
+Nettoyage, avec sa nomenclature repérée sur les vues), pose des portes (supports,
+trous de fixation, entrée du câble, place dans le Couloir). Pour la déclaration
+préalable : plan de masse générique (DP2), coupe cotée avec le terrain naturel,
+la PHE et la marge de 30 cm (DP3), façades et toitures (DP4).
 
 Le plan de masse est générique : le projet seul, sans parcelle ni orientation.
 Le plan de situation (DP1) et le plan de masse sur la parcelle réelle se font
@@ -24,9 +25,9 @@ from dataclasses import dataclass
 import FreeCAD
 import Part
 
-from alektor import nettoyage, pignon, quincaillerie, reservations
+from alektor import abri, nettoyage, pignon, portes, quincaillerie, reservations
 from alektor.abri import (
-    BARDAGE, DOUBLAGE, LISSES_APPUI, OSSATURE, PLANCHER, PLENUM, TOIT,
+    BARDAGE, COULOIR, DOUBLAGE, LISSES_APPUI, OSSATURE, PLANCHER, PLENUM, TOIT,
 )
 from alektor.acces import GROUPE as GROUPE_ACCES
 from alektor.chassis import GROUPE_CHASSIS, GROUPE_PIEUX
@@ -628,6 +629,202 @@ def _nomenclature(planche: Planche, reperes: list[tuple[int, str]]) -> None:
                             ("Rep.", "Désignation"), lignes, largeurs, taille=1.8)
 
 
+# --- 06 Pose des portes ------------------------------------------------------
+
+ECHELLE_SUPPORT, ECHELLE_POSEE = 10, 20
+AUTOUR = 40  # ce que la vue du support garde autour de la porte
+CADRE_TRAPPE = ("Montant du cadre de trappe", "Traverse du cadre de trappe")
+
+
+class _PorteVue:
+    """Une porte Thyra vue de face, du Côté protégé : ses cotes à l’écran (u
+    vers la droite, v l’altitude), lues sur le modèle."""
+
+    def __init__(self, porte: portes.PortePosee):
+        self.porte = porte
+        self.trous = porte.trous_fixation()
+        self.direction = tuple(-self.trous[0].sens)
+        self._axe = V(*_u(self.direction))
+        fiche = porte.porte.fiche["passage"]
+        # Le passage : son bord gauche au seuil est l’origine de la pose.
+        self.u0 = self.u(porte.pose.bord_gauche)
+        self.u1 = self.u0 + fiche["largeur_mm"]
+        self.v0 = porte.pose.bord_gauche.z
+        self.v1 = self.v0 + fiche["hauteur_mm"]
+        self.place = porte.encombrement()
+        self.cable = porte.porte.entree_cable(porte.pose)
+
+    def u(self, point) -> float:
+        return point.dot(self._axe)
+
+    def bornes(self, boite) -> tuple[float, float]:
+        """Les bords gauche et droit d’une boîte, à l’écran."""
+        return tuple(sorted(self.u(V(x, y, 0)) for x, y in
+                            ((boite.XMin, boite.YMin), (boite.XMax, boite.YMax))))
+
+    @property
+    def us_trous(self) -> list[float]:
+        return sorted({round(self.u(t.centre), 1) for t in self.trous})
+
+    @property
+    def vs_trous(self) -> list[float]:
+        return sorted({round(t.centre.z, 1) for t in self.trous})
+
+    def bord_rangement(self) -> float:
+        """Le bord du passage du côté où le vantail se range."""
+        return self.u1 if self.porte.pose.rangement == portes.DROITE else self.u0
+
+    def marquer_trous(self, r: Repere) -> None:
+        for trou in self.trous:
+            x, y = r.p(self.u(trou.centre), trou.centre.z)
+            for dx, dy in ((2, 0), (0, 2)):
+                r.page.trait([(x - dx, y - dy), (x + dx, y + dy)], epaisseur=0.25)
+
+    def marquer_passage(self, r: Repere) -> None:
+        r.ligne([(self.u0, self.v0), (self.u1, self.v0), (self.u1, self.v1),
+                 (self.u0, self.v1), (self.u0, self.v0)], tirets=(2, 1), epaisseur=0.25)
+
+    def marquer_cable(self, r: Repere) -> None:
+        x, y = r.p(self.u(self.cable), self.cable.z)
+        r.page.plein([(x, y), (x - 1, y - 1.8), (x + 1, y - 1.8)])
+
+
+def _support(planche: Planche, case: Case, vue: _PorteVue,
+             gardees: list[Part.Shape], origine: float, marges) -> Repere:
+    """Le bois qui porte une porte, vu de face : en haut les trous depuis le
+    passage ; à droite leur hauteur depuis `origine` (le Sol ou le terrain)."""
+    r = planche.placer(projeter(gardees, vue.direction), case, marges=marges,
+                       echelle=ECHELLE_SUPPORT)
+    vue.marquer_trous(r)
+    r.horizontale(origine, tirets=None, epaisseur=0.35, deborde=2)
+    r.chaine([*vue.us_trous, vue.u0, vue.u1], r.v1, 4.5)
+    r.chaine([origine, *vue.vs_trous], r.u1, 6, verticale=True)
+    return r
+
+
+def _posee(planche: Planche, case: Case, vue: _PorteVue, origine: float, marges,
+           echelle: int) -> Repere:
+    """Une porte posée, vue de face, fermée : sa place et l’entrée du câble."""
+    r = planche.placer(projeter(formes(vue.porte.pieces()), vue.direction), case,
+                       marges=marges, echelle=echelle)
+    vue.marquer_passage(r)
+    vue.marquer_cable(r)
+    r.horizontale(origine, tirets=None, epaisseur=0.35, deborde=2)
+    place, (a, b) = vue.place, vue.bornes(vue.place)
+    cable = vue.u(vue.cable)
+    r.cote((vue.bord_rangement(), place.ZMax), (cable, place.ZMax), 4)
+    r.cote((a, origine), (b, origine), -5)
+    r.cote((a, origine), (a, place.ZMin), -5, f"{place.ZMin - origine:.0f} : dessous")
+    r.cote((a, place.ZMin), (a, place.ZMax), -5)
+    r.cote((b, origine), (b, vue.cable.z), 6, f"{vue.cable.z - origine:.0f} : câble")
+    r.cote((b, origine), (b, place.ZMax), 13)
+    return r
+
+
+def _place_dans_le_couloir(planche: Planche, case: Case, c: Contexte,
+                           vue: _PorteVue, yi: float) -> None:
+    """Le plan : la façade coupée à mi-hauteur du passage, la porte vue de
+    dessus, et ce qu’elle laisse du Couloir."""
+    place = vue.place
+    mur = _garder(c.groupes(*MURS) + [x for x in c.modele.groupe(portes.GROUPE)
+                                      if x.designation == "Cadre de porte des poules"],
+                  _boite(xmax=place.XMax + 150, ymax=yi, zmin=c.sol))
+    gardees, sections = _couper_gardees(mur, (0, 0, 1), (vue.v0 + vue.v1) / 2)
+    fond = yi + COULOIR
+    r = planche.placer(
+        projeter([f for _, f in gardees] + formes(vue.porte.pieces()), DESSUS, sections),
+        case, marges=(6, 19, 24, (fond - place.YMax) / ECHELLE_POSEE + 4),
+        echelle=ECHELLE_POSEE)
+    r.ligne([(r.u0, fond), (r.u1, fond)], tirets=(4, 1.5), epaisseur=0.25)
+    x0, x1 = sorted((-vue.u0, -vue.u1))  # vu de l’intérieur, u va vers les x décroissants
+    r.chaine([0, x0, x1], r.v0, -5)
+    r.cote((r.u1, yi), (r.u1, place.YMax), 6, f"{place.YMax - yi:.0f} : porte")
+    r.cote((r.u1, place.YMax), (r.u1, fond), 6, f"{fond - place.YMax:.0f} : passage libre")
+    r.cote((r.u1, yi), (r.u1, fond), 13, f"{COULOIR:.0f} : Couloir")
+    r.titre("Porte des poules — place dans le Couloir",
+            f"1:{r.echelle}, vue de dessus ; depuis l’angle de l’ossature, côté Pignon technique",
+            ecart=11)
+
+
+def _pose_des_portes(c: Contexte) -> Planche:
+    planche = c.planche("06-pose-des-portes.pdf")
+    zone = planche.zone()
+    milieu, droite = zone.x0 + 268, zone.x1
+    y = zone.y1 - 108
+    haut = Case(zone.x0, y, milieu, zone.y1).grille(1, 2)[0]
+    bas = Case(zone.x0, zone.y0, milieu, y).grille(1, 2)[0]
+    poules, *trappes = [_PorteVue(x) for x in c.modele.portes]
+    place = poules.place
+    imp = abri.Implantation(c.p)
+    sol = imp.sol
+
+    # La porte des poules : les bois de la façade qui la portent, sans le
+    # doublage, puis la porte posée contre lui.
+    (baie,) = [x for x in imp.baies_facade() if x.genre == "porte_poules"]
+    x0, x1 = place.XMin - AUTOUR, place.XMax + AUTOUR
+    debout = ("Montant", "Potelet")
+    # Un bois debout à cheval sur le bord de la vue n’y serait qu’un trait.
+    ossature = [x for x in c.groupes(OSSATURE) if x.designation not in debout
+                or x0 < x.forme.BoundBox.Center.x < x1]
+    gardees = _garder(
+        ossature + [x for x in c.modele.groupe(portes.GROUPE)
+                    if x.designation == "Cadre de porte des poules"],
+        _boite(xmin=x0, xmax=x1, ymax=imp.yi0, zmin=sol - 60, zmax=place.ZMax + 10))
+    gardees = [(x, f) for x, f in gardees if f.BoundBox.YMax <= imp.yi0 + 1]
+    # Ceux qui montent d’un bout à l’autre des trous.
+    montants = [x for x, _ in gardees if x.designation in debout
+                and x.forme.BoundBox.ZMin < poules.vs_trous[0]
+                and x.forme.BoundBox.ZMax > poules.vs_trous[-1]]
+    r = _support(planche, haut[0], poules, [f for _, f in gardees], sol, (26, 19, 8, 9))
+    r.chaine([poules.u(x.forme.BoundBox.Center) for x in montants], r.v0, -5)
+    r.cote((r.u0, baie.z0), (r.u0, baie.z1), -5, f"{baie.z1 - baie.z0:.0f} : baie")
+    r.cote((r.u0, sol), (r.u0, poules.v0), -13, f"{poules.v0 - sol:.0f} : seuil")
+    r.cote((r.u0, poules.v0), (r.u0, poules.v1), -13)
+    r.titre("Porte des poules — support",
+            f"1:{r.echelle}, vu de l’intérieur, sans le doublage ; axes des montants ; hauteurs "
+            f"depuis le Sol ({niveau(sol)})", ecart=12)
+    r = _posee(planche, haut[1], poules, sol, (18, 17, 16, 8), ECHELLE_SUPPORT)
+    r.titre("Porte des poules — posée",
+            f"1:{r.echelle}, vue de l’intérieur ; hauteurs depuis le Sol", ecart=12)
+
+    # Les trappes : leur cadre en bois, puis la porte posée.
+    colonne = Case(milieu, zone.y0, droite, zone.y1)
+    cases = colonne.grille(3, 1)
+    _place_dans_le_couloir(planche, cases[0][0], c, poules, imp.yi0)
+    for vue, case, (petite,) in zip(trappes, bas, cases[1:]):
+        nom = vue.porte.nom
+        parc = nom.removeprefix("Trappe ")
+        bois = [x for x in c.modele.groupe(portes.GROUPE)
+                if x.designation in CADRE_TRAPPE and parc in x.nom]
+        montants = [x for x in bois if x.designation == CADRE_TRAPPE[0]]
+        r = _support(planche, case, vue, formes(bois), 0, (16, 12, 8, 14))
+        r.chaine([u for x in montants for u in vue.bornes(x.forme.BoundBox)], r.v1, 10)
+        r.cote((r.u0, 0), (r.u0, vue.v0), -5, f"{vue.v0:.0f} : seuil")
+        r.cote((r.u0, vue.v0), (r.u0, vue.v1), -5)
+        r.cote((r.u0, r.v0), (r.u0, r.v1), -12, f"{r.v1 - r.v0:.0f} : montants")
+        r.titre(f"{nom} — cadre", f"1:{r.echelle}, vu du Préau ; hauteurs depuis le terrain",
+                ecart=7)
+        r = _posee(planche, petite, vue, 0, (18, 20, 16, 8), ECHELLE_POSEE)
+        r.titre(f"{nom} — posée", f"1:{r.echelle}, vue du Préau, où elle dépasse de "
+                f"{vue.place.XLength:.0f} mm", ecart=15)
+
+    pied = min(x.forme.BoundBox.ZMin for x in montants)
+    planche.notes(planche.bandeau(), [
+        "Croix : trous de fixation, six tire-fonds fournis avec chaque porte. "
+        "Triangle : entrée du câble du bus, par-dessous (presse-étoupe M16). "
+        "Tirets : passage, derrière le vantail fermé. Trait fort : Sol de l’Abri ou terrain.",
+        "Porte des poules : un montant ou un potelet 45×95 derrière chaque trou ; baie de "
+        f"{baie.u1 - baie.u0:.0f} × {baie.z1 - baie.z0:.0f} mm dans l’ossature, son bas à "
+        f"{baie.z0 - sol:.0f} mm du Sol. La porte s’appuie sur le doublage et sur le cadre "
+        "de la baie ; le caillebotis reste amovible sous elle.",
+        f"Trappes : cadre en 45×95 classe 4 posé à plat, dans l’épaisseur des lisses ; son "
+        f"pied est à {pied:.0f} mm du terrain, son haut sous la lisse du milieu. Le "
+        "grillage s’agrafe dessus, côté Parc.",
+        "Cotes de la porte : fiches d’intégration de Thyra, copiées dans plans/thyra/.",
+    ], titre="Pose des portes")
+    return planche
+
+
 # --- DP2 Plan de masse -------------------------------------------------------
 
 
@@ -793,6 +990,7 @@ PLANCHES = {
     "03-chassis-et-pieux.pdf": ("Châssis et pieux", "03"),
     "04-details.pdf": ("Détails", "04"),
     "05-plenum-et-console.pdf": ("Détail du plénum et de la console", "05"),
+    "06-pose-des-portes.pdf": ("Pose des portes", "06"),
     "dp2-plan-de-masse.pdf": ("Plan de masse générique", "DP2"),
     "dp3-coupe.pdf": ("Coupe A–A", "DP3"),
     "dp4-facades.pdf": ("Façades et toitures", "DP4"),
@@ -804,6 +1002,7 @@ _CONSTRUCTEURS = {
     "03-chassis-et-pieux.pdf": _chassis_et_pieux,
     "04-details.pdf": _details,
     "05-plenum-et-console.pdf": _detail_nettoyage,
+    "06-pose-des-portes.pdf": _pose_des_portes,
     "dp2-plan-de-masse.pdf": _plan_de_masse,
     "dp3-coupe.pdf": _coupe,
     "dp4-facades.pdf": _facades,

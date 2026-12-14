@@ -14,6 +14,7 @@ NOMS = [
     "03-chassis-et-pieux.pdf",
     "04-details.pdf",
     "05-plenum-et-console.pdf",
+    "06-pose-des-portes.pdf",
     "dp2-plan-de-masse.pdf",
     "dp3-coupe.pdf",
     "dp4-facades.pdf",
@@ -36,7 +37,7 @@ def coupe_haute():
     return planches(construire(Parametres(hauteur_plancher=1.80)), ["dp3-coupe.pdf"])
 
 
-def test_huit_planches_a3_paysage(pdf):
+def test_neuf_planches_a3_paysage(pdf):
     assert list(pdf) == NOMS == list(PLANCHES)
     for octets in pdf.values():
         verifier_structure(octets)
