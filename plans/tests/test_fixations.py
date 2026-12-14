@@ -1,5 +1,5 @@
 """Où va chaque vis, boulon et écrou du Tapis et des bacs de rétention (ticket
-#50), des Bacs à fientes et du filtre (ticket #51), du Lavage (ticket #52) : un
+#50), des Bacs à fientes et du filtre (ticket #51), du Lavage (ticket #52), de la pose des portes (ticket #60) : un
 emplacement chacun, calculé depuis le modèle, autant que la liste chiffrée en compte, et aucun qui touche ce qu’il ne doit pas toucher."""
 
 import math
@@ -9,7 +9,7 @@ import FreeCAD
 import Part
 import pytest
 
-from alektor import fixations, nettoyage
+from alektor import fixations, nettoyage, portes
 from alektor.chiffrage import chiffrer
 from alektor.modele import construire
 from alektor.prix import table_versionnee
@@ -47,7 +47,8 @@ def lavage(modele):
 
 @pytest.mark.parametrize("groupe, placer", [(nettoyage.GROUPE_TAPIS, fixations.tapis),
                                             (nettoyage.GROUPE_BACS, fixations.bacs),
-                                            (nettoyage.GROUPE_LAVAGE, fixations.lavage)])
+                                            (nettoyage.GROUPE_LAVAGE, fixations.lavage),
+                                            (portes.GROUPE, fixations.portes)])
 def test_chaque_fixation_chiffree_a_son_emplacement(modele, groupe, placer):
     places = Counter(e.reference for lot in placer(modele).values() for e in lot
                      if e.reference not in fixations.FOURNIES)
@@ -307,3 +308,59 @@ def test_un_collier_tient_chaque_tube_entre_deux_raccords(modele, lavage):
         siens = [e for lot in lavage.values() for e in lot if e.reference == "COLLIER-PE-25" and e.sur == p.nom]
         visible = p.longueur_mm - 2 * nettoyage.EMBOITEMENT
         assert len(siens) >= visible / nettoyage.COLLIER_PAS or visible < nettoyage.COLLIER_MINIMUM, p.nom
+
+
+# --- Les portes (ticket #60) -----------------------------------------------------------------
+
+TIRE_FOND = (6, 120)  # fourni avec la porte Thyra
+
+
+@pytest.fixture(scope="module")
+def pose(modele):
+    return fixations.portes(modele)
+
+
+def _prise(corps, diametre, pieces):
+    """La longueur de vis (mm) prise dans ces pièces."""
+    return sum(corps.common(p.forme).Volume for p in pieces) / (math.pi * (diametre / 2) ** 2)
+
+
+def _bois(modele):
+    return [p for p in modele.groupe("Ossature") + modele.groupe(portes.GROUPE) + modele.groupe("Clôture du préau")
+            if not p.kit]
+
+
+def test_chaque_vis_des_cadres_prend_dans_le_bois_qu_elle_tient(modele, pose):
+    """Au moins 30 mm dans la pièce suivante, et la pointe ne ressort nulle part."""
+    bois = _bois(modele)
+    vis = [e for lot in pose.values() for e in lot if e.reference in LONGUEURS]
+    assert len(vis) == 16 + 44
+    for e in vis:
+        corps, (diametre, longueur) = _corps(e), LONGUEURS[e.reference]
+        proches = [p for p in bois if p.forme.BoundBox.intersect(corps.BoundBox)]
+        dans = [p for p in proches if p.nom == e.sur]
+        suivantes = [p for p in proches if p.nom != e.sur]
+        if e in pose["angles du cadre"]:  # le cadre est une seule pièce du modèle
+            assert _prise(corps, diametre, dans) == pytest.approx(longueur, abs=0.5), e
+            continue
+        assert _prise(corps, diametre, suivantes) >= 30, (e.sur, e.point)
+        pointe = V(*e.point) + V(*e.sens) * longueur
+        assert any(p.forme.isInside(pointe, 0.1, True) for p in suivantes), (e.sur, e.point)
+
+
+def test_les_tire_fonds_prennent_30_mm_dans_le_bois(modele, pose):
+    bois = _bois(modele)
+    tire_fonds = [e for lot in pose.values() for e in lot if e.reference == fixations.TIRE_FOND]
+    assert len(tire_fonds) == 6 * len(modele.portes)
+    for e in tire_fonds:
+        corps = Part.makeCylinder(3, TIRE_FOND[1], V(*e.point), V(*e.sens))
+        assert _prise(corps, 6, [p for p in bois if p.forme.BoundBox.intersect(corps.BoundBox)]) >= 29.5, e
+
+
+def test_aucune_vis_des_portes_n_en_touche_une_autre(pose):
+    corps = [(e, Part.makeCylinder(3, TIRE_FOND[1], V(*e.point), V(*e.sens))
+              if e.reference == fixations.TIRE_FOND else _corps(e)) for lot in pose.values() for e in lot]
+    for i, (e, a) in enumerate(corps):
+        for f, b in corps[i + 1:]:
+            if a.BoundBox.intersect(b.BoundBox):
+                assert a.distToShape(b)[0] > 1.5, (e, f)

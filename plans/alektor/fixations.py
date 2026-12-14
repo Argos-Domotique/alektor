@@ -1,6 +1,6 @@
 """Où va chaque fixation du Tapis et des bacs de rétention (`tapis`, ticket #50),
 des Bacs à fientes et du filtre (`bacs`, ticket #51), du Lavage (`lavage`, ticket
-#52) : un emplacement par vis, boulon, écrou, rondelle, équerre, charnière, ressort,
+#52), et de la pose des portes (`portes`, ticket #60) : un emplacement par vis, boulon, écrou, rondelle, équerre, charnière, ressort,
 raccord, collier…, calculé depuis
 les cotes du modèle (alektor/nettoyage.py).
 
@@ -45,7 +45,10 @@ PATTE_CAPOT, VIS_CAPOT = "patte du capot", "vis du capot"
 VIS_COLLECTEUR = "vis du collecteur"
 CROCHET_GRILLE, PATTE_GRILLE = "crochet de la grille", "patte de la grille"
 BOULON_GRILLE = "boulon de la grille"
-FOURNIES = frozenset({PATTE_CAPOT, VIS_CAPOT, VIS_COLLECTEUR, CROCHET_GRILLE, PATTE_GRILLE, BOULON_GRILLE})
+# Livré avec chaque porte Thyra, sa rondelle avec lui.
+TIRE_FOND = "tire-fond"
+FOURNIES = frozenset({PATTE_CAPOT, VIS_CAPOT, VIS_COLLECTEUR, CROCHET_GRILLE, PATTE_GRILLE, BOULON_GRILLE,
+                      TIRE_FOND})
 # Ce qui s’applique sans avoir de place à soi : ni dessiné ni compté ici.
 CONSOMMABLES = frozenset({"RUBAN-PTFE", "COLLE-PVC-RIGIDE"})
 ECROU_M10 = (17, 8)  # sur plats, hauteur
@@ -678,3 +681,61 @@ def _supports(poser, bloc) -> None:
         for dz in (-demi, demi):
             poser("équerres des supports", M4, (b.XMax - du_mur, b.YMax, z + dz), VERS_FACADE, p.nom)
             poser("équerres des supports", ECROU_M4, (b.XMax - du_mur, b.YMin - ep, z + dz), VERS_ARRIERE, p.nom)
+
+
+# --- Les portes (ticket #60) -----------------------------------------------------------------
+
+CADRE_POULES = "Cadre de porte des poules façade 1"
+VIS_CADRE, VIS_TRAPPE = "VIS-INOX-5x60", "VIS-INOX-6x100"
+ANGLE_RETRAIT = 30  # d’une vis d’angle au bord du cadre
+COTE_RETRAIT = 100  # d’une vis de côté au coin du passage
+BIAIS_RETRAIT = 35  # d’une vis en biais au bout de la traverse, ou à la tête du montant
+BIAIS_PERCAGE = 90  # la longueur de l’avant-trou d’une vis en biais de 100
+BIAIS_ECART = 10  # de l’axe du bois : deux vis qui se croisent ne se touchent pas
+TIRE_FOND_LONG = 120
+PROFIL_PORTE = 80  # l’épaisseur du montant alu que traverse un tire-fond
+_BIAIS = math.sqrt(0.5)  # à 45°
+
+
+def portes(modele: Modele) -> dict[str, tuple[Emplacement, ...]]:
+    """Les emplacements de la pose des portes, par lot : les vis de leurs cadres en
+    bois, et les tire-fonds livrés avec chaque porte."""
+    lots, poser = _collecte({x.nom for x in modele.pieces})
+    _cadre_des_poules(poser, modele)
+    for p in modele.pieces:
+        b = p.forme.BoundBox
+        x = b.Center.x
+        if p.designation == "Traverse du cadre de trappe":
+            for y, vers in ((b.YMin + BIAIS_RETRAIT, -1), (b.YMax - BIAIS_RETRAIT, 1)):
+                for z, descend, ecart in ((b.ZMax, -1, BIAIS_ECART), (b.ZMin, 1, -BIAIS_ECART)):
+                    poser("traverses des trappes", VIS_TRAPPE, (x + ecart, y, z),
+                          (0, vers * _BIAIS, descend * _BIAIS), p.nom)
+        elif p.designation == "Montant du cadre de trappe":
+            for y, vers, ecart in ((b.YMin, 1, BIAIS_ECART), (b.YMax, -1, -BIAIS_ECART)):
+                poser("têtes des montants", VIS_TRAPPE, (x + ecart, y, b.ZMax - BIAIS_RETRAIT),
+                      (0, vers * _BIAIS, _BIAIS), p.nom)
+    for porte in modele.portes:
+        lot = "tire-fonds de la porte des poules" if porte is modele.portes[0] else "tire-fonds des trappes"
+        for trou in porte.trous_fixation():
+            tete = trou.centre - trou.sens * PROFIL_PORTE
+            montant = min((p for p in modele.pieces if p.kit == porte.nom and p.designation == "Montant"),
+                          key=lambda p: (p.forme.BoundBox.Center - tete).Length)
+            poser(lot, TIRE_FOND, tuple(tete), tuple(round(c) for c in trou.sens), montant.nom)
+    return {lot: tuple(places) for lot, places in lots.items()}
+
+
+def _cadre_des_poules(poser, modele) -> None:
+    """Ses quatre planches : deux montants, les traverses entre eux."""
+    b = next(p for p in modele.pieces if p.nom == CADRE_POULES).forme.BoundBox
+    e = abri.CADRE_POULES
+    for x, vers in ((b.XMin, 1), (b.XMax, -1)):
+        for z in (b.ZMin + e / 2, b.ZMax - e / 2):
+            for y in (b.YMin + ANGLE_RETRAIT, b.YMax - ANGLE_RETRAIT):
+                poser("angles du cadre", VIS_CADRE, (x, y, z), (vers, 0, 0), CADRE_POULES)
+    y = abri.MUR / 2
+    for x, vers in ((b.XMin + e, -1), (b.XMax - e, 1)):
+        for z in (b.ZMin + e + COTE_RETRAIT, b.ZMax - e - COTE_RETRAIT):
+            poser("côtés du cadre", VIS_CADRE, (x, y, z), (vers, 0, 0), CADRE_POULES)
+    for z, vers in ((b.ZMin + e, -1), (b.ZMax - e, 1)):
+        for x in (b.XMin + e + COTE_RETRAIT, b.XMax - e - COTE_RETRAIT):
+            poser("côtés du cadre", VIS_CADRE, (x, y, z), (0, 0, vers), CADRE_POULES)

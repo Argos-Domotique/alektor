@@ -1,5 +1,5 @@
 reservation;nom;x_mm;y_mm;z_mm;longueur_x_mm;largeur_y_mm;hauteur_mm
-Lecteur RFID;Lecteur RFID porte des poules, côté Préau 1;140;-109;1130;100;60;300
+Lecteur RFID;Lecteur RFID porte des poules, côté Préau 1;143;-109;1130;100;60;300
 Lecteur RFID;Lecteur RFID porte des poules, côté Abri 1;128;105;1130;100;60;300
 Lecteur RFID;Lecteur RFID trappe vers le Parc A, côté Préau 1;-453;-3646;2;60;100;300
 Lecteur RFID;Lecteur RFID trappe vers le Parc A, côté Parc A 1;-560;-3574;2;60;100;300

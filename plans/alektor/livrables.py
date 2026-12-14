@@ -1,7 +1,7 @@
 """Écrit les livrables du modèle dans un dossier : vue 3D, listes CSV (liste
 brute, liste chiffrée au prix de plans/prix.csv, Réservations), catalogue de
 quincaillerie (.glb et résumé CSV), plans PDF A3 et leurs aperçus SVG,
-dessins SVG des pièces retenues du nettoyage, et guides de montage du
+dessins SVG des pièces retenues du nettoyage, et guides de montage des portes et du
 nettoyage (JSON, images SVG, listes d’achat CSV et notices PDF)."""
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """Le produit réel à acheter pour chaque pièce et chaque quincaillerie des
-guides du nettoyage (ticket #49) : plans/produits.csv, tenue à la main comme la
+guides du nettoyage (ticket #49) et de la pose des portes (ticket #60) : plans/produits.csv, tenue à la main comme la
 table de prix, et ce que les guides en disent."""
 
 import csv
@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 
 import pytest
 
-from alektor import guides
+from alektor import guides, portes
 from alektor.chiffrage import chiffrer
 from alektor.modele import construire
 from alektor.prix import table_versionnee
@@ -100,6 +100,10 @@ def test_chaque_ligne_de_la_liste_dit_le_produit_reel_a_acheter(liste):
     produits = produits_versionnes()
     for l in liste:
         quoi = l["designation"]
+        if l["reference"] in portes.articles():  # entière, par sa propre liste d’achat
+            assert (l["lien"], l["signalement"]) == (portes.LISTE_ACHAT, ""), quoi
+            assert "passage de" in l["cotes"] and float(l["prix_unitaire_eur"].replace(",", ".")) > 0, quoi
+            continue
         produit = produits[l["reference"]]
         assert produit.nature in NATURES, quoi
         assert l["article"] and float(l["prix_unitaire_eur"].replace(",", ".")) > 0, quoi
@@ -114,7 +118,7 @@ def test_chaque_ligne_de_la_liste_dit_le_produit_reel_a_acheter(liste):
 
 def test_chaque_piece_et_chaque_quincaillerie_est_dans_la_liste_ou_dit_avec_quoi_elle_s_achete(modele, guide, donnees, liste):
     references = {l["reference"] for l in liste}
-    designations = {p.designation for p in modele.groupe(guide.bloc)}
+    designations = {p.kit or p.designation for p in modele.groupe(guide.bloc)}
     for s in _sous_etapes(donnees):
         for p in s["pieces"]:
             assert p["references"][0] in references, p["designation"]

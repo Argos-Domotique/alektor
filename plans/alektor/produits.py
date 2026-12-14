@@ -1,7 +1,8 @@
-"""Les produits réels du nettoyage, tenus à la main et versionnés
-(plans/produits.csv, ticket #49).
+"""Les produits réels du nettoyage et des cadres des portes, tenus à la main et
+versionnés (plans/produits.csv, ticket #49).
 
-Une ligne par référence de prix.csv que les guides du nettoyage citent :
+Une ligne par référence de prix.csv que les guides citent (une porte Thyra a la
+sienne dans alektor/portes.py) :
 
 - **nature** : « acheté » (le produit se pose tel quel), « débité » (une matière
   à couper) ou « sur devis » (à faire fabriquer). La colonne **fabrication** dit

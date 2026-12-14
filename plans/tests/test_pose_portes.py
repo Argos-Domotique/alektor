@@ -409,8 +409,10 @@ def test_une_ligne_par_porte_au_prix_et_a_la_date_de_sa_fiche(modele, chiffrage)
 def test_les_bois_des_portes_et_leurs_vis_sont_chiffres(modele, chiffrage):
     section = [l for l in chiffrage.lignes if l.rubrique == PORTES]
     assert {"Cadre de porte des poules", *CADRE} <= {l.designation for l in section}
-    # 8 vis pour le cadre de la porte des poules, 4 pour chacun des 7 bois d’une trappe.
-    assert any(l.reference == "VIS-6x120" and l.besoin == 8 + 2 * 7 * 4 for l in section)
+    # Le cadre de la porte des poules : 2 vis par angle et 2 par côté. Une trappe : 2 vis en
+    # biais à chaque bout de ses 4 traverses, 2 en tête de ses 3 montants.
+    vis = {l.reference: l.besoin for l in section if l.reference.startswith("VIS-")}
+    assert vis == {"VIS-INOX-5x60": 8 + 8, "VIS-INOX-6x100": 2 * (4 * 4 + 3 * 2)}
     bois = [l for l in section if l.reference == "BOIS-C4-45x95"]
     longueurs = sum(x.longueur_mm for parc in ("Parc A", "Parc B") for x in cadre(modele, parc))
     assert sum(l.besoin for l in bois) == pytest.approx(longueurs / 1000)

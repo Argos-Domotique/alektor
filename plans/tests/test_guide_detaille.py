@@ -1,5 +1,5 @@
 """Les guides détaillés du Tapis et des bacs de rétention (ticket #50), des Bacs
-à fientes et du filtre (ticket #51), du Lavage (ticket #52) : une opération par sous-étape, des cotes et
+à fientes et du filtre (ticket #51), du Lavage (ticket #52), de la pose des portes (ticket #60) : une opération par sous-étape, des cotes et
 des trous lus sur le modèle, chaque vis dessinée à sa place et comptée, des
 images dont aucun texte n’en couvre un autre."""
 
@@ -17,7 +17,7 @@ from alektor.notice import OPERATIONS, cotes_de_pose, mm, pieces, position
 from alektor.prix import table_versionnee
 from parametres import Parametres
 
-DETAILLES = (guides.TAPIS, guides.BACS, guides.LAVAGE)
+DETAILLES = (guides.TAPIS, guides.BACS, guides.LAVAGE, guides.PORTES)
 JEUX = {
     "par défaut": Parametres(),
     "20 poules": Parametres(nombre_poules=20),
@@ -209,7 +209,7 @@ def test_chaque_trou_dit_son_diametre_sa_place_et_son_entraxe(details, images, d
             combien = f"{len(t.centres)} × " if len(t.centres) > 1 else ""
             assert s["cotes"][n - 1] == (
                 f"{t.objet} : {combien}Ø\u00a0{mm(t.diametre)}\u00a0mm, {t.profondeur}"), titre(i)
-    assert vus >= {guides.TAPIS: 12, guides.BACS: 7, guides.LAVAGE: 12}[guide]
+    assert vus >= {guides.TAPIS: 12, guides.BACS: 7, guides.LAVAGE: 12, guides.PORTES: 11}[guide]
 
 
 @pytest.mark.parametrize("guide", [guides.TAPIS], ids=["guide-tapis"], indirect=True)

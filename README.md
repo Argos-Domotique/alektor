@@ -27,7 +27,7 @@ Le nom vient du grec ancien *ἀλέκτωρ*, « coq » : Alektryon, chargé de
 
 ## Ce que contient ce dépôt
 
-- **La conception** : l’abri et le préau, modélisés en code dans FreeCAD (la maternité et les parcs viendront ensuite). Les plans A3 cotés (dont les pièces de la déclaration préalable), la vue 3D et la liste des pièces chiffrée (avec la quincaillerie et les outils) se régénèrent quand un paramètre change (nombre de poules, hauteur du plancher…), et se consultent sur [la documentation](https://argos-domotique.github.io/alektor/docs/features/plans-abri-preau). Le [matériel du nettoyage](https://argos-domotique.github.io/alektor/docs/features/materiel-nettoyage) y est comparé, choisi et animé, et trois guides disent comment le monter pas à pas.
+- **La conception** : l’abri et le préau, modélisés en code dans FreeCAD (la maternité et les parcs viendront ensuite). Les plans A3 cotés (dont les pièces de la déclaration préalable), la vue 3D et la liste des pièces chiffrée (avec la quincaillerie et les outils) se régénèrent quand un paramètre change (nombre de poules, hauteur du plancher…), et se consultent sur [la documentation](https://argos-domotique.github.io/alektor/docs/features/plans-abri-preau). Le [matériel du nettoyage](https://argos-domotique.github.io/alektor/docs/features/materiel-nettoyage) y est comparé, choisi et animé, et trois guides disent comment le monter pas à pas ; un quatrième pose les portes.
 - **L’automatisation** : le boîtier qui pilote les portes, le nettoyage et les mesures, avec ses propres règles. Le poulailler reste sûr même si ArgOS est arrêté.
 - **La feuille de route** : ce qui arrive, version par version, dans [`docs/dev/feuille-de-route/feuille-de-route-dev.md`](docs/dev/feuille-de-route/feuille-de-route-dev.md).
 

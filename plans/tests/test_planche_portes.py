@@ -77,7 +77,7 @@ def test_les_potelets_et_les_cadres_sont_cotes(jeu, lus):
     assert len(axes) >= 3
     for a, b in zip(axes, axes[1:]):
         assert f"{round(b, 1) - round(a, 1):.0f}" in lus
-    assert "510 : baie" in lus
+    assert "504 : baie" in lus
     assert lus.count("95") == 2 * 3  # trois montants par trappe
     montant = next(x for x in modele.pieces if x.designation == "Montant du cadre de trappe")
     assert lus.count(f"{montant.longueur_mm:.0f} : montants") == 2

@@ -129,6 +129,7 @@ def test_chaque_piece_porte_ses_donnees_dans_ses_extras(modele, document):
             attendu["fixe"] = list(piece.fixation.fixe)
         if piece.kit:
             attendu["lien"] = portes.PAGE_THYRA
+            attendu["kit"] = piece.kit  # la porte entière, que les cartes du guide montrent
         assert par_nom[piece.nom]["extras"] == attendu
     pieu = next(n for n in document["nodes"] if n["name"].startswith("Pieu "))
     assert pieu["extras"]["identiques"] == 19

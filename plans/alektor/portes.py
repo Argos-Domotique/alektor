@@ -37,6 +37,9 @@ MATERIAU = "Porte automatique Thyra, électronique câblée à la main"
 PAGE_THYRA = "https://argos-domotique.github.io/thyra/docs/porte/vue-3d"
 LISTE_ACHAT = "https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces"
 OUTILLAGE = "THYRA-OUTILLAGE"
+# Sa notice « Monter la porte », au commit de la copie : ce qui se fait sur l’établi, la
+# fixation au mur, puis le boîtier et les réglages, sur la porte fixée.
+ETAPES_ETABLI, ETAPE_MUR, ETAPES_BOITIER = "2 à 9", 10, "11 à 20"
 
 DROITE, GAUCHE = "droite", "gauche"
 
@@ -167,6 +170,11 @@ class PortePosee:
 def reference(prereglage: str) -> str:
     """« 350 × 450 » → « THYRA-350x450 », sa référence dans la liste chiffrée."""
     return "THYRA-" + prereglage.replace(" × ", "x")
+
+
+def notice(prereglage: str) -> str:
+    """La notice de montage de cette taille, à imprimer, sur le site de Thyra."""
+    return f"https://argos-domotique.github.io/thyra/porte/notice-{prereglage.replace(' × ', 'x')}.pdf"
 
 
 @cache

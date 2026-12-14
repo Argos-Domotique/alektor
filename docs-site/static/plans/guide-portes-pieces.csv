@@ -1,0 +1,34 @@
+categorie;groupe;designation;section;materiau;longueur_mm;quantite;mesure;besoin;reference;article;quantite_achat;unite_achat;prix_unitaire_eur;montant_eur;date_releve;type_fournisseur;lien;signalement;cotes;a_mesurer;fabrication
+Pièces;Portes;Porte des poules;Thyra 350 × 450;Porte automatique Thyra, électronique câblée à la main;916;1;u;1;THYRA-350x450;Porte Thyra 350 × 450, électronique câblée à la main;1;porte;783,69;783,69;2026-12-11;Thyra, pièce par pièce;https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces;;passage de 350 × 450 mm, cadre de 916 mm de long, 690 mm de haut, boîtier compris, 9,30 kg;;
+Pièces;Portes;Trappe vers le Parc A;Thyra 400 × 500;Porte automatique Thyra, électronique câblée à la main;1016;1;u;1;THYRA-400x500;Porte Thyra 400 × 500, électronique câblée à la main;1;porte;790,54;790,54;2026-12-11;Thyra, pièce par pièce;https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces;;passage de 400 × 500 mm, cadre de 1016 mm de long, 740 mm de haut, boîtier compris, 9,77 kg;;
+Pièces;Portes;Trappe vers le Parc B;Thyra 400 × 500;Porte automatique Thyra, électronique câblée à la main;1016;1;u;1;THYRA-400x500;Porte Thyra 400 × 500, électronique câblée à la main;1;porte;790,54;790,54;2026-12-11;Thyra, pièce par pièce;https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces;;passage de 400 × 500 mm, cadre de 1016 mm de long, 740 mm de haut, boîtier compris, 9,77 kg;;
+Pièces;Portes;Cadre de porte des poules;350×450 clair;Résineux traité autoclave classe 3;504;1;u;1;CADRE-PORTE-POULES;Planche épicéa traité classe 3, 27×195, longueur 4 m;1;planche;22,90;22,90;2026-12-14;Brico Dépôt;https://www.bricodepot.fr/p/3663602863113/planche-de-bois-epicea-traite-classe-3-27-x-195-long-4m;;section 27 × 195 mm, longueur 4 m;épaisseur et largeur réelles;dans une planche refendue à 154 mm de large : deux montants de 504 mm et deux traverses de 350 mm
+Pièces;Portes;Montant du cadre de trappe;45×95;Résineux traité autoclave classe 4;895;6;m;5,37;BOIS-C4-45x95;Pin du Nord traité classe 4, 45×95, au mètre (4,20 m à 15,02 €);5,91;m;3,58;21,16;2026-12-12;Bois Nature;https://www.boisnature-shop.com/45-95-mm-chevron-pin-du-nord-traite-classe-brun-xml-355_363_397-2145.html;;45 × 95 mm, barres de 3,00, 4,20 et 5,10 m;;
+Pièces;Portes;Traverse du cadre de trappe;45×95;Résineux traité autoclave classe 4;400;4;m;1,60;BOIS-C4-45x95;Pin du Nord traité classe 4, 45×95, au mètre (4,20 m à 15,02 €);1,76;m;3,58;6,30;2026-12-12;Bois Nature;https://www.boisnature-shop.com/45-95-mm-chevron-pin-du-nord-traite-classe-brun-xml-355_363_397-2145.html;;45 × 95 mm, barres de 3,00, 4,20 et 5,10 m;;
+Pièces;Portes;Traverse du cadre de trappe;45×95;Résineux traité autoclave classe 4;382;4;m;1,53;BOIS-C4-45x95;Pin du Nord traité classe 4, 45×95, au mètre (4,20 m à 15,02 €);1,69;m;3,58;6,05;2026-12-12;Bois Nature;https://www.boisnature-shop.com/45-95-mm-chevron-pin-du-nord-traite-classe-brun-xml-355_363_397-2145.html;;45 × 95 mm, barres de 3,00, 4,20 et 5,10 m;;
+Quincaillerie;Portes;Vis du cadre de la porte des poules (2 par angle, 2 par côté);;;;16;u;16;VIS-INOX-5x60;Vis inox A2 5×60, tête fraisée TX25;1;boîte de 200;19,24;19,24;2026-12-12;Idéa Bois;https://www.idea-bois.com/art-vis-a2-inox-5x60-mm-t-te-frais-e-tx25-bo-te-de-200-3709.htm;;Ø 5 mm, longueur 60 mm, filetée sur 36 mm;;
+Quincaillerie;Portes;Vis en biais des cadres des trappes (2 par bout de traverse, 2 en tête de montant);;;;44;u;44;VIS-INOX-6x100;Vis inox A2 6×100, tête fraisée T25;1;boîte de 100;18,00;18,00;2026-12-12;Vis Express;https://www.vis-express.fr/vba-vis-bois-agglo-tete-fraisee-tf-torx-filetage-partiel-inox-a2-doc-8231/17691-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-6x100-filetee-sur-60-torx-t25.html;;Ø 6 mm, longueur 100 mm, filetée sur 60 mm, boîte de 100;;
+Outillage;Portes;Sous-étapes 1.1, 2.1, 2.2, 2.3, 2.4, 2.6, 3.1, 3.2, 3.3, 3.5, 5.1, 5.2, 6.1, 6.2;;;;;;;;Mètre ruban et crayon;;;;;;;;;;;
+Outillage;Portes;Sous-étapes 1.1, 2.5, 2.6, 3.4, 3.6, 5.1, 5.3, 6.1, 6.3;;;;;;;;Niveau à bulle;;;;;;;;;;;
+Outillage;Portes;Sous-étape 2.1;;;;;;;;Scie circulaire et son guide;;;;;;;;;;;
+Outillage;Portes;Sous-étape 2.1;;;;;;;;Lunettes de protection;;;;;;;;;;;
+Outillage;Portes;Sous-étape 2.1;;;;;;;;Papier de verre;;;;;;;;;;;
+Outillage;Portes;Sous-étape 2.2;;;;;;;;Perceuse et foret à bois Ø 5;;;;;;;;;;;
+Outillage;Portes;Sous-étape 2.2;;;;;;;;Fraise à bois;;;;;;;;;;;
+Outillage;Portes;Sous-étapes 2.3, 2.5, 3.3, 3.6;;;;;;;;Visseuse et embout TX25;;;;;;;;;;;
+Outillage;Portes;Sous-étapes 2.3, 3.3;;;;;;;;Équerre de menuisier;;;;;;;;;;;
+Outillage;Portes;Sous-étapes 2.3, 3.4;;;;;;;;Serre-joints;;;;;;;;;;;
+Outillage;Portes;Sous-étape 2.4;;;;;;;;Maillet et cale de bois;;;;;;;;;;;
+Outillage;Portes;Sous-étape 2.4;;;;;;;;Règle de 1 m;;;;;;;;;;;
+Outillage;Portes;Sous-étape 3.1;;;;;;;;Scie à onglet ou scie circulaire;;;;;;;;;;;
+Outillage;Portes;Sous-étape 3.1;;;;;;;;Produit de traitement des coupes et pinceau;;;;;;;;;;;
+Outillage;Portes;Sous-étapes 3.2, 3.5, 5.2, 6.2;;;;;;;;Perceuse et foret à bois Ø 4;;;;;;;;;;;
+Outillage;Portes;Sous-étapes 3.2, 3.5;;;;;;;;Fausse équerre réglée à 45°;;;;;;;;;;;
+Outillage;Portes;Sous-étape 3.3;;;;;;;;Serre-joints longs;;;;;;;;;;;
+Outillage;Portes;Sous-étape 3.4;;;;;;;;Cales de 5 mm;;;;;;;;;;;
+Outillage;Portes;Sous-étapes 4.1, 7.1;;;;;;;THYRA-OUTILLAGE;Outillage de la liste d’achat de Thyra, 274,45 €;1;;274,45;274,45;2026-12-11;;https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces;;;;
+Outillage;Portes;Sous-étapes 5.2, 6.2;;;;;;;;Ruban adhésif;;;;;;;;;;;
+Outillage;Portes;Sous-étapes 5.3, 6.3;;;;;;;;Clé plate ou douille de 10;;;;;;;;;;;
+Sous-total;;Pièces;;;;;;;;;;;;2421,18;;;;;;;
+Sous-total;;Quincaillerie;;;;;;;;;;;;37,24;;;;;;;
+Total;;Total;;;;;;;;;;;;2458,42;2026-12-11;;;;;;

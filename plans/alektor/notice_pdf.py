@@ -481,6 +481,8 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> 
     mise.image(images[sous["image"]], HAUTEUR - 1, sauter=("tableau-cotes",))
     for i, consigne in enumerate(sous["consignes"], 1):
         mise.paragraphe([(consigne, False)], x=MARGE + 6, puce=f"{i}.")
+    for lien in sous.get("liens", ()):
+        mise.paragraphe([(f"{lien['texte']} : ", True), (lien["url"], False)], x=MARGE + 6)
     if sous["cotes"]:
         mise.y -= 2
         mise.place(INTERLIGNE * 3)

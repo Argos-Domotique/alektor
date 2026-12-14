@@ -266,7 +266,7 @@ def _extras(piece: Piece, identiques: Counter) -> dict:
     """Ce qu’un logiciel 3D montre de la pièce : de quoi la débiter, et combien
     il y en a d’identiques (même désignation, section et longueur), et le
     numéro de son étape de montage (aucun pour une Réservation) ; une pièce de
-    Thyra y a le lien vers sa porte."""
+    Thyra y a le nom de sa porte, qu’on achète entière, et le lien vers elle."""
     extras = {
         "nom": piece.nom,
         "designation": piece.designation,
@@ -280,6 +280,7 @@ def _extras(piece: Piece, identiques: Counter) -> dict:
         extras["etape"] = e.numero
     if piece.kit:
         extras["lien"] = portes.PAGE_THYRA
+        extras["kit"] = piece.kit
     if piece.fixation is not None:
         extras["reference"] = piece.fixation.reference
         extras["sous_ensemble"] = piece.fixation.sous_ensemble

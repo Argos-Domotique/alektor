@@ -133,12 +133,14 @@ function Tableau({lignes, colonnes}: {lignes: Ligne[]; colonnes: Colonne[]}): Re
 }
 
 /** Les nœuds de la vue 3D qui sont la pièce d’une ligne : même désignation,
- *  section, matériau et longueur (les extras de plans/alektor/export.py). */
+ *  section, matériau et longueur (les extras de plans/alektor/export.py) ; pour
+ *  une porte Thyra, achetée entière, une de ses pièces, qui amène les autres. */
 const estLaPiece = (l: Ligne) => (d: Donnees) =>
-  d.designation === l.designation &&
-  d.section === l.section &&
-  d.materiau === l.materiau &&
-  String(d.longueur_mm) === l.longueur_mm;
+  d.kit === l.designation ||
+  (d.designation === l.designation &&
+    d.section === l.section &&
+    d.materiau === l.materiau &&
+    String(d.longueur_mm) === l.longueur_mm);
 
 function FicheAchat({l}: {l: Ligne}): ReactNode {
   return (

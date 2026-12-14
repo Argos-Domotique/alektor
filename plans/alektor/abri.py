@@ -117,6 +117,7 @@ PORTE_POULES = (350, 450)  # le passage de la porte Thyra de cette taille
 PORTE_POULES_SEUIL = 50
 BORD_TIRE_FOND = 18  # du trou au bord du montant : 3 diamètres d’un tire-fond de 6
 CADRE = 30
+CADRE_POULES = 27  # l’épaisseur d’une planche du commerce, où il se débite
 FENETRE_HAUTEUR = 900
 FENETRE_ALLEGE = 900
 FENETRE_LARGEUR_MAX = 1200
@@ -264,8 +265,8 @@ class Implantation:
         q1 = q0 + largeur
         z0 = self.sol + PORTE_POULES_SEUIL
         z1 = z0 + hauteur
-        return Baie("Porte des poules", "porte_poules", q0 - CADRE, q1 + CADRE,
-                    z0 - CADRE, z1 + CADRE, (q0, q1, z0, z1))
+        return Baie("Porte des poules", "porte_poules", q0 - CADRE_POULES, q1 + CADRE_POULES,
+                    z0 - CADRE_POULES, z1 + CADRE_POULES, (q0, q1, z0, z1))
 
     def porte_des_poules(self) -> PortePosee:
         """La porte Thyra de la porte des poules : contre le doublage, dans
@@ -726,7 +727,7 @@ def _ouvertures(mur: Mur, pieces: Collecte) -> None:
             # Quatre côtés, seuil compris : la porte Thyra s’appuie dessus.
             cadre = brut.cut(mur.boite(c0, c1, -EXT - 10, INT + 10, cz0, cz1))
             pieces.ajouter(portes.GROUPE, "Cadre de porte des poules", BOIS,
-                           f"{clair} clair", cz1 - cz0 + 2 * CADRE, cadre, lieu)
+                           f"{clair} clair", cz1 - cz0 + 2 * CADRE_POULES, cadre, lieu)
         elif baie.genre == "passage":
             continue  # libre : une Réservation le traverse
         else:
