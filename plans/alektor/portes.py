@@ -126,15 +126,26 @@ class PortePosee:
     porte: PorteThyra
     pose: Pose
 
+    def _nommer(self, nom: str) -> str:
+        """« Vantail 1 » → « Vantail porte des poules 1 »."""
+        base, numero = nom.rsplit(" ", 1)
+        return f"{base} {self.nom[0].lower()}{self.nom[1:]} {numero}"
+
     def pieces(self, ouverture: float = 0) -> list[Piece]:
-        """Ses pièces, le vantail de 0 (fermé) à 1 (ouvert), nommées d’après
-        elle : « Vantail porte des poules 1 »."""
-        lieu = self.nom[0].lower() + self.nom[1:]
-        nommees = []
-        for piece in self.porte.pieces(self.pose, ouverture):
-            base, numero = piece.nom.rsplit(" ", 1)
-            nommees.append(replace(piece, nom=f"{base} {lieu} {numero}", kit=self.nom))
-        return nommees
+        """Ses pièces, le vantail de 0 (fermé) à 1 (ouvert), nommées d’après elle."""
+        return [replace(piece, nom=self._nommer(piece.nom), kit=self.nom)
+                for piece in self.porte.pieces(self.pose, ouverture)]
+
+    def pieces_du_vantail(self) -> list[str]:
+        """Les noms des pièces qui suivent le vantail, dans l’ordre de la copie."""
+        return [self._nommer(piece.nom) for piece in self.porte.copie
+                if piece.nom in self.porte.mobiles]
+
+    def course(self) -> FreeCAD.Vector:
+        """Le déplacement du vantail dans le modèle, de fermé à ouvert (mm)."""
+        sens = 1 if self.pose.rangement == DROITE else -1
+        return self.pose.placement.Rotation.multVec(
+            FreeCAD.Vector(sens * self.porte.course_mm, 0, 0))
 
     def trous_fixation(self) -> list[Trou]:
         return self.porte.trous_fixation(self.pose)

@@ -112,6 +112,38 @@
   margin-bottom: var(--ifm-leading);
 }
 
+/* Le choix de la Situation des portes, sous la vue. */
+.situations {
+  margin: 0.75rem 0 0;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  font-size: 0.875rem;
+}
+
+.situations legend {
+  padding: 0 0.3rem;
+  font-weight: 600;
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.choix label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.situations .phrase {
+  margin-bottom: 0;
+}
+
 .etapes {
   margin-top: 0.75rem;
   font-size: 0.875rem;

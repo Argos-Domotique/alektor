@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useId, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
@@ -26,6 +26,7 @@ import {
   quantite,
   type DonneesPiece,
 } from './selectionPiece';
+import {deplacements, phraseDeLaSituation, portesDeLaScene, type Portes} from './situationsPortes';
 import styles from './vue3D.module.css';
 
 type Props = {
@@ -60,6 +61,10 @@ const OPACITE_COFFRET_OUVERT = 0.2;
  * Réservations, sans étape, ne suivent que leur case), avec la phrase et la
  * liste des pièces de l’étape.
  *
+ * « Situation des portes » place les vantaux des trois portes (Nuit, Confinement,
+ * Jour parc A ou B, situationsPortes) : seules leurs pièces changent de place,
+ * les cases, la sélection et les étapes n’en dépendent pas.
+ *
  * Le rendu reste simple : soleil qui projette les ombres des pièces sur le
  * terrain, lumière d’environnement douce (aucune face noire), terrain herbeux
  * translucide (les pieux restent visibles dessous) que la case « Terrain »
@@ -71,7 +76,7 @@ const OPACITE_COFFRET_OUVERT = 0.2;
  * Quand le modèle porte le scénario du nettoyage, « Animer le nettoyage » le
  * joue (cycleNettoyage, animationNettoyage) : lecture et pause, curseur par
  * phase, semaine paire ou impaire, vitesse. Pendant l’animation, les cases des
- * groupes, la sélection et les étapes de montage sont retirées ; « Arrêter »
+ * groupes, la sélection, la Situation et les étapes de montage sont retirées ; « Arrêter »
  * rend la vue d’avant.
  */
 function Visionneuse({src, animer = false}: Props): ReactNode {
@@ -82,6 +87,13 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
   const [coffretOuvert, setCoffretOuvert] = useState(false);
   // Les nœuds des pièces qui ont une étape de montage.
   const piecesEtapees = useRef<{visible: boolean; userData: Record<string, unknown>}[]>([]);
+  // Les pièces des vantaux, par nom, et leur place porte fermée.
+  const piecesVantaux = useRef(
+    new Map<string, {noeud: {position: {set: (x: number, y: number, z: number) => void}}; fermee: number[]}>(),
+  );
+  const [portes, setPortes] = useState<Portes | null>(null);
+  const [situation, setSituation] = useState(0);
+  const idSituation = useId();
   const rendre = useRef<() => void>(() => {});
   const capturer = useRef<() => void>(() => {});
   const terrain = useRef<{visible: boolean}[]>([]);
@@ -323,6 +335,17 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
         setEtapes(etapesLues);
         // À la dernière étape, tout est posé.
         setCurseur(etapesLues.length > 0 ? etapesLues[etapesLues.length - 1].numero : 0);
+        // Les vantaux : le modèle les dessine fermés.
+        const portesLues = portesDeLaScene(gltf.scene.userData);
+        const mobiles = new Set(portesLues?.vantaux.flatMap((v) => v.pieces));
+        piecesVantaux.current = new Map();
+        gltf.scene.traverse((n) => {
+          const nom: unknown = n.userData?.nom;
+          if (typeof nom === 'string' && mobiles.has(nom)) {
+            piecesVantaux.current.set(nom, {noeud: n, fermee: n.position.toArray()});
+          }
+        });
+        setPortes(portesLues);
         const scenarioLu = scenarioDeLaScene(gltf.scene.userData);
         if (scenarioLu) {
           animateur.current = preparerAnimation(vue, gltf.scene, libelle, etapees);
@@ -457,6 +480,18 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
     requestAnimationFrame(() => rendre.current());
   }, [curseur, etapes]);
 
+  // La Situation choisie place les vantaux ; rien d’autre ne bouge.
+  useEffect(() => {
+    if (!portes) return;
+    for (const [nom, [dx, dy, dz]] of deplacements(portes, portes.situations[situation])) {
+      const piece = piecesVantaux.current.get(nom);
+      if (!piece) continue;
+      const [x, y, z] = piece.fermee;
+      piece.noeud.position.set(x + dx, y + dy, z + dz);
+    }
+    requestAnimationFrame(() => rendre.current());
+  }, [portes, situation]);
+
   const etape = etapes.find((e) => e.numero === curseur);
   const premiere = etapes[0]?.numero ?? 0;
   const derniere = etapes[etapes.length - 1]?.numero ?? 0;
@@ -559,6 +594,27 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
         )}
         {etat && <div className={styles.etat}>{etat}</div>}
       </div>
+      {portes && !actif && (
+        <fieldset className={styles.situations}>
+          <legend>Situation des portes</legend>
+          <div className={styles.choix}>
+            {portes.situations.map((s, i) => (
+              <label key={s.nom}>
+                <input
+                  type="radio"
+                  name={idSituation}
+                  checked={i === situation}
+                  onChange={() => setSituation(i)}
+                />
+                {s.nom}
+              </label>
+            ))}
+          </div>
+          <p className={styles.phrase} aria-live="polite">
+            {phraseDeLaSituation(portes.situations[situation])}
+          </p>
+        </fieldset>
+      )}
       {legende && <LegendeCouleurs legende={legende} />}
       {scenario && animation && (
         <CommandesAnimation

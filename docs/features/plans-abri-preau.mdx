@@ -18,6 +18,7 @@ Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plan
 - **Cliquer une pièce** : son panneau s’ouvre ; un clic dans le vide ou sur la croix le ferme.
 - **Étapes de montage** : le curseur sous la vue montre le chantier pas à pas, des pieux aux accès.
 - **Cases** : elles affichent ou masquent chaque groupe de pièces.
+- **Situation des portes** : sous la vue, elle ouvre ou ferme les trois portes.
 - **Animer le nettoyage** : le bouton joue le cycle du nettoyage, du tapis au drain.
 
 <Vue3D src="/plans/abri-preau.glb" />
@@ -44,6 +45,19 @@ Le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux acc�
 - la liste de ses pièces (désignation, section, longueur, quantité).
 
 À la dernière étape, tout est posé. Les cases masquent toujours leur groupe, quelle que soit l’étape.
+
+#### Les Situations des portes
+
+Le choix **Situation des portes**, sous la vue, place les vantaux des trois portes :
+
+| Situation | Porte des poules | Trappe vers le Parc A | Trappe vers le Parc B |
+| --- | --- | --- | --- |
+| **Nuit** | fermée | fermée | fermée |
+| **Confinement** | ouverte | fermée | fermée |
+| **Jour parc A** (semaine paire) | ouverte | ouverte | fermée |
+| **Jour parc B** (semaine impaire) | ouverte | fermée | ouverte |
+
+La vue s’ouvre sur la Nuit. Seul le vantail bouge, avec ce qu’il porte. Les cases, la sélection d’une pièce et les étapes de montage marchent dans chaque Situation ; pendant l’animation du nettoyage, les portes restent où elles sont.
 
 #### Les cases et les boutons
 

@@ -105,14 +105,14 @@ PHASES = (
 V = FreeCAD.Vector
 
 
-def _point(x: float, y: float, z: float) -> list[float]:
+def point_glb(x: float, y: float, z: float) -> list[float]:
     """FreeCAD (mm, z vers le haut) → .glb (m, y vers le haut), au millimètre."""
     return [round(x / 1000, 3) + 0.0, round(z / 1000, 3) + 0.0, round(-y / 1000, 3) + 0.0]
 
 
 def _trajet(nature: str, de: Piece, vers: Piece, points) -> dict:
     return {"nature": nature, "de": de.nom, "vers": vers.nom,
-            "points": [_point(*p) for p in points]}
+            "points": [point_glb(*p) for p in points]}
 
 
 def _dessus(piece: Piece, x: float, y: float) -> float:
