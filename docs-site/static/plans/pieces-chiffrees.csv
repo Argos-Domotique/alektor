@@ -187,11 +187,10 @@ Débit;Charpente du préau;Sablière;75×200;Résineux traité autoclave classe 
 Débit;Charpente du préau;Écharpe de contreventement;45×145;Résineux traité autoclave classe 3;4209;2;m;8,42;BOIS-C3-45x145;Résineux traité classe 3, 45×145;9,26;m;4,90;45,37;2026-12-10;négoce bois;
 Débit;Couverture du préau;Plaque de polycarbonate;16 mm, largeur 920;Polycarbonate alvéolaire opale 16 mm, face anti-UV;4342;5;m²;19,97;POLYCARBONATE-16;Plaque de polycarbonate alvéolaire opale 16 mm, anti-UV;21,98;m²;30,00;659,40;2026-12-10;couverture;
 Débit;Couverture du préau;Profil à capot;60 mm;Aluminium, profil de jonction à capot et joints;4342;6;m;26,05;PROFIL-CAPOT-ALU;Profil de jonction aluminium à capot et joints, 16 mm;28,66;m;14,00;401,24;2026-12-10;couverture;
-Débit;Clôture du préau;Cadre de porte de parc;45×95, 400×500 clair;Résineux traité autoclave classe 3;1580;2;m;3,16;BOIS-C3-45x95;Résineux traité classe 3, 45×95;3,48;m;3,20;11,14;2026-12-10;négoce bois;
 Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;3906;4;m;15,62;BOIS-C3-45x95;Résineux traité classe 3, 45×95;17,19;m;3,20;55,01;2026-12-10;négoce bois;
-Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;2908;2;m;5,82;BOIS-C3-45x95;Résineux traité classe 3, 45×95;6,40;m;3,20;20,48;2026-12-10;négoce bois;
+Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;2382;2;m;4,76;BOIS-C3-45x95;Résineux traité classe 3, 45×95;5,25;m;3,20;16,80;2026-12-10;négoce bois;
 Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;1548;6;m;9,29;BOIS-C3-45x95;Résineux traité classe 3, 45×95;10,22;m;3,20;32,70;2026-12-10;négoce bois;
-Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;508;2;m;1,02;BOIS-C3-45x95;Résineux traité classe 3, 45×95;1,12;m;3,20;3,58;2026-12-10;négoce bois;
+Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;458;2;m;0,92;BOIS-C3-45x95;Résineux traité classe 3, 45×95;1,01;m;3,20;3,23;2026-12-10;négoce bois;
 Débit;Clôture du préau;Lisse de clôture;45×95;Résineux traité autoclave classe 3;449;6;m;2,69;BOIS-C3-45x95;Résineux traité classe 3, 45×95;2,97;m;3,20;9,50;2026-12-10;négoce bois;
 Débit;Clôture du préau;Portillon;890×1780;Cadre bois et grillage soudé, gonds et loquet;890;1;u;1;PORTILLON;Portillon cadre bois et grillage soudé 890×1780, gonds et loquet;1;pièce;180,00;180,00;2026-12-10;GSB;
 Débit;Grillage et filet;Filet;hauteur 1085;Filet anti-oiseaux polyéthylène, maille 25 mm;4000;1;m²;4,34;FILET-25;Filet anti-oiseaux polyéthylène, maille 25 mm;4,78;m²;0,80;3,82;2026-12-10;GSB;
@@ -252,7 +251,6 @@ Quincaillerie;Charpente du préau;Vis des entretoises (4 par entretoise);;;;20;u
 Quincaillerie;Couverture du préau;Vis inox des profils à capot (tous les 40 cm);;;;72;u;72;VIS-INOX-6x100;Vis inox A2 6×100, tête fraisée T25;1;boîte de 100;18,00;18,00;2026-12-12;visserie en ligne;
 Quincaillerie;Couverture du préau;Obturation des alvéoles (bande et profil en U, haut et bas);;;;10;m;9,20;OBTURATION-POLYCARBONATE;Bande d’obturation des alvéoles et profil en U aluminium 16 mm;10;m;6,00;60,00;2026-12-10;couverture;
 Quincaillerie;Clôture du préau;Vis des lisses (2 par about);;;;80;u;80;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie;
-Quincaillerie;Clôture du préau;Gonds et loquet des portes des Parcs;;;;2;u;2;GONDS-LOQUET;Paire de gonds et loquet galvanisés;2;jeux;15,00;30,00;2026-12-10;quincaillerie;
 Quincaillerie;Grillage et filet;Agrafes du grillage sur les lisses (30 par mètre);;;;669;u;669;AGRAFES-GRILLAGE;Cavaliers galvanisés pour grillage sur bois;1;boîte de 1000;15,00;15,00;2026-12-10;quincaillerie;
 Quincaillerie;Grillage et filet;Attaches du filet (4 par mètre);;;;52;u;52;ATTACHES-FILET;Attaches de filet (colliers UV);1;sachet de 100;6,00;6,00;2026-12-10;GSB;
 Quincaillerie;Grillage et filet;Agrafes de sol de la jupe (tous les 50 cm);;;;45;u;45;AGRAFES-SOL;Agrafes de sol en U galvanisées;1;lot de 50;20,00;20,00;2026-12-10;GSB;
@@ -382,8 +380,13 @@ Nettoyage;Lavage;Câbles des servomoteurs;;;;2;u;2;CABLE-M12-5;Câble M12 5 pôl
 Nettoyage;Lavage;Colliers des lignes (tous les 60 cm au plus, et sur les supports);;;;21;u;21;COLLIER-PE-25;Collier clip à visser pour tube Ø25 (VDL);21;pièces;1,55;32,55;2026-12-12;arrosage;
 Nettoyage;Lavage;Vis des colliers des lignes;;;;21;u;21;VIS-INOX-4x30;Vis inox A2 4×30, tête fraisée TX20;1;boîte de 200;6,74;6,74;2026-12-12;négoce bois;
 Portes;Portes;Porte des poules;Thyra 350 × 450;Porte automatique Thyra, électronique câblée à la main;916;1;u;1;THYRA-350x450;Porte Thyra 350 × 450, électronique câblée à la main;1;porte;783,69;783,69;2026-12-11;liste d’achat de Thyra;https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces
+Portes;Portes;Trappe vers le Parc A;Thyra 400 × 500;Porte automatique Thyra, électronique câblée à la main;1016;1;u;1;THYRA-400x500;Porte Thyra 400 × 500, électronique câblée à la main;1;porte;790,54;790,54;2026-12-11;liste d’achat de Thyra;https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces
+Portes;Portes;Trappe vers le Parc B;Thyra 400 × 500;Porte automatique Thyra, électronique câblée à la main;1016;1;u;1;THYRA-400x500;Porte Thyra 400 × 500, électronique câblée à la main;1;porte;790,54;790,54;2026-12-11;liste d’achat de Thyra;https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces
 Portes;Portes;Cadre de porte des poules;350×450 clair;Résineux traité autoclave classe 3;510;1;u;1;CADRE-PORTE-POULES;Cadre de porte des poules 350×450 clair, seuil compris, résineux traité;1;pièce;15,00;15,00;2026-12-10;négoce bois;
-Portes;Portes;Vis du cadre de la porte des poules (8);;;;8;u;8;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie;
+Portes;Portes;Montant du cadre de trappe;45×95;Résineux traité autoclave classe 4;895;6;m;5,37;BOIS-C4-45x95;Pin du Nord traité classe 4, 45×95, au mètre (4,20 m à 15,02 €);5,91;m;3,58;21,16;2026-12-12;négoce bois;
+Portes;Portes;Traverse du cadre de trappe;45×95;Résineux traité autoclave classe 4;400;4;m;1,60;BOIS-C4-45x95;Pin du Nord traité classe 4, 45×95, au mètre (4,20 m à 15,02 €);1,76;m;3,58;6,30;2026-12-12;négoce bois;
+Portes;Portes;Traverse du cadre de trappe;45×95;Résineux traité autoclave classe 4;382;4;m;1,53;BOIS-C4-45x95;Pin du Nord traité classe 4, 45×95, au mètre (4,20 m à 15,02 €);1,69;m;3,58;6,05;2026-12-12;négoce bois;
+Portes;Portes;Vis du cadre de la porte des poules (8), Vis des cadres des trappes (2 par about);;;;64;u;64;VIS-6x120;Vis bois tête fraisée 6×120 zinguée;1;boîte de 100;18,00;18,00;2026-12-10;quincaillerie;
 Outils;Châssis;Couper les tubes et cornières;;;;1;u;1;MEULEUSE-125;Meuleuse d’angle 125 mm;1;pièce;60,00;60,00;2026-12-10;GSB;
 Outils;Châssis;Disques à tronçonner l’acier;;;;1;u;1;DISQUES-METAL;Disques à tronçonner l’acier 125 mm;1;lot de 10;15,00;15,00;2026-12-10;GSB;
 Outils;Châssis;Percer l’acier;;;;1;u;1;PERCEUSE-PERCUSSION;Perceuse à percussion filaire;1;pièce;90,00;90,00;2026-12-10;GSB;
@@ -405,9 +408,9 @@ Outils;Portes;Monter les portes Thyra (une fois pour toutes les portes);;;;1;u;1
 Outils;Grillage et filet;Couper le grillage;;;;1;u;1;PINCE-COUPANTE;Pince coupante;1;pièce;20,00;20,00;2026-12-10;GSB;
 Outils;Grillage et filet;Tendre le grillage;;;;1;u;1;TENDEUR-GRILLAGE;Tendeur de grillage;1;pièce;20,00;20,00;2026-12-10;GSB;
 Outils;Grillage et filet;Poser les anneaux d’agrafage;;;;1;u;1;PINCE-ANNEAUX;Pince à anneaux d’agrafage;1;pièce;25,00;25,00;2026-12-10;GSB;
-Sous-total;;Débit;;;;;;;;;;;;9625,25;;;
-Sous-total;;Quincaillerie;;;;;;;;;;;;1290,46;;;
+Sous-total;;Débit;;;;;;;;;;;;9610,08;;;
+Sous-total;;Quincaillerie;;;;;;;;;;;;1260,46;;;
 Sous-total;;Nettoyage;;;;;;;;;;;;3657,32;;;
-Sous-total;;Portes;;;;;;;;;;;;816,69;;;
+Sous-total;;Portes;;;;;;;;;;;;2431,28;;;
 Sous-total;;Outils;;;;;;;;;;;;1529,45;;;
-Total;;Total;;;;;;;;;;;;16919,17;2026-12-10;;
+Total;;Total;;;;;;;;;;;;18488,59;2026-12-10;;

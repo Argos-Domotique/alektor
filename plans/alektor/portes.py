@@ -3,7 +3,7 @@
 La porte est conçue dans son propre dépôt ; plans/copier_thyra.py en tire, à un
 commit précis, les pièces visibles et la fiche d’intégration. Ce module les lit
 et les pose : il ne connaît ni l’autre dépôt, ni où va chaque porte (abri.py
-place la porte des poules).
+place la porte des poules, preau.py les trappes des Parcs).
 
 Repère de la fiche (mm), vu du Côté protégé : x le long du passage depuis son
 bord gauche, y vers le mur (le cadre s’y appuie en y = APPUI_MUR), z depuis le

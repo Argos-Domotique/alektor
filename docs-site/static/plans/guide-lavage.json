@@ -2,7 +2,7 @@
   "bloc": "Lavage",
   "titre": "Lavage",
   "etape_du_chantier": {
-    "numero": 18,
+    "numero": 19,
     "nom": "Lavage"
   },
   "introduction": "Ce bloc se monte à l’étape « Lavage », une fois le préau clos et l’intérieur doublé. On fabrique d’abord le coffret de la nourrice et on le fixe au pignon technique ; on y entre le tube d’arrivée, laissé en attente dessous, on monte la nourrice, on règle son réducteur et on l’éprouve avant de lui raccorder quoi que ce soit. Puis les deux lignes, une par zone (arrière, façade), et enfin les 8 buses. Les images de la nourrice la montrent dans son coffret ouvert, sa plaque de montage derrière elle : leurs cotes partent des bords de cette plaque. La vignette « Déjà monté » situe le coffret sur le mur.",

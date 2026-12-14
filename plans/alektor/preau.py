@@ -21,9 +21,14 @@ pas de fondation : une jupe anti-renard, grillage posé à plat sur le terrain,
 borde tout l’enclos vers l’extérieur (aucun affouillement, PPRi).
 
 Ouvertures : le portillon d’homme au milieu de l’avant, la porte vers le Parc A
-dans le côté gauche et celle vers le Parc B dans le côté droit, près de l’avant
-(leur motorisation est une Réservation). L’emplacement des Parcs reste à ajuster
-sur place : ces ouvertures se déplacent ici.
+dans le côté gauche et celle vers le Parc B dans le côté droit, près de l’avant.
+L’emplacement des Parcs reste à ajuster sur place : ces ouvertures se déplacent ici.
+
+Chaque porte de Parc est une trappe Thyra 400 × 500 (portes.py), côté Préau, le
+vantail rangé vers l’Abri. Elle se fixe sur un cadre de bois 45×95 posés à plat
+dans l’épaisseur des lisses : un montant à chaque bout et un entre le passage et
+le rangement, du ras du terrain à la lisse du milieu qui les tient, et entre eux
+une traverse sous le passage et une au-dessus. Le grillage reste côté Parc.
 
 Hauteurs : 2,10 m libres sous le point bas (la sablière avant), et 2,00 m sous
 le toit au-dessus du palier de la porte de service (1 m devant la façade, au
@@ -47,10 +52,11 @@ import math
 import FreeCAD
 import Part
 
-from alektor import abri, acces, pignon
+from alektor import abri, acces, pignon, portes
 from alektor import quincaillerie as q
 from alektor.chassis import PIEU_HORS_SOL, PIEU_PLATINE, pieu
 from alektor.piece import Collecte, Piece
+from alektor.portes import DROITE, GAUCHE, Pose, PortePosee, porte_thyra
 from parametres import Parametres
 
 V = FreeCAD.Vector
@@ -87,10 +93,11 @@ JAMBE_PORTEE = 600  # à 45°, du poteau à la sablière
 ECHARPE = (45, 145)
 PORTILLON = (900, GRILLAGE_HAUTEUR)  # passage clair
 PORTILLON_JEU = (5, 20)  # sur les côtés, au-dessus du terrain
-PORTE_PARC = (400, 500)  # largeur, hauteur claires
+PARCS = ("Parc A", "Parc B")
+PORTE_PARC = (400, 500)  # le passage de la porte Thyra de cette taille
 PORTE_PARC_SEUIL = PIEU_HORS_SOL
 PORTE_PARC_AXE = 800  # depuis l’avant du Préau
-CADRE = 45
+CADRE = LISSE[1]  # largeur des bois du cadre d’une trappe, posés à plat
 
 # Palier de la porte de service (escalier de meunier, voir acces.py).
 PALIER = acces.PALIER_SERVICE
@@ -219,6 +226,34 @@ class Implantation:
         x0 = self.X0 if parc == "Parc A" else self.X1 - RETRAIT
         return _boite(x0, x0 + RETRAIT, y0, y0 + largeur,
                       PORTE_PARC_SEUIL, PORTE_PARC_SEUIL + hauteur)
+
+    def trappe(self, parc: str) -> PortePosee:
+        """La porte Thyra vers un Parc : contre les lisses, côté Préau, le
+        vantail rangé vers l’Abri (à droite vu du Préau pour le Parc A, à gauche
+        pour le Parc B)."""
+        b = self.porte_de_parc(parc).BoundBox
+        if parc == "Parc A":
+            pose = Pose(V(self.X0 + RETRAIT, b.YMin, b.ZMin), 90, DROITE)
+        else:
+            pose = Pose(V(self.X1 - RETRAIT, b.YMax, b.ZMin), -90, GAUCHE)
+        return PortePosee(f"Trappe vers le {parc}",
+                          porte_thyra(" × ".join(map(str, PORTE_PARC))), pose)
+
+    def cadre_de_trappe(self, parc: str) -> list[tuple[str, Part.Shape]]:
+        """Les bois du cadre d’une trappe : (désignation, forme). Leur pied est à
+        5 mm du terrain, au ras du dessous de la traverse basse."""
+        b = self.porte_de_parc(parc).BoundBox
+        x0 = self.X0 + MAILLE if parc == "Parc A" else self.X1 - RETRAIT
+        x1 = x0 + LISSE[0]
+        bout = max(t.centre.y for t in self.trappe(parc).trous_fixation())
+        montants = [b.YMin - CADRE, b.YMax, bout - CADRE / 2]
+        bois = [("Montant du cadre de trappe",
+                 _boite(x0, x1, y, y + CADRE, b.ZMin - CADRE, LISSES_Z[1])) for y in montants]
+        for y0, y1 in zip(montants, montants[1:]):
+            for z in (b.ZMin - CADRE, b.ZMax):
+                bois.append(("Traverse du cadre de trappe",
+                             _boite(x0, x1, y0 + CADRE, y1, z, z + CADRE)))
+        return bois
 
     def enclos(self) -> Part.Face:
         """Le contour de l’enclos au terrain : le Préau, puis le dessous de
@@ -542,37 +577,22 @@ def _ouvertures(imp: Implantation) -> list[Part.Shape]:
     """Le portillon et les portes des Parcs, à travers grillage et lisses."""
     p0, p1 = imp.portillon()
     portillon = _boite(p0, p1, imp.Y0 - 1, imp.Y0 + RETRAIT, -1, GRILLAGE_HAUTEUR)
-    return [portillon, imp.porte_de_parc("Parc A"), imp.porte_de_parc("Parc B")]
-
-
-def _cadres(imp: Implantation) -> list[tuple[str, Part.Shape]]:
-    """Le cadre en U renversé de chaque porte de Parc, dans le plan des lisses."""
-    cadres = []
-    for parc in ("Parc A", "Parc B"):
-        b = imp.porte_de_parc(parc).BoundBox
-        if parc == "Parc A":
-            x0, x1 = imp.X0 + MAILLE, imp.X0 + RETRAIT
-        else:
-            x0, x1 = imp.X1 - RETRAIT, imp.X1 - MAILLE
-        brut = _boite(x0, x1, b.YMin - CADRE, b.YMax + CADRE, b.ZMin, b.ZMax + CADRE)
-        cadres.append((parc, brut.cut(_boite(x0 - 1, x1 + 1, b.YMin, b.YMax,
-                                              b.ZMin - 1, b.ZMax))))
-    return cadres
+    return [portillon, *(imp.porte_de_parc(parc) for parc in PARCS)]
 
 
 def _cloture(imp: Implantation, pieces: Collecte, charpente: list[Part.Shape],
              pieds: list[Part.Shape]) -> None:
     ouvertures = _ouvertures(imp)
-    cadres = _cadres(imp)
     p0, p1 = imp.portillon()
 
-    for parc, cadre in cadres:
-        piece = pieces.ajouter(CLOTURE, "Cadre de porte de parc", BOIS,
-                               f"45×95, {PORTE_PARC[0]}×{PORTE_PARC[1]} clair",
-                               PORTE_PARC[1] * 2 + PORTE_PARC[0] + 4 * CADRE, cadre,
-                               f"vers le {parc}")
-        q.ajouter(pieces, q.GONDS_LOQUET, _gonds_porte_de_parc(imp, parc),
-                  CLOTURE, piece)
+    cadres = []
+    for parc in PARCS:
+        bois = imp.cadre_de_trappe(parc)
+        for designation, forme in bois:
+            b = forme.BoundBox
+            pieces.ajouter(portes.GROUPE, designation, BOIS_POTEAU, "45×95",
+                           max(b.YLength, b.ZLength), forme, f"vers le {parc}")
+        cadres.append(Part.makeCompound([forme for _, forme in bois]))
     jeu, garde = PORTILLON_JEU
     portillon = pieces.ajouter(
         CLOTURE, "Portillon", "Cadre bois et grillage soudé, gonds et loquet",
@@ -584,7 +604,7 @@ def _cloture(imp: Implantation, pieces: Collecte, charpente: list[Part.Shape],
               _gonds_portillon(imp, p0 + jeu, p1 - jeu), CLOTURE, portillon)
 
     # Lisses à trois hauteurs, interrompues aux ouvertures et aux cadres.
-    obstacles = [_englobe(o) for o in ouvertures + [c for _, c in cadres]]
+    obstacles = [_englobe(o) for o in ouvertures + cadres]
     for lieu, (x0, x1, y0, y1) in _lisses(imp):
         if x1 - x0 < 1 or y1 - y0 < 1:
             continue
@@ -640,25 +660,6 @@ GOND = (35, 40)  # largeur (le long du montant), hauteur
 LOQUET = (35, 60)
 
 
-def _gonds_porte_de_parc(imp: Implantation, parc: str) -> Part.Shape:
-    """Deux gonds sur le montant arrière du cadre et un loquet sur le montant
-    avant, côté Parc, par-dessus le grillage : côté Préau, la trappe motorisée
-    est réservée (reservations.py)."""
-    b = imp.porte_de_parc(parc).BoundBox
-    t = q.TOLE_FERRURE
-    if parc == "Parc A":
-        x0, x1 = imp.X0 - t, imp.X0
-    else:
-        x0, x1 = imp.X1, imp.X1 + t
-    largeur, hauteur = GOND
-    marge = (CADRE - largeur) / 2
-    gonds = [q.boite(x0, x1, b.YMax + marge, b.YMax + CADRE - marge, z, z + hauteur)
-             for z in (b.ZMin + 60, b.ZMax - 60 - hauteur)]
-    zl = (b.ZMin + b.ZMax - LOQUET[1]) / 2
-    loquet = q.boite(x0, x1, b.YMin - CADRE + marge, b.YMin - marge, zl, zl + LOQUET[1])
-    return q.plaques(*gonds, loquet)
-
-
 def _gonds_portillon(imp: Implantation, x0: float, x1: float) -> Part.Shape:
     """Deux gonds du côté gauche, un loquet du côté droit, sur la face
     extérieure du portillon."""
@@ -695,9 +696,15 @@ def _pieux(imp: Implantation) -> dict[str, Piece]:
     return pieux
 
 
+def trappes(p: Parametres) -> list[PortePosee]:
+    """Les portes Thyra vers les Parcs, à leur place."""
+    imp = Implantation(p)
+    return [imp.trappe(parc) for parc in PARCS]
+
+
 def preau(p: Parametres) -> list[Piece]:
     imp = Implantation(p)
-    pieces = Collecte(GROUPES + (q.GROUPE,))
+    pieces = Collecte(GROUPES + (portes.GROUPE, q.GROUPE))
     pieux = _pieux(imp)
     charpente, pieds = _charpente(imp, pieces, pieux)
     _couverture(imp, pieces)

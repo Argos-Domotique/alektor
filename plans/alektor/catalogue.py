@@ -485,31 +485,6 @@ def _profile(description: str, finition: str, ligne: list[tuple[float, float]],
                   _encombrement_tole(ligne, epaisseur, TRONCON_MM))
 
 
-def _gonds_et_loquet() -> Part.Shape:
-    """Deux gonds à platine (deux trous Ø6, un pivot Ø12) et un loquet à
-    verrou : platine, deux guides, pêne Ø10 et son bouton, gâche."""
-    morceaux = []
-    for x0 in (0, 55):
-        gond = _fusion([_boite(x0, x0 + 40, 0, 4, 0, 60), _boite(x0 + 14, x0 + 26, 4, 14, 20, 40),
-                        Part.makeCylinder(6, 40, V(x0 + 20, 16, 10))])
-        for z in (6, 54):
-            gond = _percer(gond, 6, V(x0 + 8, -1, z), V(0, 1, 0), 6)
-            gond = _percer(gond, 6, V(x0 + 32, -1, z), V(0, 1, 0), 6)
-        morceaux.append(gond)
-    x0 = 120
-    loquet = _fusion([_boite(x0, x0 + 90, 0, 3, 0, 30),
-                      _boite(x0 + 12, x0 + 27, 3, 15, 7, 23), _boite(x0 + 60, x0 + 75, 3, 15, 7, 23),
-                      Part.makeCylinder(5, 110, V(x0 - 10, 8, 15), V(1, 0, 0)),
-                      Part.makeCylinder(4, 17, V(x0 + 45, 8, 15), V(0, 1, 0))])
-    for x in (x0 + 5, x0 + 85):
-        loquet = _percer(loquet, 5, V(x, -1, 15), V(0, 1, 0), 5)
-    gache = _fusion([_boite(x0 + 108, x0 + 138, 0, 3, 0, 40), _boite(x0 + 113, x0 + 133, 3, 16, 6, 24)])
-    gache = _percer(gache, 11, V(x0 + 107, 8, 15), V(1, 0, 0), 32)
-    for z in (5, 35):
-        gache = _percer(gache, 5, V(x0 + 123, -1, z), V(0, 1, 0), 5)
-    return Part.makeCompound([*morceaux, loquet, gache])
-
-
 def _support_de_perchoir() -> Part.Shape:
     """Une platine murale percée de quatre trous et un berceau en U pour un
     perchoir de 40 × 40."""
@@ -978,9 +953,6 @@ AUTRES: dict[str, Sabot | Equerre | PiedDePoteau | Modele] = {
     "EQUERRE-90": Equerre(),
     "PIED-POTEAU-U120": PiedDePoteau(120, 200, 180, 80, 13),
     "PIED-POTEAU-U90": PiedDePoteau(90, 150, 150, 60, 11),
-    "GONDS-LOQUET": Modele(
-        "Paire de gonds à platine (pivot Ø12, 2 × 4 trous Ø6) et loquet à verrou "
-        "(pêne Ø10, gâche), acier galvanisé", GALVANISE, _gonds_et_loquet, (258, 25, 60)),
     "SUPPORT-PERCHOIR": Modele(
         "Support de perchoir : platine murale, 4 trous Ø5, berceau en U pour 40 × 40 mm, "
         "tôle 2 mm, acier galvanisé", GALVANISE, _support_de_perchoir, (50, 45, 90),

@@ -1,4 +1,4 @@
-"""Les portes Thyra à leur place dans le modèle (ticket #55) : où elles sont,
+"""Les portes Thyra à leur place dans le modèle (tickets #55 et #56) : où elles sont,
 ce qu’elles laissent libre, sur quoi elles se fixent, ce qu’elles coûtent."""
 
 import csv
@@ -9,7 +9,7 @@ import FreeCAD
 import Part
 import pytest
 
-from alektor import abri, portes, reservations
+from alektor import abri, portes, preau, reservations
 from alektor.chiffrage import DEBIT, OUTILS, PORTES, chiffrer, csv_chiffrage
 from alektor.etapes import etape
 from alektor.export import csv_pieces, glb
@@ -27,7 +27,8 @@ JEUX = {
 }
 DEPOT = Path(__file__).resolve().parents[2]
 PAGE = (DEPOT / "docs" / "features" / "plans-abri-preau.mdx").read_text("utf-8")
-BOIS = ("Ossature",)
+CADRE = ("Montant du cadre de trappe", "Traverse du cadre de trappe")
+TIRE_FOND = 120  # fourni avec la porte, à travers son montant de 80
 V = FreeCAD.Vector
 
 
@@ -49,6 +50,14 @@ def chiffrage(modele):
 
 def porte_des_poules(modele):
     return next(x for x in modele.portes if x.nom == "Porte des poules")
+
+
+def trappe(modele, parc):
+    return next(x for x in modele.portes if x.nom == f"Trappe vers le {parc}")
+
+
+def cadre(modele, parc):
+    return [x for x in modele.groupe(portes.GROUPE) if x.designation in CADRE and parc in x.nom]
 
 
 def boite(pieces):
@@ -83,11 +92,39 @@ def test_la_porte_des_poules_est_dans_l_abri_rangee_vers_la_porte_de_service(jeu
     assert b.XMax < service.u0  # elle laisse la porte de service libre
 
 
-def test_le_modele_dessine_la_porte_fermee(jeu):
+def test_les_trappes_sont_cote_preau_rangees_vers_l_abri(jeu):
+    """Vu du Préau : à droite pour le Parc A, à gauche pour le Parc B."""
+    p, modele, _ = jeu
+    pimp = preau.Implantation(p)
+    assert [x.nom for x in modele.portes] == [
+        "Porte des poules", "Trappe vers le Parc A", "Trappe vers le Parc B"]
+    for parc, rangement in (("Parc A", portes.DROITE), ("Parc B", portes.GAUCHE)):
+        porte = trappe(modele, parc)
+        assert (porte.porte.prereglage, porte.pose.rangement) == ("400 × 500", rangement)
+        passage = pimp.porte_de_parc(parc).BoundBox
+        assert (passage.YLength, passage.ZLength) == pytest.approx((400, 500))
+        # Le passage n’a pas bougé : à 80 cm de l’avant, à 10 cm du terrain.
+        assert (passage.Center.y - pimp.Y0, passage.ZMin) == pytest.approx((800, 100))
+        b = boite(du_kit(modele, porte))
+        if parc == "Parc A":  # contre les lisses, à l’intérieur du Préau
+            assert b.XMin == pytest.approx(pimp.X0 + preau.RETRAIT, abs=0.01)
+        else:
+            assert b.XMax == pytest.approx(pimp.X1 - preau.RETRAIT, abs=0.01)
+
+        def vantail(ouverture):
+            return next(x for x in porte.pieces(ouverture) if x.designation == "Vantail").forme.BoundBox
+
+        ferme, ouvert = vantail(0), vantail(1)
+        assert ferme.YMin <= passage.YMin and ferme.YMax >= passage.YMax
+        assert ferme.ZMin <= passage.ZMin and ferme.ZMax >= passage.ZMax
+        assert ouvert.YMin > passage.YMax  # vers l’Abri
+
+
+def test_le_modele_dessine_les_portes_fermees(jeu):
     _, modele, _ = jeu
-    porte = porte_des_poules(modele)
-    assert [(x.nom, tuple(x.position)) for x in du_kit(modele, porte)] == [
-        (x.nom, tuple(x.position)) for x in porte.pieces(0)]
+    for porte in modele.portes:
+        assert [(x.nom, tuple(x.position)) for x in du_kit(modele, porte)] == [
+            (x.nom, tuple(x.position)) for x in porte.pieces(0)]
 
 
 @pytest.mark.parametrize("ouverture", [0, 0.5, 1])
@@ -137,16 +174,92 @@ def test_le_mur_est_plat_et_plein_autour_du_passage(jeu):
     assert bande.common(cadre.forme).Volume == pytest.approx(bande.Volume)
 
 
+@pytest.mark.parametrize("parc", ["Parc A", "Parc B"])
+def test_le_cadre_de_trappe_porte_la_porte_sur_son_pourtour_et_autour_du_passage(jeu, parc):
+    """Thyra demande un mur plein autour du passage : 72 mm côté fermeture, 30 dessous,
+    59 dessus (sa notice, « Avant le montage »). Côté rangement, le pourtour seulement :
+    le vantail ouvert est derrière du grillage, choix du propriétaire."""
+    p, modele, _ = jeu
+    porte = trappe(modele, parc)
+    bois = Part.makeCompound([x.forme for x in cadre(modele, parc)])
+
+    def au_mur(x0, x1, z0, z1):
+        """Une plaque de 1 mm derrière la face du mur, en cotes de la fiche."""
+        if porte.pose.rangement == portes.GAUCHE:
+            x0, x1 = 400 - x1, 400 - x0
+        plaque = Part.makeBox(x1 - x0, 1, z1 - z0, V(x0, portes.APPUI_MUR, z0))
+        plaque.Placement = porte.pose.placement.multiply(plaque.Placement)
+        return plaque
+
+    for nom, bande in {
+        "côté fermeture": (-72, 0, -30, 559),
+        "dessous": (-72, 944, -30, 0),
+        "dessus": (-72, 944, 500, 559),
+        "entre passage et rangement": (400, 455, -30, 559),
+        "bout du rangement": (904, 944, -30, 559),
+    }.items():
+        plaque = au_mur(*bande)
+        assert plaque.common(bois).Volume == pytest.approx(plaque.Volume, rel=1e-6), nom
+    assert au_mur(0, 400, 0, 500).common(bois).Volume < 1e-6  # le passage reste libre
+    # Et chaque pièce de la porte qui touche le mur y trouve du bois.
+    sens = porte.trous_fixation()[0].sens
+    face = au_mur(-200, 1100, -200, 900)
+    touchent = 0
+    for piece in porte.pieces(0):
+        contact = piece.forme.copy()
+        contact.translate(sens)
+        contact = contact.common(face)
+        if contact.Volume > 1e-3:
+            touchent += 1
+            assert contact.common(bois).Volume == pytest.approx(contact.Volume, rel=1e-3), piece.nom
+    assert touchent >= 4  # deux montants, couvre-joint, cloison ou capot
+
+
+def test_le_cadre_de_trappe_est_en_45x95_dans_l_epaisseur_des_lisses(jeu):
+    p, modele, _ = jeu
+    pimp = preau.Implantation(p)
+    for parc, x0, x1 in (("Parc A", pimp.X0 + 2, pimp.X0 + 47), ("Parc B", pimp.X1 - 47, pimp.X1 - 2)):
+        pieces = cadre(modele, parc)
+        assert [x.designation for x in pieces].count(CADRE[0]) == 3
+        for piece in pieces:
+            b = piece.forme.BoundBox
+            assert piece.section == "45×95" and "classe 4" in piece.materiau
+            assert sorted((b.XLength, b.YLength, b.ZLength))[:2] == pytest.approx([45, 95])
+            assert (b.XMin, b.XMax) == pytest.approx((x0, x1))
+            assert b.ZMin > 0  # rien n’entre dans le terrain
+        # Il tient à la clôture : sous la lisse du milieu, et entre deux lisses basses.
+        tout = boite(pieces)
+        lisses = [x.forme.BoundBox for x in modele.pieces if x.designation == "Lisse de clôture"
+                  and x.forme.BoundBox.XMin == pytest.approx(x0)]
+        assert any(l.ZMin == pytest.approx(tout.ZMax) and l.YMin < tout.YMin and l.YMax > tout.YMax
+                   for l in lisses)
+        assert any(l.YMax == pytest.approx(tout.YMin) for l in lisses)
+        assert any(l.YMin == pytest.approx(tout.YMax) for l in lisses)
+
+
+def test_le_grillage_reste_cote_parc_derriere_le_vantail_ouvert(jeu):
+    p, modele, _ = jeu
+    pimp = preau.Implantation(p)
+    for parc, lieu, x in (("Parc A", "gauche", pimp.X0), ("Parc B", "droite", pimp.X1 - 2)):
+        (grillage,) = [g for g in modele.pieces if g.designation == "Grillage de clôture"
+                       and g.nom.startswith(f"Grillage de clôture {lieu}")]
+        ouvert = next(v for v in trappe(modele, parc).pieces(1) if v.designation == "Vantail").forme.BoundBox
+        derriere = Part.makeBox(2, ouvert.YLength, ouvert.ZLength, V(x, ouvert.YMin, ouvert.ZMin))
+        assert derriere.common(grillage.forme).Volume == pytest.approx(derriere.Volume)
+
+
 def test_chaque_trou_de_fixation_tombe_dans_du_bois(jeu):
-    """Le tire-fond de 120 traverse le montant de 80 et le doublage de 10 : ses 30
-    derniers millimètres sont dans un montant de l’ossature, à 3 diamètres de ses bords."""
+    """Le tire-fond de 120 traverse le montant de 80, et dans l’Abri le doublage de 10 :
+    le reste est dans un montant de bois, à 3 diamètres de ses bords."""
     _, modele, imp = jeu
-    bois = [x for x in modele.pieces if x.groupe == "Ossature"]
+    bois = [x for x in modele.pieces if x.groupe == "Ossature" or x.designation in CADRE]
     for porte in modele.portes:
+        doublage = abri.PVC if porte.nom == "Porte des poules" else 0
         trous = porte.trous_fixation()
         assert len(trous) == 6
         for trou in trous:
-            vis = Part.makeCylinder(3 * 6, 30, trou.centre + trou.sens * abri.PVC, trou.sens)
+            vis = Part.makeCylinder(3 * 6, TIRE_FOND - portes.APPUI_MUR - doublage,
+                                    trou.centre + trou.sens * doublage, trou.sens)
             pleins = [x for x in bois if x.forme.common(vis).Volume == pytest.approx(vis.Volume, rel=1e-3)]
             assert pleins, f"{porte.nom} : trou {tuple(trou.centre)}"
 
@@ -172,7 +285,7 @@ def test_un_abri_trop_etroit_pour_la_porte_est_refuse():
 
 def test_la_largeur_restante_du_couloir_est_celle_que_dit_la_page(jeu):
     _, modele, imp = jeu
-    b = boite([x for porte in modele.portes for o in (0, 0.5, 1) for x in porte.pieces(o)])
+    b = boite([x for o in (0, 0.5, 1) for x in porte_des_poules(modele).pieces(o)])
     reste = imp.yi0 + abri.COULOIR - b.YMax
     longueur, haut = b.XLength, b.ZMax - imp.sol
     assert (round(reste / 10), round(longueur / 10), round(haut / 10)) == (59, 92, 71)
@@ -212,6 +325,35 @@ def test_deux_antennes_rfid_une_de_chaque_cote_du_passage(jeu):
         assert b.XMax <= baie.clair[0]  # le vantail se range de l’autre côté
 
 
+def test_deux_antennes_rfid_par_trappe_une_de_chaque_cote(jeu):
+    """Au ras du terrain, du côté où la trappe se ferme, sans mordre sur le passage."""
+    p, modele, _ = jeu
+    pimp = preau.Implantation(p)
+    lecteurs = [x for x in modele.groupe(reservations.GROUPE) if x.designation == "Lecteur RFID"]
+    assert len([x for x in lecteurs if "nid" not in x.nom]) == 6
+    for parc in ("Parc A", "Parc B"):
+        antennes = [x.forme.BoundBox for x in lecteurs if parc in x.nom]
+        assert len(antennes) == 2
+        gauche, droite = sorted(antennes, key=lambda b: b.XMin)
+        if parc == "Parc A":
+            assert gauche.XMax <= pimp.X0 + 1e-6 and droite.XMin >= pimp.X0 + preau.RETRAIT - 1e-6
+        else:
+            assert gauche.XMax <= pimp.X1 - preau.RETRAIT + 1e-6 and droite.XMin >= pimp.X1 - 1e-6
+        passage = pimp.porte_de_parc(parc).BoundBox
+        for b in antennes:
+            assert (b.YLength, b.ZLength) == pytest.approx((100, 300))
+            assert 0 <= b.ZMin <= 5
+            assert passage.YMin - 250 < b.YMax <= passage.YMin
+
+
+def test_les_reservations_des_trappes_et_leurs_gonds_ont_disparu(modele, chiffrage):
+    assert not [x.nom for x in modele.pieces if "Trappe préau" in x.designation]
+    assert not [x for x in reservations.COULEURS if "Trappe" in x]
+    assert "GONDS-LOQUET" not in {l.reference for l in chiffrage.lignes} | set(table_versionnee())
+    equipees = {nom for x in modele.pieces if x.designation == "Gonds et loquet" for nom in x.fixation.fixe}
+    assert {nom.rsplit(" ", 1)[0].split(" façade")[0] for nom in equipees} == {"Portillon", "Porte de service"}
+
+
 # --- La vue 3D -------------------------------------------------------------------
 
 
@@ -228,7 +370,8 @@ def test_la_porte_a_son_groupe_ses_materiaux_et_son_etape_dans_la_vue_3d(modele)
     assert {etapes[n["extras"]["etape"]]["nom"] for n in enfants} == {"Portes"}
     # La fiche d’une pièce de Thyra mène à Thyra ; celle du cadre, non.
     for n in enfants:
-        attendu = None if n["extras"]["designation"] == "Cadre de porte des poules" else portes.PAGE_THYRA
+        propre = n["extras"]["designation"] in ("Cadre de porte des poules", *CADRE)
+        attendu = None if propre else portes.PAGE_THYRA
         assert n["extras"].get("lien") == attendu, n["name"]
 
 
@@ -258,13 +401,19 @@ def test_une_ligne_par_porte_au_prix_et_a_la_date_de_sa_fiche(modele, chiffrage)
     assert kit and not kit & en_portes
     brute = csv.DictReader(io.StringIO(csv_pieces(modele)), delimiter=";")
     assert [l["designation"] for l in brute if l["groupe"] == "Portes"] == [
-        "Porte des poules", "Cadre de porte des poules"]
+        "Porte des poules", "Trappe vers le Parc A", "Trappe vers le Parc B",
+        "Cadre de porte des poules", "Montant du cadre de trappe",
+        "Traverse du cadre de trappe", "Traverse du cadre de trappe"]
 
 
-def test_les_bois_de_la_porte_sont_chiffres(modele, chiffrage):
+def test_les_bois_des_portes_et_leurs_vis_sont_chiffres(modele, chiffrage):
     section = [l for l in chiffrage.lignes if l.rubrique == PORTES]
-    assert {"Cadre de porte des poules"} <= {l.designation for l in section}
-    assert any(l.reference == "VIS-6x120" and l.besoin == 8 for l in section)
+    assert {"Cadre de porte des poules", *CADRE} <= {l.designation for l in section}
+    # 8 vis pour le cadre de la porte des poules, 4 pour chacun des 7 bois d’une trappe.
+    assert any(l.reference == "VIS-6x120" and l.besoin == 8 + 2 * 7 * 4 for l in section)
+    bois = [l for l in section if l.reference == "BOIS-C4-45x95"]
+    longueurs = sum(x.longueur_mm for parc in ("Parc A", "Parc B") for x in cadre(modele, parc))
+    assert sum(l.besoin for l in bois) == pytest.approx(longueurs / 1000)
     assert all(l.montant for l in section)
     # Les montants qui reçoivent ses tire-fonds sont dans le débit de l’ossature.
     debites = sum(l.quantite for l in chiffrage.lignes if l.categorie == DEBIT

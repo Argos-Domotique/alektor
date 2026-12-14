@@ -15,7 +15,7 @@ from alektor.nettoyage import nettoyage
 from alektor.pignon import console
 from alektor.piece import Piece
 from alektor.portes import PortePosee
-from alektor.preau import preau
+from alektor.preau import preau, trappes
 from alektor.reservations import GROUPE as RESERVATIONS
 from alektor.reservations import reservations
 from parametres import Parametres
@@ -70,7 +70,7 @@ def construire(parametres: Parametres) -> Modele:
         p.abri_largeur * 1000, p.abri_profondeur * 1000, p.hauteur_plancher * 1000
     )
     pieces += abri(p)
-    posees = (Implantation(p).porte_des_poules(),)
+    posees = (Implantation(p).porte_des_poules(), *trappes(p))
     for porte in posees:
         pieces += porte.pieces()
     pieces += preau(p)

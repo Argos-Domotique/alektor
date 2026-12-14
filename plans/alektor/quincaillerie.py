@@ -68,8 +68,6 @@ PIED_POTEAU_U120 = Sorte("PIED-POTEAU-U120", "Pied de poteau U120",
                          "Platine et deux joues, tôle 4 mm", 200)
 PIED_POTEAU_U90 = Sorte("PIED-POTEAU-U90", "Pied de poteau U90",
                         "Platine et deux joues, tôle 4 mm", 150)
-GONDS_LOQUET = Sorte("GONDS-LOQUET", "Gonds et loquet",
-                     "Paire de gonds et loquet", 60)
 # Vendus avec la pièce qu’ils équipent : sans référence, jamais chiffrés à part.
 GONDS_LOQUET_FOURNIS = Sorte("", "Gonds et loquet",
                              "Fournis avec la porte", 60)
