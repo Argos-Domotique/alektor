@@ -26,7 +26,7 @@ from alektor.notice import (ARRIERE, AVANT, DERRIERE, DESSUS, DROITE, FOND, GAUC
 
 V = FreeCAD.Vector
 
-_POULES, _TRAPPE_A, _TRAPPE_B = "Porte des poules", "Trappe vers le Parc A", "Trappe vers le Parc B"
+_POULES, _TRAPPE_A, _TRAPPE_B = portes.POULES, portes.trappe("Parc A"), portes.trappe("Parc B")
 _TRAPPES = (_TRAPPE_A, _TRAPPE_B)
 _CADRE = fixations.CADRE_POULES
 _MONTANT, _TRAVERSE = "Montant du cadre de trappe vers le ", "Traverse du cadre de trappe vers le "

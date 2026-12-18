@@ -265,7 +265,7 @@ class Implantation:
         q1 = q0 + largeur
         z0 = self.sol + PORTE_POULES_SEUIL
         z1 = z0 + hauteur
-        return Baie("Porte des poules", "porte_poules", q0 - CADRE_POULES, q1 + CADRE_POULES,
+        return Baie(portes.POULES, "porte_poules", q0 - CADRE_POULES, q1 + CADRE_POULES,
                     z0 - CADRE_POULES, z1 + CADRE_POULES, (q0, q1, z0, z1))
 
     def porte_des_poules(self) -> PortePosee:
@@ -275,7 +275,7 @@ class Implantation:
         du côté des x croissants, et elle est rangée à gauche."""
         _, q1, z0, _ = self._baie_porte_des_poules().clair
         return PortePosee(
-            "Porte des poules", porte_thyra(" × ".join(map(str, PORTE_POULES))),
+            portes.POULES, porte_thyra(portes.prereglage_du_passage(PORTE_POULES)),
             Pose(V(q1, self.yi0, z0), 180, GAUCHE))
 
     def _fenetres(self, debut: float, fin: float) -> list[Baie]:

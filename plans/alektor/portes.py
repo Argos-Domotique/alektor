@@ -31,6 +31,7 @@ FORMAT_FICHE = 1  # le format de la fiche d’intégration que ce module sait li
 APPUI_MUR = 80
 
 GROUPE = "Portes"
+POULES = "Porte des poules"  # le nom de la porte de l’Abri ; trappe() nomme les autres
 MATERIAU = "Porte automatique Thyra, électronique câblée à la main"
 
 # Le site de Thyra : ce que les plans ne redisent pas.
@@ -115,6 +116,14 @@ class PorteThyra:
         return [Trou(self._point(t["x_mm"], APPUI_MUR, t["z_mm"], pose), sens, t["diametre_mm"])
                 for t in self.fiche["trous_fixation"]]
 
+    def encombrement(self, pose: Pose) -> FreeCAD.BoundBox:
+        """La place prise, vantail ouvert ou fermé, lue dans la fiche."""
+        boite = FreeCAD.BoundBox()
+        for e in self.fiche["encombrement"].values():
+            for bout in ("min", "max"):
+                boite.add(self._point(*(e[f"{axe}_{bout}_mm"] for axe in "xyz"), pose))
+        return boite
+
     def entree_cable(self, pose: Pose) -> FreeCAD.Vector:
         """Où le câble du bus entre dans le boîtier, par-dessous."""
         c = self.fiche["entree_cable"]
@@ -154,12 +163,7 @@ class PortePosee:
         return self.porte.trous_fixation(self.pose)
 
     def encombrement(self) -> FreeCAD.BoundBox:
-        """La place prise, vantail ouvert ou fermé, lue dans la fiche."""
-        boite = FreeCAD.BoundBox()
-        for e in self.porte.fiche["encombrement"].values():
-            for bout in ("min", "max"):
-                boite.add(self.porte._point(*(e[f"{axe}_{bout}_mm"] for axe in "xyz"), self.pose))
-        return boite
+        return self.porte.encombrement(self.pose)
 
     @property
     def section(self) -> str:
@@ -167,14 +171,29 @@ class PortePosee:
         return f"Thyra {self.porte.prereglage}"
 
 
+def trappe(parc: str) -> str:
+    """Le nom de la porte vers un Parc : « Trappe vers le Parc A »."""
+    return f"Trappe vers le {parc}"
+
+
+def prereglage_du_passage(passage: tuple[int, int]) -> str:
+    """(350, 450) → « 350 × 450 », le préréglage de Thyra qui ouvre ce passage."""
+    return " × ".join(map(str, passage))
+
+
+def taille(prereglage: str) -> str:
+    """« 350 × 450 » → « 350x450 », comme dans les noms de fichiers de Thyra."""
+    return prereglage.replace(" × ", "x")
+
+
 def reference(prereglage: str) -> str:
     """« 350 × 450 » → « THYRA-350x450 », sa référence dans la liste chiffrée."""
-    return "THYRA-" + prereglage.replace(" × ", "x")
+    return "THYRA-" + taille(prereglage)
 
 
 def notice(prereglage: str) -> str:
     """La notice de montage de cette taille, à imprimer, sur le site de Thyra."""
-    return f"https://argos-domotique.github.io/thyra/porte/notice-{prereglage.replace(' × ', 'x')}.pdf"
+    return f"https://argos-domotique.github.io/thyra/porte/notice-{taille(prereglage)}.pdf"
 
 
 @cache
@@ -202,7 +221,7 @@ def porte_thyra(prereglage: str) -> PorteThyra:
     """La copie figée d’un préréglage (« 350 × 450 » ou « 400 × 500 »)."""
     if prereglage not in PREREGLAGES:
         raise ValueError(f"préréglage {prereglage!r} : {' ou '.join(PREREGLAGES)}")
-    base = COPIE / f"porte-{prereglage.replace(' × ', 'x')}"
+    base = COPIE / f"porte-{taille(prereglage)}"
     copie = json.loads(base.with_suffix(".json").read_text("utf-8"))
     fiche = copie["fiche"]
     if (fiche["format"], fiche["cadre"]["appui_mur_y_mm"]) != (FORMAT_FICHE, APPUI_MUR):

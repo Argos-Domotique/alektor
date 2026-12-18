@@ -41,8 +41,8 @@ joues sur les faces des poteaux qui ne portent pas de lisse (les lisses d’angl
 sont entaillées à leur passage) ; les sablières boulonnées d’aplomb sur les
 poteaux ; les jambes de force et les écharpes boulonnées à leurs abouts ; un
 étrier au bout arrière de chaque chevron, deux équerres sur la sablière avant ;
-gonds et loquet sur chaque porte de Parc (côté Parc) et sur le portillon
-(fournis avec lui).
+gonds et loquet sur le portillon (fournis avec lui). Les trappes des Parcs n’en
+ont pas : la porte Thyra se fixe sur son cadre en bois.
 """
 
 from __future__ import annotations
@@ -236,8 +236,8 @@ class Implantation:
             pose = Pose(V(self.X0 + RETRAIT, b.YMin, b.ZMin), 90, DROITE)
         else:
             pose = Pose(V(self.X1 - RETRAIT, b.YMax, b.ZMin), -90, GAUCHE)
-        return PortePosee(f"Trappe vers le {parc}",
-                          porte_thyra(" × ".join(map(str, PORTE_PARC))), pose)
+        return PortePosee(portes.trappe(parc),
+                          porte_thyra(portes.prereglage_du_passage(PORTE_PARC)), pose)
 
     def cadre_de_trappe(self, parc: str) -> list[tuple[str, Part.Shape]]:
         """Les bois du cadre d’une trappe : (désignation, forme). Leur pied est à

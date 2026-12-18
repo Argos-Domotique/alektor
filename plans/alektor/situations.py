@@ -8,18 +8,23 @@ nommées ici. Rien d’une porte ne bouge en dehors de ces pièces.
 
 from __future__ import annotations
 
+from alektor import portes
 from alektor.modele import Modele
 from alektor.scenario import point_glb
 
-POULES, PARC_A, PARC_B = "Porte des poules", "Trappe vers le Parc A", "Trappe vers le Parc B"
+POULES, PARC_A, PARC_B = portes.POULES, portes.trappe("Parc A"), portes.trappe("Parc B")
+
+NUIT, CONFINEMENT = "Nuit", "Confinement"
+# La Situation du jour où ce Parc est ouvert.
+JOUR_DE_PARC = {"Parc A": "Jour parc A", "Parc B": "Jour parc B"}
 
 # Les portes ouvertes dans chaque Situation, les autres sont fermées. Un seul Parc
 # à la fois : le Parc A les semaines paires, le Parc B les impaires.
 SITUATIONS = {
-    "Nuit": (),
-    "Confinement": (POULES,),
-    "Jour parc A": (POULES, PARC_A),
-    "Jour parc B": (POULES, PARC_B),
+    NUIT: (),
+    CONFINEMENT: (POULES,),
+    JOUR_DE_PARC["Parc A"]: (POULES, PARC_A),
+    JOUR_DE_PARC["Parc B"]: (POULES, PARC_B),
 }
 
 

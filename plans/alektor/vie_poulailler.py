@@ -15,15 +15,16 @@ coucher, toutes les portes fermées. L’export l’écrit dans les extras de la
 from __future__ import annotations
 
 from alektor.scenario import AVANCE, PHASES, SEMAINES
+from alektor.situations import CONFINEMENT, JOUR_DE_PARC, NUIT
 
 AVERTISSEMENT = ("Une illustration avec des heures d’exemple (lever à 8 h, coucher à 20 h), "
                  "pas le programme du boîtier.")
 LEVER_H, COUCHER_H = 8, 20
 JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
 JOUR_DU_LAVAGE = "mercredi"
-# Le Parc ouvert : l’autre se repose (scenario.SEMAINES).
-PARC_OUVERT = {"paire": "Parc A", "impaire": "Parc B"}
-JOUR_DE_PARC = {"Parc A": "Jour parc A", "Parc B": "Jour parc B"}
+# Le Parc ouvert : celui qui ne se repose pas (scenario.SEMAINES).
+PARC_OUVERT = {semaine: next(parc for parc in JOUR_DE_PARC if parc != repos)
+               for semaine, repos in SEMAINES.items()}
 
 NUMEROS = {nom: numero for numero, (nom, _) in enumerate(PHASES, start=1)}
 TAPIS = (NUMEROS[AVANCE],)
@@ -46,15 +47,15 @@ def _moments(semaine: str, lavage: bool) -> list[dict]:
     parc, repos = PARC_OUVERT[semaine], SEMAINES[semaine]
 
     def nuit(debut_h, fin_h, duree_s):
-        etat = ("Nuit", "il fait nuit, toutes les portes sont fermées.")
+        etat = (NUIT, "il fait nuit, toutes les portes sont fermées.")
         return _moment(debut_h, fin_h, duree_s, (0, 0), etat, etat)
 
     def jour(debut_h, fin_h, duree_s, phrase, phrase_confinement, phases=(), lumiere=(1, 1)):
         return _moment(debut_h, fin_h, duree_s, lumiere, (JOUR_DE_PARC[parc], phrase),
-                       ("Confinement", phrase_confinement), phases)
+                       (CONFINEMENT, phrase_confinement), phases)
 
     fermes = "les deux Parcs restent fermés"
-    soir = ("Nuit", "la nuit tombe, toutes les portes se ferment.")
+    soir = (NUIT, "la nuit tombe, toutes les portes se ferment.")
     moments = [
         nuit(0, LEVER_H, 0.6),
         jour(LEVER_H, 8.5, 0.6,
