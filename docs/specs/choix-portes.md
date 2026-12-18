@@ -35,14 +35,14 @@ Choix du grilling du 14 décembre 2026. Cotes lues dans les fiches d’intégrat
 
 ### Le prix
 
-- Une section « Portes » dans la liste chiffrée : **une ligne par porte**, au prix et à la date de sa fiche Thyra, électronique **câblée à la main** (≈ 784 € et 2 × ≈ 791 €, ≈ 2 365 € en tout), avec un lien vers sa liste d’achat ; puis les pièces propres au poulailler (cadres, potelets, vis).
+- Une section « Portes » dans la liste chiffrée : **une ligne par porte**, au prix et à la date de sa fiche Thyra, électronique **câblée à la main** (≈ 784 € et 2 × ≈ 791 €, ≈ 2 365 € en tout), avec un lien vers sa liste d’achat ; puis les pièces propres au poulailler (cadres et vis). Les potelets ajoutés derrière les trous de la porte des poules sont des montants de la façade : ils sont comptés avec l’ossature, posée bien avant les portes (~~cadres, potelets, vis~~, revue du 18 décembre 2026).
 - L’outillage de Thyra (≈ 274 €) est compté **une seule fois**, avec les outils.
-- La documentation dit que le total est un peu surestimé (les lots et boîtes de vis servent aux trois portes), et cite les deux autres façons d’avoir les cartes : circuits nus à souder (≈ 2 493 € les trois portes), cartes livrées finies (≈ 2 976 €, une ligne sans prix).
+- La documentation dit que le total est un peu surestimé (les lots et boîtes de vis servent aux trois portes), et cite les deux autres façons d’avoir les cartes : circuits nus à souder (≈ 2 500 € les trois portes, ~~≈ 2 493 €~~ : la somme des listes de Thyra fait 2 500,16 €), cartes livrées finies (≈ 2 976 €, une ligne sans prix).
 
 ### Situations et animation
 
 - Quatre **Situations** fixes dans la vue 3D : Nuit, Confinement, Jour parc A, Jour parc B. Chacune place les trois vantaux.
-- Un bouton « **Animer le poulailler** » joue **deux semaines** en boucle, ≈ 4 s par jour :
+- Un bouton « **Animer le poulailler** » joue **deux semaines** en boucle, ≈ 4 s par jour, ≈ 6 s le jour du lavage, sinon il serait illisible :
   - chaque matin, le jour se lève, la porte de l’Abri et celle du Parc de la semaine s’ouvrent, le Tapis avance ;
   - chaque soir, la nuit tombe et tout se ferme ;
   - une fois par semaine, le Lavage, pendant que les poules sont dehors ;
