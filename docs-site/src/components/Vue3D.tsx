@@ -124,6 +124,11 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
   const deselectionner = useRef<(siMasquee?: boolean) => void>(() => {});
   const [piece, setPiece] = useState<DonneesPiece | null>(null);
   const [groupes, setGroupes] = useState<Groupe[]>([]);
+  // La liste des cases se replie ; fermée d’abord sur un téléphone, où elle
+  // couvrirait la vue.
+  const [casesOuvertes, setCasesOuvertes] = useState(
+    () => !window.matchMedia(TELEPHONE).matches,
+  );
   const [etapes, setEtapes] = useState<Etape[]>([]);
   const [legende, setLegende] = useState<Legende | null>(null);
   const [curseur, setCurseur] = useState(0);
@@ -574,46 +579,52 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
       <div className={styles.cadre}>
         <canvas ref={canevas} className={styles.canevas} />
         {groupes.length > 0 && !enCours && (
-          <fieldset className={styles.groupes}>
-            {groupes.map((g) => (
-              <div key={g.nom}>
-                <label>
-                  <input type="checkbox" checked={g.visible} onChange={() => basculer(g.nom)} />
-                  {g.libelle}
-                </label>
-                {g.elements.length > 0 && (
-                  <div className={styles.elements}>
-                    {g.elements.map((e) => (
-                      <div key={e.nom}>
-                        <label>
-                          <input
-                            type="checkbox"
-                            checked={e.visible}
-                            onChange={() => basculer(e.nom)}
-                          />
-                          {e.libelle}
-                        </label>
-                        {e.libelle === ELEMENT_COFFRET && (
-                          <label className={styles.ouvrir}>
+          <details
+            className={styles.groupes}
+            open={casesOuvertes}
+            onToggle={(e) => setCasesOuvertes(e.currentTarget.open)}>
+            <summary>Groupes affichés</summary>
+            <fieldset>
+              {groupes.map((g) => (
+                <div key={g.nom}>
+                  <label>
+                    <input type="checkbox" checked={g.visible} onChange={() => basculer(g.nom)} />
+                    {g.libelle}
+                  </label>
+                  {g.elements.length > 0 && (
+                    <div className={styles.elements}>
+                      {g.elements.map((e) => (
+                        <div key={e.nom}>
+                          <label>
                             <input
                               type="checkbox"
-                              checked={coffretOuvert}
-                              onChange={basculerCoffret}
+                              checked={e.visible}
+                              onChange={() => basculer(e.nom)}
                             />
-                            Ouvrir
+                            {e.libelle}
                           </label>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            <label>
-              <input type="checkbox" checked={terrainVisible} onChange={basculerTerrain} />
-              Terrain
-            </label>
-          </fieldset>
+                          {e.libelle === ELEMENT_COFFRET && (
+                            <label className={styles.ouvrir}>
+                              <input
+                                type="checkbox"
+                                checked={coffretOuvert}
+                                onChange={basculerCoffret}
+                              />
+                              Ouvrir
+                            </label>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              <label>
+                <input type="checkbox" checked={terrainVisible} onChange={basculerTerrain} />
+                Terrain
+              </label>
+            </fieldset>
+          </details>
         )}
         {groupes.length > 0 && (
           <div className={styles.boutons}>
@@ -902,6 +913,9 @@ function LegendeCouleurs({legende}: {legende: Legende}): ReactNode {
     </details>
   );
 }
+
+/** La largeur d’un téléphone, celle de `vue3D.module.css`. */
+const TELEPHONE = '(max-width: 600px)';
 
 /** « /plans/abri-preau.glb » → « abri-preau-vue-3d.png ». */
 function nomCapture(src: string): string {

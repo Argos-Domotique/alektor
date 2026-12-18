@@ -7,12 +7,13 @@ import csv
 import io
 import json
 import re
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
-from alektor import guides, nettoyage, portes
+from alektor import guides, nettoyage, notice_pdf, portes
 from alektor.chiffrage import chiffrer
 from alektor.modele import construire
 from alektor.prix import table_versionnee
@@ -159,6 +160,37 @@ def test_la_notice_s_imprime_en_a4_une_page_par_sous_etape(guide, donnees):
     for e in donnees["etapes"]:
         for s in e["sous_etapes"]:
             assert f"{e['numero']}.{s['numero']} — sous-étape {s['numero']} sur {len(e['sous_etapes'])}" in dits
+
+
+def test_la_notice_mesure_l_apostrophe_a_sa_vraie_chasse():
+    """L’apostrophe typographique fait 222 millièmes de corps en Helvetica : comptée
+    plus étroite, un texte calé à droite déborde de son image."""
+    assert notice_pdf.largeur("’", 10) == pytest.approx(2.22)
+    assert notice_pdf.largeur("l’abri", 10) == pytest.approx(
+        notice_pdf.largeur("l", 10) + 2.22 + notice_pdf.largeur("abri", 10))
+
+
+def test_aucun_texte_d_une_image_ne_sort_de_son_cadre(vues):
+    """Dans la notice, chaque texte d’une image (« vu de l’intérieur de l’abri »…)
+    tient entre ses bords, mesuré comme la notice le trace. Les « Cotes de pose »
+    sous l’image n’y sont pas : la notice les écrit en texte."""
+    for nom, svg in vues.items():
+        racine = ET.fromstring(svg)
+        for tableau in racine.findall("{http://www.w3.org/2000/svg}g[@class='tableau-cotes']"):
+            racine.remove(tableau)
+        largeur_image = float(racine.get("viewBox").split()[2])
+        for t in racine.iter("{http://www.w3.org/2000/svg}text"):
+            texte, corps = "".join(t.itertext()), float(t.get("font-size"))
+            etendue = notice_pdf.largeur(texte, corps, t.get("font-weight") == "bold")
+            x0 = float(t.get("x")) - etendue * {"start": 0, "middle": 0.5, "end": 1}[t.get("text-anchor")]
+            assert 0 <= x0 and x0 + etendue <= largeur_image, (nom, texte)
+
+
+def test_chaque_sous_etape_tient_sur_sa_page(guide, donnees, vues):
+    """Aucune sous-étape ne déborde sur une page presque vide : la notice a la
+    couverture, « Avant de commencer », puis une page par sous-étape."""
+    document = notice_pdf.notice_pdf(donnees, vues)
+    assert len(document.pages) == 2 + len(_sous_etapes(donnees))
 
 
 def test_le_tapis_se_monte_dans_l_ordre(modele):
