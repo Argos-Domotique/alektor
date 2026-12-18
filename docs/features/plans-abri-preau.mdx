@@ -17,7 +17,9 @@ Le modèle FreeCAD des plans est du code : un seul fichier de paramètres, `plan
 - **Tourner** : glisser. **Zoomer** : molette. **Déplacer** : clic droit.
 - **Cliquer une pièce** : son panneau s’ouvre ; un clic dans le vide ou sur la croix le ferme.
 - **Étapes de montage** : le curseur sous la vue montre le chantier pas à pas, des pieux aux accès.
-- **Cases** : elles affichent ou masquent chaque groupe de pièces.
+- **Cases** : elles affichent ou masquent chaque groupe de pièces. Leur liste, « Groupes affichés », se replie et défile dans la vue ; sur un téléphone, elle est fermée à l’ouverture.
+- **Situation des portes** : sous la vue, elle ouvre ou ferme les trois portes.
+- **Animer le poulailler** : le bouton joue deux semaines de vie, jour et nuit, portes, tapis et lavage.
 - **Animer le nettoyage** : le bouton joue le cycle du nettoyage, du tapis au drain.
 
 <Vue3D src="/plans/abri-preau.glb" />
@@ -34,6 +36,8 @@ La pièce sélectionnée est mise en surbrillance. Une pièce d’un groupe masq
 
 Le panneau d’une quincaillerie dessinée (boulon, sabot, étrier, équerre, pied de poteau…) a un lien **Voir sa fiche du catalogue**. Il ouvre son modèle détaillé et sa fiche (voir [Liste des pièces](#liste-des-pièces)). Une ferrure vendue avec sa pièce n’a pas de fiche.
 
+Le panneau d’une pièce d’une porte automatique a un lien vers le site de [Thyra](https://argos-domotique.github.io/thyra/docs/porte/vue-3d), où la porte est détaillée.
+
 #### Les étapes de montage
 
 Le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux accès. Il n’affiche que les pièces posées jusqu’à l’étape choisie, avec :
@@ -43,12 +47,49 @@ Le curseur **Étapes de montage** suit l’ordre du chantier, des pieux aux acc�
 
 À la dernière étape, tout est posé. Les cases masquent toujours leur groupe, quelle que soit l’étape.
 
+#### Les Situations des portes
+
+Le choix **Situation des portes**, sous la vue, place les vantaux des trois portes :
+
+| Situation | Porte des poules | Trappe vers le Parc A | Trappe vers le Parc B |
+| --- | --- | --- | --- |
+| **Nuit** | fermée | fermée | fermée |
+| **Confinement** | ouverte | fermée | fermée |
+| **Jour parc A** (semaine paire) | ouverte | ouverte | fermée |
+| **Jour parc B** (semaine impaire) | ouverte | fermée | ouverte |
+
+La vue s’ouvre sur la Nuit. Seul le vantail bouge, avec ce qu’il porte. Les cases, la sélection d’une pièce et les étapes de montage marchent dans chaque Situation ; pendant l’animation du nettoyage, les portes restent où elles sont.
+
 #### Les cases et les boutons
 
 - **Terrain** : le terrain herbeux, translucide, est le terrain naturel ; seuls les pieux passent dessous. La case le masque avec les ombres portées.
 - **Réservations** : la case affiche la place des automatismes futurs, chacun de sa couleur, à toutes les étapes de montage. Les Réservations sont masquées par défaut ; elles n’ont pas d’étape et ne suivent que leur case.
 - **Lavage** : sous sa case, une case par élément (coffret de la nourrice, nourrice, lignes, buses) l’affiche ou le masque seul. **Ouvrir**, sous le coffret de la nourrice, le rend transparent : on voit dedans le réducteur, le manomètre, la purge et les vannes.
 - **Capture d’écran** : télécharge l’image de la vue courante en PNG.
+
+#### L’animation du poulailler
+
+Le bouton **Animer le poulailler** joue deux semaines en boucle, ≈ 4 s par jour (≈ 6 s le jour du lavage).
+
+- **Le matin**, le jour se lève, la porte des poules et celle du Parc de la semaine s’ouvrent, puis le tapis avance.
+- **Le mercredi**, le lavage passe, pendant que les poules sont dehors.
+- **Le soir**, la nuit tombe et toutes les portes se ferment.
+- **Semaine paire**, le Parc A est ouvert ; **semaine impaire**, le Parc B.
+
+Sous la vue :
+
+- une phrase dit la semaine, le jour, l’heure et ce qui se passe ;
+- **Lecture / pause**, la **vitesse** et le **curseur des jours**, qui mène au lever du jour choisi ;
+- **Confinement** : les deux Parcs restent fermés, la porte des poules s’ouvre toujours ;
+- **Arrêter** rend la vue d’avant, avec la Situation des portes choisie.
+
+Murs, bardage, toit et caillebotis sont transparents ; les mouvements du nettoyage sont ceux de l’animation ci-dessous, en version courte.
+
+:::note
+
+C’est une illustration avec des heures d’exemple (lever à 8 h, coucher à 20 h), pas le programme du boîtier.
+
+:::
 
 #### L’animation du nettoyage
 
@@ -73,7 +114,7 @@ Le catalogue contient un modèle détaillé de chaque référence de quincailler
 
 - vis et boulons (tête, empreinte, tige, filet figuré ; le boulon avec son écrou et ses deux rondelles) ;
 - sabots, étriers, équerres et pieds de poteau, percés de leurs trous de fixation ;
-- gonds et loquet, agrafes et attaches ;
+- agrafes et attaches ;
 - profilés de couverture, en tronçon ;
 - mastic, mousse et galvanisation, dans leur contenant.
 
@@ -95,7 +136,7 @@ Chaque référence a sa fiche : référence, article, quantité totale, conditio
 
 #### Abri
 
-Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses d’appui, plancher, isolation et doublage, bardage, toit, ouvertures et aménagement ; le nettoyage en a trois, une par bloc : « Tapis et bacs de rétention », « Bacs à fientes et filtre » et « Lavage ».
+Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses d’appui, plancher, isolation et doublage, bardage, toit, ouvertures et aménagement ; les portes automatiques ont la leur (« Portes », avec les trappes des Parcs) et le nettoyage en a trois, une par bloc : « Tapis et bacs de rétention », « Bacs à fientes et filtre » et « Lavage ».
 
 - **Ossature** bois 45×95 boulonnée sur le châssis :
   - lisses, montants (entraxe au plus 60 cm), potelets ;
@@ -126,7 +167,7 @@ Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses 
   - panneaux sandwich bac acier + 40 mm de PIR sur pannes ;
   - le mur arrière s’arrête à 2,00 m au-dessus du caillebotis : c’est le point bas sous le toit.
 - **Façade** (côté Préau) :
-  - porte des poules ;
+  - porte des poules (voir [Portes](#portes)) ;
   - fenêtres grillagées (au moins 1/10 du plancher) ;
   - porte de service 0,80 × 1,90 m ;
   - sorties d’air hautes avec volet réglable, sous le point haut du toit.
@@ -134,7 +175,7 @@ Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses 
   - Grillage soudé de 13 mm partout.
   - Section ≈ 0,1 m² par 10 poules, réglable dans `parametres.py`.
 - **Intérieur** :
-  - un Couloir libre de 80 cm le long de la façade ;
+  - un Couloir libre de 80 cm le long de la façade, réduit devant la porte des poules (voir [La porte des poules](#la-porte-des-poules)) ;
   - 6 nids roulants en 2 rangées contre le pignon gauche (le Pignon technique), juste derrière le Couloir ;
   - 2 perchoirs étagés à 50 et 80 cm sur la moitié arrière, de la largeur intérieure (2,79 m pour un Abri de 3 m).
 
@@ -158,10 +199,10 @@ Il est posé sur le châssis. Les cases de la vue 3D séparent ossature, lisses 
   - filet anti-oiseaux du grillage jusqu’au toit ;
   - jupe anti-renard de 50 cm posée à plat tout autour (aucun affouillement) ;
   - le grillage ferme aussi le dessous de l’Abri, fixé au châssis : l’Enclos fait ≈ 25,8 m² de confinement par défaut.
-- **Ouvertures** (400 × 500 clair, motorisation réservée) :
+- **Ouvertures** (trappes des Parcs : 400 × 500 clair, voir [Portes](#portes)) :
   - portillon d’homme au milieu de l’avant ;
-  - porte vers le Parc A dans le côté gauche ;
-  - porte vers le Parc B dans le côté droit.
+  - trappe vers le Parc A dans le côté gauche ;
+  - trappe vers le Parc B dans le côté droit.
 
 #### Accès
 
@@ -201,6 +242,33 @@ Le pignon gauche, côté nids (case : console du pignon technique).
 
 </details>
 
+## Portes
+
+Les trois portes automatiques sont des portes [Thyra](https://argos-domotique.github.io/thyra/docs/porte/vue-3d), dessinées fermées et chiffrées à leur place (case **Portes** de la vue 3D, sans leur électronique ni leur visserie). Le guide [Poser les portes](guide-portes) les monte pas à pas.
+
+#### La porte des poules
+
+Une 350 × 450.
+
+- **Côté intérieur de l’Abri** : les garde-corps de la Rampe bloquent le côté Préau. Le vantail s’ouvre vers la porte de service.
+- **Seuil à 5 cm au-dessus du Sol** : la porte passe au-dessus du caillebotis, qui reste amovible. La Rampe arrive toujours au niveau du Sol.
+- **Sous la fenêtre**, qui ne bouge pas.
+- **Fixation** : six tire-fonds, fournis avec la porte, à travers le doublage, dans deux montants de l’ossature placés derrière ses trous.
+- **Le Couloir** garde ≈ 59 cm devant la porte des poules, sur ≈ 92 cm de long et jusqu’à ≈ 71 cm de haut. Au-dessus et ailleurs, il garde ses 80 cm.
+
+#### Les trappes des Parcs
+
+Deux 400 × 500, une par Parc. Leurs passages n’ont pas bougé : près de l’avant du Préau, seuil à 10 cm du terrain.
+
+- **Côté Préau**, à l’abri des prédateurs. Le vantail s’ouvre vers l’Abri : à droite pour le Parc A, à gauche pour le Parc B, vu du Préau.
+- **Cadre** en bois 45 × 95 classe 4, posé à plat dans l’épaisseur des lisses :
+  - trois montants : un à chaque bout, un entre le passage et le rangement du vantail ;
+  - une traverse sous le passage et une au-dessus ;
+  - il tient aux lisses basses et sous la lisse du milieu, et son pied reste à 5 mm du terrain ;
+  - il donne à la porte l’appui que Thyra demande, sur tout son pourtour et autour du passage.
+- **Fixation** : six tire-fonds par trappe, fournis avec la porte, dans les deux montants des bouts.
+- **Le grillage** reste côté Parc. Le vantail ouvert se range derrière lui : une plaque pourra y être vissée plus tard si la pluie ou les poules gênent.
+
 ## Réservations
 
 <details>
@@ -213,11 +281,10 @@ Tout ce qui sera automatisé plus tard a sa place, sans mécanisme choisi (le ba
 
 #### Ce qui est réservé
 
-- **Portes** :
-  - la course et le moteur de la porte des poules, au-dessus d’elle sur le bardage côté Préau ;
-  - ceux des trappes vers le Parc A et le Parc B, contre les lisses du Préau, à l’intérieur.
 - **Coffret technique** sur la console, d’où montent les **gaines** eau, 230 V et signaux : elles entrent par le Pignon technique au-dessus des nids et longent le mur arrière.
-- **Lecteurs RFID** à côté de la porte des poules et de chaque trappe, sous chaque nid.
+- **Lecteurs RFID** :
+  - deux par porte, un de chaque côté du passage, au ras du sol, du côté où elle se ferme : l’ordre de lecture dira si la poule entre ou sort ;
+  - un sous chaque nid.
 - **Gouttière des œufs** devant chaque rangée de nids, descente au bout des nids, sortie par le Pignon technique vers le **point de comptage**.
 - **Câble chauffant des pipettes** le long des deux lignes de pipettes du Préau.
 - **Éclairage d’hiver** en haut de la façade intérieure.
@@ -256,7 +323,8 @@ Pour acheter et découper, pour les paramètres par défaut. [Télécharger la l
   - Les règles sont écrites dans `plans/alektor/chiffrage.py`.
 - **Nettoyage** : tout le débit et la quincaillerie des trois blocs du nettoyage (tapis et bacs de rétention, bacs à fientes et filtre, lavage), avec son sous-total. Ces pièces ne sont comptées que là.
   - Une pièce dont le prix est une estimation en attente de devis (bande, rouleaux, capots, grilles, déflecteurs, collecteur, drain) porte la mention **sur devis** à côté de son montant. Son prix estimé est compté, jamais zéro.
-- **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois. Le sous-total à part permet de retirer ceux qu’on a déjà.
+- **Portes** : une ligne par porte Thyra, achetée entière, au prix et à la date de sa fiche, avec un lien vers sa [liste d’achat](https://argos-domotique.github.io/thyra/docs/porte/liste-des-pieces). Puis les pièces propres au poulailler : cadre de la porte des poules, cadres des trappes et leurs vis. Les montants de l’ossature qui portent la porte des poules sont dans le Débit.
+- **Outils** : chacun au premier sous-ensemble qui le demande, compté une fois, quel que soit le nombre de portes pour l’outillage de Thyra. Le sous-total à part permet de retirer ceux qu’on a déjà.
 
 #### D’où viennent les prix
 
@@ -271,6 +339,18 @@ Les prix viennent de **`plans/prix.csv`**, une table tenue à la main et version
 Le premier relevé (10 décembre 2026) est un ordre de grandeur saisi à la main, pas des devis : à remplacer par les prix des fournisseurs avant d’acheter. Le nombre et la longueur des pieux sont à confirmer par le fournisseur selon le sol.
 
 :::
+
+#### Le prix des portes
+
+Le prix d’une porte compte son électronique **câblée à la main**. Thyra propose deux autres façons d’avoir les cartes :
+
+| Électronique | Porte des poules (350 × 450) | Une trappe (400 × 500) | Les trois portes |
+| --- | --- | --- | --- |
+| Câblée à la main (comptée ici) | ≈ 784 € | ≈ 791 € | ≈ 2 365 € |
+| Circuits nus à souder | ≈ 829 € | ≈ 836 € | ≈ 2 500 € |
+| Cartes livrées finies | ≈ 987 € | ≈ 994 € | ≈ 2 976 €, sans la douane (ligne sans prix) |
+
+Le total est un peu surestimé : chaque porte est chiffrée comme si on l’achetait seule, avec ses propres lots, barres et boîtes de vis. Achetés ensemble, ils servent aux trois portes : pour trois portes 400 × 500, Thyra compte ≈ 480 € de moins.
 
 #### Voir une quincaillerie en 3D
 
@@ -298,12 +378,12 @@ Le script écrit, à commiter :
 
 - `docs-site/static/plans/abri-preau.glb` ;
 - `docs-site/static/plans/pieces.csv` ;
-- `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`) ;
+- `docs-site/static/plans/pieces-chiffrees.csv` (au prix de `plans/prix.csv`, et des fiches Thyra pour les portes) ;
 - `docs-site/static/plans/reservations.csv` ;
 - le catalogue de quincaillerie `docs-site/static/plans/catalogue.glb` et son résumé `docs-site/static/plans/catalogue.csv` ;
 - les [plans PDF](plans-a3) et leur aperçu SVG ;
 - les dessins des pièces du nettoyage (`nettoyage-<pièce>.svg`) ;
-- les guides de montage du nettoyage : leur JSON, leurs images, leur notice PDF et leur liste d’achat.
+- les guides de montage du nettoyage et des portes : leur JSON, leurs images, leur notice PDF et leur liste d’achat.
 
 La CI relance le script et échoue si ces fichiers ne correspondent plus au modèle.
 

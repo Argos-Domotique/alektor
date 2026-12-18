@@ -28,6 +28,8 @@ type SousEtape = {
   image: string;
   titre: string;
   consignes: string[];
+  /** La notice d’un autre, à suivre à cette sous-étape (une porte Thyra). */
+  liens?: {texte: string; url: string}[];
   pieces: PieceEtape[];
   quincaillerie: Quincaillerie[];
 };
@@ -99,7 +101,9 @@ function PiecesEtape({pieces}: {pieces: PieceEtape[]}): ReactNode {
               <VuePiece
                 src={MODELE}
                 titre={p.designation}
-                garder={(d) => d.designation === p.designation && d.section === p.section}
+                garder={(d) =>
+                  d.kit === p.designation || (d.designation === p.designation && d.section === p.section)
+                }
               />
               <div className={styles.legende}>
                 <NomAchat nom={p.designation} ligne={ligneAchat(lignes, reference, p.designation)} />{' '}
@@ -129,7 +133,7 @@ function QuincaillerieEtape({lignes: articles}: {lignes: Quincaillerie[]}): Reac
             {q.reference ? (
               <VuePiece src={CATALOGUE_3D} titre={q.article} garder={(d) => d.reference === q.reference} />
             ) : (
-              <VuePiece src={MODELE} titre={q.fournie_avec} garder={(d) => d.designation === q.fournie_avec} />
+              <VuePiece src={MODELE} titre={q.fournie_avec} garder={(d) => d.designation === q.fournie_avec || d.kit === q.fournie_avec} />
             )}
             <div className={styles.legende}>
               <NomAchat nom={q.article} ligne={ligneAchat(lignes, q.reference)} />{' '}
@@ -179,6 +183,13 @@ function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode 
           <li key={c}>{c}</li>
         ))}
       </ol>
+      {sous.liens?.map((l) => (
+        <p key={l.url}>
+          <a href={l.url} target="_blank" rel="noopener noreferrer">
+            {l.texte}
+          </a>
+        </p>
+      ))}
       <PiecesEtape pieces={sous.pieces} />
       <QuincaillerieEtape lignes={sous.quincaillerie} />
     </section>

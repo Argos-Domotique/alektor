@@ -63,7 +63,7 @@ class Vue:
     direction: tuple[float, float, float] = COTE_PIGNON
     # Les deux bouts le long de x de cette vue, si ce ne sont pas ceux du guide ; ()
     # pour ce qui se fait à l’établi, hors de sa place : aucun côté à nommer.
-    bouts: tuple[str, ...] | None = None
+    bouts: tuple[str, ...] | None = None  # trois textes : les légendes elles-mêmes
 
 
 @dataclass(frozen=True)
@@ -234,6 +234,8 @@ class SousEtape:
     pose: bool = True  # False : un réglage, qui ne pose rien de nouveau
     partie: str = ""  # le chapitre du guide : « Le fond »
     operation: str = ""  # l’unique opération, une de OPERATIONS
+    # (texte, adresse) : la notice d’un autre que cette sous-étape fait suivre.
+    liens: tuple[tuple[str, str], ...] = ()
 
 
 OPERATIONS = ("tracer", "couper", "percer", "présenter", "poser", "fixer", "régler", "vérifier")
@@ -258,7 +260,8 @@ class Guide:
 
 def pieces(modele: Modele, noms: tuple[str, ...]) -> list[Piece]:
     """Les pièces nommées ; KeyError si un nom n’est pas dans le modèle, sauf
-    s’il finit par « ? » : une pièce que certains paramètres rendent inutile."""
+    s’il finit par « ? » : une pièce que certains paramètres rendent inutile. Le nom
+    d’une porte Thyra (« Porte des poules ») est celui de toutes ses pièces."""
     choisies = []
     for nom in noms:
         if nom.endswith("?"):
@@ -267,7 +270,7 @@ def pieces(modele: Modele, noms: tuple[str, ...]) -> list[Piece]:
         if nom.endswith(" "):
             trouvees = [p for p in modele.pieces if p.nom.startswith(nom)]
         else:
-            trouvees = [p for p in modele.pieces if p.nom == nom]
+            trouvees = [p for p in modele.pieces if nom in (p.nom, p.kit)]
         if not trouvees:
             raise KeyError(f"aucune pièce « {nom.strip()} » dans le modèle")
         choisies += trouvees

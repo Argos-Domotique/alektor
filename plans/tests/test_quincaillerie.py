@@ -39,7 +39,6 @@ AVANT = {
     ("Charpente du préau", "BOULON-M12x200"): _fois(2, _n("Poteau du préau")),
     ("Charpente du préau", "ETRIER-63x175"): _n("Chevron"),
     ("Charpente du préau", "EQUERRE-90"): _fois(2, _n("Chevron")),
-    ("Clôture du préau", "GONDS-LOQUET"): _n("Cadre de porte de parc"),
     ("Accès", "PIED-POTEAU-U90"): _n("Poteau de palier"),
     ("Accès", "BOULON-M10x120"): _somme(_fois(2, _n("Poteau de palier")),
                                         _fois(4, _n("Sommier de palier")),
@@ -87,7 +86,7 @@ def test_chaque_reference_structurelle_est_dessinee(modele):
     assert placees
     assert {(q.fixation.sous_ensemble, q.fixation.reference) for q in placees} == set(AVANT)
     assert all(q.fixation.reference.startswith(
-        ("BOULON", "SABOT", "EQUERRE", "ETRIER", "PIED-POTEAU", "GONDS"))
+        ("BOULON", "SABOT", "EQUERRE", "ETRIER", "PIED-POTEAU"))
         for q in placees)  # aucune vis dessinée
 
 
@@ -96,10 +95,9 @@ def _fixant(modele, piece, designation):
             if piece.nom in q.fixation.fixe and q.designation == designation]
 
 
-def test_chaque_porte_a_ses_gonds_et_son_loquet(modele):
-    portes = [p for p in modele.pieces if p.designation in (
-        "Cadre de porte de parc", "Portillon", "Porte de service")]
-    assert len([p for p in portes if p.designation == "Cadre de porte de parc"]) == 2
+def test_chaque_porte_battante_a_ses_gonds_et_son_loquet(modele):
+    portes = [p for p in modele.pieces if p.designation in ("Portillon", "Porte de service")]
+    assert len(portes) == 2
     for porte in portes:
         assert len(_fixant(modele, porte, "Gonds et loquet")) == 1, porte.nom
 

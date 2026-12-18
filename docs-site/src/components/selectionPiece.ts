@@ -17,6 +17,9 @@ export type DonneesPiece = {
    *  sa fiche du catalogue ; vide pour toute autre pièce (et pour une ferrure
    *  vendue avec sa pièce, jamais chiffrée à part). */
   reference: string;
+  /** Où est le détail d’une pièce achetée avec un produit (une pièce d’une
+   *  porte Thyra : la page de cette porte) ; vide pour toute autre pièce. */
+  lien: string;
 };
 
 type Noeud = {
@@ -56,7 +59,7 @@ export function pieceTouchee<N extends Noeud>(touches: readonly {object: N}[]): 
 
 /** Les données d’une pièce lues dans son `userData`, ou rien s’il en manque. */
 export function donneesPiece(userData: Record<string, unknown>): DonneesPiece | null {
-  const {nom, designation, section, materiau, longueur_mm, identiques, reference} = userData;
+  const {nom, designation, section, materiau, longueur_mm, identiques, reference, lien} = userData;
   if (typeof nom !== 'string' || typeof designation !== 'string') return null;
   return {
     nom,
@@ -66,6 +69,7 @@ export function donneesPiece(userData: Record<string, unknown>): DonneesPiece | 
     longueur_mm: typeof longueur_mm === 'number' ? longueur_mm : 0,
     identiques: typeof identiques === 'number' ? identiques : 1,
     reference: typeof reference === 'string' ? reference : '',
+    lien: typeof lien === 'string' ? lien : '',
   };
 }
 

@@ -13,7 +13,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 
-from alektor import nettoyage, reservations
+from alektor import nettoyage, portes, reservations
 from alektor.modele import Modele
 from alektor.piece import Piece
 
@@ -78,8 +78,8 @@ ETAPES = _etapes(
      "l’abri est hors d’eau.",
      ("Toit",)),
     ("Ouvertures",
-     "Poser les portes, la fenêtre grillagée et les grilles et volets de ventilation "
-     "dans les baies laissées par l’ossature.",
+     "Poser la porte de service, la fenêtre grillagée et les grilles et volets de "
+     "ventilation dans les baies laissées par l’ossature.",
      ("Ouvertures",)),
     ("Aménagement",
      "Installer les nids roulants et les perchoirs au-dessus du tapis, une fois "
@@ -94,9 +94,17 @@ ETAPES = _etapes(
      "capot, pente de 8° vers les parcs.",
      ("Couverture du préau",)),
     ("Clôture du préau",
-     "Fixer les lisses de clôture entre les poteaux, les cadres des portes de parc et "
-     "le portillon.",
+     "Fixer les lisses de clôture entre les poteaux, interrompues à la place des trappes "
+     "de parc, et le portillon.",
      ("Clôture du préau",)),
+    ("Portes",
+     "Porte des poules : poser son cadre dans sa baie, seuil à 5 cm du sol, puis y fixer "
+     "la porte Thyra assemblée sur l’établi, côté intérieur de l’abri, vantail rangé vers la "
+     "porte de service, ses tire-fonds dans l’ossature à travers le doublage. Trappes de "
+     "parc : visser le cadre de chacune entre les lisses basses et sous celle du milieu, "
+     "puis y fixer la porte côté préau, vantail rangé vers l’abri. Le grillage s’agrafe "
+     "ensuite sur ces cadres, côté parc.",
+     (portes.GROUPE,)),
     ("Grillage et filet",
      "Agrafer le grillage sur les lisses, tendre le filet jusqu’au toit et poser la "
      "jupe anti-renard à plat : le préau est fermé aux prédateurs.",

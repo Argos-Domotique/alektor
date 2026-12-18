@@ -6,7 +6,7 @@
  * d’un .glb et le cadrage d’un objet. three.js n’est importé qu’à l’appel :
  * le rendu côté serveur de Docusaurus n’en voit rien.
  */
-import type {Object3D, PerspectiveCamera, Scene, Texture, WebGLRenderer} from 'three';
+import type {HemisphereLight, Object3D, PerspectiveCamera, Scene, Texture, WebGLRenderer} from 'three';
 import type {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import type {GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
 
@@ -16,6 +16,8 @@ export type Scene3D = {
   scene: Scene;
   camera: PerspectiveCamera;
   controles: OrbitControls;
+  /** La lumière du ciel et du sol. */
+  ciel: HemisphereLight;
   /** Rend une image (la scène ne se redessine qu’à la demande). */
   dessiner: () => void;
   /** Recale le rendu et la caméra sur la taille du canevas, puis dessine. */
@@ -43,7 +45,8 @@ export async function ouvrirScene(element: HTMLCanvasElement): Promise<Scene3D> 
   pmrem.dispose();
   scene.environment = environnement;
   scene.environmentIntensity = 0.6;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.2));
+  const ciel = new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.2);
+  scene.add(ciel);
 
   const controles = new OrbitControls(camera, element);
   const dessiner = () => renderer.render(scene, camera);
@@ -66,7 +69,7 @@ export async function ouvrirScene(element: HTMLCanvasElement): Promise<Scene3D> 
     environnement.dispose();
     renderer.dispose();
   };
-  return {THREE, renderer, scene, camera, controles, dessiner, ajuster, nettoyer};
+  return {THREE, renderer, scene, camera, controles, ciel, dessiner, ajuster, nettoyer};
 }
 
 /** Un glTF binaire (.glb), lu par le chargeur de three.js. */
@@ -129,14 +132,16 @@ export function trouverLaPiece(
 
 /** Une pièce posée comme dans le modèle, avec la quincaillerie dessinée pour elle
  *  (les nœuds voisins dont les extras « fixe » la nomment : charnières,
- *  grenouillères et joint du coffret de la nourrice, qui seul n’est qu’un cube).
+ *  grenouillères et joint du coffret de la nourrice, qui seul n’est qu’un cube) ;
+ *  une pièce d’une porte Thyra amène toute sa porte (extras « kit »).
  *  Des copies, géométrie et matériaux partagés : le fichier chargé reste intact. */
 export function copieDeLaPiece(THREE: typeof import('three'), noeud: Object3D): Object3D {
   const groupe = new THREE.Group();
-  const nom = noeud.userData?.nom;
+  const {nom, kit} = noeud.userData ?? {};
   const voisins = (noeud.parent?.children ?? []).filter((n) => {
     const fixe: unknown = n.userData?.fixe;
-    return n !== noeud && Array.isArray(fixe) && fixe.includes(nom);
+    const avecElle = typeof kit === 'string' && n.userData?.kit === kit;
+    return n !== noeud && (avecElle || (Array.isArray(fixe) && fixe.includes(nom)));
   });
   for (const n of [noeud, ...voisins]) {
     const copie = n.clone();

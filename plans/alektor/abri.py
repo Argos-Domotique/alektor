@@ -1,5 +1,6 @@
 """L’Abri : ossature bois boulonnée sur le châssis, plancher en caillebotis,
-murs en couches, toit monopente, ouvertures et aménagement intérieur.
+murs en couches, toit monopente, ouvertures et aménagement intérieur. La porte
+des poules est une porte Thyra (portes.py) : ce module dit où elle se pose.
 
 Repère du modèle (mm) : x le long de la façade, y de la façade (y = 0, côté
 Préau) vers l’arrière, z vers le haut. Le toit descend vers l’arrière. Le mur
@@ -40,8 +41,10 @@ from dataclasses import dataclass
 import FreeCAD
 import Part
 
+from alektor import portes
 from alektor import quincaillerie as q
 from alektor.piece import Collecte, Piece
+from alektor.portes import GAUCHE, Pose, PortePosee, porte_thyra
 from parametres import ParametreHorsLimites, Parametres
 
 V = FreeCAD.Vector
@@ -108,8 +111,13 @@ HAUTEUR_LIBRE = 2000  # sous le point bas du toit
 
 PORTE_SERVICE = (800, 1900)
 BATI = 45
-PORTE_POULES = (350, 450)
+PORTE_POULES = (350, 450)  # le passage de la porte Thyra de cette taille
+# Le passage est au-dessus du Sol : le cadre de la porte descend 3 cm plus bas, et le
+# caillebotis reste amovible dessous.
+PORTE_POULES_SEUIL = 50
+BORD_TIRE_FOND = 18  # du trou au bord du montant : 3 diamètres d’un tire-fond de 6
 CADRE = 30
+CADRE_POULES = 27  # l’épaisseur d’une planche du commerce, où il se débite
 FENETRE_HAUTEUR = 900
 FENETRE_ALLEGE = 900
 FENETRE_LARGEUR_MAX = 1200
@@ -241,13 +249,34 @@ class Implantation:
         c0 = c1 - largeur
         service = Baie("Porte de service", "porte_service", c0 - BATI, c1 + BATI,
                        sol, sol + hauteur + BATI, (c0, c1, sol, sol + hauteur))
+        poules = self._baie_porte_des_poules()
+        place = self.porte_des_poules().encombrement()
+        if place.XMax > service.u0:
+            raise ParametreHorsLimites(
+                f"La porte des poules ({place.XLength:.0f} mm de long, vantail rangé "
+                "vers la porte de service) ne tient pas dans la façade à côté d’elle."
+            )
+        fenetres = self._fenetres(self.xi0 + OSS, service.u0 - 2 * OSS)
+        return [poules, *fenetres, service]
+
+    def _baie_porte_des_poules(self) -> Baie:
         largeur, hauteur = PORTE_POULES
         q0 = self.xi0 + 200
         q1 = q0 + largeur
-        poules = Baie("Porte des poules", "porte_poules", q0 - CADRE, q1 + CADRE,
-                      sol, sol + hauteur + CADRE, (q0, q1, sol, sol + hauteur))
-        fenetres = self._fenetres(self.xi0 + OSS, service.u0 - 2 * OSS)
-        return [poules, *fenetres, service]
+        z0 = self.sol + PORTE_POULES_SEUIL
+        z1 = z0 + hauteur
+        return Baie(portes.POULES, "porte_poules", q0 - CADRE_POULES, q1 + CADRE_POULES,
+                    z0 - CADRE_POULES, z1 + CADRE_POULES, (q0, q1, z0, z1))
+
+    def porte_des_poules(self) -> PortePosee:
+        """La porte Thyra de la porte des poules : contre le doublage, dans
+        l’Abri (les garde-corps de la Rampe bloquent le côté Préau), le vantail
+        rangé vers la porte de service. Vue de l’intérieur, son bord gauche est
+        du côté des x croissants, et elle est rangée à gauche."""
+        _, q1, z0, _ = self._baie_porte_des_poules().clair
+        return PortePosee(
+            portes.POULES, porte_thyra(portes.prereglage_du_passage(PORTE_POULES)),
+            Pose(V(q1, self.yi0, z0), 180, GAUCHE))
 
     def _fenetres(self, debut: float, fin: float) -> list[Baie]:
         requis = self.L * self.P / 10
@@ -406,10 +435,21 @@ class Mur:
         appui = OSS if baie.z0 > self.bas + TOL else 0
         return baie.z0 - appui, min(baie.z1 + LINTEAU, self.haut_ossature)
 
+    def _trous_de_porte(self) -> list[float]:
+        """Où les tire-fonds d’une porte Thyra entrent dans ce mur (u)."""
+        if self.nom != "façade":
+            return []
+        return sorted({round(t.centre.x, 1) for t in self.imp.porte_des_poules().trous_fixation()})
+
     def _verticaux(self) -> list[Vertical]:
         fixes = [self.u_debut, self.u_fin - OSS]
         for baie in self.baies:
             fixes += [baie.u0 - OSS, baie.u1]
+        # Un montant derrière chaque trou de fixation d’une porte, sauf où un
+        # montant d’une baie le reçoit déjà loin de ses bords.
+        for u in self._trous_de_porte():
+            if not any(f + BORD_TIRE_FOND <= u <= f + OSS - BORD_TIRE_FOND for f in fixes):
+                fixes.append(u - OSS / 2)
         fixes = sorted(set(fixes))
         positions = []
         for a, b in zip(fixes, fixes[1:]):
@@ -684,12 +724,10 @@ def _ouvertures(mur: Mur, pieces: Collecte) -> None:
             q.ajouter(pieces, q.GONDS_LOQUET_FOURNIS, q.plaques(*ferrures),
                       OUVERTURES, porte)
         elif baie.genre == "porte_poules":
-            cadre = brut.cut(mur.boite(c0, c1, -EXT - 10, INT + 10, cz0 - 10, cz1))
-            pieces.ajouter(OUVERTURES, "Cadre de porte des poules", BOIS,
-                           f"{clair} clair", cz1 - cz0 + CADRE, cadre, lieu)
-            pieces.ajouter(OUVERTURES, "Porte des poules",
-                           "Trappe guillotine aluminium 4 mm (motorisation réservée)",
-                           clair, cz1 - cz0, mur.boite(c0, c1, 45, 49, cz0, cz1), lieu)
+            # Quatre côtés, seuil compris : la porte Thyra s’appuie dessus.
+            cadre = brut.cut(mur.boite(c0, c1, -EXT - 10, INT + 10, cz0, cz1))
+            pieces.ajouter(portes.GROUPE, "Cadre de porte des poules", BOIS,
+                           f"{clair} clair", cz1 - cz0 + 2 * CADRE_POULES, cadre, lieu)
         elif baie.genre == "passage":
             continue  # libre : une Réservation le traverse
         else:
@@ -900,7 +938,7 @@ def _amenagement(imp: Implantation, pieces: Collecte) -> None:
 
 def abri(p: Parametres) -> list[Piece]:
     imp = Implantation(p)
-    pieces = Collecte(GROUPES + (q.GROUPE,))
+    pieces = Collecte(GROUPES + (portes.GROUPE, q.GROUPE))
     for mur in imp.murs():
         ossature = _ossature(mur, pieces)
         _couches(mur, ossature, pieces)

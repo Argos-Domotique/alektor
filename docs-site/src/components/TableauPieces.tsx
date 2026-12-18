@@ -70,6 +70,26 @@ const CATEGORIES: [string, Colonne[]][] = [
     {cle: 'montant', titre: 'Montant', nombre: true, rendu: prixSignale},
     {cle: 'catalogue', titre: 'Catalogue', rendu: voirEn3DSiQuincaillerie},
   ]],
+  ['Portes', [
+    {cle: 'groupe', titre: 'Sous-ensemble'},
+    {cle: 'designation', titre: 'Pièce ou usage', rendu: (l) => (
+      <>
+        {l.designation}
+        {l.lien && (
+          <>
+            {' '}
+            (<a href={l.lien}>liste d’achat de Thyra</a>)
+          </>
+        )}
+      </>
+    )},
+    {cle: 'section', titre: 'Section'},
+    {cle: 'article', titre: 'Article'},
+    {cle: 'achat', titre: 'Achat', nombre: true, rendu: achat},
+    {cle: 'prix', titre: 'P.U.', nombre: true, rendu: (l) => euros(l.prix_unitaire_eur)},
+    {cle: 'montant', titre: 'Montant', nombre: true, rendu: (l) => euros(l.montant_eur)},
+    {cle: 'releve', titre: 'Relevé', rendu: (l) => date(l.date_releve)},
+  ]],
   ['Outils', [
     {cle: 'groupe', titre: 'Premier sous-ensemble'},
     {cle: 'designation', titre: 'Usage'},
@@ -86,11 +106,12 @@ function date(iso: string): string {
 
 /**
  * La liste des pièces chiffrée, lue dans le CSV que génère le modèle : un
- * tableau par rubrique (débit, quincaillerie, nettoyage, outils) et son
+ * tableau par rubrique (débit, quincaillerie, nettoyage, portes, outils) et son
  * sous-total, puis le total daté du relevé de prix le plus ancien. Une ligne
  * sans prix est surlignée, et le total se dit partiel. Dans la rubrique
  * Nettoyage, une pièce sur devis porte la mention « sur devis » à côté de son
- * montant. Chaque ligne de quincaillerie a son bouton « Voir en 3D », qui
+ * montant ; dans la rubrique Portes, une porte a le lien vers la liste d’achat
+ * de Thyra. Chaque ligne de quincaillerie a son bouton « Voir en 3D », qui
  * ouvre sa fiche du catalogue.
  */
 export default function TableauPieces({src}: Props): ReactNode {

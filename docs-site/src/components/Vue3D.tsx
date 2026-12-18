@@ -1,8 +1,10 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useId, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import {preparerAnimation, type AnimationNettoyage} from './animationNettoyage';
+import {preparerVie, type AnimationPoulailler} from './animationPoulailler';
+import CommandesPoulailler, {departVie, type AnimationVie} from './CommandesPoulailler';
 import {
   debutDePhase,
   instant,
@@ -26,6 +28,14 @@ import {
   quantite,
   type DonneesPiece,
 } from './selectionPiece';
+import {
+  deplacements,
+  deplacementsPartiels,
+  phraseDeLaSituation,
+  portesDeLaScene,
+  type Portes,
+} from './situationsPortes';
+import {instantDeVie, leverDuJour, vieDeLaScene, type Vie} from './viePoulailler';
 import styles from './vue3D.module.css';
 
 type Props = {
@@ -60,6 +70,10 @@ const OPACITE_COFFRET_OUVERT = 0.2;
  * Réservations, sans étape, ne suivent que leur case), avec la phrase et la
  * liste des pièces de l’étape.
  *
+ * « Situation des portes » place les vantaux des trois portes (Nuit, Confinement,
+ * Jour parc A ou B, situationsPortes) : seules leurs pièces changent de place,
+ * les cases, la sélection et les étapes n’en dépendent pas.
+ *
  * Le rendu reste simple : soleil qui projette les ombres des pièces sur le
  * terrain, lumière d’environnement douce (aucune face noire), terrain herbeux
  * translucide (les pieux restent visibles dessous) que la case « Terrain »
@@ -71,8 +85,12 @@ const OPACITE_COFFRET_OUVERT = 0.2;
  * Quand le modèle porte le scénario du nettoyage, « Animer le nettoyage » le
  * joue (cycleNettoyage, animationNettoyage) : lecture et pause, curseur par
  * phase, semaine paire ou impaire, vitesse. Pendant l’animation, les cases des
- * groupes, la sélection et les étapes de montage sont retirées ; « Arrêter »
+ * groupes, la sélection, la Situation et les étapes de montage sont retirées ; « Arrêter »
  * rend la vue d’avant.
+ *
+ * « Animer le poulailler » joue de même deux semaines de vie (viePoulailler,
+ * animationPoulailler, CommandesPoulailler) : jour et nuit, portes, tapis, lavage,
+ * avec ou sans confinement. Une seule des deux animations à la fois.
  */
 function Visionneuse({src, animer = false}: Props): ReactNode {
   const canevas = useRef<HTMLCanvasElement>(null);
@@ -82,6 +100,21 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
   const [coffretOuvert, setCoffretOuvert] = useState(false);
   // Les nœuds des pièces qui ont une étape de montage.
   const piecesEtapees = useRef<{visible: boolean; userData: Record<string, unknown>}[]>([]);
+  // Les pièces des vantaux, par nom, et leur place porte fermée.
+  const piecesVantaux = useRef(
+    new Map<string, {noeud: {position: {set: (x: number, y: number, z: number) => void}}; fermee: number[]}>(),
+  );
+  const placerLesVantaux = (places: ReturnType<typeof deplacements>) => {
+    for (const [nom, [dx, dy, dz]] of places) {
+      const piece = piecesVantaux.current.get(nom);
+      if (!piece) continue;
+      const [x, y, z] = piece.fermee;
+      piece.noeud.position.set(x + dx, y + dy, z + dz);
+    }
+  };
+  const [portes, setPortes] = useState<Portes | null>(null);
+  const [situation, setSituation] = useState(0);
+  const idSituation = useId();
   const rendre = useRef<() => void>(() => {});
   const capturer = useRef<() => void>(() => {});
   const terrain = useRef<{visible: boolean}[]>([]);
@@ -91,6 +124,11 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
   const deselectionner = useRef<(siMasquee?: boolean) => void>(() => {});
   const [piece, setPiece] = useState<DonneesPiece | null>(null);
   const [groupes, setGroupes] = useState<Groupe[]>([]);
+  // La liste des cases se replie ; fermée d’abord sur un téléphone, où elle
+  // couvrirait la vue.
+  const [casesOuvertes, setCasesOuvertes] = useState(
+    () => !window.matchMedia(TELEPHONE).matches,
+  );
   const [etapes, setEtapes] = useState<Etape[]>([]);
   const [legende, setLegende] = useState<Legende | null>(null);
   const [curseur, setCurseur] = useState(0);
@@ -98,7 +136,10 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [animation, setAnimation] = useState<Animation | null>(null);
   const animateur = useRef<AnimationNettoyage | null>(null);
-  // Le temps joué depuis le début du cycle, avancé à chaque image.
+  const [scenarioVie, setScenarioVie] = useState<Vie | null>(null);
+  const [vie, setVie] = useState<AnimationVie | null>(null);
+  const animateurVie = useRef<AnimationPoulailler | null>(null);
+  // Le temps joué depuis le début de l’animation en cours, avancé à chaque image.
   const temps = useRef(0);
   const enAnimation = useRef(false);
 
@@ -240,6 +281,8 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
       nettoyer = () => {
         element.removeEventListener('pointerdown', appuyer);
         element.removeEventListener('pointerup', relacher);
+        animateurVie.current?.arreter();
+        animateurVie.current = null;
         animateur.current?.liberer();
         animateur.current = null;
         eteindre();
@@ -323,10 +366,28 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
         setEtapes(etapesLues);
         // À la dernière étape, tout est posé.
         setCurseur(etapesLues.length > 0 ? etapesLues[etapesLues.length - 1].numero : 0);
+        // Les vantaux : le modèle les dessine fermés.
+        const portesLues = portesDeLaScene(gltf.scene.userData);
+        const mobiles = new Set(portesLues?.vantaux.flatMap((v) => v.pieces));
+        piecesVantaux.current = new Map();
+        gltf.scene.traverse((n) => {
+          const nom: unknown = n.userData?.nom;
+          if (typeof nom === 'string' && mobiles.has(nom)) {
+            piecesVantaux.current.set(nom, {noeud: n, fermee: n.position.toArray()});
+          }
+        });
+        setPortes(portesLues);
         const scenarioLu = scenarioDeLaScene(gltf.scene.userData);
         if (scenarioLu) {
           animateur.current = preparerAnimation(vue, gltf.scene, libelle, etapees);
           setScenario(scenarioLu);
+        }
+        const vieLue = vieDeLaScene(gltf.scene.userData);
+        if (vieLue && portesLues && animateur.current) {
+          animateurVie.current = preparerVie(vue, gltf.scene, soleil, animateur.current, (ouvertures) =>
+            placerLesVantaux(deplacementsPartiels(portesLues, (porte) => ouvertures.get(porte) ?? 0)),
+          );
+          setScenarioVie(vieLue);
         }
 
         const {centre, taille} = cadrer(vue, gltf.scene, [-1, 0.6, 1.2]);
@@ -393,18 +454,60 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
       montrer();
       return undefined;
     }
-    let image = 0;
-    let avant = performance.now();
-    const avancer = (maintenant: number) => {
-      // Un onglet en arrière-plan ne fait pas sauter des phases au retour.
-      temps.current += (Math.min(maintenant - avant, 250) / 1000) * vitesse;
-      avant = maintenant;
+    return aChaqueImage((secondes) => {
+      temps.current += secondes * vitesse;
       montrer();
-      image = requestAnimationFrame(avancer);
-    };
-    image = requestAnimationFrame(avancer);
-    return () => cancelAnimationFrame(image);
+    });
   }, [actif, lecture, semaine, vitesse, scenario]);
+
+  // Les deux semaines du poulailler : même déroulé, avec ses propres commandes.
+  const vieActive = vie !== null;
+  const enCours = actif || vieActive;
+  useEffect(() => {
+    const anim = animateurVie.current;
+    if (!vieActive || !anim) return undefined;
+    enAnimation.current = true;
+    deselectionner.current();
+    temps.current = 0;
+    anim.demarrer();
+    return () => {
+      enAnimation.current = false;
+      anim.arreter();
+      requestAnimationFrame(() => rendre.current());
+    };
+  }, [vieActive]);
+
+  const confinement = vie?.confinement ?? false;
+  const montrerLaVie = () => {
+    const anim = animateurVie.current;
+    if (!anim || !scenarioVie || !portes) return;
+    const i = instantDeVie(scenarioVie, scenario, portes, temps.current, confinement);
+    anim.afficher(i);
+    rendre.current();
+    setVie((avant) =>
+      avant && (avant.indice !== i.indice || avant.phrase !== i.phrase)
+        ? {...avant, indice: i.indice, phrase: i.phrase}
+        : avant,
+    );
+  };
+  const lectureVie = vie?.lecture ?? false;
+  const vitesseVie = vie?.vitesse ?? 1;
+  useEffect(() => {
+    if (!vieActive) return undefined;
+    montrerLaVie();
+    if (!lectureVie) return undefined;
+    return aChaqueImage((secondes) => {
+      temps.current += secondes * vitesseVie;
+      montrerLaVie();
+    });
+    // montrerLaVie ne dépend que de ces valeurs.
+  }, [vieActive, lectureVie, vitesseVie, confinement, scenarioVie, scenario, portes]);
+
+  const allerAuJour = (i: number) => {
+    if (!scenarioVie) return;
+    temps.current = leverDuJour(scenarioVie, i);
+    montrerLaVie();
+  };
 
   const allerALaPhase = (i: number) => {
     if (!scenario) return;
@@ -457,6 +560,14 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
     requestAnimationFrame(() => rendre.current());
   }, [curseur, etapes]);
 
+  // La Situation choisie place les vantaux ; rien d’autre ne bouge. L’animation du
+  // poulailler les déplace elle-même : à son arrêt, ils reprennent cette place.
+  useEffect(() => {
+    if (!portes || vieActive) return;
+    placerLesVantaux(deplacements(portes, portes.situations[situation]));
+    requestAnimationFrame(() => rendre.current());
+  }, [portes, situation, vieActive]);
+
   const etape = etapes.find((e) => e.numero === curseur);
   const premiere = etapes[0]?.numero ?? 0;
   const derniere = etapes[etapes.length - 1]?.numero ?? 0;
@@ -467,51 +578,62 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
     <div className={styles.vue}>
       <div className={styles.cadre}>
         <canvas ref={canevas} className={styles.canevas} />
-        {groupes.length > 0 && !actif && (
-          <fieldset className={styles.groupes}>
-            {groupes.map((g) => (
-              <div key={g.nom}>
-                <label>
-                  <input type="checkbox" checked={g.visible} onChange={() => basculer(g.nom)} />
-                  {g.libelle}
-                </label>
-                {g.elements.length > 0 && (
-                  <div className={styles.elements}>
-                    {g.elements.map((e) => (
-                      <div key={e.nom}>
-                        <label>
-                          <input
-                            type="checkbox"
-                            checked={e.visible}
-                            onChange={() => basculer(e.nom)}
-                          />
-                          {e.libelle}
-                        </label>
-                        {e.libelle === ELEMENT_COFFRET && (
-                          <label className={styles.ouvrir}>
+        {groupes.length > 0 && !enCours && (
+          <details
+            className={styles.groupes}
+            open={casesOuvertes}
+            onToggle={(e) => setCasesOuvertes(e.currentTarget.open)}>
+            <summary>Groupes affichés</summary>
+            <fieldset>
+              {groupes.map((g) => (
+                <div key={g.nom}>
+                  <label>
+                    <input type="checkbox" checked={g.visible} onChange={() => basculer(g.nom)} />
+                    {g.libelle}
+                  </label>
+                  {g.elements.length > 0 && (
+                    <div className={styles.elements}>
+                      {g.elements.map((e) => (
+                        <div key={e.nom}>
+                          <label>
                             <input
                               type="checkbox"
-                              checked={coffretOuvert}
-                              onChange={basculerCoffret}
+                              checked={e.visible}
+                              onChange={() => basculer(e.nom)}
                             />
-                            Ouvrir
+                            {e.libelle}
                           </label>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            <label>
-              <input type="checkbox" checked={terrainVisible} onChange={basculerTerrain} />
-              Terrain
-            </label>
-          </fieldset>
+                          {e.libelle === ELEMENT_COFFRET && (
+                            <label className={styles.ouvrir}>
+                              <input
+                                type="checkbox"
+                                checked={coffretOuvert}
+                                onChange={basculerCoffret}
+                              />
+                              Ouvrir
+                            </label>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              <label>
+                <input type="checkbox" checked={terrainVisible} onChange={basculerTerrain} />
+                Terrain
+              </label>
+            </fieldset>
+          </details>
         )}
         {groupes.length > 0 && (
           <div className={styles.boutons}>
-            {scenario && !actif && (
+            {scenarioVie && !enCours && (
+              <button type="button" onClick={() => setVie(departVie)}>
+                Animer le poulailler
+              </button>
+            )}
+            {scenario && !enCours && (
               <button type="button" onClick={() => setAnimation(departAnimation)}>
                 Animer le nettoyage
               </button>
@@ -550,10 +672,36 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
                 Voir sa fiche du catalogue
               </a>
             )}
+            {piece.lien && (
+              <a className={styles.lienFiche} href={piece.lien}>
+                Voir la porte sur le site de Thyra
+              </a>
+            )}
           </section>
         )}
         {etat && <div className={styles.etat}>{etat}</div>}
       </div>
+      {portes && !enCours && (
+        <fieldset className={styles.situations}>
+          <legend>Situation des portes</legend>
+          <div className={styles.choix}>
+            {portes.situations.map((s, i) => (
+              <label key={s.nom}>
+                <input
+                  type="radio"
+                  name={idSituation}
+                  checked={i === situation}
+                  onChange={() => setSituation(i)}
+                />
+                {s.nom}
+              </label>
+            ))}
+          </div>
+          <p className={styles.phrase} aria-live="polite">
+            {phraseDeLaSituation(portes.situations[situation])}
+          </p>
+        </fieldset>
+      )}
       {legende && <LegendeCouleurs legende={legende} />}
       {scenario && animation && (
         <CommandesAnimation
@@ -564,7 +712,16 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
           arreter={() => setAnimation(null)}
         />
       )}
-      {etape && !actif && (
+      {scenarioVie && vie && (
+        <CommandesPoulailler
+          vie={scenarioVie}
+          animation={vie}
+          allerAuJour={allerAuJour}
+          regler={(changement) => setVie((avant) => avant && {...avant, ...changement})}
+          arreter={() => setVie(null)}
+        />
+      )}
+      {etape && !enCours && (
         <section className={styles.etapes} aria-label="Étapes de montage">
           <div className={styles.curseur}>
             <button
@@ -623,6 +780,22 @@ function Visionneuse({src, animer = false}: Props): ReactNode {
 }
 
 const departAnimation: Animation = {lecture: true, semaine: 'paire', vitesse: 1, indice: 0};
+
+/** Appelle `avancer` à chaque image, avec les secondes écoulées depuis la
+ *  précédente ; rend de quoi l’arrêter. */
+function aChaqueImage(avancer: (secondes: number) => void): () => void {
+  let avant = performance.now();
+  let image = 0;
+  const suivante = (maintenant: number) => {
+    // Un onglet en arrière-plan ne fait pas sauter des phases au retour.
+    const secondes = Math.min(maintenant - avant, 250) / 1000;
+    avant = maintenant;
+    avancer(secondes);
+    image = requestAnimationFrame(suivante);
+  };
+  image = requestAnimationFrame(suivante);
+  return () => cancelAnimationFrame(image);
+}
 
 /** Sous la vue, pendant l’animation : lecture et pause, curseur par phase,
  *  semaine, vitesse, arrêt ; puis la phase en cours et sa phrase. */
@@ -740,6 +913,9 @@ function LegendeCouleurs({legende}: {legende: Legende}): ReactNode {
     </details>
   );
 }
+
+/** La largeur d’un téléphone, celle de `vue3D.module.css`. */
+const TELEPHONE = '(max-width: 600px)';
 
 /** « /plans/abri-preau.glb » → « abri-preau-vue-3d.png ». */
 function nomCapture(src: string): string {

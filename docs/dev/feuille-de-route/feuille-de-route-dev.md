@@ -6,30 +6,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 - **plans-abri-preau** — Plans de l’abri et du préau ([#1](https://github.com/Argos-Domotique/alektor/issues/1), [spec](../../specs/plans-abri-preau.md)) : un modèle FreeCAD piloté par un seul fichier de paramètres régénère la vue 3D (`.glb` téléchargeable, sélection d’une pièce, matériaux réels, quincaillerie dessinée, étapes de montage, légende des couleurs, Réservations masquables), les plans A3 cotés (dont DP2, DP3 et DP4 de la déclaration préalable) et la liste des pièces chiffrée avec son catalogue de quincaillerie ; tous les automatismes futurs y sont réservés, et la CI vérifie les livrables publiés sur la documentation. Premier relevé : ≈ 12 400 € TTC, au-dessus de la cible. Sans Release.
 - **choix-nettoyage** — Choisir le tapis et le lavage et les dessiner dans les plans ([#25](https://github.com/Argos-Domotique/alektor/issues/25), [spec](../../specs/choix-nettoyage.md)) : une étude de marché compare ce qui se vend et mène au choix de chaque élément du nettoyage (tapis en boucle sans fin assemblé et son moteur 24 V, racleurs, bacs de rétention, bacs à fientes sur glissières, filtre, épandage vers le parc au repos, buses et nourrice) ; chacun est dessiné dans la vue 3D à la place de sa Réservation, affichable par bloc, et chiffré dans sa propre section avec ses pièces sur devis signalées. S’y ajoutent une planche A3 du plénum et de la console, l’animation du cycle complet, et trois guides de montage cotés, pas à pas, sur le site et en PDF (tapis et bacs de rétention, bacs à fientes et filtre, lavage). Sans Release.
-
-## Ensuite : Intégrer la porte Thyra dans les plans
-
-**État.** Bloquée : il reste **thyra/conception-porte** (1 sur 2).
-
-**Nom.** `choix-portes`
-
-**Type.** documentation
-
-**N° prévu.** Aucun (pas de Release).
-
-**Objectif.** Le propriétaire voit ses vraies portes dans les plans et dans le prix : la porte automatique Thyra, conçue comme un produit à part entière dans son propre dépôt (mécanique, électronique, boîtier, matériaux, API), est dessinée pour de vrai à la place des Réservations de la porte abri → préau et des trappes vers le Parc A et le Parc B, et entre dans la liste des pièces chiffrée. La façade suit la porte (la fenêtre est remontée si la porte ouverte la masque) ; la place de deux antennes RFID, une de chaque côté de chaque passage, reste réservée.
-
-**Bloquée par.**
-
-- **plans-abri-preau** — les Réservations à remplacer sont dans les plans de l’abri et du préau.
-- **thyra/conception-porte** — la porte, ses cotes, ses pièces et son API sont conçues dans le dépôt Thyra.
-
-**Hors périmètre.**
-
-- La conception de la porte, son programme et son essai physique → dépôt Thyra.
-- Les règles du poulailler qui commandent les portes → `portes-automatiques`.
-- L’alimentation et le câblage des portes depuis le coffret → `choix-coffret`.
-- Le lecteur RFID et la logique d’entrée et de sortie des poules → *Suivi individuel par bague RFID* (Plus tard).
+- **choix-portes** — Intégrer la porte Thyra dans les plans ([#53](https://github.com/Argos-Domotique/alektor/issues/53), [spec](../../specs/choix-portes.md)) : les trois vraies portes Thyra (la porte des poules 350 × 450, côté intérieur de l’Abri, et les deux trappes 400 × 500 vers les Parcs) sont dessinées à la place de leurs Réservations, depuis une copie figée du dépôt Thyra, sur des cadres en bois qui les portent, avec deux Réservations RFID par passage ; elles entrent dans la liste chiffrée (≈ 2 365 € les trois, outillage compté une fois). La vue 3D choisit une Situation des portes (Nuit, Confinement, Jour parc A ou B) et anime deux semaines de vie du poulailler ; une planche A3 « Pose des portes » et un guide de montage pas à pas, sur le site et en PDF, disent comment les poser. La vue 3D devient utilisable au téléphone. Sans Release.
 
 ## Prochaine : Choisir le coffret technique et le câblage et les dessiner
 
@@ -122,7 +99,7 @@ Rien n’est construit physiquement avant que les portes et le nettoyage automat
 
 ## Ensuite : Portes automatiques
 
-**État.** Bloquée : il reste **choix-portes**, **choix-coffret** et **thyra/firmware-porte**.
+**État.** Bloquée : il reste **choix-coffret** et **thyra/firmware-porte** (2 sur 3).
 
 **Nom.** `portes-automatiques`
 

@@ -14,11 +14,15 @@ sous-ensemble, au prix de la table tenue à la main (prix.py, plans/prix.csv).
 - **Outils** : ce qu’il faut pour monter chaque sous-ensemble ; un outil n’est
   compté qu’une fois, au premier sous-ensemble qui le demande.
 
-La liste se lit par **rubrique** : Débit, Quincaillerie, **Nettoyage**, Outils,
+La liste se lit par **rubrique** : Débit, Quincaillerie, **Nettoyage**, **Portes**, Outils,
 chacune avec son sous-total. Le débit et la quincaillerie des sous-ensembles du
 nettoyage (nettoyage.GROUPES) forment la rubrique Nettoyage, et ne sont comptés
 qu’une fois, là ; une ligne garde sa catégorie (sa nature : débit ou
-quincaillerie). Une pièce dont le prix vient d’un devis (type de fournisseur
+quincaillerie). La rubrique Portes est faite pareil du groupe « Portes » : une
+ligne par porte Thyra, achetée entière au prix et à la date de sa fiche
+(portes.articles, pas prix.csv), puis les pièces propres au poulailler (cadre,
+vis). Leur outillage est un outil comme un autre : compté une seule fois.
+Une pièce dont le prix vient d’un devis (type de fournisseur
 « sur devis ») est signalée comme telle, son prix estimé compté.
 
 Une ligne dont la référence manque à la table (ou qu’aucune règle ne relie à
@@ -34,11 +38,10 @@ import datetime
 import io
 import math
 import re
-from collections import Counter
 from dataclasses import dataclass, replace
 from typing import Callable, Iterable
 
-from alektor import nettoyage, pignon, reservations
+from alektor import nettoyage, pignon, portes
 from alektor.chassis import ACIER
 from alektor.modele import Modele
 from alektor.piece import Piece
@@ -48,7 +51,8 @@ DEBIT = "Débit"
 QUINCAILLERIE = "Quincaillerie"
 OUTILS = "Outils"
 NETTOYAGE = "Nettoyage"
-RUBRIQUES = (DEBIT, QUINCAILLERIE, NETTOYAGE, OUTILS)  # les sections de la liste
+PORTES = "Portes"
+RUBRIQUES = (DEBIT, QUINCAILLERIE, NETTOYAGE, PORTES, OUTILS)  # les sections de la liste
 SUR_DEVIS = "sur devis"  # type de fournisseur d’un prix venu d’un devis
 
 CHUTES = 0.10  # achat en plus, au mètre et à la surface, pour les chutes
@@ -68,6 +72,7 @@ class Ligne:
     reference: str
     article: Article | None  # None : sans prix
     quantite_achat: float | None  # en unités d’achat
+    lien: str = ""  # où est le détail de l’achat (une porte : la liste de Thyra)
 
     @property
     def montant(self) -> float | None:
@@ -80,6 +85,8 @@ class Ligne:
         """La section de la liste où la ligne est rangée et comptée."""
         if self.categorie != OUTILS and self.groupe in nettoyage.GROUPES:
             return NETTOYAGE
+        if self.categorie != OUTILS and self.groupe == portes.GROUPE:
+            return PORTES
         return self.categorie
 
     @property
@@ -151,7 +158,8 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("CADRE-PORTE-POULES", "u", designation="Cadre de porte des poules"),
     RegleDebit("FENETRE-GRILLAGEE", "u", designation="Cadre de fenêtre"),
     RegleDebit("PORTE-SERVICE", "u", designation="Porte de service"),
-    RegleDebit("TRAPPE-GUILLOTINE", "u", designation="Porte des poules"),
+    *(RegleDebit(portes.reference(x), "u", materiau=portes.MATERIAU, section=f"Thyra {x}")
+      for x in portes.PREREGLAGES),
     RegleDebit("VOLET-VENTILATION", "u", designation="Volet de ventilation réglable"),
     RegleDebit("NID-ROULANT", "u", designation="Nid roulant"),
     RegleDebit("PORTILLON", "u", designation="Portillon"),
@@ -174,6 +182,7 @@ REGLES_DEBIT: list[RegleDebit] = [
     RegleDebit("BOIS-C3-27x145", "m", materiau=C3, section="27×145"),
     RegleDebit("BOIS-C3-30x160", "m", materiau=C3, section="30×160"),
     RegleDebit("BOIS-C3-20x20", "m", materiau=C3, section="20×20"),
+    RegleDebit("BOIS-C4-45x95", "m", materiau=C4, section="45×95"),
     RegleDebit("BOIS-C4-70x70", "m", materiau=C4, section="70×70"),
     RegleDebit("BOIS-C4-90x90", "m", materiau=C4, section="90×90"),
     RegleDebit("BOIS-C4-120x120", "m", materiau=C4, section="120×120"),
@@ -277,18 +286,14 @@ def reference_debit(piece: Piece, regles: list[RegleDebit] | None = None) -> str
     return regle.reference if regle else ""
 
 
+def _lien(reference: str) -> str:
+    return portes.LISTE_ACHAT if reference in portes.articles() else ""
+
+
 def _debit(modele: Modele, prix: dict[str, Article],
            regles: list[RegleDebit]) -> list[Ligne]:
-    comptes = Counter(
-        (p.groupe, p.designation, p.section, p.materiau, p.longueur_mm)
-        for p in modele.pieces
-        if p.groupe != reservations.GROUPE and p.fixation is None
-    )
-    ordre = {g: i for i, g in enumerate(modele.groupes())}
     lignes = []
-    for cle in sorted(comptes, key=lambda c: (ordre[c[0]], c[1], c[2], -c[4])):
-        groupe, designation, section, materiau, longueur = cle
-        quantite = comptes[cle]
+    for groupe, designation, section, materiau, longueur, quantite in modele.debit():
         regle = next((r for r in regles if r.correspond(designation, section, materiau)), None)
         if regle is None:
             mesure, besoin, reference, article = "", None, "", None
@@ -303,7 +308,7 @@ def _debit(modele: Modele, prix: dict[str, Article],
                 )
         lignes.append(Ligne(DEBIT, groupe, designation, section, materiau,
                             longueur, quantite, mesure, besoin, reference,
-                            article, _achat(article, besoin, CHUTES)))
+                            article, _achat(article, besoin, CHUTES), _lien(reference)))
     return _lots_entiers(lignes)
 
 
@@ -603,8 +608,13 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
     Q("Toit", "Closoirs mousse en haut et en bas des panneaux",
       "CLOSOIR-MOUSSE", _fois(2, _n("Panneau sandwich"))),
     Q("Ouvertures", "Vis des bâtis et cadres (8 par cadre)",
-      "VIS-6x120", _fois(8, _n("Bâti de porte de service", "Cadre de fenêtre",
-                                "Cadre de porte des poules"))),
+      "VIS-6x120", _fois(8, _n("Bâti de porte de service", "Cadre de fenêtre"))),
+    # La visserie de la porte, tire-fonds de sa fixation compris, est dans son prix.
+    Q(portes.GROUPE, "Vis du cadre de la porte des poules (2 par angle, 2 par côté)",
+      "VIS-INOX-5x60", _fois(16, _n("Cadre de porte des poules"))),
+    Q(portes.GROUPE, "Vis en biais des cadres des trappes (2 par bout de traverse, 2 en tête de montant)",
+      "VIS-INOX-6x100", _somme(_fois(4, _n("Traverse du cadre de trappe")),
+                               _fois(2, _n("Montant du cadre de trappe")))),
     Q("Ouvertures", "Agrafes inox des grillages de fenêtre et de ventilation",
       "AGRAFES-INOX", lambda pieces: 1),
     Q("Aménagement", "Supports de perchoirs (2 par perchoir)",
@@ -635,8 +645,6 @@ REGLES_QUINCAILLERIE: list[RegleQuincaillerie] = [
                              if p.designation == "Plaque de polycarbonate") / 1000),
     Q("Clôture du préau", "Vis des lisses (2 par about)",
       "VIS-6x120", _fois(4, _n("Lisse de clôture"))),
-    Q("Clôture du préau", "Gonds et loquet des portes des Parcs",
-      "GONDS-LOQUET", _places("GONDS-LOQUET")),
     Q("Grillage et filet", "Agrafes du grillage sur les lisses (30 par mètre)",
       "AGRAFES-GRILLAGE", _metres("Grillage de clôture", k=30)),
     Q("Grillage et filet", "Attaches du filet (4 par mètre)",
@@ -695,6 +703,7 @@ REGLES_OUTILS: list[tuple[str, str, str]] = [
     ("Grillage et filet", "Couper le grillage", "PINCE-COUPANTE"),
     ("Grillage et filet", "Tendre le grillage", "TENDEUR-GRILLAGE"),
     ("Grillage et filet", "Poser les anneaux d’agrafage", "PINCE-ANNEAUX"),
+    (portes.GROUPE, "Monter les portes Thyra (une fois pour toutes les portes)", portes.OUTILLAGE),
 ]
 
 
@@ -709,7 +718,7 @@ def _ligne_comptee(categorie: str, groupe: str, designation: str, besoin: float,
     else:
         mesure, achat = "", None
     return Ligne(categorie, groupe, designation, "", "", None, quantite, mesure,
-                 besoin, reference, article, achat)
+                 besoin, reference, article, achat, _lien(reference))
 
 
 def _quincaillerie(modele: Modele, prix: dict[str, Article],
@@ -742,7 +751,9 @@ def _outils(modele: Modele, prix: dict[str, Article]) -> list[Ligne]:
 
 def chiffrer(modele: Modele, prix: dict[str, Article],
              regles_debit: list[RegleDebit] | None = None) -> Chiffrage:
-    """La liste des pièces chiffrée du modèle, au prix de la table."""
+    """La liste des pièces chiffrée du modèle, au prix de la table ; les portes
+    Thyra et leur outillage, au prix de leur fiche (portes.articles)."""
+    prix = {**prix, **portes.articles()}
     lignes = (_debit(modele, prix, REGLES_DEBIT if regles_debit is None else regles_debit)
               + _quincaillerie(modele, prix, REGLES_QUINCAILLERIE)
               + _outils(modele, prix))
@@ -755,7 +766,7 @@ COLONNES = [
     "categorie", "groupe", "designation", "section", "materiau",
     "longueur_mm", "quantite", "mesure", "besoin", "reference", "article",
     "quantite_achat", "unite_achat", "prix_unitaire_eur", "montant_eur",
-    "date_releve", "type_fournisseur",
+    "date_releve", "type_fournisseur", "lien",
 ]
 SANS_PRIX = "sans prix"
 
@@ -789,7 +800,7 @@ def unite_accordee(unite: str, quantite: float) -> str:
 def csv_chiffrage(chiffrage: Chiffrage) -> str:
     """La liste chiffrée, séparateur « ; », décimales à la virgule : une ligne
     par débit, quincaillerie et outil, rangée par rubrique (la colonne
-    « categorie » porte la rubrique : Débit, Quincaillerie, Nettoyage, Outils),
+    « categorie » porte la rubrique : Débit, Quincaillerie, Nettoyage, Portes, Outils),
     puis un sous-total par rubrique et le
     total, daté du relevé le plus ancien. Une ligne sans prix porte
     « sans prix » au lieu d’un montant ; le total se dit alors partiel."""
@@ -805,7 +816,7 @@ def csv_chiffrage(chiffrage: Chiffrage) -> str:
             a.article if a else "", nombre(l.quantite_achat),
             unite_accordee(a.unite_achat, l.quantite_achat) if a else "", euros(a.prix_unitaire) if a else "",
             SANS_PRIX if l.montant is None else euros(l.montant),
-            a.date_releve.isoformat() if a else "", a.type_fournisseur if a else "",
+            a.date_releve.isoformat() if a else "", a.type_fournisseur if a else "", l.lien,
         ])
     vide = [""] * (len(COLONNES) - 3)
     for rubrique, montant in chiffrage.sous_totaux.items():

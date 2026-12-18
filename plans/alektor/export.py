@@ -20,12 +20,14 @@ from dataclasses import dataclass
 
 import Part
 
-from alektor import fixations, nettoyage, reservations
+from alektor import fixations, nettoyage, portes, reservations
 from alektor.chassis import ACIER
 from alektor.etapes import etape, par_etape
 from alektor.modele import Modele
 from alektor.piece import Fixation, Piece, depuis_forme
 from alektor.scenario import scenario
+from alektor.situations import situations
+from alektor.vie_poulailler import vie_poulailler
 
 # Écart de corde de la triangulation (mm) : assez fin pour des tubes ronds.
 TOLERANCE_MAILLAGE = 1.0
@@ -65,7 +67,6 @@ MATERIAUX = {
     ACIER: Rendu((0.56, 0.58, 0.60), 0.8, 0.45),
     "Acier galvanisé, quincaillerie": Rendu((0.78, 0.80, 0.82), 0.9, 0.30),
     "Aluminium, profil de jonction à capot et joints": Rendu((0.80, 0.81, 0.83), 0.9, 0.30),
-    "Trappe guillotine aluminium 4 mm (motorisation réservée)": Rendu((0.74, 0.76, 0.79), 0.9, 0.35),
     "Nid pondoir à œufs roulants, tôle galvanisée et tapis de ponte": Rendu((0.66, 0.68, 0.70), 0.7, 0.40),
     "Panneau sandwich bac acier / mousse PIR": Rendu((0.10, 0.11, 0.12), 0.5, 0.45),
     "Résineux traité autoclave classe 3": Rendu((0.52, 0.48, 0.28), 0.0, 0.80),
@@ -121,7 +122,18 @@ MATERIAUX = {
     "Buse Rain Bird : plastique, vis de réglage inox": Rendu((0.20, 0.55, 0.85), 0.0, 0.45),
     "Plastique noir, adaptateur Rain Bird": Rendu((0.10, 0.10, 0.11), 0.0, 0.50),
     "Polypropylène noir, raccord à compression": Rendu((0.14, 0.14, 0.16), 0.0, 0.55),
-    # Sa quincaillerie, dessinée dans la vue 3D seulement.
+    # Les portes Thyra (portes.py).
+    "Aluminium 6060, profilé": Rendu((0.74, 0.76, 0.79), 0.9, 0.35),
+    "Aluminium 5754, tôle": Rendu((0.70, 0.73, 0.77), 0.9, 0.45),
+    "PEHD": Rendu((0.94, 0.94, 0.92), 0.0, 0.50),
+    "Polyacétal (POM)": Rendu((0.88, 0.88, 0.84), 0.0, 0.35),
+    "EPDM": Rendu((0.05, 0.05, 0.06), 0.0, 0.90),
+    "Technopolymère gris (boîte Gewiss)": Rendu((0.50, 0.52, 0.53), 0.0, 0.50),
+    "Polyamide (presse-étoupe)": Rendu((0.25, 0.26, 0.27), 0.0, 0.60),
+    "Acier inoxydable": Rendu((0.66, 0.68, 0.71), 1.0, 0.25),
+    "Acier": Rendu((0.40, 0.41, 0.43), 0.9, 0.45),
+    "PBT chargé de verre, noir": Rendu((0.07, 0.07, 0.08), 0.0, 0.55),
+    # La quincaillerie du Lavage, dessinée dans la vue 3D seulement.
     "Inox 304": Rendu((0.50, 0.52, 0.55), 1.0, 0.25),
     "Mousse EPDM noire": Rendu((0.04, 0.04, 0.04), 0.0, 0.95),
     "Polyamide noir": Rendu((0.03, 0.03, 0.03), 0.0, 0.60),
@@ -253,7 +265,8 @@ def _triangles(forme, tolerance: float = TOLERANCE_MAILLAGE,
 def _extras(piece: Piece, identiques: Counter) -> dict:
     """Ce qu’un logiciel 3D montre de la pièce : de quoi la débiter, et combien
     il y en a d’identiques (même désignation, section et longueur), et le
-    numéro de son étape de montage (aucun pour une Réservation)."""
+    numéro de son étape de montage (aucun pour une Réservation) ; une pièce de
+    Thyra y a le nom de sa porte, qu’on achète entière, et le lien vers elle."""
     extras = {
         "nom": piece.nom,
         "designation": piece.designation,
@@ -265,6 +278,9 @@ def _extras(piece: Piece, identiques: Counter) -> dict:
     e = etape(piece)
     if e is not None:
         extras["etape"] = e.numero
+    if piece.kit:
+        extras["lien"] = portes.PAGE_THYRA
+        extras["kit"] = piece.kit
     if piece.fixation is not None:
         extras["reference"] = piece.fixation.reference
         extras["sous_ensemble"] = piece.fixation.sous_ensemble
@@ -340,8 +356,9 @@ def glb(modele: Modele) -> bytes:
     """Le modèle en glTF 2.0 binaire (.glb) : un nœud par groupe, un nœud
     enfant par pièce (ou, pour un groupe en éléments, par élément, ses pièces
     dessous), nommés pour être affichés ou masqués, chaque pièce avec
-    ses données dans ses extras, la scène les étapes de montage et le
-    scénario du nettoyage dans les siennes. Les pièces identiques partagent un même
+    ses données dans ses extras, la scène les étapes de montage, le
+    scénario du nettoyage, les Situations des portes et le scénario du
+    poulailler dans les siennes. Les pièces identiques partagent un même
     maillage, placé par la translation du nœud. Un matériau 3D par matériau
     réel (et par Réservation) ; grillage, filet et grilles portent une texture
     de maille embarquée. Le Lavage y a sa quincaillerie en plus de ses pièces."""
@@ -429,7 +446,9 @@ def glb(modele: Modele) -> bytes:
         "scene": 0,
         "scenes": [{"name": "Alektor", "nodes": racines,
                     "extras": {"etapes": par_etape(modele),
-                               "nettoyage": scenario(modele)}}],
+                               "nettoyage": scenario(modele),
+                               "portes": situations(modele),
+                               "poulailler": vie_poulailler()}}],
         "nodes": noeuds,
         "meshes": maillages,
         "materials": materiaux,
@@ -454,21 +473,12 @@ COLONNES = ["groupe", "designation", "section", "materiau", "longueur_mm", "quan
 
 
 def csv_pieces(modele: Modele) -> str:
-    """La liste des pièces brute (débit, sans prix) : une ligne par pièce
-    identique, séparateur « ; ». Les Réservations n’y sont pas : on n’achète
-    rien pour elles (voir csv_reservations) ; la quincaillerie dessinée non
-    plus : elle est comptée dans la liste chiffrée."""
-    comptes = Counter(
-        (p.groupe, p.designation, p.section, p.materiau, p.longueur_mm)
-        for p in modele.pieces
-        if p.groupe != reservations.GROUPE and p.fixation is None
-    )
-    ordre = {groupe: i for i, groupe in enumerate(modele.groupes())}
+    """La liste des pièces brute (débit, sans prix : Modele.debit) : une ligne
+    par pièce identique, séparateur « ; »."""
     sortie = io.StringIO()
     ecrivain = csv.writer(sortie, delimiter=";", lineterminator="\n")
     ecrivain.writerow(COLONNES)
-    for cle in sorted(comptes, key=lambda c: (ordre[c[0]], c[1], c[2], -c[4])):
-        ecrivain.writerow([*cle, comptes[cle]])
+    ecrivain.writerows(modele.debit())
     return sortie.getvalue()
 
 

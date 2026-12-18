@@ -171,10 +171,28 @@ const FLUX: Record<Nature, {nombre: number; periode: (duree: number) => number}>
   eau: {nombre: 10, periode: (duree) => Math.min(2.5, duree * 0.5)},
 };
 
+/** Les fientes et les gouttes sur leurs trajets, `reste` secondes après le début
+ *  d’une phase jouée en `duree` secondes. Elles partent de leur source au début de
+ *  la phase : la première aussitôt, les suivantes à intervalles réguliers. */
+export function mobilesDesTrajets(trajets: Trajet[], reste: number, duree: number): Mobile[] {
+  const mobiles: Mobile[] = [];
+  trajets.forEach((trajet, k) => {
+    const {nombre: n, periode} = FLUX[trajet.nature];
+    const p = periode(duree);
+    const ecart = trajet.nature === 'fientes' ? (duree - p) / n : p / n;
+    for (let i = 0; i < n; i++) {
+      const depuis = reste - i * ecart;
+      if (depuis < 0) continue;
+      const u = trajet.nature === 'fientes' ? depuis / p : (depuis % p) / p;
+      if (u > 1) continue; // la fiente est dans son bac
+      mobiles.push({nature: trajet.nature, trajet: k, position: surLeTrajet(trajet.points, u)});
+    }
+  });
+  return mobiles;
+}
+
 /** L’instant `t` (secondes jouées depuis le début du cycle, ramené au cycle :
- *  l’animation tourne en boucle) pour la semaine donnée. Les mobiles partent
- *  de leur source au début de la phase : la première fiente ou goutte part
- *  aussitôt, les suivantes à intervalles réguliers. */
+ *  l’animation tourne en boucle) pour la semaine donnée. */
 export function instant(scenario: Scenario, t: number, semaine: Semaine): Instant {
   const cycle = dureeDuCycle(scenario);
   let reste = cycle > 0 ? ((t % cycle) + cycle) % cycle : 0;
@@ -189,19 +207,6 @@ export function instant(scenario: Scenario, t: number, semaine: Semaine): Instan
   const duree = dureeJouee(phase.dureeReelle);
   const variante = phase.selonLaSemaine[semaine];
   const suivis = [...phase.trajets, ...(variante?.trajets ?? [])];
-  const mobiles: Mobile[] = [];
-  suivis.forEach((trajet, k) => {
-    const {nombre: n, periode} = FLUX[trajet.nature];
-    const p = periode(duree);
-    const ecart = trajet.nature === 'fientes' ? (duree - p) / n : p / n;
-    for (let i = 0; i < n; i++) {
-      const depuis = reste - i * ecart;
-      if (depuis < 0) continue;
-      const u = trajet.nature === 'fientes' ? depuis / p : (depuis % p) / p;
-      if (u > 1) continue; // la fiente est dans son bac
-      mobiles.push({nature: trajet.nature, trajet: k, position: surLeTrajet(trajet.points, u)});
-    }
-  });
   return {
     indice,
     phase,
@@ -209,6 +214,6 @@ export function instant(scenario: Scenario, t: number, semaine: Semaine): Instan
     piecesActives: [...phase.pieces, ...(variante?.pieces ?? [])],
     parcAuRepos: variante?.parcAuRepos ?? null,
     trajets: suivis,
-    mobiles,
+    mobiles: mobilesDesTrajets(suivis, reste, duree),
   };
 }

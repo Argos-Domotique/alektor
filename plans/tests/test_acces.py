@@ -157,17 +157,18 @@ def test_un_palier_de_rampe_des_que_le_sol_depasse_1_20_m():
 def test_rampe_droite_qui_arrive_face_a_la_porte_des_poules(jeu):
     _, modele, imp, _ = jeu
     porte = _porte(imp, "porte_poules")
-    c0, c1, sol, _ = porte.clair
+    c0, c1, seuil, _ = porte.clair
     volees = _volees(modele)
     paliers = _de(modele, "Plateau de palier de rampe")
     # Aucun virage : volées et paliers dans l’axe de la porte.
     axe = (c0 + c1) / 2
     for piece in volees + paliers:
         assert piece.forme.BoundBox.Center.x == pytest.approx(axe), piece.nom
-    # La volée du haut arrive au seuil, contre le bardage de la façade.
+    # La volée du haut arrive au niveau du Sol, contre le bardage de la façade,
+    # 5 cm sous le seuil de la porte.
     haut = volees[0].forme.BoundBox
     assert haut.YMax == pytest.approx(-abri.EXT)
-    assert haut.ZMax == pytest.approx(sol)
+    assert haut.ZMax == pytest.approx(imp.sol) == pytest.approx(seuil - 50)
     # Volées et paliers se suivent sans trou.
     morceaux = sorted(volees + paliers, key=lambda x: -x.forme.BoundBox.YMax)
     for a, b in zip(morceaux, morceaux[1:]):

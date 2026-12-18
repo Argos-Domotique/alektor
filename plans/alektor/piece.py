@@ -29,6 +29,9 @@ class Piece:
     locale: Part.Shape  # la forme dans son propre repère
     position: FreeCAD.Vector  # où son repère est posé dans le modèle (mm)
     fixation: Fixation | None = None  # quincaillerie dessinée seulement
+    # La pièce vient d’un produit acheté entier (une porte Thyra : son nom) ; la
+    # liste des pièces compte le produit, pas ses pièces.
+    kit: str = ""
 
     @property
     def forme(self) -> Part.Shape:
@@ -39,7 +42,8 @@ class Piece:
 
 
 def depuis_forme(nom, groupe, designation, materiau, section, longueur,
-                 forme: Part.Shape, fixation: Fixation | None = None) -> Piece:
+                 forme: Part.Shape, fixation: Fixation | None = None,
+                 kit: str = "") -> Piece:
     """Une pièce dont la forme est déjà à sa place : son repère est posé au coin
     bas de sa boîte englobante (au millième de mm, pour un export stable)."""
     boite = forme.BoundBox
@@ -49,7 +53,7 @@ def depuis_forme(nom, groupe, designation, materiau, section, longueur,
     locale = forme.copy()
     locale.translate(-position)
     return Piece(nom, groupe, designation, materiau, section, round(longueur),
-                 locale, position, fixation)
+                 locale, position, fixation, kit)
 
 
 class Collecte:

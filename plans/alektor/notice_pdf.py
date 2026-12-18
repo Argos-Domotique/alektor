@@ -2,8 +2,9 @@
 site (chaque étape et chaque sous-étape avec son image, ses consignes, ses cotes
 de pose, ses pièces et sa visserie). Copié de Thyra (modele/porte/notice_pdf.py).
 
-Format A4 portrait : une sous-étape par page (sa suite sur la page d’après si
-ses listes débordent) ; l’image prend toute la largeur utile ; consignes, cotes,
+Format A4 portrait : une sous-étape par page ; l’image prend toute la largeur
+utile, ou se réduit (jusqu’à REDUCTION_MAX) pour que la sous-étape tienne sur sa
+page plutôt que d’en laisser un bout seul sur la suivante ; consignes, cotes,
 pièces et visserie sont du texte du PDF, à 9 pt, plutôt que la légende de l’image
 réduite.
 
@@ -28,14 +29,17 @@ SVG = "{http://www.w3.org/2000/svg}"
 KAPPA = 0.5522847498  # les quatre arcs de Bézier d’un cercle
 
 # Chasses (millièmes de corps) des caractères hors ASCII que la notice écrit,
-# qu’alektor.pdf compte comme une lettre ordinaire.
+# qu’alektor.pdf compte comme une lettre ordinaire ou, pour l’apostrophe, comme
+# le « ' » droit.
 CHASSES_EN_PLUS = {"—": 1000, "–": 556, "×": 584, "·": 278, "’": 222, "«": 556, "»": 556,
                    "Ø": 778, "°": 400}
 
 
 def largeur(texte: str, taille: float, gras: bool = False) -> float:
     """La largeur d’un texte en Helvetica (mm pour une taille en mm)."""
-    ecart = sum(CHASSES_EN_PLUS[c] - 556 for c in texte if c in CHASSES_EN_PLUS)
+    # Ce qu’alektor.pdf compte pour le caractère (l’apostrophe y vaut le « ' »
+    # droit), remplacé par sa vraie chasse.
+    ecart = sum(CHASSES_EN_PLUS[c] - largeur_texte(c, 1000) for c in texte if c in CHASSES_EN_PLUS)
     return largeur_texte(texte, taille, gras) + ecart * taille / 1000 * (1.06 if gras else 1.0)
 
 
@@ -418,13 +422,17 @@ class Mise:
         self.page.texte(MARGE, self.y, texte, taille=taille, gras=True)
         self.y -= 1.0
 
-    def image(self, svg: str, hauteur_px: float | None = None, sauter=()) -> None:
+    def image(self, svg: str, hauteur_px: float | None = None, sauter=(),
+              largeur_mm: float = UTILE) -> None:
+        """L’image, large de largeur_mm (toute la largeur utile par défaut),
+        centrée."""
         _, _, l_px, h_px = (float(v) for v in re.search(r'viewBox="([^"]+)"', svg)[1].split())
-        self.place(min(h_px, hauteur_px or h_px) * UTILE / l_px + 2)
-        operations, hauteur = dessiner_svg(svg, MARGE, self.y - 1, UTILE, hauteur_px, sauter)
+        self.place(min(h_px, hauteur_px or h_px) * largeur_mm / l_px + 2)
+        x = MARGE + (UTILE - largeur_mm) / 2
+        operations, hauteur = dessiner_svg(svg, x, self.y - 1, largeur_mm, hauteur_px, sauter)
         self.page.brut(operations)
-        self.page.trait([(MARGE, self.y - 1), (MARGE + UTILE, self.y - 1),
-                         (MARGE + UTILE, self.y - 1 - hauteur), (MARGE, self.y - 1 - hauteur)],
+        self.page.trait([(x, self.y - 1), (x + largeur_mm, self.y - 1),
+                         (x + largeur_mm, self.y - 1 - hauteur), (x, self.y - 1 - hauteur)],
                         epaisseur=0.2, ferme=True, gris=0.75)
         self.y -= hauteur + 3
 
@@ -478,9 +486,40 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> 
     mise.page.texte(MARGE, mise.y, f"{etape['numero']}.{sous['numero']} — sous-étape "
                     f"{sous['numero']} sur {total}", taille=3.0, couleur=TEXTE_GRIS)
     mise.y -= 3
-    mise.image(images[sous["image"]], HAUTEUR - 1, sauter=("tableau-cotes",))
+    svg = images[sous["image"]]
+    mise.image(svg, HAUTEUR - 1, sauter=("tableau-cotes",),
+               largeur_mm=_largeur_image(svg, mise.y - BAS - _hauteur_du_texte(sous)))
+    _texte_sous_etape(mise, sous)
+
+
+# L’image se réduit jusque-là pour que sa sous-étape tienne sur une page ; au-delà,
+# la sous-étape continue sur la page suivante.
+REDUCTION_MAX = 0.7
+
+
+def _largeur_image(svg: str, place_mm: float) -> float:
+    """La largeur de l’image : toute la largeur utile si elle tient dans
+    place_mm de haut (sa marge comprise), sinon assez réduite pour y tenir."""
+    _, _, l_px, h_px = (float(v) for v in re.search(r'viewBox="([^"]+)"', svg)[1].split())
+    rapport = min(h_px, HAUTEUR - 1) / l_px
+    return min(UTILE, max(UTILE * REDUCTION_MAX, (place_mm - 4) / rapport))
+
+
+def _hauteur_du_texte(sous: dict) -> float:
+    """La hauteur (mm) des consignes, cotes, pièces et visserie, posées sur une
+    page vide, avec une ligne de marge pour les titres qui ne restent pas seuls
+    en bas de page."""
+    essai = Mise("")
+    essai.nouvelle_page()
+    _texte_sous_etape(essai, sous)
+    return (len(essai.pages) - 1) * (HAUT - BAS) + HAUT - essai.y + INTERLIGNE
+
+
+def _texte_sous_etape(mise: Mise, sous: dict) -> None:
     for i, consigne in enumerate(sous["consignes"], 1):
         mise.paragraphe([(consigne, False)], x=MARGE + 6, puce=f"{i}.")
+    for lien in sous.get("liens", ()):
+        mise.paragraphe([(f"{lien['texte']} : ", True), (lien["url"], False)], x=MARGE + 6)
     if sous["cotes"]:
         mise.y -= 2
         mise.place(INTERLIGNE * 3)

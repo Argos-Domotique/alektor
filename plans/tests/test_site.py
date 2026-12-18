@@ -73,5 +73,5 @@ def test_la_liste_d_achat_a_le_format_de_celle_de_thyra():
                   "Où l’acheter", "3D", "Assemblages", "Usage", "Besoin", "Achat"):
         assert f"titre: '{titre}'" in liste, titre
     page = (DEPOT / "docs" / "features" / "liste-des-pieces.mdx").read_text("utf-8")
-    assert page.count("<ListeAchat src=") == page.count("[Télécharger la liste chiffrée") == 3
+    assert page.count("<ListeAchat src=") == page.count("[Télécharger la liste chiffrée") == 4
     assert "'features/liste-des-pieces'" in (SITE / "sidebars.ts").read_text("utf-8")

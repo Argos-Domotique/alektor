@@ -1,0 +1,804 @@
+{
+  "bloc": "Portes",
+  "titre": "Poser les portes",
+  "etape_du_chantier": {
+    "numero": 17,
+    "nom": "Portes"
+  },
+  "introduction": "Ce guide pose les trois portes automatiques à l’étape « Portes » du chantier : la porte des poules, dans la façade de l’abri, et les deux trappes vers les parcs, dans la clôture du préau. On prépare d’abord les bois qui les portent, puis on assemble chaque porte sur l’établi avec la notice de Thyra, et on la fixe. Dans l’abri, le doublage est déjà posé ; dehors, les lisses de la clôture le sont, le grillage pas encore.",
+  "pdf": "guide-portes.pdf",
+  "liste": "guide-portes-pieces.csv",
+  "etapes": [
+    {
+      "numero": 1,
+      "titre": "Vérifier la baie",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-portes-01-1.svg",
+          "titre": "Mesurer la baie",
+          "consignes": [
+            "Outils : mètre ruban et crayon, niveau à bulle.",
+            "La baie est le trou laissé dans la façade, entre deux bois debout. Mesurer sa largeur et sa hauteur, à chaque bout.",
+            "Poser le niveau sur son bas, puis contre ses deux côtés.",
+            "C’est bon quand : la baie fait 404 × 504 mm, d’aplomb et de niveau. Le doublage s’arrête au ras de ses bords."
+          ],
+          "cotes": [
+            "Baie : largeur, de bois à bois : 404 mm",
+            "Baie : hauteur, de bois à bois : 504 mm",
+            "Baie : son bas à 23 mm du caillebotis"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Le cadre de la porte des poules",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-portes-02-1.svg",
+          "titre": "Couper les quatre planches",
+          "consignes": [
+            "Outils : scie circulaire et son guide, lunettes de protection, papier de verre, mètre ruban et crayon.",
+            "Scier d’abord la planche en longueur : deux montants de 504 mm et deux traverses de 350 mm.",
+            "Puis les refendre (les scier dans la longueur) à 154 mm de large, la scie contre son guide. Un magasin de bricolage peut faire ces coupes.",
+            "Poncer les arêtes : les poules passeront contre.",
+            "C’est bon quand : les deux montants ont la même longueur, les deux traverses aussi, et chaque coupe est d’équerre."
+          ],
+          "cotes": [
+            "Montant, deux : longueur 504 mm",
+            "Traverse, deux : longueur 350 mm",
+            "Les quatre planches : largeur une fois refendues 154 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-portes-02-2.svg",
+          "titre": "Percer les montants et les traverses",
+          "consignes": [
+            "Outils : perceuse et foret à bois Ø 5, fraise à bois, mètre ruban et crayon.",
+            "Percer à Ø 5, de part en part, les six trous de chaque montant : deux à chaque bout, pour les angles, et deux au milieu, pour fixer le cadre à la façade.",
+            "Percer de même deux trous dans chaque traverse, sur la même ligne que ceux du milieu, à 100 mm de chaque bout.",
+            "Fraiser chaque trou du côté où la vis entre : dehors aux angles, dans le passage au milieu.",
+            "C’est bon quand : la tête d’une vis posée dans chaque trou ne dépasse pas du bois."
+          ],
+          "cotes": [
+            "Trous du bout bas : 2 × Ø 5 mm, de part en part",
+            "Trous du bout bas : centre à 13,5 mm du bout de la planche",
+            "Trous du bout bas : le premier à 30 mm du bord côté préau",
+            "Trous du bout bas : 94 mm de l’un à l’autre",
+            "Trous du bout haut, pareils : 2 × Ø 5 mm, de part en part",
+            "Trous du bout haut : centre à 13,5 mm du bout de la planche",
+            "Trous du bout haut : le premier à 30 mm du bord côté préau",
+            "Trous du bout haut : 94 mm de l’un à l’autre",
+            "Trous du milieu : 2 × Ø 5 mm, de part en part",
+            "Trous du milieu : le premier à 127 mm du bout de la planche",
+            "Trous du milieu : centre à 57,5 mm du bord côté abri",
+            "Trous du milieu : 250 mm de l’un à l’autre"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-portes-02-3.svg",
+          "titre": "Assembler le cadre",
+          "consignes": [
+            "Outils : visseuse et embout TX25, équerre de menuisier, serre-joints, mètre ruban et crayon.",
+            "Poser les quatre planches debout sur l’établi, les traverses entre les montants, au ras de leurs bouts.",
+            "Visser chaque angle par deux vis 5 × 60, à travers le montant.",
+            "Mesurer les deux diagonales du passage avant de bloquer les vis : si elles diffèrent, pousser l’angle le plus long.",
+            "C’est bon quand : le passage fait 350 × 450 mm, et ses deux diagonales 570 mm."
+          ],
+          "cotes": [
+            "Passage : largeur, entre les montants : 350 mm",
+            "Passage : hauteur, entre les traverses : 450 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis 5×60, deux par angle",
+              "article": "Vis inox A2 5×60, tête fraisée TX25",
+              "reference": "VIS-INOX-5x60",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "image": "guide-portes-02-4.svg",
+          "titre": "Poser le cadre dans la baie",
+          "consignes": [
+            "Outils : maillet et cale de bois, règle de 1 m, mètre ruban et crayon.",
+            "De l’intérieur de l’abri, enfoncer le cadre dans la baie. S’il force, raboter un peu ses montants.",
+            "Le pousser jusqu’à ce que son bord soit au ras du doublage : posée dessus, une règle ne bascule pas. La porte s’appuiera sur les deux.",
+            "C’est bon quand : dehors, le cadre dépasse de 49 mm de l’ossature, au ras du bardage. Le dessus du seuil est à 50 mm du caillebotis."
+          ],
+          "cotes": [
+            "Cadre : dessus du seuil à 50 mm du caillebotis",
+            "Passage : largeur 350 mm",
+            "Passage : hauteur 450 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 5,
+          "image": "guide-portes-02-5.svg",
+          "titre": "Visser le cadre dans l’ossature",
+          "consignes": [
+            "Outils : visseuse et embout TX25, niveau à bulle.",
+            "Du passage, visser une vis 5 × 60 dans chaque trou du milieu : deux par côté, seuil et dessus compris.",
+            "Ne pas mettre de vis plus longue : derrière, le bois n’a que 45 mm d’épaisseur.",
+            "C’est bon quand : le cadre ne bouge plus, et aucune tête de vis ne dépasse dans le passage."
+          ],
+          "cotes": [
+            "Vis du seuil : la première à 100 mm du montant",
+            "Vis du seuil : 150 mm de l’une à l’autre",
+            "Vis du montant : la première à 100 mm du seuil",
+            "Vis du montant : 250 mm de l’une à l’autre",
+            "Toutes les vis : à 57,5 mm du bord côté abri"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis 5×60, deux par côté",
+              "article": "Vis inox A2 5×60, tête fraisée TX25",
+              "reference": "VIS-INOX-5x60",
+              "fournie_avec": "",
+              "quantite": 8,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "image": "guide-portes-02-6.svg",
+          "titre": "Vérifier le passage des poules",
+          "consignes": [
+            "Outils : mètre ruban et crayon, niveau à bulle.",
+            "Mesurer de nouveau les deux diagonales du passage, et la hauteur du seuil.",
+            "C’est bon quand : les deux diagonales font 570 mm, à 2 mm près, et le seuil est de niveau."
+          ],
+          "cotes": [
+            "Passage : ses deux diagonales 570 mm",
+            "Seuil : à 50 mm du caillebotis"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Les cadres des trappes",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-portes-03-1.svg",
+          "titre": "Couper les bois des deux cadres",
+          "consignes": [
+            "Outils : scie à onglet ou scie circulaire, produit de traitement des coupes et pinceau, mètre ruban et crayon.",
+            "Le cadre d’une trappe est en bois 45 × 95 traité classe 4, fait pour rester près du sol. L’autre trappe a les mêmes bois.",
+            "Pour chaque trappe : trois montants de 895 mm, deux traverses de 400 mm et deux de 381,5 mm.",
+            "Badigeonner chaque coupe de produit de traitement : la scie a mis à nu du bois non traité.",
+            "C’est bon quand : les trois montants d’une trappe, posés côte à côte, ont la même longueur."
+          ],
+          "cotes": [
+            "Montant, trois par trappe : longueur 895 mm",
+            "Traverse du passage, deux par trappe : longueur 400 mm",
+            "Traverse côté abri, deux par trappe : longueur 381,5 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Montant du cadre de trappe",
+              "section": "45×95",
+              "quantite": 6,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            },
+            {
+              "designation": "Traverse du cadre de trappe",
+              "section": "45×95",
+              "quantite": 8,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-portes-03-2.svg",
+          "titre": "Percer les traverses en biais",
+          "consignes": [
+            "Outils : perceuse et foret à bois Ø 4, fausse équerre réglée à 45°, mètre ruban et crayon.",
+            "Une vis droite devrait traverser les 95 mm du montant : on visse donc en biais, de la traverse vers le montant.",
+            "À 35 mm de chaque bout, sur le dessus et sur le dessous, commencer le trou droit, puis pencher la perceuse à 45° vers le bout.",
+            "Décaler chaque trou de 10 mm du milieu du bois : celui du dessus vers le préau, celui du dessous vers le parc. Les deux vis se croiseront sans se toucher.",
+            "C’est bon quand : le foret ressort au bout de la traverse, à 35 mm de l’arête."
+          ],
+          "cotes": [
+            "Trous du dessus : 2 × Ø 4 mm, à 45° vers le bout, jusqu’à ressortir au bout du bois",
+            "Trous du dessus : chacun à 35 mm du bout de la traverse",
+            "Trous du dessus : à 12,5 mm de la face côté préau",
+            "Trous du dessus : 330 mm de l’un à l’autre",
+            "Trous du dessous, de même : 2 × Ø 4 mm, à 45° vers le bout, jusqu’à ressortir au bout du bois",
+            "Trous du dessous, de même : chacun à 35 mm du bout de la traverse",
+            "Trous du dessous, de même : à 12,5 mm de la face côté parc",
+            "Trous du dessous, de même : 330 mm de l’un à l’autre"
+          ],
+          "pieces": [
+            {
+              "designation": "Traverse du cadre de trappe",
+              "section": "45×95",
+              "quantite": 8,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-portes-03-3.svg",
+          "titre": "Assembler les cadres à plat",
+          "consignes": [
+            "Outils : visseuse et embout TX25, serre-joints longs, équerre de menuisier, mètre ruban et crayon.",
+            "Poser les bois à plat sur un sol plan, aux cotes de l’image. Les deux traverses basses sont au ras du pied des montants.",
+            "Le cadre du Parc B se monte en miroir : vus du préau, les deux grands vides sont du côté de l’avant.",
+            "Serrer, puis visser deux vis 6 × 100 en biais à chaque bout de traverse, une dessus, une dessous.",
+            "C’est bon quand : le passage fait 400 × 500 mm, et ses deux diagonales 640 mm."
+          ],
+          "cotes": [
+            "Passage : largeur, entre les montants : 400 mm",
+            "Passage : hauteur, entre les traverses : 500 mm",
+            "Cadre : 381,5 mm entre le deuxième montant et le troisième",
+            "Traverse basse : au ras du pied des montants 95 mm",
+            "Vis en biais : à 35 mm du montant"
+          ],
+          "pieces": [
+            {
+              "designation": "Montant du cadre de trappe",
+              "section": "45×95",
+              "quantite": 6,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            },
+            {
+              "designation": "Traverse du cadre de trappe",
+              "section": "45×95",
+              "quantite": 8,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis 6×100, deux par bout de traverse",
+              "article": "Vis inox A2 6×100, tête fraisée T25",
+              "reference": "VIS-INOX-6x100",
+              "fournie_avec": "",
+              "quantite": 32,
+              "mesure": "u"
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "image": "guide-portes-03-4.svg",
+          "titre": "Dresser chaque cadre entre les lisses",
+          "consignes": [
+            "Outils : cales de 5 mm, serre-joints, niveau à bulle, une deuxième personne.",
+            "Dresser le cadre dans l’ouverture de la clôture, à plat dans l’épaisseur des lisses : entre les deux lisses basses, sous celle du milieu. Le passage est du côté de l’avant du préau.",
+            "Glisser des cales de 5 mm sous ses montants, puis le bloquer aux serre-joints contre la lisse.",
+            "C’est bon quand : les montants sont d’aplomb et touchent la lisse du milieu. Le seuil est à 100 mm du terrain."
+          ],
+          "cotes": [
+            "Cadre : pied à 5 mm au-dessus du terrain",
+            "Passage : son seuil à 100 mm du terrain",
+            "Cadre : hauteur, jusque sous la lisse du milieu : 895 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Montant du cadre de trappe",
+              "section": "45×95",
+              "quantite": 6,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            },
+            {
+              "designation": "Traverse du cadre de trappe",
+              "section": "45×95",
+              "quantite": 8,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 5,
+          "image": "guide-portes-03-5.svg",
+          "titre": "Percer la tête des montants",
+          "consignes": [
+            "Outils : perceuse et foret à bois Ø 4, fausse équerre réglée à 45°, mètre ruban et crayon.",
+            "À 35 mm sous la lisse, percer un trou de chaque côté du montant, à 45° vers le haut, jusque dans la lisse.",
+            "Les décaler de 10 mm du milieu, l’un vers le préau, l’autre vers le parc. Faire de même sur les trois montants.",
+            "C’est bon quand : le foret est entré dans la lisse, sans ressortir dessus."
+          ],
+          "cotes": [
+            "Trou côté avant du montant : Ø 4 mm, à 45° vers le haut, 90 mm de long",
+            "Trou côté avant du montant : à 35 mm du dessous de la lisse",
+            "Trou côté avant du montant : à 12,5 mm de la face côté préau",
+            "Trou côté abri du montant : Ø 4 mm, à 45° vers le haut, 90 mm de long",
+            "Trou côté abri du montant : à 35 mm du dessous de la lisse",
+            "Trou côté abri du montant : à 12,5 mm de la face côté parc"
+          ],
+          "pieces": [
+            {
+              "designation": "Montant du cadre de trappe",
+              "section": "45×95",
+              "quantite": 6,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 6,
+          "image": "guide-portes-03-6.svg",
+          "titre": "Visser les cadres aux lisses",
+          "consignes": [
+            "Outils : visseuse et embout TX25, niveau à bulle.",
+            "Visser deux vis 6 × 100 en biais en tête de chaque montant, dans la lisse du milieu.",
+            "Visser le bout libre de chaque lisse basse contre le montant qu’il touche, en biais aussi, avec les deux vis 6 × 120 gardées pour lui à l’étape de la clôture.",
+            "Retirer les cales : le pied reste en l’air, il ne boit pas l’eau du sol.",
+            "C’est bon quand : poussé à la main, le cadre ne bouge pas, et les diagonales du passage font toujours 640 mm."
+          ],
+          "cotes": [
+            "Vis en biais : à 35 mm sous la lisse du milieu"
+          ],
+          "pieces": [
+            {
+              "designation": "Montant du cadre de trappe",
+              "section": "45×95",
+              "quantite": 6,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            },
+            {
+              "designation": "Traverse du cadre de trappe",
+              "section": "45×95",
+              "quantite": 8,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Vis 6×100, deux par tête de montant",
+              "article": "Vis inox A2 6×100, tête fraisée T25",
+              "reference": "VIS-INOX-6x100",
+              "fournie_avec": "",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Assembler les portes",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-portes-04-1.svg",
+          "titre": "Assembler les trois portes sur l’établi",
+          "consignes": [
+            "Outils : ceux de la notice de Thyra, une deuxième personne.",
+            "C’est le moment : les bois sont prêts. Ouvrir la notice de Thyra de la bonne taille : 350 × 450 pour la porte des poules, 400 × 500 pour les deux trappes.",
+            "Suivre ses étapes 2 à 9, et s’arrêter là : son étape 10 (fixer au mur) est remplacée par la suite de ce guide, et le boîtier se monte sur la porte déjà fixée.",
+            "La notice montre le vantail rangé à droite : c’est la trappe du Parc A. La porte des poules et la trappe du Parc B se rangent à gauche : les monter en miroir.",
+            "C’est bon quand : sur l’établi, chaque vantail coulisse à la main d’un bout à l’autre sans frotter."
+          ],
+          "liens": [
+            {
+              "texte": "Notice de Thyra, porte 350 × 450 : la porte des poules",
+              "url": "https://argos-domotique.github.io/thyra/porte/notice-350x450.pdf"
+            },
+            {
+              "texte": "Notice de Thyra, porte 400 × 500 : les deux trappes",
+              "url": "https://argos-domotique.github.io/thyra/porte/notice-400x500.pdf"
+            }
+          ],
+          "cotes": [
+            "Porte 350 × 450 : longueur du cadre 916 mm",
+            "Porte 350 × 450 : hauteur, boîtier compris : 690 mm"
+          ],
+          "pieces": [
+            {
+              "designation": "Porte des poules",
+              "section": "Thyra 350 × 450",
+              "quantite": 1,
+              "references": [
+                "THYRA-350x450"
+              ]
+            },
+            {
+              "designation": "Trappe vers le Parc A",
+              "section": "Thyra 400 × 500",
+              "quantite": 1,
+              "references": [
+                "THYRA-400x500"
+              ]
+            },
+            {
+              "designation": "Trappe vers le Parc B",
+              "section": "Thyra 400 × 500",
+              "quantite": 1,
+              "references": [
+                "THYRA-400x500"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Fixer la porte des poules",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-portes-05-1.svg",
+          "titre": "Tracer les six trous sur le doublage",
+          "consignes": [
+            "Outils : niveau à bulle, mètre ruban et crayon.",
+            "Dans l’abri, tracer un trait d’aplomb de chaque côté du passage : à 52 mm de son bord vers le pignon technique, à 474 mm de l’autre bord vers la porte de service.",
+            "Sur chaque trait, marquer trois croix, à 10, 230 et 450 mm au-dessus du seuil.",
+            "C’est bon quand : les croix des deux côtés sont de niveau deux à deux."
+          ],
+          "cotes": [
+            "Trous côté fermeture : à 52 mm du bord du passage",
+            "Trous côté fermeture : celui du milieu à 230 mm du seuil du passage",
+            "Trous côté fermeture : 220 mm d’un trou au suivant",
+            "Trous côté rangement : à 474 mm du bord du passage",
+            "Trous côté rangement : celui du milieu à 230 mm du seuil du passage",
+            "Trous côté rangement : 220 mm d’un trou au suivant"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-portes-05-2.svg",
+          "titre": "Percer les avant-trous dans la façade",
+          "consignes": [
+            "Outils : perceuse et foret à bois Ø 4, ruban adhésif, mètre ruban et crayon.",
+            "Coller un ruban sur le foret à 40 mm de sa pointe. Percer chaque croix à Ø 4 jusqu’au ruban : les 10 mm du doublage, puis le bois.",
+            "Derrière chaque trait, un bois debout de l’ossature attend les tire-fonds. Si le foret s’enfonce d’un coup après le doublage, il est à côté : reprendre les cotes.",
+            "C’est bon quand : de la sciure de bois sort de chacun des six trous."
+          ],
+          "cotes": [
+            "Trous côté fermeture : 3 × Ø 4 mm, 40 mm de profond",
+            "Trous côté fermeture : à 52 mm du bord du passage",
+            "Trous côté fermeture : celui du milieu à 230 mm du seuil du passage",
+            "Trous côté fermeture : 220 mm d’un trou au suivant",
+            "Trous côté rangement : 3 × Ø 4 mm, 40 mm de profond",
+            "Trous côté rangement : à 474 mm du bord du passage",
+            "Trous côté rangement : celui du milieu à 230 mm du seuil du passage",
+            "Trous côté rangement : 220 mm d’un trou au suivant"
+          ],
+          "pieces": [
+            {
+              "designation": "Cadre de porte des poules",
+              "section": "350×450 clair",
+              "quantite": 1,
+              "references": [
+                "CADRE-PORTE-POULES"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-portes-05-3.svg",
+          "titre": "Visser la porte des poules",
+          "consignes": [
+            "Outils : clé plate ou douille de 10, niveau à bulle, une deuxième personne.",
+            "À deux (elle pèse 9 kg finie), présenter la porte contre le doublage, le vantail rangé vers la porte de service. Elle descend de 30 mm sous le seuil, sans toucher le caillebotis.",
+            "Passer un tire-fond et sa rondelle dans chaque trou des deux montants en aluminium, sans serrer. Vérifier le niveau, puis serrer les six, sans écraser l’aluminium. Pas de cheville : c’est du bois.",
+            "C’est bon quand : la porte est de niveau et plaquée partout. Le vantail coulisse encore à la main, et le caillebotis se soulève sans la toucher."
+          ],
+          "cotes": [
+            "Porte : son dessous à 30 mm sous le seuil du passage",
+            "Porte : son bout côté fermeture à 72 mm du bord du passage"
+          ],
+          "pieces": [
+            {
+              "designation": "Porte des poules",
+              "section": "Thyra 350 × 450",
+              "quantite": 1,
+              "references": [
+                "THYRA-350x450"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Tire-fond inox 6×120 et sa rondelle, six par porte",
+              "article": "Tire-fond inox 6×120 et sa rondelle, six par porte",
+              "reference": "",
+              "fournie_avec": "Porte des poules",
+              "quantite": 6,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Fixer les trappes",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-portes-06-1.svg",
+          "titre": "Tracer les six trous de chaque trappe",
+          "consignes": [
+            "Outils : niveau à bulle, mètre ruban et crayon.",
+            "Côté préau, tracer un trait d’aplomb sur les deux montants des bouts : à 52 mm du bord du passage vers l’avant, à 524 mm de l’autre bord vers l’abri.",
+            "Sur chaque trait, marquer trois croix, à 10, 255 et 500 mm au-dessus du seuil. Faire de même pour l’autre trappe.",
+            "C’est bon quand : chaque croix est vers le milieu d’un montant, à 18 mm au moins de ses bords."
+          ],
+          "cotes": [
+            "Trous côté fermeture : à 52 mm du bord du passage",
+            "Trous côté fermeture : celui du milieu à 255 mm du seuil du passage",
+            "Trous côté fermeture : 245 mm d’un trou au suivant",
+            "Trous côté rangement : à 524 mm du bord du passage",
+            "Trous côté rangement : celui du milieu à 255 mm du seuil du passage",
+            "Trous côté rangement : 245 mm d’un trou au suivant"
+          ],
+          "pieces": [
+            {
+              "designation": "Montant du cadre de trappe",
+              "section": "45×95",
+              "quantite": 6,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 2,
+          "image": "guide-portes-06-2.svg",
+          "titre": "Percer les avant-trous des trappes",
+          "consignes": [
+            "Outils : perceuse et foret à bois Ø 4, ruban adhésif, mètre ruban et crayon.",
+            "Percer chaque croix à Ø 4, bien droit, sur 40 mm de profondeur : le ruban sur le foret l’arrête avant l’autre face.",
+            "C’est bon quand : aucun trou ne ressort côté parc."
+          ],
+          "cotes": [
+            "Trous côté fermeture : 3 × Ø 4 mm, 40 mm de profond",
+            "Trous côté fermeture : à 52 mm du bord du passage",
+            "Trous côté fermeture : celui du milieu à 255 mm du seuil du passage",
+            "Trous côté fermeture : 245 mm d’un trou au suivant",
+            "Trous côté rangement : 3 × Ø 4 mm, 40 mm de profond",
+            "Trous côté rangement : à 524 mm du bord du passage",
+            "Trous côté rangement : celui du milieu à 255 mm du seuil du passage",
+            "Trous côté rangement : 245 mm d’un trou au suivant"
+          ],
+          "pieces": [
+            {
+              "designation": "Montant du cadre de trappe",
+              "section": "45×95",
+              "quantite": 6,
+              "references": [
+                "BOIS-C4-45x95"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        },
+        {
+          "numero": 3,
+          "image": "guide-portes-06-3.svg",
+          "titre": "Visser les deux trappes",
+          "consignes": [
+            "Outils : clé plate ou douille de 10, niveau à bulle, une deuxième personne.",
+            "À deux (10 kg finie), présenter chaque trappe contre son cadre, du côté du préau, le vantail rangé vers l’abri.",
+            "Passer les six tire-fonds et leurs rondelles, vérifier le niveau, puis serrer sans écraser l’aluminium. Pas de cheville ici non plus.",
+            "C’est bon quand : chaque trappe est de niveau et plaquée sur ses montants. Son vantail coulisse à la main sans frotter."
+          ],
+          "cotes": [
+            "Porte : son dessous à 30 mm sous le seuil du passage",
+            "Porte : son bout côté fermeture à 72 mm du bord du passage"
+          ],
+          "pieces": [
+            {
+              "designation": "Trappe vers le Parc A",
+              "section": "Thyra 400 × 500",
+              "quantite": 1,
+              "references": [
+                "THYRA-400x500"
+              ]
+            },
+            {
+              "designation": "Trappe vers le Parc B",
+              "section": "Thyra 400 × 500",
+              "quantite": 1,
+              "references": [
+                "THYRA-400x500"
+              ]
+            }
+          ],
+          "quincaillerie": [
+            {
+              "designation": "Tire-fond inox 6×120 et sa rondelle, six par porte",
+              "article": "Tire-fond inox 6×120 et sa rondelle, six par porte",
+              "reference": "",
+              "fournie_avec": "Trappe vers le Parc A",
+              "quantite": 12,
+              "mesure": "u"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titre": "Finir les portes",
+      "sous_etapes": [
+        {
+          "numero": 1,
+          "image": "guide-portes-07-1.svg",
+          "titre": "Monter les boîtiers et essayer",
+          "consignes": [
+            "Outils : ceux de la notice de Thyra.",
+            "Reprendre la notice de Thyra aux étapes 11 à 20 : le boîtier, le moteur, le câblage, puis les réglages du premier essai.",
+            "Le câble du bus entre par-dessous le boîtier, à 512 mm du caillebotis pour la porte des poules. Laisser chaque câble en attente, sa boucle d’égouttage faite : il se branchera avec le coffret technique.",
+            "Le grillage de la clôture s’agrafe ensuite sur les cadres des trappes, côté parc.",
+            "C’est bon quand : levier levé, chaque vantail s’ouvre et se ferme à la main. Les essais à la commande attendent le courant."
+          ],
+          "liens": [
+            {
+              "texte": "Notice de Thyra, porte 350 × 450 : la porte des poules",
+              "url": "https://argos-domotique.github.io/thyra/porte/notice-350x450.pdf"
+            },
+            {
+              "texte": "Notice de Thyra, porte 400 × 500 : les deux trappes",
+              "url": "https://argos-domotique.github.io/thyra/porte/notice-400x500.pdf"
+            }
+          ],
+          "cotes": [
+            "Câble du bus : son entrée à 512 mm du caillebotis",
+            "Porte : son dessus à 710 mm du caillebotis"
+          ],
+          "pieces": [
+            {
+              "designation": "Porte des poules",
+              "section": "Thyra 350 × 450",
+              "quantite": 1,
+              "references": [
+                "THYRA-350x450"
+              ]
+            },
+            {
+              "designation": "Trappe vers le Parc A",
+              "section": "Thyra 400 × 500",
+              "quantite": 1,
+              "references": [
+                "THYRA-400x500"
+              ]
+            },
+            {
+              "designation": "Trappe vers le Parc B",
+              "section": "Thyra 400 × 500",
+              "quantite": 1,
+              "references": [
+                "THYRA-400x500"
+              ]
+            }
+          ],
+          "quincaillerie": []
+        }
+      ]
+    }
+  ]
+}

@@ -661,7 +661,8 @@ def image(modele: Modele, guide: Guide, numero: int) -> Image:
     svg = _dessin(plan, cadrage)
     bouts = guide.bouts if vue.bouts is None else vue.bouts
     if vue.direction in COTES_DU_PLAN and bouts:
-        gauche, droite, bas = (t.format(*bouts) for t in COTES_DU_PLAN[vue.direction])
+        gauche, droite, bas = (
+            bouts if len(bouts) == 3 else (t.format(*bouts) for t in COTES_DU_PLAN[vue.direction]))
         _legende(feuille, gauche, BORD, 18, "start")
         _legende(feuille, droite, LARGEUR - BORD, 18, "end")
         if detail.loupe:

@@ -237,15 +237,16 @@ def test_portillon_d_homme_en_facade_du_preau(jeu):
 @pytest.mark.parametrize(("parc", "cote"), [("Parc A", "gauche"), ("Parc B", "droite")])
 def test_ouverture_de_la_porte_vers_chaque_parc(jeu, parc, cote):
     _, modele, imp = jeu
-    (cadre,) = [x for x in _de(modele, "Cadre de porte de parc") if parc in x.nom]
+    cadre = [x for x in _de(modele, "Montant du cadre de trappe") if parc in x.nom]
+    assert cadre
     ouverture = imp.porte_de_parc(parc)
     x = imp.X0 if cote == "gauche" else imp.X1
-    assert abs(cadre.forme.BoundBox.Center.x - x) < 100
+    assert abs(_boite(cadre).Center.x - x) < 100
     # L’ouverture traverse le grillage, au ras du bas, à hauteur de poule.
     assert ouverture.BoundBox.ZMin <= 150
     assert ouverture.BoundBox.ZLength >= 450
     for piece in modele.pieces:
-        if piece.groupe in preau.GROUPES:
+        if piece.groupe in preau.GROUPES or piece in cadre:
             assert piece.forme.common(ouverture).Volume < TOL, piece.nom
 
 
@@ -258,7 +259,7 @@ def test_pieces_du_preau_dans_la_liste_des_pieces(jeu):
     for attendu in (
         "Poteau du préau", "Sablière", "Chevron", "Plaque de polycarbonate",
         "Grillage de clôture", "Filet", "Jupe anti-renard", "Portillon",
-        "Cadre de porte de parc", "Lisse de clôture", "Jambe de force",
+        "Montant du cadre de trappe", "Lisse de clôture", "Jambe de force",
     ):
         assert attendu in designations
     pieux = [l for l in lignes if l["designation"] == "Pieu vissé"]

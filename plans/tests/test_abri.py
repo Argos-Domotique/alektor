@@ -188,13 +188,14 @@ def test_ventilation_haute_avec_volet_reglable(jeu):
 def test_portes_des_poules_et_de_service_en_facade_cote_preau(jeu):
     _, modele, imp = jeu
     (service,) = _de(modele, "Porte de service")
-    (poules,) = _de(modele, "Porte des poules")
+    (poules,) = _de(modele, "Cadre de porte des poules")
     boite = service.forme.BoundBox
     assert (boite.XLength, boite.ZLength) == pytest.approx((800, 1900))
+    assert boite.ZMin == pytest.approx(imp.sol)
     for porte in (service, poules):
         boite = porte.forme.BoundBox
         assert boite.YMax <= 105 + TOL, porte.nom  # dans le mur de façade
-        assert boite.ZMin == pytest.approx(imp.sol), porte.nom
+        assert boite.ZMin >= imp.sol - TOL, porte.nom
         # Elles ouvrent sur le Couloir.
         assert imp.xi0 <= boite.XMin and boite.XMax <= imp.xi1, porte.nom
 
@@ -243,6 +244,8 @@ def test_couloir_de_80_cm_libre_le_long_de_la_facade(jeu):
     for piece in modele.pieces:
         if piece.groupe == "Isolation et doublage":
             continue  # les profils d’angle tapissent les coins
+        if piece.groupe == "Portes" or "porte des poules, côté Abri" in piece.nom:
+            continue  # la porte des poules y dépasse : test_pose_portes
         assert _volume_commun(piece.forme, couloir) < TOL, piece.nom
 
 

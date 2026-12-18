@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 import pytest
 
 from alektor.chiffrage import (
-    CHUTES, DEBIT, NETTOYAGE, OUTILS, QUINCAILLERIE, RUBRIQUES, SUR_DEVIS, chiffrer,
+    CHUTES, DEBIT, NETTOYAGE, OUTILS, PORTES, QUINCAILLERIE, RUBRIQUES, SUR_DEVIS, chiffrer,
     csv_chiffrage,
 )
 from alektor import nettoyage
@@ -38,6 +38,8 @@ def _lignes(chiffrage, categorie):
 
 def test_le_debit_reprend_la_liste_brute_ligne_pour_ligne(modele, chiffrage):
     brute = list(csv.DictReader(io.StringIO(csv_pieces(modele)), delimiter=";"))
+    # Même ordre, mais la liste chiffrée range la rubrique Portes en dernier.
+    brute.sort(key=lambda b: b["groupe"] == PORTES)
     debit = _lignes(chiffrage, DEBIT)
     assert [(l.groupe, l.designation, l.section, l.longueur_mm, l.quantite)
             for l in debit] == [
@@ -177,12 +179,12 @@ def test_csv_chiffre(chiffrage):
         "categorie", "groupe", "designation", "section", "materiau",
         "longueur_mm", "quantite", "mesure", "besoin", "reference", "article",
         "quantite_achat", "unite_achat", "prix_unitaire_eur", "montant_eur",
-        "date_releve", "type_fournisseur",
+        "date_releve", "type_fournisseur", "lien",
     ]
     detail = [l for l in lignes if l["categorie"] in RUBRIQUES]
     assert len(detail) == len(chiffrage.lignes)
     sous_totaux = [l for l in lignes if l["categorie"] == "Sous-total"]
-    assert [l["designation"] for l in sous_totaux] == [DEBIT, QUINCAILLERIE, NETTOYAGE, OUTILS]
+    assert [l["designation"] for l in sous_totaux] == [DEBIT, QUINCAILLERIE, NETTOYAGE, PORTES, OUTILS]
     total = lignes[-1]
     assert total["categorie"] == "Total"
     assert float(total["montant_eur"].replace(",", ".")) == pytest.approx(chiffrage.total, abs=0.005)
@@ -268,7 +270,7 @@ def test_chaque_piece_du_nettoyage_est_dans_sa_section_avec_un_prix(modele, chif
 
 def test_le_total_est_la_somme_des_sous_totaux_avec_le_nettoyage(chiffrage):
     st = chiffrage.sous_totaux
-    assert list(st) == list(RUBRIQUES) == [DEBIT, QUINCAILLERIE, NETTOYAGE, OUTILS]
+    assert list(st) == list(RUBRIQUES) == [DEBIT, QUINCAILLERIE, NETTOYAGE, PORTES, OUTILS]
     assert st[NETTOYAGE] > 0
     assert chiffrage.total == pytest.approx(sum(st.values()))
     assert st[NETTOYAGE] == pytest.approx(sum(

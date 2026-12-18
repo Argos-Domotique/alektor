@@ -1,10 +1,10 @@
 reservation;nom;x_mm;y_mm;z_mm;longueur_x_mm;largeur_y_mm;hauteur_mm
-Porte abri → préau;Porte abri → préau 1;275;-109;1610;410;60;600
-Lecteur RFID;Lecteur RFID porte des poules 1;720;-109;1130;100;60;300
-Trappe préau → Parc A;Trappe préau → Parc A 1;-453;-3514;100;60;490;1150
-Lecteur RFID;Lecteur RFID trappe Parc A 1;-453;-3014;100;60;100;300
-Trappe préau → Parc B;Trappe préau → Parc B 1;3393;-3514;100;60;490;1150
-Lecteur RFID;Lecteur RFID trappe Parc B 1;3393;-3014;100;60;100;300
+Lecteur RFID;Lecteur RFID porte des poules, côté Préau 1;143;-109;1130;100;60;300
+Lecteur RFID;Lecteur RFID porte des poules, côté Abri 1;128;105;1130;100;60;300
+Lecteur RFID;Lecteur RFID trappe vers le Parc A, côté Préau 1;-453;-3646;2;60;100;300
+Lecteur RFID;Lecteur RFID trappe vers le Parc A, côté Parc A 1;-560;-3574;2;60;100;300
+Lecteur RFID;Lecteur RFID trappe vers le Parc B, côté Préau 1;3393;-3646;2;60;100;300
+Lecteur RFID;Lecteur RFID trappe vers le Parc B, côté Parc B 1;3500;-3574;2;60;100;300
 Câble chauffant des pipettes;Câble chauffant des pipettes gauche 1;-253;-2769;450;40;1000;40
 Câble chauffant des pipettes;Câble chauffant des pipettes droite 1;3213;-2769;450;40;1000;40
 Coffret technique;Coffret technique 1;-1400;1200;730;250;600;800

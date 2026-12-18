@@ -17,11 +17,10 @@ au-dessus de la hauteur de circulation, hors du Couloir. La
 gouttière des œufs longe le devant de chaque rangée de nids, descend au bout
 des nids et sort par le Pignon technique vers le point de comptage.
 
-Les portes : la course et le moteur de la porte des poules sont au-dessus
-d’elle, sur le bardage côté Préau ; ceux des trappes vers les Parcs contre les
-lisses du Préau, à l’intérieur. Un lecteur RFID se tient à côté de chaque porte
-et sous chaque nid. Le câble chauffant suit les deux lignes de pipettes du
-Préau.
+Les trois portes sont dessinées (portes.py). Deux antennes RFID encadrent chacune,
+une de chaque côté du passage, au ras du sol, du côté où elle se ferme : l’ordre de
+lecture dira plus tard le sens. Une autre est sous chaque nid.
+Le câble chauffant suit les deux lignes de pipettes du Préau.
 """
 
 from __future__ import annotations
@@ -42,9 +41,6 @@ MATERIAU = "Réservation : volume gardé libre, mécanisme non choisi"
 # Couleur (RVB linéaire) de chaque Réservation dans la vue 3D : vives, pour
 # trancher sur la structure, et toutes différentes.
 COULEURS = {
-    "Porte abri → préau": (0.90, 0.10, 0.10),
-    "Trappe préau → Parc A": (0.95, 0.45, 0.05),
-    "Trappe préau → Parc B": (0.95, 0.70, 0.05),
     "Coffret technique": (0.95, 0.10, 0.60),
     "Gaine eau": (0.15, 0.35, 1.00),
     "Gaine 230 V": (1.00, 0.85, 0.00),
@@ -67,12 +63,10 @@ RFID_NID = 20  # épaisseur de l’antenne sous un nid
 GOUTTIERE = abri.GOUTTIERE
 COMPTAGE = (200, 100)  # saillie hors du bardage, débord autour de la sortie
 
-# Les portes.
-COURSE_PORTE = 600  # course et moteur au-dessus de la porte des poules
-COURSE_TRAPPE = 150  # au-dessus de la trappe relevée
-EPAISSEUR_PORTE = 60
-JEU = 10  # entre une trappe et son lecteur RFID
+# Les antennes des portes.
 RFID = (100, 300)  # largeur, hauteur
+RFID_EPAISSEUR = 60
+RFID_JEU_PORTE = 5  # entre une antenne et la porte Thyra, ou le bord de son passage
 
 # Les pipettes du Préau.
 PIPETTES = (40, 1000)  # section, longueur
@@ -182,28 +176,30 @@ def _abri(imp: abri.Implantation, pieces: Collecte) -> None:
 
 def _portes(imp: abri.Implantation, pimp: preau.Implantation, pieces: Collecte):
     (porte,) = [b for b in imp.baies_facade() if b.genre == "porte_poules"]
-    y0, y1 = -EXT - EPAISSEUR_PORTE, -EXT
-    z = porte.z1  # dessus du cadre
-    _volume(pieces, "Porte abri → préau",
-            _boite(porte.u0, porte.u1, y0, y1, z, z + COURSE_PORTE))
+    # Une antenne de chaque côté du passage, du côté où la porte se ferme : sur
+    # le bardage à côté de la Rampe, et dans l’Abri au bout du cadre Thyra.
     largeur, hauteur = RFID
-    x = porte.u1 + 35
-    _volume(pieces, "Lecteur RFID",
-            _boite(x, x + largeur, y0, y1, imp.sol, imp.sol + hauteur), "porte des poules")
-
-    for parc in ("Parc A", "Parc B"):
-        b = pimp.porte_de_parc(parc).BoundBox
-        if parc == "Parc A":
-            x0 = pimp.X0 + preau.RETRAIT
-        else:
-            x0 = pimp.X1 - preau.RETRAIT - EPAISSEUR_PORTE
-        ya, yb = b.YMin - preau.CADRE, b.YMax + preau.CADRE
-        _volume(pieces, f"Trappe préau → {parc}",
-                _boite(x0, x0 + EPAISSEUR_PORTE, ya, yb, b.ZMin,
-                       b.ZMin + 2 * b.ZLength + COURSE_TRAPPE))
+    for lieu, x1, y0 in (
+            ("Préau", porte.u0 - 35, -EXT - RFID_EPAISSEUR),
+            ("Abri", imp.porte_des_poules().encombrement().XMin - RFID_JEU_PORTE, imp.yi0)):
         _volume(pieces, "Lecteur RFID",
-                _boite(x0, x0 + EPAISSEUR_PORTE, yb + JEU, yb + JEU + largeur,
-                       b.ZMin, b.ZMin + hauteur), f"trappe {parc}")
+                _boite(x1 - largeur, x1, y0, y0 + RFID_EPAISSEUR, imp.sol, imp.sol + hauteur),
+                f"porte des poules, côté {lieu}")
+
+    # Pour une trappe : contre les lisses au bout du cadre Thyra, et contre le
+    # grillage au bord du passage, posée sur la jupe anti-renard.
+    z = preau.MAILLE
+    for parc in preau.PARCS:
+        passage = pimp.porte_de_parc(parc).BoundBox
+        dedans, dehors = pimp.X0 + preau.RETRAIT, pimp.X0 - RFID_EPAISSEUR
+        if parc == "Parc B":
+            dedans, dehors = pimp.X1 - preau.RETRAIT - RFID_EPAISSEUR, pimp.X1
+        for lieu, x0, bord in (("Préau", dedans, pimp.trappe(parc).encombrement().YMin),
+                               (parc, dehors, passage.YMin)):
+            y1 = bord - RFID_JEU_PORTE
+            _volume(pieces, "Lecteur RFID",
+                    _boite(x0, x0 + RFID_EPAISSEUR, y1 - largeur, y1, z, z + hauteur),
+                    f"trappe vers le {parc}, côté {lieu}")
 
     section, longueur = PIPETTES
     recul, depuis_avant = PIPETTES_RECUL

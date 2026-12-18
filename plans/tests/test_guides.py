@@ -1,4 +1,4 @@
-"""Les guides de montage des blocs du nettoyage, au format de la notice
+"""Les guides de montage des blocs du nettoyage et de la pose des portes, au format de la notice
 « Monter la porte » de Thyra : des étapes découpées en sous-étapes, chacune avec
 une image cotée, ses consignes, ses pièces et sa visserie ; une notice PDF et une
 liste d’achat par bloc."""
@@ -7,12 +7,13 @@ import csv
 import io
 import json
 import re
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
-from alektor import guides, nettoyage
+from alektor import guides, nettoyage, notice_pdf, portes
 from alektor.chiffrage import chiffrer
 from alektor.modele import construire
 from alektor.prix import table_versionnee
@@ -28,6 +29,7 @@ PAGES = {
     guides.TAPIS: ("guide-tapis-et-bacs-de-retention", "Nettoyage du plénum"),
     guides.BACS: ("guide-bacs-a-fientes-et-filtre", "Nettoyage sur la console"),
     guides.LAVAGE: ("guide-lavage", "Lavage"),
+    guides.PORTES: ("guide-portes", "Portes"),
 }
 
 JEUX = {
@@ -69,9 +71,9 @@ def _premieres(donnees) -> dict[str, int]:
     return premiere
 
 
-def test_chaque_bloc_du_nettoyage_monte_en_atelier_a_son_guide():
+def test_chaque_bloc_du_nettoyage_et_les_portes_ont_leur_guide():
     assert set(PAGES) == set(guides.GUIDES)
-    assert {g.bloc for g in guides.GUIDES} == set(nettoyage.GROUPES)
+    assert {g.bloc for g in guides.GUIDES} == {*nettoyage.GROUPES, portes.GROUPE}
 
 
 @pytest.mark.parametrize("parametres", JEUX.values(), ids=JEUX.keys())
@@ -129,7 +131,8 @@ def test_la_liste_d_achat_est_celle_du_bloc_dans_la_liste_chiffree(modele, guide
     assert texte == guides.liste_achat(modele, guide, chiffrer(modele, table_versionnee()))
     assert '"' not in texte  # le site lit un CSV sans guillemets
     lignes = _liste(guide)
-    chiffrees = [l for l in chiffrer(modele, table_versionnee()).lignes if l.groupe == guide.bloc]
+    toutes = [l for l in chiffrer(modele, table_versionnee()).lignes if l.groupe == guide.bloc]
+    chiffrees = [l for l in toutes if l.categorie != "Outils"]
     achats = [l for l in lignes if l["categorie"] in ("Pièces", "Quincaillerie")]
     assert Counter((l["designation"], l["reference"], l["longueur_mm"]) for l in achats) == Counter(
         (l.designation, l.reference, "" if l.longueur_mm is None else str(l.longueur_mm)) for l in chiffrees)
@@ -138,8 +141,15 @@ def test_la_liste_d_achat_est_celle_du_bloc_dans_la_liste_chiffree(modele, guide
         assert "{" not in "".join(l.values()), l["designation"]
     total = next(l for l in lignes if l["categorie"] == "Total")
     assert float(total["montant_eur"].replace(",", ".")) == pytest.approx(sum(l.montant for l in chiffrees), abs=0.01)
-    outils = {l["article"] for l in lignes if l["categorie"] == "Outillage"}
-    assert outils == {o for s in guide.sous_etapes for o in s.outils} - guides.SANS_ACHAT
+    # L’outillage est à part : seul celui que chiffre le bloc (Thyra) y a son prix et son lien.
+    outillage = [l for l in lignes if l["categorie"] == "Outillage"]
+    chiffre = [l for l in outillage if l["reference"]]
+    assert [(l["reference"], l["montant_eur"], l["lien"]) for l in chiffre] == [
+        (l.reference, guides.euros(l.montant), l.lien) for l in toutes if l.categorie == "Outils"]
+    assert all(l["montant_eur"] in l["article"] for l in chiffre)
+    demandes = {o for s in guide.sous_etapes for o in s.outils} - guides.SANS_ACHAT
+    assert {l["article"] for l in outillage if not l["reference"]} == demandes - {guides.OUTILS_DE_THYRA}
+    assert bool(chiffre) == (guides.OUTILS_DE_THYRA in demandes)
 
 
 def test_la_notice_s_imprime_en_a4_une_page_par_sous_etape(guide, donnees):
@@ -150,6 +160,37 @@ def test_la_notice_s_imprime_en_a4_une_page_par_sous_etape(guide, donnees):
     for e in donnees["etapes"]:
         for s in e["sous_etapes"]:
             assert f"{e['numero']}.{s['numero']} — sous-étape {s['numero']} sur {len(e['sous_etapes'])}" in dits
+
+
+def test_la_notice_mesure_l_apostrophe_a_sa_vraie_chasse():
+    """L’apostrophe typographique fait 222 millièmes de corps en Helvetica : comptée
+    plus étroite, un texte calé à droite déborde de son image."""
+    assert notice_pdf.largeur("’", 10) == pytest.approx(2.22)
+    assert notice_pdf.largeur("l’abri", 10) == pytest.approx(
+        notice_pdf.largeur("l", 10) + 2.22 + notice_pdf.largeur("abri", 10))
+
+
+def test_aucun_texte_d_une_image_ne_sort_de_son_cadre(vues):
+    """Dans la notice, chaque texte d’une image (« vu de l’intérieur de l’abri »…)
+    tient entre ses bords, mesuré comme la notice le trace. Les « Cotes de pose »
+    sous l’image n’y sont pas : la notice les écrit en texte."""
+    for nom, svg in vues.items():
+        racine = ET.fromstring(svg)
+        for tableau in racine.findall("{http://www.w3.org/2000/svg}g[@class='tableau-cotes']"):
+            racine.remove(tableau)
+        largeur_image = float(racine.get("viewBox").split()[2])
+        for t in racine.iter("{http://www.w3.org/2000/svg}text"):
+            texte, corps = "".join(t.itertext()), float(t.get("font-size"))
+            etendue = notice_pdf.largeur(texte, corps, t.get("font-weight") == "bold")
+            x0 = float(t.get("x")) - etendue * {"start": 0, "middle": 0.5, "end": 1}[t.get("text-anchor")]
+            assert 0 <= x0 and x0 + etendue <= largeur_image, (nom, texte)
+
+
+def test_chaque_sous_etape_tient_sur_sa_page(guide, donnees, vues):
+    """Aucune sous-étape ne déborde sur une page presque vide : la notice a la
+    couverture, « Avant de commencer », puis une page par sous-étape."""
+    document = notice_pdf.notice_pdf(donnees, vues)
+    assert len(document.pages) == 2 + len(_sous_etapes(donnees))
 
 
 def test_le_tapis_se_monte_dans_l_ordre(modele):
@@ -200,6 +241,48 @@ def test_le_lavage_se_monte_dans_le_sens_de_l_eau(modele):
     assert reglages[-1] == len(_sous_etapes(donnees))
 
 
+def test_les_portes_se_posent_dans_l_ordre(modele):
+    """Les bois qui les portent avant les portes, et chaque porte fixée avant son
+    boîtier : c’est l’ordre de la notice de Thyra."""
+    donnees = guides.donnees(modele, guides.PORTES)
+    titres = [s["titre"] for s in _sous_etapes(donnees)]
+    ordre = ["Visser le cadre dans l’ossature", "Visser les cadres aux lisses",
+             "Assembler les trois portes sur l’établi", "Visser la porte des poules", "Visser les deux trappes",
+             "Monter les boîtiers et essayer"]
+    assert [titres.index(t) for t in ordre] == sorted(titres.index(t) for t in ordre)
+
+
+def test_une_porte_est_une_seule_piece_du_guide(modele):
+    """On achète une porte Thyra entière : ni son vantail ni ses vis n’ont de carte."""
+    posees = {p["designation"]: (p["section"], p["quantite"], p["references"])
+              for s in _sous_etapes(guides.donnees(modele, guides.PORTES)) for p in s["pieces"]}
+    for porte in modele.portes:
+        taille = porte.porte.prereglage
+        assert posees[porte.nom] == (f"Thyra {taille}", 1, [portes.reference(taille)])
+    assert not {p.designation for p in modele.pieces if p.kit} & set(posees)
+
+
+def test_le_guide_des_portes_mene_a_la_notice_de_thyra_de_la_bonne_taille(modele):
+    """Là où la porte s’assemble sur l’établi, et là où son boîtier se monte : dans la
+    page, dans la notice imprimée et sur la page du site."""
+    donnees = guides.donnees(modele, guides.PORTES)
+    avec = [s for s in _sous_etapes(donnees) if s.get("liens")]
+    assert [s["titre"] for s in avec] == ["Assembler les trois portes sur l’établi", "Monter les boîtiers et essayer"]
+    page = (DEPOT / "docs" / "features" / "guide-portes.mdx").read_text("utf-8")
+    dits = "".join(textes((STATIQUE / "plans" / "guide-portes.pdf").read_bytes()))
+    for porte in modele.portes:
+        taille = porte.porte.prereglage
+        quoi = "la porte des poules" if porte.nom == "Porte des poules" else "les deux trappes"
+        adresse = portes.notice(taille)
+        assert adresse.endswith(f"/notice-{taille.replace(' × ', 'x')}.pdf")
+        for s in avec:
+            assert {"texte": f"Notice de Thyra, porte {taille} : {quoi}", "url": adresse} in s["liens"]
+        assert adresse in page and adresse in dits
+    assembler = " ".join(avec[0]["consignes"])
+    assert f"étapes {portes.ETAPES_ETABLI}" in assembler and f"étape {portes.ETAPE_MUR}" in assembler
+    assert f"étapes {portes.ETAPES_BOITIER}" in " ".join(avec[1]["consignes"])
+
+
 def test_le_guide_du_lavage_regle_le_reducteur_a_la_valeur_du_modele(modele):
     """Le réglage lu au manomètre est celui que `hydraulique` calcule depuis la
     place de la nourrice ; l’essai d’étanchéité et la purge avant le gel sont
@@ -241,12 +324,14 @@ def test_chaque_piece_d_une_sous_etape_a_sa_vue_3d(donnees):
     def extras(nom):
         document = lire((STATIQUE / "plans" / nom).read_bytes())[0]
         return [n.get("extras", {}) for n in document["nodes"] if "mesh" in n]
-    sections = {(e.get("designation"), e.get("section")) for e in extras("abri-preau.glb")}
-    designations = {d for d, _ in sections}
+    noeuds = extras("abri-preau.glb")
+    sections = {(e.get("designation"), e.get("section")) for e in noeuds}
+    entieres = {e["kit"] for e in noeuds if "kit" in e}  # une porte Thyra s’y montre entière
+    designations = {d for d, _ in sections} | entieres
     references = {e.get("reference") for e in extras("catalogue.glb")}
     for s in _sous_etapes(donnees):
         # La carte choisit la pièce par sa désignation et sa section.
-        assert {(p["designation"], p["section"]) for p in s["pieces"]} <= sections
+        assert {(p["designation"], p["section"]) for p in s["pieces"] if p["designation"] not in entieres} <= sections
         assert {q["fournie_avec"] for q in s["quincaillerie"] if not q["reference"]} <= designations
         assert {q["reference"] for q in s["quincaillerie"] if q["reference"]} <= references
 
